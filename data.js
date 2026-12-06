@@ -254,7 +254,7 @@ window.STUDY = {
         ]} }
     ] },
     { id: "math1", title: "Math 1", ar: "رياضة 1 (Calculus)", active: true, lectures: [
-{ id: 1, title: "الأعداد الحقيقية والمتباينات (Section 1.1)", video: "", note: "النص الإنجليزي اللي في الصناديق الخضرا منقول من الكتاب (صفحات 1 إلى 7) زي ما هو، والترجمة والشرح مكتوبين عشانك. الفيديو لسه مش مضاف.",
+{ id: 1, title: "الأعداد الحقيقية والمتباينات (Section 1.1)", video: "assets/videos/math1-l1.mp4", note: "النص الإنجليزي اللي في الصناديق الخضرا منقول من الكتاب (صفحات 1 إلى 7) زي ما هو، والترجمة والشرح مكتوبين عشانك. الفيديو لسه مش مضاف.",
   summary: [
     {t:"h", x:"الأعداد الحقيقية (Real Numbers)"},
     {t:"src", en:"Calculus is based on the real number system. Real numbers are numbers that can be expressed as decimals.", ar:"الكالكيولس (التفاضل والتكامل) مبني على نظام الأعداد الحقيقية. الأعداد الحقيقية هي الأعداد اللي نقدر نكتبها على شكل عدد عشري."},
