@@ -197,6 +197,7 @@ function lecture(sid,lid){
   var l=s.lectures[i];setBack("#/s/"+sid);document.title=l.title+" | "+s.ar;
   var vid=ytId(l.video);
   var v='<div class="vid">'+(vid?'<iframe src="https://www.youtube-nocookie.com/embed/'+vid+'" title="فيديو المحاضرة" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>':'<div class="vph">'+IC.play.replace('class="i"','class="i" style="width:34px;height:34px"')+(l.soon?'الفيديو هيتضاف قريب':'فيديو المعيد هيتضاف هنا')+'</div>')+'</div>';
+  if(/^assets\/.*\.mp4$/.test(l.video||''))v='<div class="vid"><video controls playsinline preload="metadata" style="width:100%;height:100%;border-radius:14px;background:#000" src="'+l.video+'"></video></div>';
   if(l.video==='none')v='';
   var sm='<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
   var h='<div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>';
