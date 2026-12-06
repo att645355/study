@@ -72,6 +72,8 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .ltrb{display:block;text-align:left;unicode-bidi:isolate}
 .tw{overflow-x:auto;margin:8px 0}
 table.tb{border-collapse:collapse;width:100%;font-size:14px;min-width:280px}
+table.tb.ltr{direction:ltr}
+table.tb.ltr th,table.tb.ltr td{text-align:left}
 table.tb th{background:#14170f;color:#b6e23a;padding:7px 8px;text-align:start;font-weight:700;white-space:nowrap}
 table.tb td{border-bottom:1px solid #eef0ea;padding:7px 8px;vertical-align:top}
 table.tb td.l{direction:ltr;text-align:left}
@@ -104,7 +106,8 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script src="discrete.js?v=1"></script>
 <script>
 (function(){
 var D=window.STUDY,K="study.progress.v1",app=document.getElementById("app"),back=document.getElementById("back");
@@ -170,7 +173,7 @@ function summaryHtml(blocks){
     if(b.t==="n")return'<div class="nt">'+T(b.x)+"</div>";
     if(b.t==="src")return'<div class="src"><div class="en" dir="ltr"><span class="lb">من الكتاب</span><br>'+[].concat(b.en).map(esc).join("<br>")+'</div><div class="arx"><span class="lb">الترجمة</span><br>'+[].concat(b.ar).map(AR).join("<br>")+'</div></div>';
     if(b.t==="ex"){var lab={s:"شرح بسيط",d:"شرح أعمق",r:"تلخيص: اتأكد إنك فهمت"}[b.k];return'<div class="exp '+b.k+'"><span class="lb">'+lab+'</span>'+summaryHtml(b.x)+'</div>'}
-    if(b.t==="tb")return'<div class="tw"><table class="tb"><tr>'+b.h.map(function(c){return"<th>"+esc(c)+"</th>"}).join("")+'</tr>'+b.rows.map(function(rw){return"<tr>"+rw.map(function(c,ci){return'<td'+(b.l&&b.l.indexOf(ci)>-1?' class="l"':'')+'>'+esc(c)+"</td>"}).join("")+"</tr>"}).join("")+'</table></div>';
+    if(b.t==="tb")return'<div class="tw"><table class="tb'+(b.l&&b.l.length?' ltr':'')+'"><tr>'+b.h.map(function(c){return"<th>"+esc(c)+"</th>"}).join("")+'</tr>'+b.rows.map(function(rw){return"<tr>"+rw.map(function(c,ci){return'<td'+(b.l&&b.l.indexOf(ci)>-1?' class="l"':'')+'>'+esc(c)+"</td>"}).join("")+"</tr>"}).join("")+'</table></div>';
     if(b.t==="gl")return'<div class="tw"><table class="tb"><tr><th>المصطلح</th><th>المعنى</th><th>النطق</th></tr>'+b.rows.map(function(rw){return'<tr><td class="l"><b>'+esc(rw[0])+'</b></td><td>'+esc(rw[1])+'</td><td>'+esc(rw[2])+'</td></tr>'}).join("")+'</table></div>';
     return"";
   }).join("");
