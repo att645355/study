@@ -57,6 +57,21 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .sm p{margin:6px 0;font-size:15.5px}
 .sm ul{margin:6px 0;padding-inline-start:22px;font-size:15.5px}
 .sm li{margin:4px 0}
+.src{border:1px solid #dfe5cf;border-radius:12px;overflow:hidden;margin:12px 0}
+.src .en{direction:ltr;text-align:left;background:#f7f9f1;padding:10px 12px;font-size:14.5px;border-inline-start:0;border-left:4px solid var(--m);font-family:Georgia,serif;line-height:1.6}
+.src .arx{padding:10px 12px;font-size:15px;background:#fff}
+.src .lb,.exp .lb{display:inline-block;font-size:11.5px;font-weight:700;border-radius:20px;padding:1px 10px;margin-bottom:4px}
+.src .en .lb{background:#e1ecc9;color:#3d6600;font-family:system-ui}
+.src .arx .lb{background:#eceee8;color:#6b7260}
+.exp{border-radius:12px;padding:10px 12px;margin:10px 0}
+.exp.s{background:#f1f8e6}.exp.d{background:#eef4fb}.exp.r{background:#fff6dd}
+.exp.s .lb{background:#cfe6a3;color:#2f5200}.exp.d .lb{background:#c9dcf3;color:#1f4a7a}.exp.r .lb{background:#f3dd8a;color:#6b5200}
+.exp p,.exp ul{font-size:15px}
+.tw{overflow-x:auto;margin:8px 0}
+table.tb{border-collapse:collapse;width:100%;font-size:14px;min-width:280px}
+table.tb th{background:#14170f;color:#b6e23a;padding:7px 8px;text-align:start;font-weight:700;white-space:nowrap}
+table.tb td{border-bottom:1px solid #eef0ea;padding:7px 8px;vertical-align:top}
+table.tb td.l{direction:ltr;text-align:left}
 .fm{direction:ltr;text-align:center;background:#f4f8ea;border-radius:10px;padding:10px;margin:8px 0;overflow-x:auto}
 .nt{background:#fffbe6;border-inline-start:4px solid #e6c200;border-radius:8px;padding:10px 12px;margin:8px 0;font-size:14.5px}
 .qq{border-top:1px solid #eef0ea;padding:14px 0}
@@ -85,7 +100,7 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=1"></script>
+<script src="data.js?v=3"></script>
 <script>
 (function(){
 var D=window.STUDY,K="study.progress.v1",app=document.getElementById("app"),back=document.getElementById("back");
@@ -100,7 +115,7 @@ play:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14
 quiz:'<svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>',
 chev:'<svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'};
 function passed(s,l){return !!(P[s]&&P[s][l])}
-function unlocked(sub,i){return i===0||passed(sub.id,sub.lectures[i-1].id)}
+function unlocked(sub,i){if(i===0)return true;var p=sub.lectures[i-1];return passed(sub.id,p.id)||(!!p.soon&&unlocked(sub,i-1))}
 function ytId(v){if(!v)return"";var m=String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(v)?v:"")}
 function lectureReady(l){return !!(l.summary&&l.quiz&&l.quiz.questions&&l.quiz.questions.length)}
 function setBack(h){if(h){back.classList.add("on");back.onclick=function(){location.hash=h}}else back.classList.remove("on")}
@@ -129,21 +144,29 @@ function subject(sid){
   var h='<h2 class="pt">'+esc(s.ar)+' <span dir="ltr" style="color:var(--mut);font-size:14px;font-weight:400">'+esc(s.title)+'</span></h2>';
   h+='<div class="list">';
   s.lectures.forEach(function(l,i){
-    var ok=unlocked(s,i),pd=passed(s.id,l.id);
-    var sub=pd?"خلصت":(ok?(lectureReady(l)?"جاهزة":"المحتوى لسه هيتضاف"):"اخلص امتحان المحاضرة اللي قبلها");
-    h+='<div class="row'+(ok?'':' off')+'"'+(ok?' onclick="location.hash=\'#/s/'+s.id+'/'+l.id+'\'"':'')+'><div class="av '+(pd?'done':(ok?'':'lock'))+'">'+(pd?IC.check:(ok?ar(i+1):IC.lock))+'</div><div class="rt"><b>'+esc(l.title)+'</b><small>'+sub+'</small></div>'+(ok?IC.chev:'')+'</div>';
+    var ok=unlocked(s,i)&&!l.soon,pd=passed(s.id,l.id);
+    var sub=pd?"خلصت":(l.soon?(l.soonMsg||"الفيديو هيتضاف قريب"):(ok?(lectureReady(l)?"جاهزة":"المحتوى لسه هيتضاف"):"اخلص امتحان المحاضرة اللي قبلها"));
+    h+='<div class="row'+(ok?'':' off')+'"'+(ok?' onclick="location.hash=\'#/s/'+s.id+'/'+l.id+'\'"':'')+'><div class="av '+(pd?'done':(ok?'':'lock'))+'">'+(pd?IC.check:((ok||l.soon)?ar(i+1):IC.lock))+'</div><div class="rt"><b>'+esc(l.title)+'</b><small>'+sub+'</small></div>'+(ok?IC.chev:'')+'</div>';
   });
-  h+='</div><div class="sec" style="text-align:center;font-weight:400">عدد المحاضرات النهائي هيتحدد من ملفات المعيد</div>';
+  h+='</div>';
+  if(s.refs){h+='<div class="sec">مراجع</div><div class="list">'+s.refs.map(function(r){return'<a class="row" style="text-decoration:none;color:inherit" href="'+esc(r.href)+'" target="_blank" rel="noopener"><div class="av">'+IC.book+'</div><div class="rt"><b>'+esc(r.title)+'</b><small>'+esc(r.sub)+'</small></div>'+IC.chev+'</a>'}).join("")+'</div>'}
+  if(s.soon)h+='<div class="sec" style="text-align:center;font-weight:400">'+esc(s.soon)+'</div>';
   app.innerHTML=h;
 }
 
+var RUN=/[A-Za-z0-9(|\u2212\u00b1\u221e][A-Za-z0-9 .,+\-\u2212\u00d7=<>\u2264\u2265\u2260\/()|^\u00b1\u21d2\u21d4\u221e:]*/g;
+function T(s){s=String(s==null?"":s);return s.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/).map(function(p,i){if(i%2)return esc(p);var o="",last=0,m;RUN.lastIndex=0;while((m=RUN.exec(p))){var t=m[0],tail=t.match(/[\s.,:]*$/)[0],core=t.slice(0,t.length-tail.length);o+=esc(p.slice(last,m.index));if(core)o+='<bdi dir="ltr">'+esc(core)+'</bdi>';o+=esc(tail);last=m.index+t.length}return o+esc(p.slice(last))}).join("")}
 function summaryHtml(blocks){
   return blocks.map(function(b){
-    if(b.t==="h")return"<h3>"+esc(b.x)+"</h3>";
-    if(b.t==="p")return"<p>"+esc(b.x)+"</p>";
-    if(b.t==="ul")return"<ul>"+b.x.map(function(i){return"<li>"+esc(i)+"</li>"}).join("")+"</ul>";
+    if(b.t==="h")return"<h3>"+T(b.x)+"</h3>";
+    if(b.t==="p")return"<p>"+T(b.x)+"</p>";
+    if(b.t==="ul")return"<ul>"+b.x.map(function(i){return"<li>"+T(i)+"</li>"}).join("")+"</ul>";
     if(b.t==="f")return'<div class="fm">$$'+esc(b.x)+'$$</div>';
-    if(b.t==="n")return'<div class="nt">'+esc(b.x)+"</div>";
+    if(b.t==="n")return'<div class="nt">'+T(b.x)+"</div>";
+    if(b.t==="src")return'<div class="src"><div class="en" dir="ltr"><span class="lb">من الكتاب</span><br>'+[].concat(b.en).map(esc).join("<br>")+'</div><div class="arx"><span class="lb">الترجمة</span><br>'+[].concat(b.ar).map(esc).join("<br>")+'</div></div>';
+    if(b.t==="ex"){var lab={s:"شرح بسيط",d:"شرح أعمق",r:"تلخيص: اتأكد إنك فهمت"}[b.k];return'<div class="exp '+b.k+'"><span class="lb">'+lab+'</span>'+summaryHtml(b.x)+'</div>'}
+    if(b.t==="tb")return'<div class="tw"><table class="tb"><tr>'+b.h.map(function(c){return"<th>"+esc(c)+"</th>"}).join("")+'</tr>'+b.rows.map(function(rw){return"<tr>"+rw.map(function(c,ci){return'<td'+(b.l&&b.l.indexOf(ci)>-1?' class="l"':'')+'>'+esc(c)+"</td>"}).join("")+"</tr>"}).join("")+'</table></div>';
+    if(b.t==="gl")return'<div class="tw"><table class="tb"><tr><th>المصطلح</th><th>المعنى</th><th>النطق</th></tr>'+b.rows.map(function(rw){return'<tr><td class="l"><b>'+esc(rw[0])+'</b></td><td>'+esc(rw[1])+'</td><td>'+esc(rw[2])+'</td></tr>'}).join("")+'</table></div>';
     return"";
   }).join("");
 }
@@ -164,8 +187,8 @@ function lecture(sid,lid){
   if(i<0||!unlocked(s,i)){location.hash="#/s/"+sid;return}
   var l=s.lectures[i];setBack("#/s/"+sid);document.title=l.title+" | "+s.ar;
   var vid=ytId(l.video);
-  var v='<div class="vid">'+(vid?'<iframe src="https://www.youtube-nocookie.com/embed/'+vid+'" title="فيديو المحاضرة" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>':'<div class="vph">'+IC.play.replace('class="i"','class="i" style="width:34px;height:34px"')+'فيديو المعيد هيتضاف هنا</div>')+'</div>';
-  var sm='<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
+  var v='<div class="vid">'+(vid?'<iframe src="https://www.youtube-nocookie.com/embed/'+vid+'" title="فيديو المحاضرة" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>':'<div class="vph">'+IC.play.replace('class="i"','class="i" style="width:34px;height:34px"')+(l.soon?'الفيديو هيتضاف قريب':'فيديو المعيد هيتضاف هنا')+'</div>')+'</div>';
+  var sm='<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
   var h='<div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>';
   h+='<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div><div id="qz"></div>';
   app.innerHTML=h;
@@ -188,7 +211,7 @@ function quiz(s,i){
     var h='<p style="margin:0 0 4px;color:var(--mut);font-size:13.5px">لازم تجيب '+ar(pass)+'% عشان المحاضرة الجاية تفتح</p>';
     order.forEach(function(qi,n){
       var q=Q[qi],opts=shuffle(q.o.map(function(_,k){return k}));
-      h+='<div class="qq" data-q="'+qi+'"><p>'+ar(n+1)+'. '+esc(q.q)+'</p>'+opts.map(function(oi){return'<label class="op" data-o="'+oi+'"><input type="radio" name="q'+qi+'" value="'+oi+'"><span>'+esc(q.o[oi])+'</span></label>'}).join("")+'</div>';
+      h+='<div class="qq" data-q="'+qi+'"><p>'+ar(n+1)+'. '+T(q.q)+'</p>'+opts.map(function(oi){return'<label class="op" data-o="'+oi+'"><input type="radio" name="q'+qi+'" value="'+oi+'"><span>'+T(q.o[oi])+'</span></label>'}).join("")+'</div>';
     });
     h+='<button class="btn" id="sub" disabled>تسليم</button>';
     el.innerHTML=box(h);katex(el);
