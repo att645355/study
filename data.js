@@ -412,3 +412,89 @@ window.STUDY = {
     { id: "report", title: "Report Writing", ar: "كتابة التقارير", lectures: [] }
   ]
 };
+
+// Exams: English, simple wording, exam style. These replace the questions above.
+(function () {
+  var r = String.raw;
+  function Q(q, o, a, why) { return { q: q, o: o, a: a, why: why }; }
+  var E = {
+    math0: {
+      1: [
+        Q("A shop has 3 shirts and 4 pants. How many different outfits are possible?", ["7", "12", "24", "81"], 1, "Multiply: 3 × 4 = 12."),
+        Q(r`Find $P(5,2)$.`, ["10", "20", "25", "120"], 1, r`$P(5,2)=5\times 4=20$.`),
+        Q(r`Find $C(6,2)$.`, ["12", "30", "15", "36"], 2, r`$C(6,2)=\frac{6\times 5}{2}=15$.`),
+        Q("How many different arrangements are there of the letters of the word LEVEL?", ["120", "60", "30", "24"], 2, r`L is repeated 2 times and E is repeated 2 times. So $\frac{5!}{2!\,2!}=30$.`),
+        Q("Which one is a combination problem?", ["Choose a president and a vice president.", "Arrange 5 books on a shelf.", "Choose 3 students from 10 for a team.", "Make a 4-digit code."], 2, "In a team, the order does not matter. In the other cases, the order matters.")
+      ],
+      3: [
+        Q(r`How many terms are in the expansion of $(a+b)^{10}$?`, ["10", "11", "12", "20"], 1, "The number of terms is n + 1 = 11."),
+        Q(r`What is the general term of $(a+b)^n$?`, [r`$\binom{n}{k}a^{k}b^{n-k}$`, r`$\binom{n}{k}a^{n-k}b^{k}$`, r`$n\,a^{n-k}b^{k}$`, r`$\binom{n}{k}(a+b)^k$`], 1, r`$T_{k+1}=\binom{n}{k}a^{n-k}b^{k}$.`),
+        Q(r`Find the coefficient of $x^2$ in $(1+x)^5$.`, ["5", "10", "20", "25"], 1, r`The coefficient is $\binom{5}{2}=10$.`),
+        Q(r`Find the sum of the coefficients of $(1+x)^6$.`, ["6", "36", "64", "12"], 2, r`Put $x=1$. The sum is $2^6=64$.`),
+        Q(r`Expand $(x-1)^3$.`, [r`$x^3-3x^2+3x-1$`, r`$x^3+3x^2+3x+1$`, r`$x^3-1$`, r`$x^3-3x^2-3x-1$`], 0, "The signs change one by one because the second term is negative.")
+      ],
+      4: [
+        Q(r`In the expansion of $(a+b)^8$, which term is the middle term?`, [r`$T_4$`, r`$T_5$`, r`$T_8$`, r`$T_9$`], 1, r`n = 8 is even. The middle term is $T_{8/2+1}=T_5$.`),
+        Q(r`In the expansion of $(a+b)^7$, which terms are the middle terms?`, [r`$T_3$ and $T_4$`, r`$T_4$ and $T_5$`, r`$T_4$ only`, r`$T_7$ and $T_8$`], 1, r`n = 7 is odd. There are two middle terms: $T_4$ and $T_5$.`),
+        Q(r`Find the term independent of $x$ in $\left(x+\frac{1}{x}\right)^6$.`, ["6", "15", "20", "30"], 2, r`The power of $x$ is $6-2k$. Put $6-2k=0$, so $k=3$. The term is $\binom{6}{3}=20$.`),
+        Q(r`What is the 5th term of $(a+b)^6$?`, [r`$15a^2b^4$`, r`$20a^3b^3$`, r`$15a^4b^2$`, r`$6ab^5$`], 0, r`For the 5th term, $k=4$. So $\binom{6}{4}a^2b^4=15a^2b^4$.`),
+        Q(r`Find the coefficient of $x^3$ in $(1+2x)^4$.`, ["8", "16", "24", "32"], 3, r`The coefficient is $\binom{4}{3}\cdot 2^3=4\times 8=32$.`)
+      ],
+      5: [
+        Q(r`Find $\begin{vmatrix}3&1\\2&4\end{vmatrix}$.`, ["14", "10", "12", "-10"], 1, "3 × 4 − 1 × 2 = 10."),
+        Q("A matrix has two equal rows. What is its determinant?", ["1", "-1", "0", "2"], 2, "If we swap the two equal rows, the matrix does not change, but the determinant changes sign. So it must be 0."),
+        Q("We swap two rows of a matrix. What happens to the determinant?", ["It stays the same.", "It is multiplied by −1.", "It is multiplied by 2.", "It becomes 0."], 1, "Swapping two rows changes the sign of the determinant."),
+        Q("A triangular matrix has diagonal entries 2, 3 and 4. What is its determinant?", ["9", "24", "14", "0"], 1, "Multiply the diagonal entries: 2 × 3 × 4 = 24."),
+        Q(r`$A$ is a $2\times 2$ matrix and $\det A=5$. Find $\det(2A)$.`, ["10", "20", "25", "40"], 1, r`$\det(kA)=k^n\det A$. So $\det(2A)=2^2\times 5=20$.`)
+      ],
+      6: [
+        Q(r`$A$ is $2\times 3$ and $B$ is $3\times 4$. What is the size of $AB$?`, [r`$3\times 3$`, r`$2\times 4$`, r`$3\times 4$`, "$AB$ is not defined."], 1, r`$(2\times 3)(3\times 4)$ gives $2\times 4$.`),
+        Q(r`Can we add a $2\times 3$ matrix and a $3\times 2$ matrix?`, ["Yes.", "No. They must have the same size.", "Yes, if both are square.", "Only after a transpose."], 1, "We can add matrices only when they have the same size."),
+        Q(r`What is $(AB)^T$?`, [r`$A^TB^T$`, r`$B^TA^T$`, r`$AB$`, r`$-AB$`], 1, "The transpose reverses the order."),
+        Q(r`Find $\operatorname{adj}\begin{pmatrix}2&1\\5&3\end{pmatrix}$.`, [r`$\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$`, r`$\begin{pmatrix}3&1\\5&2\end{pmatrix}$`, r`$\begin{pmatrix}2&-1\\-5&3\end{pmatrix}$`, r`$\begin{pmatrix}-3&1\\5&-2\end{pmatrix}$`], 0, "Swap the diagonal entries 2 and 3. Change the signs of 1 and 5."),
+        Q(r`Find $\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}$.`, [r`$\begin{pmatrix}1&2\\3&4\end{pmatrix}$`, r`$\begin{pmatrix}2&1\\4&3\end{pmatrix}$`, r`$\begin{pmatrix}0&2\\3&0\end{pmatrix}$`, r`$\begin{pmatrix}3&4\\1&2\end{pmatrix}$`], 1, "Row 1: 1·0+2·1=2 and 1·1+2·0=1. Row 2: 3·0+4·1=4 and 3·1+4·0=3.")
+      ],
+      7: [
+        Q("When does a square matrix have an inverse?", ["Its determinant is 0.", "Its determinant is not 0.", "All its entries are positive.", "It is a 2 × 2 matrix."], 1, "The inverse uses division by the determinant."),
+        Q(r`Find the inverse of $\begin{pmatrix}1&2\\3&7\end{pmatrix}$.`, [r`$\begin{pmatrix}7&-2\\-3&1\end{pmatrix}$`, r`$\begin{pmatrix}7&2\\3&1\end{pmatrix}$`, r`$\begin{pmatrix}-7&2\\3&-1\end{pmatrix}$`, r`$\begin{pmatrix}1&-2\\-3&7\end{pmatrix}$`], 0, "The determinant is 7 − 6 = 1. So the inverse is the adjoint."),
+        Q(r`What is $(AB)^{-1}$?`, [r`$A^{-1}B^{-1}$`, r`$B^{-1}A^{-1}$`, r`$A^{-1}+B^{-1}$`, r`$-AB$`], 1, "The order is reversed."),
+        Q(r`Does $\begin{pmatrix}2&4\\1&2\end{pmatrix}$ have an inverse?`, ["Yes.", "No. Its determinant is 0.", "No. It is not square.", "Yes. Its determinant is 8."], 1, "The determinant is 2·2 − 4·1 = 0."),
+        Q(r`$\det A=4$. Find $\det(A^{-1})$.`, ["4", "-4", r`$\frac14$`, "0"], 2, r`$\det(A^{-1})=\frac{1}{\det A}=\frac14$.`)
+      ],
+      8: [
+        Q(r`What is $i^2$?`, ["1", "-1", r`$i$`, r`$-i$`], 1, r`This is the definition: $i^2=-1$.`),
+        Q(r`Find $(3+2i)+(1-4i)$.`, [r`$4+6i$`, r`$4-2i$`, r`$2+2i$`, r`$4+2i$`], 1, "Real parts: 3 + 1 = 4. Imaginary parts: 2 − 4 = −2."),
+        Q(r`Find $(2+3i)(1-i)$.`, [r`$5+i$`, r`$5-i$`, r`$-1+i$`, r`$2-3i$`], 0, r`$2-2i+3i-3i^2=2+i+3=5+i$.`),
+        Q(r`Find the conjugate of $5-7i$.`, [r`$-5+7i$`, r`$5+7i$`, r`$-5-7i$`, r`$7-5i$`], 1, "Change the sign of the imaginary part only."),
+        Q(r`Find $i^{10}$.`, ["1", r`$i$`, "-1", r`$-i$`], 2, r`10 ÷ 4 has remainder 2. So $i^{10}=i^2=-1$.`)
+      ],
+      9: [
+        Q(r`Find $|3+4i|$.`, ["7", "5", "25", "1"], 1, r`$\sqrt{3^2+4^2}=5$.`),
+        Q(r`Find the argument of $i$.`, ["0", r`$\pi/2$`, r`$\pi$`, r`$3\pi/2$`], 1, "The point (0, 1) is on the positive imaginary axis."),
+        Q(r`Write $1+i$ in polar form.`, [r`$\sqrt2(\cos\frac{\pi}{4}+i\sin\frac{\pi}{4})$`, r`$2(\cos\frac{\pi}{4}+i\sin\frac{\pi}{4})$`, r`$\sqrt2(\cos\frac{\pi}{2}+i\sin\frac{\pi}{2})$`, r`$\cos\frac{\pi}{4}+i\sin\frac{\pi}{4}$`], 0, r`The modulus is $\sqrt2$. The argument is $\pi/4$.`),
+        Q(r`Find the argument of $-1$.`, ["0", r`$\pi/2$`, r`$\pi$`, r`$3\pi/2$`], 2, "The point (−1, 0) is on the negative real axis."),
+        Q(r`In which quadrant is the point for $-2+3i$?`, ["First", "Second", "Third", "Fourth"], 1, "The real part is negative. The imaginary part is positive.")
+      ],
+      10: [
+        Q("How do we multiply two complex numbers in polar form?", ["Add the moduli and multiply the arguments.", "Multiply the moduli and add the arguments.", "Multiply both.", "Add both."], 1, r`$r_1r_2$ is the new modulus. $\theta_1+\theta_2$ is the new argument.`),
+        Q(r`Find $(1+i)^4$.`, ["4", "-4", r`$4i$`, r`$-4i$`], 1, r`$(1+i)^2=2i$. Then $(2i)^2=-4$.`),
+        Q("How many different 4th roots does a non-zero complex number have?", ["1", "2", "4", "8"], 2, "A non-zero complex number has n different n-th roots."),
+        Q(r`Let $z=2\left(\cos\frac{\pi}{6}+i\sin\frac{\pi}{6}\right)$. Find the modulus and the argument of $z^3$.`, [r`6 and $\pi/2$`, r`8 and $\pi/2$`, r`8 and $\pi/6$`, r`6 and $\pi/18$`], 1, r`The modulus is $2^3=8$. The argument is $3\times\frac{\pi}{6}=\frac{\pi}{2}$.`),
+        Q("What is the angle between two neighbouring cube roots of a complex number?", ["60°", "90°", "120°", "180°"], 2, r`The angle is $\frac{2\pi}{3}$, which is 120°.`)
+      ]
+    },
+    math1: {
+      1: [
+        Q(r`Which number is rational but not an integer?`, ["7", "0", r`$-\frac{5}{3}$`, r`$\sqrt2$`], 2, r`$-\frac53$ is a ratio of two integers, but it is not an integer. $\sqrt2$ is not rational.`),
+        Q(r`Which interval is the set of all numbers $x\ge 2$?`, [r`$(2,\infty)$`, r`$[2,\infty)$`, r`$[2,\infty]$`, r`$(-\infty,2]$`], 1, "The number 2 is included, so we use [. Infinity always has a round bracket."),
+        Q(r`Solve $3-2x<7$.`, [r`$x<-2$`, r`$x>-2$`, r`$x>2$`, r`$x<2$`], 1, r`$-2x<4$. Divide by $-2$ and flip the sign: $x>-2$.`),
+        Q(r`Solve $|x-1|=4$.`, [r`$x=5$ only`, r`$x=5$ or $x=-3$`, r`$x=-5$ or $x=3$`, r`$x=3$ or $x=4$`], 1, r`$x-1=4$ or $x-1=-4$. So $x=5$ or $x=-3$.`),
+        Q(r`Solve $|x-2|<1$.`, [r`$(1,3)$`, r`$(-1,1)$`, r`$(-\infty,1)\cup(3,\infty)$`, r`$[1,3]$`], 0, r`$-1<x-2<1$. Add 2 to all parts: $1<x<3$.`)
+      ]
+    }
+  };
+  window.STUDY.subjects.forEach(function (s) {
+    var m = E[s.id]; if (!m) return;
+    s.lectures.forEach(function (l) { if (m[l.id]) l.quiz = { pass: 70, questions: m[l.id] }; });
+  });
+})();
