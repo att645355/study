@@ -145,6 +145,75 @@ L.push({ id: 2, title: "المحاضرة 2: أنظمة الأعداد والجب
   Q("De Morgan: what is (A+B)' equal to?", ["A'+B'", "A'B'", "AB", "A+B"], 1, "Break the bar and change the sign: (A+B)' = A'B'.")
  ] } });
 
+L.push({ id: 3, title: "المحاضرة 3: مقدمة في جافا وأنواع البيانات", video: "none", note: NOTE,
+ summary: [
+  H("البرامج ولغات البرمجة (Programs and Languages)"),
+  S(["Computer programs, known as software, are instructions to the computer. Computers do not understand human languages, so you need to use computer languages to communicate with them.", "Machine language is a set of primitive instructions built into every computer. The instructions are in the form of binary code.", "Since the computer cannot understand assembly language, a program called assembler is used to convert assembly language programs into machine code.", "The high-level languages are English-like and easy to learn and program."],
+    ["برامج الكمبيوتر، واللي بنسميها سوفتوير، هي تعليمات للكمبيوتر. والكمبيوتر مش بيفهم لغات البشر، فلازم نتكلم معاه بلغات الكمبيوتر.", "لغة الآلة (Machine Language) هي تعليمات أساسية مبنية جوّه كل كمبيوتر، وبتبقى في صورة كود ثنائي.", "الكمبيوتر مش بيفهم لغة التجميع (Assembly)، ففي برنامج اسمه Assembler بيحولها لكود آلة.", "اللغات عالية المستوى (High-Level) شبه الإنجليزي وسهلة في التعلم والبرمجة."]),
+  Ex("s", ["تلات مستويات: لغة آلة (أصفار وآحاد)، Assembly (أوامر قصيرة)، ولغة عالية (زي جافا).", "كل ما طلعت لفوق، الكتابة تبقى أسهل والكمبيوتر محتاج ترجمة أكتر."]),
+  Ex("d", ["لغة الآلة صعبة القراءة والتعديل جدا، عشان كده اخترعوا Assembly، وبعدها اللغات العالية اللي بتشبه الإنجليزي.", "مثال: في لغة الآلة جمع رقمين ممكن يبقى 1101101010011010، وفي Assembly سطر زي ADDF3 R1, R2, R3، وفي لغة عالية سطر زي area = 5 * 5 * 3.1415;"]),
+  Rc(["آلة ← Assembly ← لغة عالية", "Assembler بيحول Assembly لكود آلة", "اللغة العالية شبه الإنجليزي"]),
+
+  H("المترجم والمفسّر (Compiler and Interpreter)"),
+  S(["A program written in a high-level language is called a source program or source code.", "An interpreter reads one statement from the source code, translates it to the machine code or virtual machine code, and then executes it right away.", "A compiler translates the entire source code into a machine-code file, and the machine-code file is then executed."],
+    ["البرنامج المكتوب بلغة عالية اسمه برنامج مصدر (Source Program) أو كود مصدر.", "المفسّر (Interpreter) بيقرأ تعليمة واحدة من الكود، يترجمها لكود آلة أو كود آلة افتراضية، وينفذها فورا.", "المترجم (Compiler) بيترجم الكود كله مرة واحدة لملف كود آلة، وبعدين الملف ده بيتنفذ."]),
+  Ex("s", ["Interpreter: سطر سطر. Compiler: الملف كله مرة واحدة.", "جافا بتستخدم الاتنين: تجميع لـ bytecode، وبعدين الـ JVM بتفسّرها."]),
+  Ex("d", ["المفسّر أبطأ في التنفيذ لكن أسرع في التجربة، لأنك بتشوف النتيجة على طول. المترجم أبطأ في الترجمة وأسرع في التنفيذ.", "عشان كده جافا بتجمع لـ bytecode وبعدين تشتغل على أي جهاز فيه JVM: اكتب مرة، شغّل في أي مكان."]),
+  Rc(["Source code = اللي بتكتبه", "Interpreter سطر سطر", "Compiler الملف كله"]),
+
+  H("جافا: تاريخها ومميزاتها"),
+  S(["Java enables users to develop and deploy applications on the Internet for servers, desktop computers, and small hand-held devices. Java is a general purpose programming language.", "James Gosling and Sun Microsystems. Java, May 20, 1995, Sun World.", "Java Is Simple, Object-Oriented, Distributed, Interpreted, Robust, Secure, Architecture-Neutral, Portable, Multithreaded, Dynamic."],
+    ["جافا بتخلي المستخدم يطور وينشر تطبيقات على الإنترنت للسيرفرات والديسكتوب والأجهزة الصغيرة. وهي لغة برمجة عامة.", "جيمس جوسلينج وشركة صن ميكروسيستمز. جافا ظهرت 20 مايو 1995 في Sun World.", "مميزات جافا: بسيطة، كائنية التوجه، موزعة، مفسّرة، قوية، آمنة، محايدة للمعمارية، محمولة، متعددة المسارات، ديناميكية."]),
+  Ex("s", ["احفظ: جوسلينج + صن + 1995.", "أهم ميزة عمليا: محايدة للمعمارية (Architecture-Neutral) ومحمولة، يعني نفس البرنامج بيشتغل على أي جهاز فيه JVM."]),
+  Ex("d", ["محايدة للمعمارية معناها إن الكود مش مربوط بنوع المعالج. عشان كده بيتجمع لـ bytecode، والـ JVM هي اللي بتترجمه للجهاز اللي شغال عليه.", "JDK هو طقم التطوير وفيه المترجم javac، و JRE هو بيئة التشغيل. عشان تكتب برنامج محتاج JDK."]),
+  TB(["Edition", "الاستخدام"], [["J2SE", "برامج سطح المكتب والتطبيقات المستقلة"], ["J2EE", "تطبيقات السيرفر والويب"], ["J2ME", "أجهزة الموبايل الصغيرة"]]),
+  Rc(["جوسلينج، صن، 1995", "J2SE / J2EE / J2ME", "bytecode + JVM = اشتغل في أي مكان"]),
+
+  H("تشريح برنامج جافا (Anatomy of a Java Program)"),
+  S(["Every Java program must have at least one class. By convention, class names start with an uppercase letter.", "In order to run a class, the class must contain a method named main. The program is executed from the main method.", "Every statement in Java ends with a semicolon (;).", "Reserved words or keywords are words that have a specific meaning to the compiler and cannot be used for other purposes in the program."],
+    ["كل برنامج جافا لازم يكون فيه على الأقل كلاس واحد، والاسم بالعادة بيبدأ بحرف كبير.", "عشان تشغل كلاس لازم يكون فيه method اسمها main، والبرنامج بيبدأ منها.", "كل تعليمة في جافا بتخلص بفاصلة منقوطة (;).", "الكلمات المحجوزة (Reserved Words) كلمات ليها معنى خاص للمترجم ومينفعش تستخدمها كأسماء."]),
+  Ex("s", ["التلاتة الأساسية: class، main، System.out.println للطباعة. والفاصلة المنقوطة بعد كل تعليمة.", "تشغيل البرنامج: javac Welcome.java للترجمة، وبعدين java Welcome للتشغيل."]),
+  Ex("d", ["الـ {} بيعملوا بلوك بيجمع مكونات البرنامج، والـ () للأقواس اللي فيها الباراميترز، والـ // للتعليق سطر واحد.", "أسماء زي class و public و static و void كلمات محجوزة، مينفعش تسمي متغير class."]),
+  Rc(["class + main + ;", "javac للترجمة، java للتشغيل", "الأسماء تبدأ بحرف"]),
+
+  H("أخطاء البرمجة (Programming Errors)"),
+  S(["Syntax Errors: Detected by the compiler.", "Runtime Errors: Causes the program to abort.", "Logic Errors: Produces incorrect result.", "System.out.println(1 / 0); causes a runtime error."],
+    ["أخطاء الصياغة (Syntax): المترجم بيكتشفها.", "أخطاء وقت التشغيل (Runtime): بتخلي البرنامج يتوقف.", "أخطاء المنطق (Logic): بتطلع نتيجة غلط.", "مثال: القسمة على صفر System.out.println(1 / 0); بتعمل خطأ وقت تشغيل."]),
+  Ex("s", ["Syntax = البرنامج مش بيتجمع أصلا. Runtime = بيتجمع وبعدين يقع. Logic = بيشتغل ويطلع نتيجة غلط.", "المترجم بيمسك Syntax بس، مش بيمسك Logic."]),
+  Ex("d", ["مثال Logic: حساب التحويل من مئوي لفهرنهايت بـ (9/5)*35+32 بيطلع غلط، لأن 9/5 في جافا = 1 مش 1.8، لأن الاتنين integer.", "عشان كده لازم تكتب 9.0/5 عشان تحصل على قسمة عشرية."]),
+  Rc(["Syntax: المترجم", "Runtime: البرنامج يقع", "Logic: نتيجة غلط"]),
+
+  H("أنواع البيانات الأولية (Primitive Data Types)"),
+  S(["byte 8 bits, short 16 bits, int 32 bits, long 64 bits, float 32 bits, double 64 bits.", "An identifier is a sequence of characters that consist of letters, digits, underscores, and dollar signs. It cannot start with a digit.", "final double PI = 3.14159; declares a constant."],
+    ["byte بـ 8 بت، short بـ 16، int بـ 32، long بـ 64، float بـ 32، double بـ 64.", "الاسم (identifier) بيتكون من حروف وأرقام و _ و $، ومينفعش يبدأ برقم.", "final double PI = 3.14159; بيعرّف ثابت مايتغيرش."]),
+  TB(["Type", "Bits", "المدى التقريبي"], [["byte", "8", "من -128 إلى 127"], ["short", "16", "من -32768 إلى 32767"], ["int", "32", "حوالي ±2 مليار"], ["long", "64", "أكبر بكتير"], ["float", "32", "عشري 32 بت"], ["double", "64", "عشري 64 بت"]]),
+  Ex("s", ["أربعة صحيحة: byte, short, int, long. واتنين عشرية: float, double.", "الترتيب من الأصغر: byte ثم short ثم int ثم long."]),
+  Ex("d", ["كل ما النوع كبر، المدى كبر والذاكرة كبرت. int هو الافتراضي للأرقام الصحيحة، و double هو الافتراضي للعشرية.", "الثابت بـ final، والاتفاق إن اسمه بحروف كبيرة كلها زي PI و SIZE."]),
+  Rc(["byte 8، short 16، int 32، long 64", "float 32، double 64", "final = ثابت"]),
+
+  H("العمليات والتحويل بين الأنواع (Operators and Casting)"),
+  S(["5 / 2 yields an integer 2. 5.0 / 2 yields a double value 2.5. 5 % 2 yields 1 (the remainder of the division).", "If one of the operands is double, the other is converted into double. Otherwise both operands are converted into int.", "Implicit casting: double d = 3; (type widening). Explicit casting: int i = (int)3.9; (Fraction part is truncated).", "Calculations involving floating-point numbers are approximated because these numbers are not stored with complete accuracy."],
+    ["5 / 2 بتطلع 2 (عدد صحيح)، لكن 5.0 / 2 بتطلع 2.5. و 5 % 2 بتطلع 1 (باقي القسمة).", "لو أحد الطرفين double، التاني بيتحول double. وغير كده الاتنين بيتحولوا int.", "التحويل الضمني: double d = 3; (توسيع). والتحويل الصريح: int i = (int)3.9; (بيقطع الكسر).", "حسابات الأعداد العشرية تقريبية، لأنها مش متخزنة بدقة كاملة."]),
+  Ex("s", ["قسمة صحيح على صحيح = صحيح. عشان تطلع كسر، لازم واحد منهم يكون عشري.", "% بيدي الباقي: الزوجي % 2 = 0، والفردي % 2 = 1.", "(int) بتقطع الكسر، مش بتقرّب."]),
+  Ex("d", ["(int)3.9 بتطلع 3 مش 4، لأنها بتقطع. لو عايز تقريب استخدم Math.round.", "الأرقام العشرية مش دقيقة: 1.0 - 0.9 ممكن تطلع 0.09999999999999998. الأعداد الصحيحة دقيقة تماما."]),
+  TB(["Expression", "النتيجة", "ليه"], [["5 / 2", "2", "قسمة صحيحة"], ["5.0 / 2", "2.5", "فيه double"], ["5 % 2", "1", "باقي القسمة"], ["(int)3.9", "3", "قطع الكسر"]]),
+  Rc(["int/int = int", "% = الباقي", "(int) بتقطع"]),
+
+  H("النوع المنطقي والنص (boolean and String)"),
+  S(["Java provides six comparison operators: <, <=, >, >=, ==, !=. The result of the comparison is a Boolean value: true or false.", "Boolean operators: ! not, && and, || or, ^ exclusive or.", "String is actually a predefined class in the Java library. The String type is not a primitive type."],
+    ["جافا فيها 6 معاملات مقارنة: <, <=, >, >=, ==, !=. والنتيجة قيمة منطقية: true أو false.", "المعاملات المنطقية: ! نفي، && و، || أو، ^ أو الحصرية.", "String هي كلاس جاهز في مكتبة جافا، ومش نوع أولي (primitive)."]),
+  Ex("s", ["== للمقارنة، و = للتخصيص. دي أشهر غلطة.", "&& معناها الاتنين، || معناها واحد على الأقل، ^ معناها واحد بس من الاتنين."]),
+  Ex("d", ["سنة كبيسة: ((year % 4 == 0) && (year % 100 != 0)) || (year % 400 == 0).", "لو حطيت نص + رقم، جافا بتحول الرقم لنص وتلزقه، مش بتجمع."]),
+  Rc(["== مقارنة، = تخصيص", "! && || ^", "String مش primitive"])
+ ],
+ quiz: { pass: 70, questions: [
+  Q("What does a compiler do?", ["Runs the program line by line", "Translates the whole source code into machine code", "Finds logic errors", "Prints the output"], 1, "A compiler translates all the source code into a machine-code file first."),
+  Q("Which method must a Java class have so it can run?", ["start", "run", "main", "print"], 2, "The program starts from the main method."),
+  Q("What is the size of an int in Java?", ["8 bits", "16 bits", "32 bits", "64 bits"], 2, "int is 32 bits."),
+  Q("What does 5 / 2 give in Java?", ["2.5", "2", "3", "1"], 1, "Both numbers are integers, so the division is integer division and gives 2."),
+  Q("Which error does the compiler find?", ["Runtime error", "Logic error", "Syntax error", "None of them"], 2, "Syntax errors are detected by the compiler.")
+ ] } });
+
 window.STUDY.subjects.splice(3, 0, {
   id: "intro", title: "Intro to Computers", ar: "مقدمة في الحاسب",
   active: true, lectures: L
