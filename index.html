@@ -67,6 +67,7 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .exp.s{background:#f1f8e6}.exp.d{background:#eef4fb}.exp.r{background:#fff6dd}
 .exp.s .lb{background:#cfe6a3;color:#2f5200}.exp.d .lb{background:#c9dcf3;color:#1f4a7a}.exp.r .lb{background:#f3dd8a;color:#6b5200}
 .exp p,.exp ul{font-size:15px}
+.katex{direction:ltr;unicode-bidi:isolate}
 .lt{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
 .ltrb{display:block;text-align:left;unicode-bidi:isolate}
 .tw{overflow-x:auto;margin:8px 0}
@@ -102,7 +103,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=4"></script>
+<script src="data.js?v=6"></script>
 <script>
 (function(){
 var D=window.STUDY,K="study.progress.v1",app=document.getElementById("app"),back=document.getElementById("back");
@@ -156,7 +157,7 @@ function subject(sid){
   app.innerHTML=h;
 }
 
-var RUN=/[A-Za-z0-9(|\u2212\u00b1\u221e][A-Za-z0-9 .,+\-\u2212\u00d7=<>\u2264\u2265\u2260\/()|^\u00b1\u21d2\u21d4\u221e:]*/g;
+var RUN=/[A-Za-z0-9(|\u2212\u00b1\u221e][A-Za-z0-9 .,+\-\u2212\u00d7=<>\u2264\u2265\u2260\/()|^\u00b1\u21d2\u21d4\u221e:!]*/g;
 function T(s){s=String(s==null?"":s);return s.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/).map(function(p,i){if(i%2)return esc(p);var o="",last=0,m;RUN.lastIndex=0;while((m=RUN.exec(p))){var t=m[0],tail=t.match(/[\s.,:]*$/)[0],core=t.slice(0,t.length-tail.length);o+=esc(p.slice(last,m.index));if(core)o+='<span class="lt">'+esc(core)+'</span>';o+=esc(tail);last=m.index+t.length}return o+esc(p.slice(last))}).join("")}
 function AR(l){l=String(l);var m=l.match(/^([^\u0600-\u06FF]{6,}?)\s+([\u0600-\u06FF][\s\S]*)$/);if(m&&/[=<>\u2264\u2265|]/.test(m[1])&&m[1].indexOf("$")<0)return'<span class="ltrb" dir="ltr">'+esc(m[1])+'</span>'+T(m[2]);return T(l)}
 function summaryHtml(blocks){

@@ -8,19 +8,20 @@ window.STUDY = {
     { id: "math0", title: "Math 0", ar: "رياضة 0", active: true, lectures: [
       { id: 1, title: "السكشن 1: العد والتباديل والتوافيق", video: "VIfF_Ipgce4", note: NOTE,
         summary: [
-          {t:"h", x:"Fundamental Counting Principle (مبدأ العد الأساسي)"},
+          {t:"h", x:"مبدأ العد الأساسي (Fundamental Counting Principle)"},
           {t:"p", x: r`لو عندك عمليتين ورا بعض، الأولى ليها $n_1$ طريقة والتانية ليها $n_2$ طريقة، يبقى العدد الكلي $n_1 \times n_2$. وده بيتكرر لأي عدد من الخطوات.`},
           {t:"p", x:"مبدأ الجمع: لو الاختيار يا إما من مجموعة يا إما من مجموعة تانية، ومفيش تداخل بينهم، بنجمع العددين."},
           {t:"n", x:"كلمة \"و\" معناها ضرب، وكلمة \"أو\" معناها جمع."},
-          {t:"h", x:"Factorial (المضروب)"},
-          {t:"f", x: r`n! = n(n-1)(n-2)\cdots 3\cdot 2\cdot 1 \qquad 0! = 1`},
-          {t:"h", x:"Permutation (التباديل): الترتيب مهم"},
+          {t:"h", x:"المضروب (Factorial)"},
+          {t:"f", x: r`n! = n(n-1)(n-2)\cdots 3\cdot 2\cdot 1`},
+          {t:"f", x: r`0! = 1`},
+          {t:"h", x:"التباديل (Permutation): الترتيب مهم"},
           {t:"f", x: r`P(n,r)=\frac{n!}{(n-r)!}`},
           {t:"ul", x:[
             r`ترتيب كل العناصر: $P(n,n)=n!$`,
             r`لو في عناصر متكررة: عدد الترتيبات $= \dfrac{n!}{n_1!\,n_2!\cdots}$`,
             r`ترتيب في دايرة: $(n-1)!$`]},
-          {t:"h", x:"Combination (التوافيق): الترتيب مش مهم"},
+          {t:"h", x:"التوافيق (Combination): الترتيب مش مهم"},
           {t:"f", x: r`C(n,r)=\binom{n}{r}=\frac{n!}{r!\,(n-r)!}`},
           {t:"ul", x:[
             r`$C(n,r)=C(n,n-r)$`,
@@ -43,14 +44,14 @@ window.STUDY = {
       { id: 2, title: "السكشن 2", video: "", soon: true, summary: null, quiz: null },
       { id: 3, title: "السكشن 3: نظرية ذات الحدين (Binomial Theorem)", video: "Uo66FYm9OU4", note: NOTE,
         summary: [
-          {t:"h", x:"Binomial Theorem (نظرية ذات الحدين)"},
+          {t:"h", x:"نظرية ذات الحدين (Binomial Theorem)"},
           {t:"p", x:"بتديك طريقة تفك بيها أي قوة صحيحة موجبة لمجموع حدين من غير ما تضرب بإيدك."},
           {t:"f", x: r`(a+b)^n=\sum_{k=0}^{n}\binom{n}{k}a^{\,n-k}b^{\,k}`},
           {t:"ul", x:[
             r`عدد الحدود بعد الفك $= n+1$`,
             r`مجموع أسس $a$ و $b$ في كل حد $= n$`,
             r`الأسس: $a$ بتنزل من $n$ لـ 0، و $b$ بتطلع من 0 لـ $n$`]},
-          {t:"h", x:"General Term (الحد العام)"},
+          {t:"h", x:"الحد العام (General Term)"},
           {t:"f", x: r`T_{k+1}=\binom{n}{k}a^{\,n-k}b^{\,k}, \quad k=0,1,\dots,n`},
           {t:"n", x:"خد بالك: الحد رقم (k+1) فيه C(n,k). يعني الحد الأول k=0 والحد الخامس k=4."},
           {t:"h", x:"حاجات مفيدة"},
@@ -97,14 +98,14 @@ window.STUDY = {
         ]} },
       { id: 5, title: "السكشن 5: المحددات (Determinants)", video: "bVjCklEQm4I", note: NOTE,
         summary: [
-          {t:"h", x:"Determinant (المحدد)"},
+          {t:"h", x:"المحدد (Determinant)"},
           {t:"p", x:"رقم واحد مرتبط بالمصفوفة المربعة بس. بيقولنا مثلا هل المصفوفة ليها معكوس ولا لأ."},
           {t:"h", x:"محدد 2×2"},
           {t:"f", x: r`\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc`},
           {t:"h", x:"محدد 3×3 (Expansion along first row)"},
           {t:"f", x: r`\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=a(ei-fh)-b(di-fg)+c(dh-eg)`},
           {t:"p", x: r`إشارات الـ cofactor بتمشي بنمط $(-1)^{i+j}$: موجب، سالب، موجب... وتقدر تفك على أي صف أو عمود، واختار اللي فيه أصفار أكتر.`},
-          {t:"h", x:"Properties (الخواص)"},
+          {t:"h", x:"الخواص (Properties)"},
           {t:"ul", x:[
             "تبديل صفين مع بعض: المحدد بيتضرب في -1",
             "صفين (أو عمودين) متطابقين، أو صف كله أصفار: المحدد = 0",
@@ -113,7 +114,7 @@ window.STUDY = {
             r`$\det(A^T)=\det A$ و $\det(AB)=\det A\cdot\det B$`,
             "مصفوفة مثلثية: المحدد = حاصل ضرب عناصر القطر",
             r`لمصفوفة $n\times n$: $\det(kA)=k^n\det A$`]},
-          {t:"h", x:"Cramer's Rule (قاعدة كرامر)"},
+          {t:"h", x:"قاعدة كرامر (Cramer's Rule)"},
           {t:"p", x: r`لحل نظام معادلات، لو $D\neq0$ يبقى $x=\dfrac{D_x}{D}$، $y=\dfrac{D_y}{D}$، وفيها $D_x$ هو المحدد بعد استبدال عمود $x$ بعمود الثوابت.`},
           {t:"n", x:"مثال: المحدد |2 3; 1 4| = 2×4 - 3×1 = 5."}
         ],
@@ -126,21 +127,21 @@ window.STUDY = {
         ]} },
       { id: 6, title: "السكشن 6: المصفوفات (Matrices) وعملياتها", video: "MhxLmQ36EZ4", note: NOTE,
         summary: [
-          {t:"h", x:"Matrix (المصفوفة)"},
+          {t:"h", x:"المصفوفة (Matrix)"},
           {t:"p", x: r`جدول أرقام بحجم $m\times n$ (m صفوف و n أعمدة). أنواع مهمة: Square (مربعة)، Row، Column، Zero، Diagonal، Identity ($I$)، Symmetric (لما $A^T=A$).`},
           {t:"h", x:"العمليات"},
           {t:"ul", x:[
             "الجمع والطرح: بس لو المصفوفتين نفس الحجم، وبنجمع عنصر بعنصر",
             "الضرب في عدد (Scalar): اضرب كل عنصر في العدد",
             r`Transpose ($A^T$): بدّل الصفوف بالأعمدة`]},
-          {t:"h", x:"Matrix Multiplication (ضرب المصفوفات)"},
+          {t:"h", x:"ضرب المصفوفات (Matrix Multiplication)"},
           {t:"ul", x:[
             r`ممكن بس لو عدد أعمدة الأولى = عدد صفوف التانية: $(m\times n)(n\times p)=m\times p$`,
             "العنصر في الصف i والعمود j = ضرب الصف i من الأولى في العمود j من التانية وجمع النواتج",
             r`مش تبادلي: غالبا $AB\neq BA$`,
             r`$(AB)^T=B^TA^T$`]},
           {t:"f", x: r`\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}=\begin{pmatrix}2&1\\4&3\end{pmatrix}`},
-          {t:"h", x:"Adjoint (المرافق)"},
+          {t:"h", x:"المرافق (Adjoint)"},
           {t:"p", x: r`خطوات: احسب الـ cofactor لكل عنصر $C_{ij}=(-1)^{i+j}M_{ij}$ وكوّن مصفوفة منهم، وبعدين اعمل لها Transpose.`},
           {t:"f", x: r`\operatorname{adj}(A)=C^T`},
           {t:"p", x: r`لمصفوفة 2×2 فيه اختصار: بدّل عنصري القطر الرئيسي، وغيّر إشارة عنصري القطر التاني:`},
@@ -155,7 +156,7 @@ window.STUDY = {
         ]} },
       { id: 7, title: "السكشن 7: معكوس المصفوفة (Matrix Inverse)", video: "9wvWDmBtPVk", note: NOTE,
         summary: [
-          {t:"h", x:"Inverse (المعكوس)"},
+          {t:"h", x:"المعكوس (Inverse)"},
           {t:"p", x: r`$A^{-1}$ هي المصفوفة اللي لما تضربها في $A$ تدي $I$. بتتوجد بس للمصفوفة المربعة اللي محددها مش صفر (Non-singular).`},
           {t:"f", x: r`A^{-1}=\frac{1}{\det A}\operatorname{adj}(A),\qquad \det A\neq0`},
           {t:"p", x:"لمصفوفة 2×2:"},
@@ -181,7 +182,7 @@ window.STUDY = {
         ]} },
       { id: 8, title: "السكشن 8: الأعداد المركبة (Complex Numbers)", video: "tCWJIOvFO3M", note: NOTE,
         summary: [
-          {t:"h", x:"Complex Number (العدد المركب)"},
+          {t:"h", x:"العدد المركب (Complex Number)"},
           {t:"f", x: r`z=a+bi,\qquad i^2=-1`},
           {t:"p", x: r`$a$ هو الجزء الحقيقي Re(z) و $b$ هو الجزء التخيلي Im(z). عددين مركبين متساويين لو الجزء الحقيقي والتخيلي متساويين.`},
           {t:"h", x:"العمليات"},
@@ -205,12 +206,12 @@ window.STUDY = {
         ]} },
       { id: 9, title: "السكشن 9: Argand Plane والصيغة القطبية", video: "WwRoNxtGh5k", note: NOTE,
         summary: [
-          {t:"h", x:"Argand Plane (مستوى أرجاند)"},
+          {t:"h", x:"مستوى أرجاند (Argand Plane)"},
           {t:"p", x: r`العدد $z=a+bi$ بيتمثل بالنقطة $(a,b)$: المحور الأفقي للحقيقي والرأسي للتخيلي.`},
           {t:"h", x:"Modulus و Argument"},
           {t:"f", x: r`|z|=r=\sqrt{a^2+b^2},\qquad \tan\theta=\frac{b}{a}`},
           {t:"p", x: r`$\theta$ هي الزاوية اللي بين الخط الواصل من نقطة الأصل للنقطة والمحور الحقيقي الموجب. انتبه للربع اللي فيه النقطة، لأن $\tan^{-1}$ لوحدها ممكن تدي زاوية غلط.`},
-          {t:"h", x:"Polar Form (الصيغة القطبية)"},
+          {t:"h", x:"الصيغة القطبية (Polar Form)"},
           {t:"f", x: r`z=r(\cos\theta+i\sin\theta)=r\,e^{i\theta}`},
           {t:"h", x:"أمثلة"},
           {t:"ul", x:[
@@ -233,10 +234,10 @@ window.STUDY = {
           {t:"f", x: r`z_1z_2=r_1r_2\left[\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\right]`},
           {t:"f", x: r`\frac{z_1}{z_2}=\frac{r_1}{r_2}\left[\cos(\theta_1-\theta_2)+i\sin(\theta_1-\theta_2)\right]`},
           {t:"p", x:"يعني في الضرب: نضرب الـ moduli ونجمع الـ arguments. في القسمة: نقسم ونطرح."},
-          {t:"h", x:"De Moivre's Theorem (نظرية دي موافر)"},
+          {t:"h", x:"نظرية دي موافر (De Moivre's Theorem)"},
           {t:"f", x: r`z^n=r^n\left(\cos n\theta+i\sin n\theta\right)`},
           {t:"p", x: r`مثال: $(1+i)^4$. هنا $r=\sqrt2$ و $\theta=\frac{\pi}{4}$ فـ $(\sqrt2)^4=4$ والزاوية $\pi$، والناتج $4(\cos\pi+i\sin\pi)=-4$. (تأكد: $(1+i)^2=2i$ و $(2i)^2=-4$.)`},
-          {t:"h", x:"Roots (الجذور النونية)"},
+          {t:"h", x:"الجذور النونية (Roots)"},
           {t:"f", x: r`w_k=r^{1/n}\left[\cos\frac{\theta+2\pi k}{n}+i\sin\frac{\theta+2\pi k}{n}\right],\quad k=0,1,\dots,n-1`},
           {t:"ul", x:[
             r`لأي عدد مركب مش صفر في بالظبط $n$ جذر نوني`,
@@ -359,7 +360,7 @@ window.STUDY = {
     {t:"ex", k:"r", x:[
       {t:"ul", x:["|x| < a: بين −a و a (و)","|x| > a: برا الفترة (أو)","|x| = a: النقطتين a و −a","بعد التحويل رجّع نفس قواعد المتباينات العادية"]}]},
 
-    {t:"h", x:"Glossary (قاموس المصطلحات)"},
+    {t:"h", x:"قاموس المصطلحات (Glossary)"},
     {t:"gl", rows:[
       ["Real numbers","الأعداد الحقيقية","ريل نامبرز"],
       ["Natural numbers","الأعداد الطبيعية","ناتشرال نامبرز"],
