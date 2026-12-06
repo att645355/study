@@ -214,6 +214,185 @@ L.push({ id: 3, title: "المحاضرة 3: مقدمة في جافا وأنوا�
   Q("Which error does the compiler find?", ["Runtime error", "Logic error", "Syntax error", "None of them"], 2, "Syntax errors are detected by the compiler.")
  ] } });
 
+L.push({ id: 4, title: "المحاضرة 4: جمل التحكم (if و switch والحلقات)", video: "none", note: NOTE,
+ summary: [
+  H("جمل الاختيار (Selection Statements)"),
+  S(["Selection statements: if Statements, switch Statements, Conditional Operators.", "if (booleanExpression) { statement(s); }", "if (booleanExpression) { statement(s)-for-the-true-case; } else { statement(s)-for-the-false-case; }", "The else clause matches the most recent if clause in the same block."],
+    ["جمل الاختيار: if و switch والمعامل الشرطي.", "الشكل: if (شرط) { التعليمات }", "لو الشرط صح نفّذ الحالة الأولى، ولو غلط نفّذ الـ else.", "الـ else بترتبط بأقرب if قبلها في نفس البلوك."]),
+  Ex("s", ["if = اختيار بين طريقين. else if = اختيار بين كذا طريق.", "شرط الـ if لازم يطلع true أو false، مفيش تالت."]),
+  Ex("d", ["لو كتبت else ومش عارف هي مربوطة بأنهي if، حط أقواس {} عشان تحدد. الأقواس هي اللي بتحمي من الغلطة دي.", "الـ else بتشتغل لما كل الـ if اللي قبلها تبقى غلط، عشان كده else if بيعمل سلسلة قرار."]),
+  Rc(["if (شرط) { } else { }", "else لأقرب if", "الأقواس بتمنع اللبس"]),
+
+  H("أشهر غلطة: الفاصلة المنقوطة بعد الشرط"),
+  S(["Adding a semicolon at the end of an if clause is a common mistake. This mistake is hard to find, because it is not a compilation error or a runtime error, it is a logic error."],
+    ["حط فاصلة منقوطة بعد شرط الـ if غلطة شائعة. وصعب تكتشفها، لأنها مش خطأ صياغة ولا خطأ وقت تشغيل، هي خطأ منطقي."]),
+  Ex("s", ["if (x > 0); معناها: لو الشرط صح اعمل ولا حاجة. والبلوك اللي بعدها بيتنفذ دايما.", "نفس الغلطة في while و for: الفاصلة المنقوطة بتخلي الحلقة تلف على الفاضي."]),
+  Ex("d", ["المترجم مش بيقولك حاجة، لأن الصياغة سليمة. البرنامج بيشتغل، بس النتيجة غلط، وده أصعب نوع أخطاء تلقاه.", "الحل: بعد شرط الـ if مفيش ; خالص، على طول {"])  ,
+  Rc(["if (شرط) بدون ;", "الغلطة دي logic error", "المترجم مش هيساعدك"]),
+
+  H("switch والمعامل الشرطي (switch and ? :)"),
+  S(["switch (status) { case 0: ...; break; case 1: ...; break; default: ...; }", "The keyword break is optional, but it should be used at the end of each case in order to terminate the remainder of the switch statement. If the break statement is not present, the next case statement will be executed.", "y = (x > 0) ? 1 : -1; is equivalent to if (x > 0) y = 1; else y = -1;"],
+    ["الـ switch بتقارن قيمة واحدة بحالات: case 0، case 1، و default لو مفيش حالة اتطابقت.", "كلمة break اختيارية، لكن لازم تستخدمها في آخر كل case عشان توقف باقي الـ switch. لو مش موجودة، الحالة اللي بعدها بتتنفذ.", "y = (x > 0) ? 1 : -1; نفس معنى if (x > 0) y = 1; else y = -1;"]),
+  Ex("s", ["switch للحالات الثابتة (0،1،2)، و if لأي شرط معقد.", "من غير break الحالات بتكمل على بعض (fall through).", "المعامل الشرطي ? : اختصار لـ if/else بسيطة."]),
+  Ex("d", ["switch بتشتغل مع int و char و String، مش مع double ولا مع شروط زي x > 5.", "الـ ternary مفيد في التخصيص في سطر واحد: (num % 2 == 0) ? \"even\" : \"odd\"."]),
+  TB(["الموقف", "استخدم"], [["حالات ثابتة متعددة", "switch"], ["شرط واحد أو معقد", "if / else if"], ["تخصيص بسيط في سطر", "? :"]]),
+  Rc(["switch + case + break", "من غير break بيكمل", "? : = if مختصرة"]),
+
+  H("الحلقات: while و do-while و for"),
+  S(["while (loop-continuation-condition) { // loop-body; Statement(s); }", "do { // Loop body; } while (loop-continuation-condition);", "for (initial-action; loop-continuation-condition; action-after-each-iteration) { // loop body; }", "The three forms of loop statements, while, do-while, and for, are expressively equivalent."],
+    ["الـ while: طالما الشرط صح، نفّذ جسم الحلقة.", "الـ do-while: نفّذ الأول، وبعدين اسأل على الشرط.", "الـ for: تهيئة، شرط، وخطوة بعد كل لفة، كلهم في سطر واحد.", "التلاتة بيعملوا نفس الحاجة، وأي واحدة فيهم ممكن تتحول للتانية."]),
+  Ex("s", ["do-while بتنفذ مرة واحدة على الأقل، حتى لو الشرط غلط من الأول.", "for لما تعرف عدد اللفات، و while لما متعرفوش."]),
+  Ex("d", ["الفرق العملي الوحيد بين while و do-while: لو الشرط غلط من البداية، while بتنفذ صفر مرة، و do-while بتنفذ مرة.", "مثال for: for (int i = 0; i < 100; i++) بيطبع 100 مرة. ومثال while: اقرأ أرقام واجمعهم لحد ما يدخل 0، لأنك مش عارف عددهم."]),
+  TB(["Loop", "عدد اللفات", "متى تستخدمها"], [["for", "معروف", "طباعة 100 رسالة"], ["while", "غير معروف", "اقرأ لحد ما يدخل 0"], ["do-while", "مرة على الأقل", "اعرض قائمة وبعدين اسأل"]]),
+  Rc(["for لعدد معروف", "while لعدد غير معروف", "do-while مرة على الأقل"]),
+
+  H("أخطاء الحلقات والمقارنة بالأعداد العشرية"),
+  S(["Don't use floating-point values for equality checking in a loop control. Since floating-point values are approximations, using them could result in imprecise counter values and inaccurate results.", "If the loop-continuation-condition in a for loop is omitted, it is implicitly true.", "Adding a semicolon at the end of the for clause before the loop body is a common mistake."],
+    ["متستخدمش الأعداد العشرية في مقارنة التساوي كشرط حلقة. لأن الأعداد العشرية تقريبية، ممكن تحصل على قيم غير دقيقة ونتايج غلط.", "لو شرط الـ for مش مكتوب، يبقى true ضمنيا، يعني حلقة لا نهائية.", "حط فاصلة منقوطة بعد شرط الـ for قبل جسم الحلقة غلطة شائعة."]),
+  Ex("s", ["قارن بـ int مش double. الأعداد العشرية مش بتتخزن بالظبط.", "أي حلقة شرطها غلط ومفيش تغيير جوه الحلقة = حلقة لا نهائية."]),
+  Ex("d", ["مثال: Math.pow(Math.sqrt(2), 2) - 2 ممكن تطلع قيمة صغيرة جدا مش صفر بالظبط، فالمقارنة == 0 تفشل.", "الحلقات المتداخلة: for جوه for، زي جدول الضرب. كل لفة من الخارجي بتلف الداخلي كله."]),
+  Rc(["مفيش == على double", "شرط فاضي = حلقة لا نهائية", "; بعد for غلطة"]),
+
+  H("break و continue والمدخلات"),
+  S(["break: terminate the loop. continue: skip the rest of this iteration and go to the next one.", "The Scanner class is used to get user input, and it is found in the java.util package.", "Scanner myObj = new Scanner(System.in); String userName = myObj.nextLine();"],
+    ["break: تخرج من الحلقة كلها. continue: تتخطى باقي اللفة الحالية وتكمل اللي بعدها.", "كلاس Scanner بيستخدم لقراءة مدخلات المستخدم، وهو موجود في حزمة java.util.", "Scanner myObj = new Scanner(System.in); وبعدين myObj.nextLine() بتقرأ سطر."]),
+  Ex("s", ["break = اطلع برة. continue = كمّل من اللي بعدها.", "Scanner محتاج import java.util.Scanner الأول."]),
+  Ex("d", ["break في switch بتوقف الحالة، وفي الحلقة بتخرج منها. continue مش بتنفع في switch بنفس المعنى.", "nextInt() بتقرأ رقم صحيح، و nextLine() بتقرأ نص كامل، و nextDouble() بتقرأ عشري."]),
+  Rc(["break = خروج", "continue = تخطي اللفة", "Scanner للقراءة"])
+ ],
+ quiz: { pass: 70, questions: [
+  Q("What does a do-while loop do?", ["Runs zero times if the condition is false", "Runs the body first, then checks the condition", "Never ends", "Checks the condition before the body"], 1, "do-while runs the body once before testing the condition."),
+  Q("Why do we write break at the end of a case in switch?", ["To stop the whole program", "To go to the next case", "To end that case only", "It is not needed"], 2, "Without break, the next case also runs."),
+  Q("What is y = (x > 0) ? 1 : -1; equal to?", ["if (x > 0) y = 1; else y = -1;", "y = 1 always", "y = -1 always", "A loop"], 0, "The ? : operator is a short if/else."),
+  Q("Which loop is best when the number of repetitions is known?", ["while", "do-while", "for", "None"], 2, "Use for when you know how many times to repeat."),
+  Q("Where does the else go when there are no braces?", ["With the first if", "With the nearest if before it", "With the last if in the file", "Nowhere"], 1, "The else matches the nearest if in the same block.")
+ ] } });
+
+L.push({ id: 5, title: "المحاضرة 5: الشبكات والاتصالات", video: "none", note: NOTE,
+ summary: [
+  H("الشبكة إيه؟ (Computer Networking)"),
+  S(["Computer networking is the process of inter connecting two or more computers so that the users can communicate with each other, share resources, overcome other limitations of stand-alone systems."],
+    ["شبكة الكمبيوتر هي عملية ربط جهازين أو أكتر ببعض، عشان المستخدمين يقدروا يتواصلوا مع بعض، ويتشاركوا الموارد، ويتغلبوا على حدود الأجهزة المستقلة (stand-alone)."]),
+  Ex("s", ["الشبكة = ربط أجهزة + مشاركة موارد + تواصل.", "الجهاز المستقل (stand-alone) شغال لوحده، ومش بيشارك حاجة."]),
+  Ex("d", ["ليه بنعمل شبكة؟ لأن الموارد الغالية زي الطابعة والسيرفر مش منطقي كل واحد يشتريها لوحده.", "الشبكة بتخلي المستخدم في مكان والمورد في مكان تاني، وده اللي بيفتح باب التجارة الإلكترونية والشغل عن بعد."]),
+  Rc(["شبكة = ربط + مشاركة + تواصل", "بتحل مشكلة الأجهزة المستقلة"]),
+
+  H("هدف الشبكة (Goal of Networking)"),
+  S(["1- Resource sharing: Network enables sharing of expensive resources such as processor, storage space and peripherals like modem, fax, and laser printer.", "2- Sharing of Data files: The network permits concurrent access to the same data file by many users in the network.", "3- Sharing of Software: Any user in a network can load and use the software installed on any of the computer or fileserver in the network.", "4- Communication: via E-mail, voicemail, instant messaging, video conferencing.", "5- Electronic commerce. 6- Implementation of enterprise application systems like ERP."],
+    ["1- مشاركة الموارد: الشبكة بتخلي الموارد الغالية زي المعالج ومساحة التخزين والملحقات (مودم، فاكس، طابعة ليزر) مشتركة.", "2- مشاركة ملفات البيانات: الشبكة بتسمح لأكتر من مستخدم يدخلوا على نفس الملف في نفس الوقت.", "3- مشاركة البرامج: أي مستخدم يقدر يشغّل برنامج متثبت على أي جهاز أو file server في الشبكة.", "4- التواصل: إيميل، رسائل صوتية، محادثة فورية، فيديو كونفرنس.", "5- التجارة الإلكترونية. 6- تطبيق أنظمة المؤسسات زي ERP."]),
+  Ex("s", ["ستة أهداف: موارد، ملفات، برامج، تواصل، تجارة إلكترونية، أنظمة المؤسسات.", "الأنظمة زي ERP محتاجة شبكة كبنية أساسية، مش اختيار."]),
+  Ex("d", ["مشاركة الملفات معناها concurrent access: كذا واحد يقرأ ويعدل نفس الملف، وده اللي بيخلق الحاجة لتنظيم الصلاحيات.", "مشاركة البرامج مختلف عن تثبيت نسخة على كل جهاز: البرنامج في مكان واحد والكل بيستخدمه."]),
+  Rc(["موارد، ملفات، برامج", "تواصل وتجارة إلكترونية", "ERP محتاج شبكة"]),
+
+  H("أنواع معمارية الشبكة (Architecture)"),
+  S(["Client-Server Architecture: nodes function as servers or clients, where the server manages client behavior.", "Peer-to-Peer Architecture: operates without any central server, allowing each device to act as either a client or a server, known as P2P."],
+    ["Client-Server: العُقد بتبقى سيرفرات أو كلاينتس، والسيرفر هو اللي بيدير سلوك الكلاينت.", "Peer-to-Peer: بتشتغل من غير سيرفر مركزي، وكل جهاز يقدر يبقى كلاينت أو سيرفر (P2P)."]),
+  Ex("s", ["Client-Server فيها مركز. P2P مفيش مركز، كل الأجهزة متساوية.", "الإنترنت نفسه client-server، لكن تورنت (Torrent) مثال P2P."]),
+  Ex("d", ["Client-Server أسهل في الإدارة والأمان، لكن السيرفر لو وقع كل حاجة تقف. P2P أقوى في الاستمرارية لكن أصعب في التحكم.", "في P2P كل جهاز بيقدم ويطلب في نفس الوقت، فمفيش نقطة فشل واحدة."]),
+  TB(["المعمارية", "المركز", "الميزة"], [["Client-Server", "سيرفر مركزي", "إدارة وأمان أسهل"], ["Peer-to-Peer", "مفيش", "مفيش نقطة فشل واحدة"]]),
+  Rc(["Client-Server = مركز", "P2P = كل جهاز بيكفي نفسه"]),
+
+  H("أجهزة الشبكة (Network Devices)"),
+  S(["Router: connects multiple networks and directs data between them. Connects local networks to the internet, determines the best path for data packets, uses IP addresses.", "Switch: connects devices within the same network. Sends data only to the intended device.", "Hub: broadcasts data to all connected devices. Does not filter or manage traffic. Less secure and less efficient than a switch.", "Bridge: connects two network segments, works using MAC addresses.", "Gateway: connects two different networks that use different protocols, translates data between them.", "Access Point: provides wireless connectivity, extends a wired network into Wi-Fi.", "Modem: converts digital data into signals suitable for transmission and vice versa.", "Firewall: monitors and controls network traffic, blocks unauthorized access."],
+    ["الراوتر: بيوصل أكتر من شبكة ويوجه البيانات بينهم. بيوصل الشبكات المحلية بالإنترنت، ويحدد أفضل مسار للحزم، وبيستخدم عناوين IP.", "السويتش: بيوصل الأجهزة داخل نفس الشبكة، وبيبعت البيانات للجهاز المقصود بس.", "الهَب: بيبعت البيانات لكل الأجهزة الموصولة. مش بيفلتر ولا بيدير الترافيك، وأقل أمان وكفاءة من السويتش.", "البريدج: بيوصل مقطعين شبكة، وبيشتغل بعناوين MAC.", "الجيت واي: بيوصل شبكتين مختلفتين في البروتوكول، وبيترجم البيانات بينهم.", "الـ Access Point: بيوفر اتصال لاسلكي، وبيحوّل الشبكة السلكية لواي فاي.", "المودم: بيحول البيانات الرقمية لإشارات مناسبة للنقل والعكس.", "الفايروول: بيراقب ويتحكم في ترافيك الشبكة، وبيمنع الدخول غير المصرح بيه."]),
+  Ex("s", ["الفرق الأهم في الامتحان: Hub بيبعت للكل، Switch بيبعت للمقصود بس.", "الراوتر بيوصل شبكات ببعض، والسويتش بيوصل أجهزة جوه شبكة واحدة."]),
+  Ex("d", ["الراوتر بيشتغل بعناوين IP (منطقية)، والبريدج بيشتغل بعناوين MAC (فيزيكية).", "الجيت واي مهم لما النظامين مختلفين في البروتوكول، لأنه بيترجم بينهم. والفايروول أمن مش توصيل."]),
+  TB(["الجهاز", "وظيفته", "بيشتغل بـ"], [["Router", "يوصل شبكات ويوجه الحزم", "IP"], ["Switch", "يوصل أجهزة في شبكة واحدة", "MAC"], ["Hub", "يبعت للكل", "بدون تمييز"], ["Bridge", "يوصل مقطعين", "MAC"], ["Gateway", "يترجم بين بروتوكولات", "بروتوكولات"], ["Modem", "يحول رقمي/تناظري", "إشارات"]]),
+  Rc(["Hub للكل، Switch للمقصود", "Router بين الشبكات", "Firewall أمان"]),
+
+  H("أنواع الشبكات حسب المساحة (LAN, MAN, WAN)"),
+  S(["LAN is a network system in which computers interconnected in a limited geographical area. The size of LAN is limited to a few kilometers (typically it is 1 km). High transmission capability, low error rate.", "MAN is a network system that covers area of a single city. Usually, MAN connects more than one LANs in a city or town.", "WAN is a network system that covers a large geographical area such as different cities of country or different countries of the world. Most telephone companies are WANs."],
+    ["الـ LAN شبكة أجهزتها مربوطة في مساحة جغرافية محدودة، وحجمها محدود بكام كيلومتر (حوالي 1 كم عادة). سرعة نقل عالية ومعدل أخطاء قليل.", "الـ MAN بتغطي مدينة واحدة، وعادة بتربط أكتر من LAN في مدينة.", "الـ WAN بتغطي مساحة كبيرة زي مدن مختلفة في نفس البلد أو بلاد مختلفة. معظم شركات التليفونات شبكات WAN."]),
+  Ex("s", ["LAN صغيرة (مبنى أو معمل)، MAN مدينة، WAN بلد أو العالم.", "الإنترنت نفسه أكبر WAN."]),
+  Ex("d", ["كل ما المساحة كبرت، السرعة بتقل ومعدل الأخطاء بيزيد، عشان كده LAN أعلى سرعة وأقل أخطاء.", "الشبكة اللي شركة واحدة بتملكها بالكامل اسمها enterprise network."]),
+  TB(["النوع", "المساحة", "مثال"], [["LAN", "مبنى أو معمل، حتى 1 كم", "شبكة معمل الكلية"], ["MAN", "مدينة", "ربط فروع في نفس المدينة"], ["WAN", "بلد أو العالم", "الإنترنت، شبكات التليفون"]]),
+  Rc(["LAN محلية، MAN مدينة، WAN واسعة", "LAN أسرع وأقل أخطاء"]),
+
+  H("تصنيفات تانية والبروتوكولات (Protocols)"),
+  S(["Classification Based on Transmission Medium: Broadcast Network, Point-to-Point Network. Based on Ownership: Private, Public, Hybrid.", "Rules to send and receive data are called protocols. These rules are defined in the network software.", "The TCP breaks message into small packets and each packet carries source and destination addresses and sequence number. The IP is the physical address of the computer on the Net.", "Functions of Communication Protocol: Data Sequencing, Data Routing, Flow Control, Error Control."],
+    ["تصنيف حسب وسط النقل: شبكة بث (Broadcast) وشبكة نقطة لنقطة (Point-to-Point). وحسب الملكية: خاصة، عامة، هجينة.", "القواعد اللي بتحكم إرسال واستقبال البيانات اسمها بروتوكولات، وهي معرّفة في سوفتوير الشبكة.", "TCP بتقسم الرسالة لحزم صغيرة، وكل حزمة فيها عنوان المصدر والمقصد ورقم تسلسلي. و IP هو العنوان الفيزيائي للجهاز على الشبكة.", "وظايف البروتوكول: تقسيم البيانات (Sequencing)، التوجيه (Routing)، التحكم في التدفق (Flow Control)، التحكم في الأخطاء (Error Control)."]),
+  Ex("s", ["TCP = التقسيم والتأكد من الوصول. IP = العنوان والتوجيه.", "أربع وظايف للبروتوكول: تقسيم، توجيه، تدفق، أخطاء."]),
+  Ex("d", ["TCP بتحط رقم تسلسلي في كل حزمة عشان تعيد ترتيبها عند الوصول، ولو حزمة ضاعت تطلبها تاني.", "IP مش بيعرف اسم الجهاز، بيعرف عنوانه الرقمي، وده اللي بيخلي التوجيه ممكن."]),
+  TB(["البروتوكول", "وظيفته"], [["TCP", "يقسم الرسالة لحزم ويتأكد من الوصول"], ["IP", "عنوان الجهاز وتوجيه الحزم"], ["HTTP", "كيف تقدم صفحات HTML"], ["HTML", "شكل النص والصور والصوت"], ["SMTP", "إرسال البريد الإلكتروني"], ["FTP", "نقل الملفات"]]),
+  Rc(["TCP يقسم ويتابع، IP يعنون ويوجه", "HTTP/HTML/SMTP/FTP خدمات"]),
+
+  H("الإنترنت والإنترانت والإكسترانت"),
+  S(["Services available on the Internet: World Wide Web, Electronic Mail, Usenet/News groups, FTP, Telnet, Internet Relay Chat.", "Intranet is a local area network that uses Internet technologies for communication within an organization. It is not accessible for outsiders.", "When an organization allows its intranet resources to be accessed by its business partners, like suppliers and customers, the intranet becomes an extranet.", "A client/server system is a distributed system with a server and one or more clients. The server is a powerful computer, usually a mainframe or a minicomputer. The clients are usually small computers."],
+    ["خدمات الإنترنت: الويب، البريد الإلكتروني، مجموعات الأخبار، FTP، Telnet، المحادثة (IRC).", "الإنترانت شبكة محلية بتستخدم تقنيات الإنترنت للتواصل جوه المؤسسة، ومش متاحة للناس من برة.", "لما المؤسسة تسمح لشركائها (موردين وعملاء) يدخلوا على موارد الإنترانت، بتبقى إكسترانت.", "نظام Client/Server هو نظام موزع فيه سيرفر وكلاينت أو أكتر. السيرفر جهاز قوي (mainframe أو mini)، والكلاينتس أجهزة صغيرة."]),
+  Ex("s", ["إنترانت = جوه المؤسسة. إكسترانت = جوه + شركاء. إنترنت = للعالم كله.", "الإنترنت مش ملك حد، الإنترانت ملك المؤسسة."]),
+  Ex("d", ["الإنترانت محتاج: شبكة، TCP/IP على السيرفرات والكلاينتس، متصفحات، هاردوير وسوفتوير لاستضافة الخدمات.", "النظام الموزع (distributed system) بيربط مواقع كمبيوتر ببعض، وكل موقع اسمه node، وده اللي بيخلي شركة بفروع في العالم تشتغل كشبكة واحدة."]),
+  TB(["النوع", "مين يدخل"], [["Internet", "الجميع"], ["Intranet", "المؤسسة بس"], ["Extranet", "المؤسسة والشركاء"]]),
+  Rc(["إنترانت داخلي، إكسترانت مع الشركاء", "الإنترنت للجميع", "Client/Server = سيرفر قوي + كلاينتس"])
+ ],
+ quiz: { pass: 70, questions: [
+  Q("What is the main difference between a hub and a switch?", ["A hub is faster", "A switch sends data only to the intended device", "A hub uses IP addresses", "There is no difference"], 1, "A hub broadcasts to every device, a switch sends only to the target."),
+  Q("Which network covers a single city?", ["LAN", "MAN", "WAN", "PAN"], 1, "MAN covers one city and usually joins several LANs."),
+  Q("What does a router use to forward data?", ["MAC addresses only", "IP addresses", "Passwords", "Port numbers"], 1, "A router uses IP addresses to choose the best path."),
+  Q("What is an extranet?", ["A public network for everyone", "An intranet opened to business partners", "A type of LAN cable", "A firewall"], 1, "An extranet is an intranet that partners can also access."),
+  Q("What does TCP do with a long message?", ["Sends it as one block", "Breaks it into small packets", "Deletes it", "Compresses it"], 1, "TCP breaks the message into packets with addresses and sequence numbers.")
+ ] } });
+
+L.push({ id: 6, title: "المحاضرة 6: حل المشكلات والخوارزميات", video: "none", note: NOTE,
+ summary: [
+  H("حل المشكلات إيه؟ (What Is Problem Solving?)"),
+  S(["Problem solving is the process of finding a solution to a problem using logical thinking and organized steps.", "Understand what the problem asks. Identify the available information. Plan a sequence of steps. Apply the solution and check the result."],
+    ["حل المشكلات هو إنك توصل لحل باستخدام تفكير منطقي وخطوات منظمة.", "افهم المشكلة عايزة إيه، وحدد المعلومات المتاحة، وخطّط خطوات مرتبة، وطبّق الحل واتأكد من النتيجة."]),
+  Ex("s", ["أربع خطوات: افهم، حدد المعلومات، خطط، طبّق واتأكد.", "نفس التفكير المنظم بتاع حل مشكلة في الحياة اليومية هو اللي بنستخدمه في البرمجة."]),
+  Ex("d", ["الفرق بين الإنسان والكمبيوتر هنا: الكمبيوتر بينفذ، لكنه مش بيفهم المشكلة لوحده. الفهم والتنظيم شغلك أنت.", "مثال: تحسب تكلفة تلات كتب. نفس الخطوات بالظبط بتتحول لبرنامج بعد كده."]),
+  Rc(["حل المشكلات = تفكير منطقي + خطوات", "افهم ← حدد ← خطط ← طبّق"]),
+
+  H("خطوات حل المشكلة (Main Steps)"),
+  S(["1. Problem Definition: Understand exactly what must be solved.", "2. Problem Analysis: Identify inputs, processing, and outputs.", "3. Solution Design: Prepare an algorithm or flowchart.", "4. Implementation: Write the program using a programming language.", "5. Testing and Debugging: Check results and correct errors."],
+    ["1- تعريف المشكلة: افهم بالظبط المطلوب حلّه.", "2- تحليل المشكلة: حدد المدخلات (inputs) والمعالجة (processing) والمخرجات (outputs).", "3- تصميم الحل: اعمل خوارزمية أو فلو تشارت.", "4- التنفيذ: اكتب البرنامج بلغة برمجة.", "5- الاختبار والتصحيح: اتأكد من النتايج وصحح الأخطاء."]),
+  Ex("s", ["خمس خطوات بالترتيب: تعريف، تحليل، تصميم، تنفيذ، اختبار.", "التصميم قبل التنفيذ دايما. مش بتكتب كود قبل ما تعرف الخطوات."]),
+  Ex("d", ["لو اختصرت التعريف والتحليل، هتكتب كود صح لكن بيحل مشكلة غلط. وده أغلى نوع أخطاء.", "التصميم ممكن يكون خوارزمية مكتوبة أو فلو تشارت مرسوم، والاتنين قبل الكود."]),
+  TB(["الخطوة", "المطلوب فيها"], [["1 تعريف", "إيه المطلوب بالظبط"], ["2 تحليل", "Input و Process و Output"], ["3 تصميم", "خوارزمية أو فلو تشارت"], ["4 تنفيذ", "كتابة الكود"], ["5 اختبار", "تصحيح الأخطاء"]]),
+  Rc(["تعريف، تحليل، تصميم، تنفيذ، اختبار", "التصميم قبل الكود"]),
+
+  H("نموذج IPO والتحليل"),
+  S(["The IPO model organizes a problem into three basic parts: INPUT (data entered into the program), PROCESS (operations performed on the data), OUTPUT (result produced by the program).", "Example: Average of three numbers. Input: A, B, C. Process: Average = (A + B + C) / 3. Output: Average.", "Ask three questions: What information do we have? What must we do? What result is required?"],
+    ["نموذج IPO بيقسم المشكلة لتلات أجزاء: المدخلات (البيانات اللي بتدخل البرنامج)، المعالجة (العمليات على البيانات)، المخرجات (النتيجة اللي البرنامج بيطلعها).", "مثال: متوسط تلات أرقام. المدخلات A و B و C، والمعالجة Average = (A+B+C)/3، والمخرج هو المتوسط.", "اسأل تلات أسئلة: إيه المعلومات اللي عندنا؟ إيه اللي لازم نعمله؟ إيه النتيجة المطلوبة؟"]),
+  Ex("s", ["IPO = Input و Process و Output. أي مشكلة برمجية بتتقسم كده.", "قبل ما تكتب سطر كود، اكتب التلاتة دول."]),
+  Ex("d", ["لما تحدد الـ IPO صح، الكود بيبقى ترجمة مباشرة. ولو غلطت في الـ Process، النتيجة كلها غلط.", "مثال مستطيل: المدخلات الطول والعرض، المعالجة الضرب، والمخرج المساحة. 8 × 5 = 40."]),
+  Rc(["IPO: مدخلات، معالجة، مخرجات", "تلات أسئلة قبل الكود"]),
+
+  H("الخوارزمية (Algorithm)"),
+  S(["An algorithm is a finite sequence of clear and ordered steps used to solve a problem.", "Input: accepts zero or more inputs. Output: produces at least one result. Definiteness: every step is clear. Finiteness: finishes after a limited number of steps. Effectiveness: each step is simple and executable.", "Example: 1. Start, 2. Read A and B, 3. Sum = A + B, 4. Display Sum, 5. Stop."],
+    ["الخوارزمية سلسلة محدودة من الخطوات الواضحة والمرتبة لحل مشكلة.", "خصائصها: المدخلات (صفر أو أكتر)، المخرجات (نتيجة واحدة على الأقل)، الوضوح (كل خطوة محددة)، الانتهاء (بتخلص بعد عدد محدود من الخطوات)، الفعالية (كل خطوة بسيطة وقابلة للتنفيذ).", "مثال: ابدأ، اقرأ A و B، اجمعهم في Sum، اطبع Sum، توقف."]),
+  Ex("s", ["خمس خصائص: Input، Output، Definiteness، Finiteness، Effectiveness.", "Finiteness يعني لازم تخلص، مفيش خوارزمية بتلف للأبد."]),
+  Ex("d", ["الوضوح (Definiteness) مهم: خطوة زي \"اعمل حاجة مناسبة\" مش خوارزمية، لأنها مش محددة.", "الفعالية (Effectiveness) معناها إن كل خطوة ممكن تتنفذ فعلا، مش خيالية."]),
+  Rc(["خوارزمية = خطوات محدودة وواضحة", "Input، Output، Definiteness، Finiteness، Effectiveness"]),
+
+  H("الـ Pseudocode والفلو تشارت"),
+  S(["Pseudocode is a simple, English-like way to describe the steps of an algorithm. START, INPUT A, B, SET Sum = A + B, PRINT Sum, STOP.", "A flowchart is a graphical representation of an algorithm using standard symbols.", "Flowchart symbols: Start/Stop = Oval, Input/Output = Parallelogram, Process = Rectangle, Decision = Diamond, Arrow = flow line."],
+    ["الـ Pseudocode طريقة بسيطة شبه الإنجليزي لوصف خطوات الخوارزمية. START، INPUT A و B، SET Sum = A + B، PRINT Sum، STOP.", "الفلو تشارت تمثيل رسومي للخوارزمية برموز قياسية.", "رموز الفلو تشارت: البداية/النهاية = شكل بيضاوي، الإدخال/الإخراج = متوازي أضلاع، العملية = مستطيل، القرار = معيّن (diamond)، السهم = اتجاه التنفيذ."]),
+  Ex("s", ["الخوارزمية كلام، الـ Pseudocode كلام شبه كود، والفلو تشارت رسم.", "احفظ الرموز: بيضاوي للبداية، متوازي أضلاع للـ IO، مستطيل للعملية، معيّن للقرار."]),
+  Ex("d", ["الفلو تشارت بيساعدك تكتشف خطوة ناقصة أو غلط، لأنك بترسم المسار كله قدامك.", "الـ Pseudocode مش بيتنفذ على الكمبيوتر، هو وسيلة تصميم بس. لكنه أقرب للكود من الكلام العادي."]),
+  TB(["الرمز", "الشكل", "الاستخدام"], [["Start / Stop", "بيضاوي", "بداية ونهاية"], ["Input / Output", "متوازي أضلاع", "قراءة أو طباعة"], ["Process", "مستطيل", "عملية حسابية"], ["Decision", "معيّن", "شرط نعم/لا"], ["Arrow", "سهم", "اتجاه التنفيذ"]]),
+  Rc(["Pseudocode شبه كود", "الفلو تشارت رسم", "معيّن = قرار"]),
+
+  H("القرار والتكرار (Decisions and Loops)"),
+  S(["IF condition THEN statements when condition is true ELSE statements when condition is false END IF", "A loop repeats a group of instructions. FOR i = 1 TO 5 PRINT i END FOR", "Divide and Conquer: break a large problem into smaller problems. Brute Force: try all possible solutions. Top-Down: start with the main problem and divide it. Step-by-Step: solve in a clear, ordered sequence."],
+    ["القرار: IF شرط THEN نفّذ لو صح ELSE نفّذ لو غلط.", "الحلقة بتكرر مجموعة تعليمات: FOR i = 1 TO 5 اطبع i.", "أساليب حل المشكلات: التقسيم (Divide and Conquer) بتقسم المشكلة الكبيرة لأصغر، القوة الغاشمة (Brute Force) بتجرب كل الحلول، من فوق لتحت (Top-Down) بتبدأ بالكل وتقسمه، والخطوة بخطوة بتحل بترتيب واضح."]),
+  Ex("s", ["القرار = اختيار. الحلقة = تكرار.", "أربع أساليب: تقسيم، قوة غاشمة، من فوق لتحت، خطوة بخطوة."]),
+  Ex("d", ["Brute Force مضمونة لو الوقت يسمح، لأنها بتجرب كل حاجة. Divide and Conquer أسرع بكتير في المشاكل الكبيرة.", "في الفلو تشارت، القرار هو المعيّن اللي بيطلع منه فرعين: نعم و لا."]),
+  Rc(["IF للقرار، FOR للتكرار", "Divide and Conquer / Brute Force"]),
+
+  H("الاختبار والتصحيح (Testing and Debugging)"),
+  S(["Testing helps verify that the program produces the expected result.", "Types of Programming Errors: syntax, runtime, logic.", "After designing the solution, implement it in a programming language."],
+    ["الاختبار بيتأكد إن البرنامج بيطلع النتيجة المتوقعة.", "أنواع أخطاء البرمجة: صياغة (syntax)، وقت تشغيل (runtime)، منطق (logic).", "بعد تصميم الحل، بتنفذه بلغة برمجة."]),
+  Ex("s", ["اختبار = اتأكد إن النتيجة صح. تصحيح (debugging) = صلّح الغلط.", "التلات أخطاء: syntax (المترجم)، runtime (البرنامج يقع)، logic (نتيجة غلط)."]),
+  Ex("d", ["اختبار البرنامج مش رفاهية: ممكن يشتغل من غير أخطاء ويطلع نتيجة غلط، وده أخطر نوع لأنه بيعدي.", "لما تختبر، جرّب حالات عادية وحالات على الحدود زي صفر وسالب وأرقام كبيرة."]),
+  Rc(["Testing و Debugging", "syntax، runtime، logic", "اختبر الحالات الحدية"])
+ ],
+ quiz: { pass: 70, questions: [
+  Q("What are the three parts of the IPO model?", ["Input, Process, Output", "Start, Stop, Print", "Read, Write, Save", "If, Else, End"], 0, "IPO means Input, Process and Output."),
+  Q("Which property says an algorithm must finish after a limited number of steps?", ["Input", "Output", "Finiteness", "Effectiveness"], 2, "Finiteness means it ends after a limited number of steps."),
+  Q("Which flowchart symbol is used for a decision?", ["Oval", "Rectangle", "Diamond", "Parallelogram"], 2, "A decision uses a diamond."),
+  Q("What is pseudocode?", ["A real programming language", "An English-like way to describe an algorithm", "A flowchart symbol", "A type of error"], 1, "Pseudocode describes the steps in simple English-like form."),
+  Q("What is the first step of problem solving?", ["Writing the code", "Testing", "Problem definition", "Debugging"], 2, "First you must understand exactly what must be solved.")
+ ] } });
+
 window.STUDY.subjects.splice(3, 0, {
   id: "intro", title: "Intro to Computers", ar: "مقدمة في الحاسب",
   active: true, lectures: L
