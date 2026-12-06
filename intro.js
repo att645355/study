@@ -12,7 +12,7 @@
   function TB(h, rows) { return { t: "tb", h: h, rows: rows, l: h.map(function (_, i) { return i; }) }; }
   function Q(q, o, a, why) { return { q: q, o: o, a: a, why: why }; }
 
-L.push({ id: 1, title: "المحاضرة 1: الحاسب إيه وأنواعه", video: "", note: NOTE,
+L.push({ id: 1, title: "المحاضرة 1: الحاسب إيه وأنواعه", video: "none", note: NOTE,
  summary: [
   H("الحاسب إيه؟ (What is a computer)"),
   S(["Computer is an electronic device that processes data according to instructions provided by software programs. It takes input (data), processes it using a central processing unit (CPU), stores information, and produces output (results) to perform various tasks.", "It can process millions of instructions in a few seconds and at the same time with high accuracy.", "Computers are very accurate and save time by performing the assigned task very fast."],
@@ -56,7 +56,7 @@ L.push({ id: 1, title: "المحاضرة 1: الحاسب إيه وأنواعه",
   Q("Which type of computer is the most powerful?", ["Microcomputer", "Minicomputer", "Mainframe", "Supercomputer"], 3, "Supercomputers are the most powerful."),
   Q("Data after processing is called:", ["A program", "An algorithm", "Information", "Hardware"], 2, "Processed data becomes information.")
  ] } });
-L.push({ id: 2, title: "المحاضرة 2: أنظمة الأعداد والجبر البوليني", video: "", note: NOTE,
+L.push({ id: 2, title: "المحاضرة 2: أنظمة الأعداد والجبر البوليني", video: "none", note: NOTE,
  summary: [
   H("البيانات في الحاسب (Data in a Computer)"),
   S(["Numeric, text, date, graphics, image, audio and video. Data must be converted into a format the computer understands.", "Analog data is continuous: any value in a range. Digital data is discrete: a series of binary numbers.", "The ALU does arithmetic and logic. An integer is a whole number; a floating-point number has a fractional part."],
