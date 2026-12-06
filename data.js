@@ -406,7 +406,7 @@ window.STUDY = {
 { id: 12, title: "المساحة تحت المنحنى والتكامل العددي والمساحة بين منحنيين", video: "", soon: true, soonMsg: "هتتكتب بعد ما توافق على شكل المحاضرة 1", summary: null, quiz: null }
 ],
       refs: [{ title: "كتاب Math 1 (Calculus) - Tikrit University", sub: "مرجع PDF بالإنجليزي، ٢١٢ صفحة", href: "assets/math1-calculus.pdf" }] },
-    { id: "intro", title: "Intro to Computers", ar: "مقدمة في الحاسب", lectures: [] },
+    
     { id: "physics", title: "Physics", ar: "فيزياء", lectures: [] },
     { id: "creative", title: "Creative Thinking", ar: "التفكير الإبداعي", lectures: [] },
     { id: "report", title: "Report Writing", ar: "كتابة التقارير", lectures: [] }
