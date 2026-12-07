@@ -680,7 +680,7 @@ window.STUDY = {
   parts: [
           {title:"الدالة والمجال والمدى ورسم الدالة", pages:"صفحات ٣٢-٣٣", video:"assets/videos/math1-l3-p1.mp4"},
           {title:"الدوال بأجزاء والتزايد والتناقص والزوجية والفردية", pages:"صفحات ٣٤-٤٠", video:"assets/videos/math1-l3-p2.mp4"},
-          {title:"الدوال المثلثية", pages:"صفحات ٤١-٥٤", video:"assets/videos/math1-l3-p3.mp4"}
+          {title:"الدوال المثلثية", pages:"صفحات ٤١-٥٤", video:"assets/videos/math1-l3-p3.mp4", yt:"NXBU5k1FRwI"}
         ],
         summary: [
     {t:"h", x:"الدالة: المجال والمدى (Functions; Domain and Range)"},
@@ -919,7 +919,7 @@ window.STUDY = {
           {title:"النهايات ومثال 1 ومثال 2 ومثال 3 ومثال 4 ومثال 5 (2.1)", pages:"صفحات ١-٥", video:"assets/videos/math1-l4-p1.mp4"},
           {title:"قوانين النهايات والصور غير المعيّنة ومبرهنة الساندوتش (2.1.1-2.1.3)", pages:"صفحات ٦-٩", video:"assets/videos/math1-l4-p2.mp4", yt:"HQq4TFzYfek"},
           {title:"النهايات من ناحية واحدة ونهاية sin θ / θ (2.1.4-2.1.5)", pages:"صفحات ١١-١٥", video:"assets/videos/math1-l4-p3.mp4"},
-          {title:"النهايات عند ما لا نهاية والقيمة المطلقة (2.1.6-2.1.7)", pages:"صفحات ١٥-١٧", video:"assets/videos/math1-l4-p4.mp4"}
+          {title:"النهايات عند ما لا نهاية والقيمة المطلقة (2.1.6-2.1.7)", pages:"صفحات ١٥-١٧", video:"assets/videos/math1-l4-p4.mp4", yt:"ML6u6zVXY7g"}
         ],  summary: [
     {t:"h", x:"2.1 النهايات (Limits)"},
     {t:"src", en:["If the values of f(x) tend to get closer and closer to the number L as x gets closer and closer to the number a (from either side of a) but x is not equal to a."],
