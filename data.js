@@ -917,7 +917,7 @@ window.STUDY = {
         { id: 4, title: "النهايات (Limits)", video: "", yt: "TUl_SKLfm5g", note: "الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي مكتوبة هنا بأرقام صفحات الفصل التاني (من ١ لـ ٥) وبأرقام الـ PDF بين قوسين. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
   parts: [
           {title:"النهايات ومثال 1 ومثال 2 ومثال 3 ومثال 4 ومثال 5 (2.1)", pages:"صفحات ١-٥", video:"assets/videos/math1-l4-p1.mp4"},
-          {title:"قوانين النهايات والصور غير المعيّنة ومبرهنة الساندوتش (2.1.1-2.1.3)", pages:"صفحات ٦-٩", video:"assets/videos/math1-l4-p2.mp4"},
+          {title:"قوانين النهايات والصور غير المعيّنة ومبرهنة الساندوتش (2.1.1-2.1.3)", pages:"صفحات ٦-٩", video:"assets/videos/math1-l4-p2.mp4", yt:"HQq4TFzYfek"},
           {title:"النهايات من ناحية واحدة ونهاية sin θ / θ (2.1.4-2.1.5)", pages:"صفحات ١١-١٥", video:"assets/videos/math1-l4-p3.mp4"},
           {title:"النهايات عند ما لا نهاية والقيمة المطلقة (2.1.6-2.1.7)", pages:"صفحات ١٥-١٧", video:"assets/videos/math1-l4-p4.mp4"}
         ],  summary: [
@@ -1066,9 +1066,11 @@ window.STUDY = {
     {q:"What happens to $\\lim_{x\\to 0}\\dfrac{1}{x^2}$ ?", o:["it equals 0","it equals 1","it does not exist; the values grow without bound","it equals -1"], a:2, why:"1/x^2 gets larger and larger as x nears 0, so no real number is approached."},
     {q:"Why does $\\lim_{x\\to 0}\\sin(\\pi/x)$ not exist?", o:["it equals 0","the values oscillate between 1 and -1","the function is a constant","it equals 1"], a:1, why:"The sine values keep swinging between 1 and -1, so they never settle near one number."}
   ] }},
-        { id: 5, title: "الاتصال (Continuity)", video: "", yt: "TUl_SKLfm5g", note: "المحاضرة دي هي Section 2.2 من الفصل التاني. الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي هي صفحات ١٨ لـ ٢٥ من الفصل التاني، واللي بتقابل صفحات ٩٩ لـ ١٠٦ في ملف الـ PDF. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
+        { id: 5, title: "الاتصال (Continuity)", video: "", yt: "czVVbhO9AX8", note: "المحاضرة دي هي Section 2.2 من الفصل التاني. الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي هي صفحات ١٨ لـ ٢٥ من الفصل التاني، واللي بتقابل صفحات ٩٩ لـ ١٠٦ في ملف الـ PDF. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
   parts: [
-          {title:"2.2 الاتصال: التعريف والشروط الثلاثة ومثال 18", pages:"صفحات ١٨-١٩", video:"assets/videos/math1-l5-p1.mp4"}
+          {title:"2.2 الاتصال: التعريف والشروط الثلاثة ومثال 18", pages:"صفحات ١٨-١٩", video:"assets/videos/math1-l5-p1.mp4"},
+          {title:"مثال 19 ومثال 20 ومثال 21 (فحص الاتصال عند النقط)", pages:"صفحات ٢٠-٢٢", video:"assets/videos/math1-l5-p2.mp4"},
+          {title:"مبرهنة 8 ومثال 23 والتوسيع المتصل (2.2.1)", pages:"صفحات ٢٣-٢٥", video:"assets/videos/math1-l5-p3.mp4"}
         ],  summary: [
     {t:"h", x:"2.2 الاتصال (Continuity)"},
     {t:"src", en:["We noticed that the limit of a function as x approaches a can often be found simply by calculating the value of the function at a. Functions with this property are called continuous at a."],

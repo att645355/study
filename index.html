@@ -125,7 +125,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=28"></script>
+<script src="data.js?v=29"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -223,6 +223,7 @@ function lecture(sid,lid){
   if(l.parts&&l.parts.length){
     v=l.parts.map(function(p,k){
       var body=p.video?'<div class="vid"><video controls playsinline preload="metadata" style="width:100%;height:100%;border-radius:14px;background:#000" src="'+p.video+'"></video></div>':'<div class="vid"><div class="vph">'+IC.play.replace('class="i"','class="i" style="width:34px;height:34px"')+'هيتنزل قريب</div></div>';
+      if(p.yt)body+=ytBlock(p.yt,'شرح لنفس الجزء على يوتيوب');
       return '<div class="partblk"><h3 class="partttl">الجزء '+(k+1)+' — '+esc(p.title)+(p.pages?' <span class="partpg">'+esc(p.pages)+'</span>':'')+'</h3>'+body+'</div>';
     }).join('');
   }
