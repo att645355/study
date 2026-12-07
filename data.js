@@ -914,7 +914,7 @@ window.STUDY = {
     {q:"Which function is even?", o:["$y=x^3$","$y=x^5+x$","$y=1-x^4$","$y=2x-x^2$"], a:2, why:"Even means $f(-x)=f(x)$, and $1-(-x)^4=1-x^4$."},
     {q:"On which interval is $y=x^2$ decreasing?", o:["$[0,\\infty)$","$(-\\infty,0]$","$(-\\infty,\\infty)$","it is never decreasing"], a:1, why:"For negative x, a bigger x gives a smaller square, so the graph falls on the left side."}
   ] } },
-        { id: 4, title: "النهايات (Limits)", video: "", note: "الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي مكتوبة هنا بأرقام صفحات الفصل التاني (من ١ لـ ٥) وبأرقام الـ PDF بين قوسين. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
+        { id: 4, title: "النهايات (Limits)", video: "", yt: "TUl_SKLfm5g", note: "الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي مكتوبة هنا بأرقام صفحات الفصل التاني (من ١ لـ ٥) وبأرقام الـ PDF بين قوسين. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
   parts: [
           {title:"النهايات ومثال 1 ومثال 2 ومثال 3 ومثال 4 ومثال 5 (2.1)", pages:"صفحات ١-٥", video:"assets/videos/math1-l4-p1.mp4"},
           {title:"قوانين النهايات والصور غير المعيّنة ومبرهنة الساندوتش (2.1.1-2.1.3)", pages:"صفحات ٦-٩", video:"assets/videos/math1-l4-p2.mp4"},
@@ -1066,7 +1066,7 @@ window.STUDY = {
     {q:"What happens to $\\lim_{x\\to 0}\\dfrac{1}{x^2}$ ?", o:["it equals 0","it equals 1","it does not exist; the values grow without bound","it equals -1"], a:2, why:"1/x^2 gets larger and larger as x nears 0, so no real number is approached."},
     {q:"Why does $\\lim_{x\\to 0}\\sin(\\pi/x)$ not exist?", o:["it equals 0","the values oscillate between 1 and -1","the function is a constant","it equals 1"], a:1, why:"The sine values keep swinging between 1 and -1, so they never settle near one number."}
   ] }},
-        { id: 5, title: "الاتصال (Continuity)", video: "", note: "المحاضرة دي هي Section 2.2 من الفصل التاني. الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي هي صفحات ١٨ لـ ٢٥ من الفصل التاني، واللي بتقابل صفحات ٩٩ لـ ١٠٦ في ملف الـ PDF. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
+        { id: 5, title: "الاتصال (Continuity)", video: "", yt: "TUl_SKLfm5g", note: "المحاضرة دي هي Section 2.2 من الفصل التاني. الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي هي صفحات ١٨ لـ ٢٥ من الفصل التاني، واللي بتقابل صفحات ٩٩ لـ ١٠٦ في ملف الـ PDF. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
   parts: [
           {title:"2.2 الاتصال: التعريف والشروط الثلاثة ومثال 18", pages:"صفحات ١٨-١٩", video:"assets/videos/math1-l5-p1.mp4"}
         ],  summary: [

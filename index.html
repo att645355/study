@@ -99,6 +99,7 @@ table.tb td.l{direction:ltr;text-align:left}
 .foot button{background:none;border:0;color:#9aa08f;font-size:12.5px;cursor:pointer;text-decoration:underline}
 @media(min-width:900px){.lec{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}.lec .vcol{position:sticky;top:72px}}
 .partblk{margin:0 0 18px}
+.ytx{margin:12px 0 0}.ytl{font-size:12.5px;opacity:.7;margin:0 0 6px}
 .partttl{font-size:15px;margin:0 0 8px;font-weight:600}
 .partpg{font-size:12px;opacity:.65;font-weight:400}
 .bk{margin:0}
@@ -124,7 +125,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=26"></script>
+<script src="data.js?v=27"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -208,6 +209,7 @@ function katex(el){
   katexP.then(function(){window.renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}).catch(function(){});
 }
 
+function ytBlock(id,label){return id?('<div class="ytx"><div class="ytl">'+label+'</div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div></div>'):''}
 function lecture(sid,lid){
   var s=D.subjects.filter(function(x){return x.id===sid})[0];
   if(!s){location.hash="#/";return}
@@ -224,6 +226,7 @@ function lecture(sid,lid){
       return '<div class="partblk"><h3 class="partttl">الجزء '+(k+1)+' — '+esc(p.title)+(p.pages?' <span class="partpg">'+esc(p.pages)+'</span>':'')+'</h3>'+body+'</div>';
     }).join('');
   }
+  if(l.yt)v+=ytBlock(l.yt,'شرح تاني لنفس الموضوع على يوتيوب');
   var sm='<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
   var h='<div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>';
   h+='<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';
