@@ -394,6 +394,12 @@ window.STUDY = {
     {q:r`حل المتباينة $|x-2|<1$ هو:`, o:["(1, 3)","(−1, 1)","(−∞, 1) ∪ (3, ∞)","[1, 3]"], a:0, why:r`$-1<x-2<1$ فنجمع 2: $1<x<3$.`}
   ]} },
 { id: 2, title: "الخطوط والدوائر والقطوع المكافئة (Lines, Circles, Parabolas)", video: "", note: "النص الإنجليزي في الصناديق الخضرا منقول من الكتاب (Section 1.2) زي ما هو. الصيغ الرياضية اللي الكتاب طبعها في صور مكسورة في نسخة الـ PDF مكتوبة هنا بالرموز، والترجمة والشرح والامتحان مكتوبين عشانك.",
+        parts: [
+          {title:"الإحداثيات والميل", pages:"صفحات ٧-١٢", video:"assets/videos/math1-l2-p1.mp4"},
+          {title:"معادلة الخط المستقيم", pages:"صفحات ١٣-١٨", video:""},
+          {title:"المسافات والدواير", pages:"صفحات ١٩-٢٢", video:""},
+          {title:"القطع المكافئة والقطوع", pages:"صفحات ٢٣-٣١", video:""}
+        ],
         summary: [
           {t:"h", x:"المستوى الكارتيزي (The Coordinate Plane)"},
           {t:"src", en:["The points in a plane can be identified with ordered pairs of real numbers. We start by drawing two perpendicular coordinate lines that intersect at the origin O on each line.","This coordinate system is called the rectangular coordinate system or the Cartesian coordinate system.","The x- and y-axes are called the coordinate axes and divide the Cartesian plane into four quadrants."],
