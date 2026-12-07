@@ -101,6 +101,19 @@ table.tb td.l{direction:ltr;text-align:left}
 .partblk{margin:0 0 18px}
 .partttl{font-size:15px;margin:0 0 8px;font-weight:600}
 .partpg{font-size:12px;opacity:.65;font-weight:400}
+.bk{margin:0}
+.bklvl{font-size:13px;font-weight:700;opacity:.75;margin:14px 0 8px}
+.bkq{border:1px solid #e6e6e6;border-radius:12px;padding:12px;margin:0 0 10px;background:#fff}
+.bkqq{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.8}
+.bknum{flex:0 0 24px;height:24px;border-radius:50%;background:#eef6e6;color:#3f6b12;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.bkd{margin-top:10px}
+.bkd summary{cursor:pointer;font-size:13px;color:#3f6b12;font-weight:600;list-style:none}
+.bkd summary::-webkit-details-marker{display:none}
+.bkd summary:before{content:"▸ ";font-size:12px}
+.bkd[open] summary:before{content:"▾ "}
+.bksteps{margin:10px 0 0;padding-inline-start:20px;font-size:14px;line-height:2}
+.bkans{margin-top:8px;font-size:14px;font-weight:600}
+.bktrap{margin-top:6px;font-size:13px;opacity:.8}
 </style>
 </head>
 <body>
@@ -109,7 +122,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=18"></script>
+<script src="data.js?v=19"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -210,12 +223,30 @@ function lecture(sid,lid){
   }
   var sm='<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
   var h='<div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>';
-  h+='<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div><div id="qz"></div>';
+  h+='<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';
   app.innerHTML=h;
   var sme=document.getElementById("sm");if(sme)katex(sme);
   quiz(s,i);
 }
 
+
+function bankCard(l){
+  if(!l.bank||!l.bank.length)return'';
+  var lvls=[],groups={};
+  l.bank.forEach(function(b){if(!groups[b.lvl]){groups[b.lvl]=[];lvls.push(b.lvl)}groups[b.lvl].push(b)});
+  var n=0,body='';
+  lvls.forEach(function(lv){
+    body+='<div class="bklvl">'+esc(lv)+'</div>';
+    groups[lv].forEach(function(b){
+      n++;
+      var steps=[].concat(b.steps).map(function(x,i){return'<li>'+x+'</li>'}).join('');
+      body+='<div class="bkq"><div class="bkqq"><span class="bknum">'+n+'</span><span>'+b.q+'</span></div>'+
+        '<details class="bkd"><summary>شوف الحل خطوة بخطوة</summary><ol class="bksteps">'+steps+'</ol>'+
+        '<div class="bkans">الإجابة: '+b.ans+'</div>'+(b.trap?'<div class="bktrap">الخطأ الشائع: '+b.trap+'</div>':'')+'</details></div>';
+    });
+  });
+  return'<div class="card"><h2>'+IC.quiz+'بنك أسئلة — محلول</h2><div class="nt" style="margin:0 0 12px;font-size:13px">جرّب بنفسك الأول، وبعدين افتح الحل.</div><div class="bk">'+body+'</div></div>';
+}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function quiz(s,i){
   var l=s.lectures[i],el=document.getElementById("qz");
