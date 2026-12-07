@@ -124,7 +124,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=22"></script>
+<script src="data.js?v=23"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -202,9 +202,9 @@ var katexP=null;
 function katex(el){
   if(!/\$/.test(el.textContent))return;
   if(!katexP)katexP=new Promise(function(res,rej){
-    var c=document.createElement("link");c.rel="stylesheet";c.href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css";document.head.appendChild(c);
-    var a=document.createElement("script");a.src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js";a.onload=function(){
-      var b=document.createElement("script");b.src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js";b.onload=res;b.onerror=rej;document.head.appendChild(b)};a.onerror=rej;document.head.appendChild(a)});
+    var c=document.createElement("link");c.rel="stylesheet";c.href="assets/katex/katex.min.css";document.head.appendChild(c);
+    var a=document.createElement("script");a.src="assets/katex/katex.min.js";a.onload=function(){
+      var b=document.createElement("script");b.src="assets/katex/auto-render.min.js";b.onload=res;b.onerror=rej;document.head.appendChild(b)};a.onerror=rej;document.head.appendChild(a)});
   katexP.then(function(){window.renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}).catch(function(){});
 }
 
