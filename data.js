@@ -398,7 +398,7 @@ window.STUDY = {
           {title:"الإحداثيات والميل", pages:"صفحات ٧-١٢", video:"assets/videos/math1-l2-p1.mp4"},
           {title:"معادلة الخط المستقيم", pages:"صفحات ١٣-١٨", video:"assets/videos/math1-l2-p2.mp4"},
           {title:"المسافات والدواير", pages:"صفحات ١٩-٢٢", video:"assets/videos/math1-l2-p3.mp4"},
-          {title:"القطع المكافئة والقطوع", pages:"صفحات ٢٣-٣١", video:""}
+          {title:"القطع المكافئة والقطوع", pages:"صفحات ٢٣-٣١", video:"assets/videos/math1-l2-p4.mp4"}
         ],
         summary: [
           {t:"h", x:"المستوى الكارتيزي (The Coordinate Plane)"},
