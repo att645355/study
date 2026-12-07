@@ -114,6 +114,8 @@ table.tb td.l{direction:ltr;text-align:left}
 .bksteps{margin:10px 0 0;padding-inline-start:20px;font-size:14px;line-height:2}
 .bkans{margin-top:8px;font-size:14px;font-weight:600}
 .bktrap{margin-top:6px;font-size:13px;opacity:.8}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.opt{display:flex;gap:6px;align-items:center;font-size:14px;border:1px solid #e6e6e6;border-radius:10px;padding:6px 10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -122,7 +124,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=21"></script>
+<script src="data.js?v=22"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -173,6 +175,7 @@ function subject(sid){
     h+='<div class="row'+(ok?'':' off')+'"'+(ok?' onclick="location.hash=\'#/s/'+s.id+'/'+l.id+'\'"':'')+'><div class="av '+(pd?'done':(ok?'':'lock'))+'">'+(pd?IC.check:((ok||l.soon)?ar(i+1):IC.lock))+'</div><div class="rt"><b>'+esc(l.title)+'</b><small>'+sub+'</small></div>'+(ok?IC.chev:'')+'</div>';
   });
   h+='</div>';
+  if(D.nights&&D.nights[s.id])h+='<div class="sec">ليالي الامتحان</div><div class="list"><div class="row" onclick="location.hash=\'#/n/'+s.id+'\'"><div class="av">'+IC.quiz+'</div><div class="rt"><b>ليالي الامتحان</b><small>مراجعة سريعة وامتحان قصير لكل محاضرة</small></div>'+IC.chev+'</div></div>';
   if(s.refs){h+='<div class="sec">مراجع</div><div class="list">'+s.refs.map(function(r){return'<a class="row" style="text-decoration:none;color:inherit" href="'+esc(r.href)+'" target="_blank" rel="noopener"><div class="av">'+IC.book+'</div><div class="rt"><b>'+esc(r.title)+'</b><small>'+esc(r.sub)+'</small></div>'+IC.chev+'</a>'}).join("")+'</div>'}
   if(s.soon)h+='<div class="sec" style="text-align:center;font-weight:400">'+esc(s.soon)+'</div>';
   app.innerHTML=h;
@@ -288,10 +291,34 @@ function quiz(s,i){
   }
 }
 
+
+function nights(sid){
+  var s=D.subjects.filter(function(x){return x.id===sid})[0];
+  var N=D.nights&&D.nights[sid];
+  if(!s||!N){location.hash="#/s/"+sid;return}
+  setBack("#/s/"+sid);document.title="ليالي الامتحان — "+s.ar;
+  var h='<h2 class="pt">ليالي الامتحان <span dir="ltr" style="color:var(--mut);font-size:14px;font-weight:400">'+esc(s.title)+'</span></h2>';
+  h+='<div class="nt" style="margin:0 0 14px;font-size:13px">مراجعة قصيرة لكل محاضرة: القوانين والخطوات والمصايد، وبعدها امتحان قصير. الحل مخفي لحد ما تجاوب.</div>';
+  N.items.forEach(function(it){
+    h+='<div class="card" style="margin-bottom:14px"><h2>'+IC.book+'محاضرة '+ar(it.n)+' — '+esc(it.title)+'</h2>';
+    h+='<ul class="bksteps" style="margin-top:6px">'+it.bullets.map(function(b){return'<li>'+b+'</li>'}).join('')+'</ul>';
+    h+='<div class="bklvl">امتحان قصير</div>';
+    it.exam.forEach(function(q,i){
+      h+='<div class="bkq"><div class="bkqq"><span class="bknum">'+(i+1)+'</span><span>'+q.q+'</span></div>';
+      h+='<div class="opts">'+q.o.map(function(o,k){return'<label class="opt"><input type="radio" name="n'+it.n+'_'+i+'" value="'+k+'"> <span>'+o+'</span></label>'}).join('')+'</div>';
+      h+='<details class="bkd"><summary>شوف الإجابة</summary><div class="bkans">الإجابة: '+q.o[q.a]+'</div>'+(q.why?'<div class="bktrap">'+q.why+'</div>':'')+'</details></div>';
+    });
+    h+='</div>';
+  });
+  app.innerHTML=h;
+  katex(app);
+}
+
 function route(){
   var p=(location.hash||"#/").replace(/^#\/?/,"").split("/");
   window.scrollTo(0,0);
-  if(p[0]==="s"&&p[1]&&p[2])lecture(p[1],p[2]);
+  if(p[0]==="n"&&p[1])nights(p[1]);
+  else if(p[0]==="s"&&p[1]&&p[2])lecture(p[1],p[2]);
   else if(p[0]==="s"&&p[1])subject(p[1]);
   else home();
 }
