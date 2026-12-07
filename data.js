@@ -396,8 +396,8 @@ window.STUDY = {
 { id: 2, title: "الخطوط والدوائر والقطوع المكافئة (Lines, Circles, Parabolas)", video: "", note: "النص الإنجليزي في الصناديق الخضرا منقول من الكتاب (Section 1.2) زي ما هو. الصيغ الرياضية اللي الكتاب طبعها في صور مكسورة في نسخة الـ PDF مكتوبة هنا بالرموز، والترجمة والشرح والامتحان مكتوبين عشانك.",
         parts: [
           {title:"الإحداثيات والميل", pages:"صفحات ٧-١٢", video:"assets/videos/math1-l2-p1.mp4"},
-          {title:"معادلة الخط المستقيم", pages:"صفحات ١٣-١٨", video:""},
-          {title:"المسافات والدواير", pages:"صفحات ١٩-٢٢", video:""},
+          {title:"معادلة الخط المستقيم", pages:"صفحات ١٣-١٨", video:"assets/videos/math1-l2-p2.mp4"},
+          {title:"المسافات والدواير", pages:"صفحات ١٩-٢٢", video:"assets/videos/math1-l2-p3.mp4"},
           {title:"القطع المكافئة والقطوع", pages:"صفحات ٢٣-٣١", video:""}
         ],
         summary: [
