@@ -1067,7 +1067,9 @@ window.STUDY = {
     {q:"Why does $\\lim_{x\\to 0}\\sin(\\pi/x)$ not exist?", o:["it equals 0","the values oscillate between 1 and -1","the function is a constant","it equals 1"], a:1, why:"The sine values keep swinging between 1 and -1, so they never settle near one number."}
   ] }},
         { id: 5, title: "الاتصال (Continuity)", video: "", note: "المحاضرة دي هي Section 2.2 من الفصل التاني. الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي هي صفحات ١٨ لـ ٢٥ من الفصل التاني، واللي بتقابل صفحات ٩٩ لـ ١٠٦ في ملف الـ PDF. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
-  summary: [
+  parts: [
+          {title:"2.2 الاتصال: التعريف والشروط الثلاثة ومثال 18", pages:"صفحات ١٨-١٩", video:"assets/videos/math1-l5-p1.mp4"}
+        ],  summary: [
     {t:"h", x:"2.2 الاتصال (Continuity)"},
     {t:"src", en:["We noticed that the limit of a function as x approaches a can often be found simply by calculating the value of the function at a. Functions with this property are called continuous at a."],
       ar:["لاحظنا إن نهاية الدالة لما إكس يقرب من a بنلاقيها في حالات كتير بمجرد حساب قيمة الدالة عند a نفسها. الدوال اللي عندها الخاصية دي بنسميها متصلة عند a."]},
