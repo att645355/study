@@ -494,7 +494,12 @@ window.STUDY = {
           {q:"The line y = 3x + 5 has y-intercept:", o:["3", "5", "-5", "1/3"], a:1, why:"In y = mx + b, b is the y-intercept, so it is 5."}
         ] } },
 { id: 3, title: "الدوال (Functions)", video: "", note: "النص الإنجليزي في الصناديق الخضرا منقول من الكتاب (Section 1.3) زي ما هو. الصيغ الرياضية اللي الكتاب طبعها في صور مكسورة في نسخة الـ PDF مكتوبة هنا بالرموز، والترجمة والشرح والامتحان مكتوبين عشانك.",
-  summary: [
+  parts: [
+          {title:"الدالة والمجال والمدى ورسم الدالة", pages:"صفحات ٣٢-٣٣", video:"assets/videos/math1-l3-p1.mp4"},
+          {title:"الدوال بأجزاء والتزايد والتناقص والزوجية والفردية", pages:"صفحات ٣٤-٤٠", video:"assets/videos/math1-l3-p2.mp4"},
+          {title:"الدوال المثلثية", pages:"صفحات ٤١-٥٤", video:"assets/videos/math1-l3-p3.mp4"}
+        ],
+        summary: [
     {t:"h", x:"الدالة: المجال والمدى (Functions; Domain and Range)"},
     {t:"src", en:["Functions arise whenever one quantity depends on another. A function can be represented by an equation, a graph, a numerical table, or a verbal description.",
       "We usually consider functions for which the sets D and E are sets of real numbers.","The set D is called the domain of the function.",
