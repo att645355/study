@@ -48,7 +48,27 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 h2.pt{font-size:20px;margin:4px 4px 12px}
 .lec{display:block}
 .vid{position:relative;border-radius:14px;overflow:hidden;background:#0b0b0b;aspect-ratio:16/9;margin-bottom:12px}
+.vid:before{content:"";display:block;padding-top:56.25%}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytrow{display:block}
+.ytrow .ytx{margin:12px 0 0}
+.ytcover{display:none;position:absolute;inset:0;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.ytcover b{width:54px;height:54px;border-radius:50%;background:#0b0b0bcc;color:#b6e23a;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px #0007}
+.ytcover b svg{width:26px;height:26px}
+.ytdots{display:none}
+@media(max-width:640px){
+.ytrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:12px 0 0;padding:0 0 2px;scrollbar-width:none}
+.ytrow::-webkit-scrollbar{display:none}
+.ytrow .ytx{flex:0 0 calc(100% - 26px);scroll-snap-align:start;margin:0}
+.ytrow .ytx:only-child{flex:0 0 100%}
+.ytdots{display:flex;gap:6px;justify-content:center;margin:8px 0 0}
+.ytdots i{width:6px;height:6px;border-radius:50%;background:#cfd6c0}
+.ytdots i.on{background:#7fc400}
+.vid.ytv iframe{pointer-events:none}
+.vid.ytv.live iframe{pointer-events:auto}
+.vid.ytv .ytcover{display:flex}
+.vid.ytv.live .ytcover{display:none}
+}
 .vph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#b6e23a;font-size:14px;text-align:center;padding:12px;border:2px dashed #3d5214;border-radius:14px}
 .vph svg{width:34px;height:34px}
 .ph{border:2px dashed #cfd6c0;border-radius:12px;padding:18px 14px;color:#6b7260;font-size:14px;text-align:center;background:#fafbf7}
@@ -125,7 +145,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=42"></script>
+<script src="data.js?v=43"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -213,7 +233,7 @@ function katex(el){
   katexP.then(function(){window.renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}).catch(function(){});
 }
 
-function ytBlock(id,label){return id?('<div class="ytx"><div class="ytl">'+label+'</div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div></div>'):''}
+function ytBlock(id,label){return id?('<div class="ytx"><div class="ytl">'+label+'</div><div class="vid ytv"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe><div class="ytcover" onclick="this.parentNode.classList.add(\'live\')"><b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></b></div></div></div>'):''}
 function lecture(sid,lid){
   var s=D.subjects.filter(function(x){return x.id===sid})[0];
   if(!s){location.hash="#/";return}
@@ -231,13 +251,17 @@ function lecture(sid,lid){
       return '<div class="partblk"><h3 class="partttl">الجزء '+(k+1)+' — '+esc(p.title)+(p.pages?' <span class="partpg">'+esc(p.pages)+'</span>':'')+'</h3>'+body+'</div>';
     }).join('');
   }
-  if(l.yt)v+=ytBlock(l.yt,'شرح تاني لنفس الموضوع على يوتيوب');
-  if(l.yt2)v+=ytBlock(l.yt2,'شرح لنفس المحاضرة من قناة MENOX على يوتيوب');
+  var ytb='',ytn=0;
+  if(l.yt){ytb+=ytBlock(l.yt,'شرح تاني لنفس الموضوع على يوتيوب');ytn++}
+  if(l.yt2){ytb+=ytBlock(l.yt2,'شرح لنفس المحاضرة من قناة MENOX على يوتيوب');ytn++}
+  if(ytb){v+='<div class="ytrow">'+ytb+'</div>'+(ytn>1?'<div class="ytdots">'+new Array(ytn+1).join('<i></i>').replace(/^<i>/,'<i class="on">')+'</div>':'')}
   var sm='<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
   var h='<div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>';
   h+='<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';
   app.innerHTML=h;
   katex(app);
+  var yrow=app.querySelector('.ytrow');
+  if(yrow){yrow.addEventListener('scroll',function(){var c=yrow.children[0];if(!c)return;var step=c.getBoundingClientRect().width+12;var k=Math.round(Math.abs(yrow.scrollLeft)/step);if(k<0)k=0;if(k>yrow.children.length-1)k=yrow.children.length-1;var dd=app.querySelectorAll('.ytdots i');for(var j=0;j<dd.length;j++)dd[j].className=(j===k?'on':'')},{passive:true})}
   quiz(s,i);
 }
 
