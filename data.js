@@ -1337,7 +1337,8 @@ window.STUDY = {
   ] }},
         { id: 6, title: "المشتقة ومعدلات التغير", video: "", note: "المحاضرة دي هي بداية الفصل التالت من الكتاب (Chapter 3: Differentiation)، وصفحاتها من ١ لـ ٥ من الفصل التالت، واللي بتقابل صفحات ١٠٧ لـ ١١١ في ملف الـ PDF. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
   parts: [
-          {title:"3.1 المماس والمشتقة عند نقطة، ومثال 1 كامل (أ، ب، ج)", pages:"صفحات ١-٢", video:"assets/videos/math1-l6-p1.mp4"}
+          {title:"3.1 المماس والمشتقة عند نقطة، ومثال 1 كامل (أ، ب، ج)", pages:"صفحات ١-٢", video:"assets/videos/math1-l6-p1.mp4"},
+          {title:"3.2 معدلات التغير و3.4 المشتقة كدالة، ومثال 2 بالخطوات", pages:"صفحات ٣-٥", video:"assets/videos/math1-l6-p2.mp4"}
         ],  summary: [
     {t:"h", x:"الفصل 3: الاشتقاق (Differentiation)"},
     {t:"src", en:["The problem of finding the tangent line to a curve and the problem of finding the velocity of an object both involve finding the same type of limit, as we saw in chapter two. This special type of limit is called a derivative and we will see that it can be interpreted as a rate of change in any of the sciences or engineering."],
