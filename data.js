@@ -1336,7 +1336,9 @@ window.STUDY = {
     {q:"Why is $f(x)=1-\\sqrt{1-x^2}$ continuous on $[-1,1]$?", o:["because it is a polynomial","because at each endpoint the one-sided limit equals the function value","because f(-1) is not defined","because the denominator is not zero"], a:1, why:"Inside the interval the root is defined and the function is a combination of continuous ones. At -1 and 1 we only have one side, and that one-sided limit equals f there."}
   ] }},
         { id: 6, title: "المشتقة ومعدلات التغير", video: "", note: "المحاضرة دي هي بداية الفصل التالت من الكتاب (Chapter 3: Differentiation)، وصفحاتها من ١ لـ ٥ من الفصل التالت، واللي بتقابل صفحات ١٠٧ لـ ١١١ في ملف الـ PDF. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
-  summary: [
+  parts: [
+          {title:"3.1 المماس والمشتقة عند نقطة، ومثال 1 كامل (أ، ب، ج)", pages:"صفحات ١-٢", video:"assets/videos/math1-l6-p1.mp4"}
+        ],  summary: [
     {t:"h", x:"الفصل 3: الاشتقاق (Differentiation)"},
     {t:"src", en:["The problem of finding the tangent line to a curve and the problem of finding the velocity of an object both involve finding the same type of limit, as we saw in chapter two. This special type of limit is called a derivative and we will see that it can be interpreted as a rate of change in any of the sciences or engineering."],
       ar:["مشكلة إيجاد خط المماس لمنحنى، ومشكلة إيجاد سرعة جسم متحرك، الاتنين بيرجعوا لنفس نوع النهاية اللي شفناه في الفصل التاني. والنهاية دي بالذات اسمها المشتقة، وهنشوف إنها بتتفسّر كمعدل تغير في أي علم أو هندسة."]},
