@@ -125,7 +125,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=35"></script>
+<script src="data.js?v=36"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -247,7 +247,7 @@ function bankCard(l){
     groups[lv].forEach(function(b){
       n++;
       var steps=[].concat(b.steps).map(function(x,i){return'<li>'+x+'</li>'}).join('');
-      body+='<div class="bkq"><div class="bkqq"><span class="bknum">'+n+'</span><span>'+b.q+'</span></div>'+
+      body+='<div class="bkq"><div class="bkqq"><span class="bknum">'+ar(n)+'</span><span>'+b.q+'</span></div>'+
         '<details class="bkd"><summary>شوف الحل خطوة بخطوة</summary><ol class="bksteps">'+steps+'</ol>'+
         '<div class="bkans">الإجابة: '+b.ans+'</div>'+(b.trap?'<div class="bktrap">الخطأ الشائع: '+b.trap+'</div>':'')+'</details></div>';
     });
@@ -308,7 +308,7 @@ function nights(sid){
     h+='<ul class="bksteps" style="margin-top:6px">'+it.bullets.map(function(b){return'<li>'+b+'</li>'}).join('')+'</ul>';
     h+='<div class="bklvl">امتحان قصير</div>';
     it.exam.forEach(function(q,i){
-      h+='<div class="bkq"><div class="bkqq"><span class="bknum">'+(i+1)+'</span><span>'+q.q+'</span></div>';
+      h+='<div class="bkq"><div class="bkqq"><span class="bknum">'+ar(i+1)+'</span><span>'+q.q+'</span></div>';
       h+='<div class="opts">'+q.o.map(function(o,k){return'<label class="opt"><input type="radio" name="n'+it.n+'_'+i+'" value="'+k+'"> <span>'+o+'</span></label>'}).join('')+'</div>';
       h+='<details class="bkd"><summary>شوف الإجابة</summary><div class="bkans">الإجابة: '+q.o[q.a]+'</div>'+(q.why?'<div class="bktrap">'+q.why+'</div>':'')+'</details></div>';
     });
