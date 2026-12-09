@@ -70,6 +70,12 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .subrow.on .stx{color:#5c6a4a}
 .subprog{margin:0 4px 14px}
 .subprog .subcount{margin:4px 0 0}
+.subbody{flex:1;min-width:0}
+.subplay{display:inline-flex;align-items:center;gap:6px;margin:7px 0 2px;padding:6px 11px;border:1px solid #dfe5d2;background:#f7f9f0;color:#3d4a2b;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;line-height:1}
+.subplay .i{width:13px;height:13px}
+.subplay.on{background:#7fc400;border-color:#7fc400;color:#fff}
+.subvid{display:none;position:relative;width:100%;padding-top:56.25%;margin:9px 0 4px;border-radius:12px;overflow:hidden;background:#000}
+.subvid iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 @media(max-width:640px){
 .ytrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:12px 0 0;padding:0 0 2px;scrollbar-width:none}
 .ytrow::-webkit-scrollbar{display:none}
@@ -159,7 +165,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=46"></script>
+<script src="data.js?v=47"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -202,11 +208,32 @@ function toggleSub(el){
   var b=document.getElementById('subbar');if(b)b.firstChild.style.width=(subs.length?Math.round(n/subs.length*100):0)+'%';
   var c=document.getElementById('subcount');if(c)c.textContent=ar(n)+' من '+ar(subs.length);
 }
+function clipsOf(sid,lid){var m=window.CLIPS||{};return m[sid+':'+lid]||null}
+function fmtT(t){var m=Math.floor(t/60),x=t%60;return ar(m)+':'+(x<10?'0':'')+ar(x)}
+function openClip(chip){
+  var cl=clipsOf(CUR.s,CUR.l.id);if(!cl)return;
+  var i=+chip.getAttribute('data-i'),c=cl[i];if(!c)return;
+  var box=chip.parentNode.querySelector('.subvid');if(!box)return;
+  var wasOpen=box.getAttribute('data-open')==='1';
+  var all=document.querySelectorAll('.subvid');
+  for(var k=0;k<all.length;k++){if(all[k]!==box){all[k].setAttribute('data-open','0');all[k].innerHTML='';all[k].style.display='none'}}
+  var chs=document.querySelectorAll('.subplay');
+  for(var k2=0;k2<chs.length;k2++){if(chs[k2]!==chip)chs[k2].className='subplay'}
+  if(wasOpen){box.setAttribute('data-open','0');box.innerHTML='';box.style.display='none';chip.className='subplay';return}
+  box.style.display='block';box.setAttribute('data-open','1');chip.className='subplay on';
+  box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+c.yt+'?start='+c.s+'&end='+c.e+'&rel=0" title="\u062c\u0632\u0621 \u0645\u0646 \u0634\u0631\u062d \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>';
+}
 function subsCard(s,l){
   var subs=subsOf(s.id,l.id);if(!subs||!subs.length)return'';
+  var cl=clipsOf(s.id,l.id);
   var n=subsDone(s.id,l.id),pct=Math.round(n/subs.length*100);
-  var rows=subs.map(function(t,i){return '<div class="subrow'+(subsOn(s.id,l.id,i)?' on':'')+'" data-i="'+i+'"><span class="stk">'+IC.check+'</span><span class="stx">'+T(t)+'</span></div>'}).join('');
-  return '<div class="card subcard"><h2>'+IC.check+'اللي خلصته</h2><div class="subbar" id="subbar"><i style="width:'+pct+'%"></i></div><div class="subcount" id="subcount">'+ar(n)+' من '+ar(subs.length)+'</div><div class="subrows">'+rows+'</div></div>';
+  var rows=subs.map(function(t,i){
+    var c=cl&&cl[i];
+    var chip=c?'<button class="subplay" data-i="'+i+'">'+IC.play.replace('class="i"','class="i"')+'<span>\u0634\u0648\u0641 \u0627\u0644\u062c\u0632\u0621 \u062f\u0647 \u00b7 '+fmtT(c.s)+' \u2013 '+fmtT(c.e)+'</span></button><div class="subvid" data-open="0"></div>':'';
+    return '<div class="subrow'+(subsOn(s.id,l.id,i)?' on':'')+'" data-i="'+i+'"><span class="stk">'+IC.check+'</span><div class="subbody"><span class="stx">'+T(t)+'</span>'+chip+'</div></div>';
+  }).join('');
+  var ttl=cl?'\u0623\u062c\u0632\u0627\u0621 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629':'\u0627\u0644\u0644\u064a \u062e\u0644\u0635\u062a\u0647';
+  return '<div class="card subcard"><h2>'+IC.check+ttl+'</h2><div class="subbar" id="subbar"><i style="width:'+pct+'%"></i></div><div class="subcount" id="subcount">'+ar(n)+' \u0645\u0646 '+ar(subs.length)+'</div><div class="subrows">'+rows+'</div></div>';
 }
 
 function home(){
@@ -304,7 +331,12 @@ function lecture(sid,lid){
   app.innerHTML=h;
   katex(app);
   var sbx=app.querySelector('.subrows');
-  if(sbx)sbx.addEventListener('click',function(ev){var row=ev.target.closest?ev.target.closest('.subrow'):null;if(row)toggleSub(row)});
+  if(sbx)sbx.addEventListener('click',function(ev){
+    var t2=ev.target,chip=t2.closest?t2.closest('.subplay'):null;
+    if(chip){openClip(chip);return}
+    var row=t2.closest?t2.closest('.subrow'):null;
+    if(row)toggleSub(row);
+  });
   var yrow=app.querySelector('.ytrow');
   if(yrow){yrow.addEventListener('scroll',function(){var c=yrow.children[0];if(!c)return;var step=c.getBoundingClientRect().width+12;var k=Math.round(Math.abs(yrow.scrollLeft)/step);if(k<0)k=0;if(k>yrow.children.length-1)k=yrow.children.length-1;var dd=app.querySelectorAll('.ytdots i');for(var j=0;j<dd.length;j++)dd[j].className=(j===k?'on':'')},{passive:true})}
   quiz(s,i);
