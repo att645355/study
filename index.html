@@ -191,7 +191,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=69"></script>
+<script src="data.js?v=70"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -387,6 +387,11 @@ function subject(sid){
   var h='<h2 class="pt">'+esc(s.ar)+' <span dir="ltr" style="color:var(--mut);font-size:14px;font-weight:400">'+esc(s.title)+'</span></h2>';
   if(freeNow())h+='<div class="nt" style="margin:0 0 12px;font-size:13px">كل المحاضرات مفتوحة مؤقتًا لحد الأربع ٩ ديسمبر ١١:٥٩ بالليل.</div>';
   var sTot=subsTotal(s.id);
+  if(s.id==='math0'){
+    var lTot=s.lectures.length, lDn=s.lectures.filter(function(l){return passed(s.id,l.id)}).length;
+    h+='<div class="subprog"><div class="subbar"><i style="width:'+Math.round(lDn/lTot*100)+'%"></i></div><div class="subcount">خلصت '+ar(lDn)+' من '+ar(lTot)+' محاضرة</div></div>';
+    sTot=0;
+  }
   if(sTot)h+='<div class="subprog"><div class="subbar"><i style="width:'+Math.round(subsDoneAll(s.id)/sTot*100)+'%"></i></div><div class="subcount">'+ar(subsDoneAll(s.id))+' من '+ar(sTot)+' فرع خلصتهم في المادة</div>'+(tfTotals().tot?'<div class="subcount" style="margin:4px 0 0">'+tfText()+'</div>':'')+'</div>';
   h+='<div class="list">';
   s.lectures.forEach(function(l,i){
@@ -455,11 +460,19 @@ function lecture(sid,lid){
   l.__k=s.id+':'+l.id;
   CUR.s=s.id;CUR.l=l;
   var sm=blockCard(s,l)+'<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
-  var h='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>'
+  var lh='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>'
    +'<div class="lechead"><button class="lbtn ldone'+(lecDone(s.id,l.id)?' on':'')+'" data-lec="1">'+IC.check+'<span>\u062e\u0644\u0635\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button>'
    +'<button class="lbtn lplay" data-lec="1">'+IC.play+'<span>\u0634\u063a\u0651\u0644 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button></div></div>';
-  if(clx){h+='<div class="lec one"><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';}
-  else{h+='<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';}
+  var simple=(s.id==='math0');
+  var h;
+  if(simple){
+    var sy=l.yt||(clx&&clx[0]&&clx[0].yt)||'';
+    var sv=sy?('<div class="card"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+sy+'?rel=0" title="فيديو المحاضرة" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div></div>'):'';
+    var sc='<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب بعد ما تبعتها</div>')+'</div>';
+    h='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2></div>'+sv+sc+bankCard(l)+'<div id="qz"></div>';
+  }
+  else if(clx){h=lh+'<div class="lec one"><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';}
+  else{h=lh+'<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';}
   app.innerHTML=h;
   katex(app);
   if(!app.__dl){app.__dl=1;app.addEventListener('click',function(ev){
