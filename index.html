@@ -181,6 +181,10 @@ table.tb td.l{direction:ltr;text-align:left}
 .bksteps{margin:10px 0 0;padding-inline-start:20px;font-size:14px;line-height:2}
 .bkans{margin-top:8px;font-size:14px;font-weight:600}
 .bktrap{margin-top:6px;font-size:13px;opacity:.8}
+.bkshow{margin-top:10px;border:1px solid #cfe3b4;background:#f4f9ec;color:#3f6b12;font:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.bkshow:active{transform:scale(.98)}
+.bksol{display:none;margin-top:10px;border-top:1px dashed #e6e6e6;padding-top:10px}
+.bksol[data-open="1"]{display:block}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .opt{display:flex;gap:6px;align-items:center;font-size:14px;border:1px solid #e6e6e6;border-radius:10px;padding:6px 10px;cursor:pointer}
 </style>
@@ -191,7 +195,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=86"></script>
+<script src="data.js?v=87"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -481,6 +485,7 @@ function lecture(sid,lid){
     if(t2.closest&&t2.closest('.subnext')){openGate(t2.closest('.subnext'));return}
     if(t2.closest&&t2.closest('.subans')){answerGate(t2.closest('.subans'));return}
     if(t2.closest&&t2.closest('.subgo')){goNext(t2.closest('.subgo'));return}
+    if(t2.closest&&t2.closest('.bkshow')){var sol=t2.closest('.bkq').querySelector('.bksol');if(sol){var op=sol.getAttribute('data-open')==='1';sol.setAttribute('data-open',op?'0':'1');t2.closest('.bkshow').textContent=op?'اعرض الحل':'اخفي الحل'}return}
     if(t2.closest&&t2.closest('.ldone')){var on=lecToggle(CUR.s,CUR.l.id);var b=t2.closest('.ldone');b.className='lbtn ldone'+(on?' on':'');return}
     if(t2.closest&&t2.closest('.lplay')){var fp=document.querySelector('.subfoot .subplay');if(fp){fp.scrollIntoView({block:'center'});fp.click()}return}
     var chip=t2.closest?t2.closest('.subplay'):null;
@@ -506,8 +511,9 @@ function bankCard(l,sid){
       n++;
       var steps=[].concat(b.steps).map(function(x,i){return'<li>'+x+'</li>'}).join('');
       body+='<div class="bkq"><div class="bkqq"><span class="bknum">'+ar(n)+'</span><span>'+b.q+'</span></div>'+
-        '<details class="bkd"><summary>شوف الحل خطوة بخطوة</summary><ol class="bksteps">'+steps+'</ol>'+
-        '<div class="bkans">الإجابة: '+b.ans+'</div>'+(b.trap?'<div class="bktrap">الخطأ الشائع: '+b.trap+'</div>':'')+'</details></div>';
+        '<button class="bkshow" type="button">اعرض الحل</button>'+
+        '<div class="bksol" data-open="0"><ol class="bksteps">'+steps+'</ol>'+
+        '<div class="bkans">الإجابة: '+b.ans+'</div>'+(b.trap?'<div class="bktrap">الخطأ الشائع: '+b.trap+'</div>':'')+'</div></div>';
     });
   });
   return'<div class="card"><h2>'+IC.quiz+'بنك أسئلة — محلول</h2><div class="nt" style="margin:0 0 12px;font-size:13px">جرّب بنفسك الأول، وبعدين افتح الحل.</div><div class="bk">'+body+'</div></div>';
