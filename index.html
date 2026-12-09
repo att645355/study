@@ -86,6 +86,10 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .qcard .qfb.no{color:#b3261e}
 .qcard .qwhy{font-size:12.5px;color:#5b6650;margin-bottom:8px}
 .qcard .subgo{padding:6px 14px;border:1px solid #7fc400;background:#7fc400;color:#fff;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.bhead{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut);margin:0 0 6px}
+.bttl{font-size:16.5px;margin:6px 0 10px;line-height:1.5}
+.bexp p{margin:0 0 9px;font-size:14px;line-height:1.8}
+.bexp{margin-bottom:10px}
 .lechead{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}
 .lechead .lbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #dfe5d2;background:#f7f9f0;color:#3d4a2b;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;line-height:1}
 .lechead .lbtn .i{width:13px;height:13px}
@@ -187,7 +191,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=67"></script>
+<script src="data.js?v=68"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -293,15 +297,55 @@ function openGate(btn){
   box.innerHTML='<div class="qcard"><div class="gtq">'+esc(q.q)+'</div><div class="qbtns"><button class="subans" data-a="1" data-i="'+i+'">\u0635\u062d</button><button class="subans" data-a="0" data-i="'+i+'">\u063a\u0644\u0637</button></div><div class="qres"></div></div>';
 }
 function answerGate(btn){
-  var box=btn.closest('.subq');if(!box)return;
+  var box=btn.closest('.subq')||btn.closest('.qcard');if(!box)return;
   var i=+btn.getAttribute('data-i'),picked=btn.getAttribute('data-a')==='1',tf=tfOf(CUR.s,CUR.l.id),q=tf&&tf[i];if(!q)return;
   var ok=(picked===!!q.a),key=CUR.s+':'+CUR.l.id,m=tfMap(),d=m[key]||{};
   d[i]=ok?1:0;m[key]=d;tfSave(m);
   markBlock(CUR.s,CUR.l.id,i);tfRefresh();
+  if(document.getElementById('blkcard')){refreshBlockCard();return}
   box.querySelector('.qbtns').style.display='none';
   box.querySelector('.qres').innerHTML='<div class="qfb '+(ok?'ok':'no')+'">'+(ok?'\u0628\u0631\u0627\u0641\u0648 \u0639\u0644\u064a\u0643':'\u0645\u0634 \u0645\u0638\u0628\u0648\u0637')+'</div>'+(q.why?'<div class="qwhy">'+esc(q.why)+'</div>':'')+'<button class="subgo" data-to="'+(i+1)+'">\u0643\u0645\u0651\u0644 \u0644\u0644\u062c\u0632\u0621 \u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647</button>';
 }
-function goNext(btn){var to=+btn.getAttribute('data-to'),rows=document.querySelectorAll('.subrow');if(rows[to])rows[to].scrollIntoView({block:'start'})}
+function goNext(btn){var to=+btn.getAttribute('data-to');
+  if(document.getElementById('blkcard')){VIEW[CUR.s+':'+CUR.l.id]=to;refreshBlockCard();var el=document.getElementById('blkcard');if(el)el.scrollIntoView({block:'start'});return}
+  var rows=document.querySelectorAll('.subrow');if(rows[to])rows[to].scrollIntoView({block:'start'})}
+var VIEW={};
+function blockIdx(sid,lid){var k=sid+':'+lid;if(VIEW[k]!=null)return VIEW[k];
+  var subs=subsOf(sid,lid)||[];for(var i=0;i<subs.length;i++){if(!subsOn(sid,lid,i))return i}return subs.length-1}
+function blockCardHtml(s,l){
+  var subs=subsOf(s.id,l.id),tf=tfOf(s.id,l.id),k=s.id+':'+l.id,n=subs.length;
+  var i=blockIdx(s.id,l.id);if(i<0)i=0;if(i>n-1)i=n-1;
+  var cl=clipsOf(s.id,l.id),c=cl&&cl[i];
+  var bx=(window.BX||{})[k]||[],ex=bx[i];
+  var q=tf&&tf[i],st=tfMap()[k]||{},ans=st[i];
+  var exHtml=ex?('<div class="bexp">'+(Array.isArray(ex)?ex:[ex]).map(function(p){return '<p>'+T(p)+'</p>'}).join('')+'</div>'):'<div class="ph">شرح الجزء ده هيتضاف قريب</div>';
+  var vidHtml=c?('<button class="subplay" data-i="'+i+'">'+IC.play+'<span>شغّل الجزء ده</span></button><div class="subvid" data-open="0"></div>'):'<div class="snoclip">مفيش مقطع للجزء ده</div>';
+  var qHtml='';
+  if(q){
+    var res='';
+    if(ans!=null){
+      res='<div class="qfb '+(ans?'ok':'no')+'">'+(ans?'برافو عليك':'مش مظبوط')+'</div>'+(q.why?'<div class="qwhy">'+esc(q.why)+'</div>':'')
+        +(i<n-1?'<button class="subgo" data-to="'+(i+1)+'">الجزء اللي بعده</button>':'<div class="qfb ok">دي آخر حاجة في المحاضرة</div>');
+    }
+    qHtml='<div class="qcard" data-bq="1"><div class="gtq">'+esc(q.q)+'</div>'
+      +'<div class="qbtns"'+(ans!=null?' style="display:none"':'')+'><button class="subans" data-a="1" data-i="'+i+'">صح</button><button class="subans" data-a="0" data-i="'+i+'">غلط</button></div>'
+      +'<div class="qres">'+res+'</div></div>';
+  }
+  return '<div class="card subcard" id="blkcard"><div class="bhead"><span>الجزء '+ar(i+1)+' من '+ar(n)+'</span><span>'+ar(subsDone(s.id,l.id))+' من '+ar(n)+' خلصت</span></div>'
+   +'<div class="subbar"><i style="width:'+Math.round(subsDone(s.id,l.id)/n*100)+'%"></i></div>'
+   +'<h3 class="bttl">'+T(subs[i])+'</h3>'+exHtml+vidHtml+qHtml
+   +((tfTotals().tot)?'<div class="allprog" id="allprog" style="margin:10px 0 0">'+tfText()+'</div>':'')+'</div>';
+}
+function blockCard(s,l){
+  var subs=subsOf(s.id,l.id);if(!subs||!subs.length)return'';
+  var tf=tfOf(s.id,l.id);if(!tf||!tf.length)return subsCard(s,l);
+  return blockCardHtml(s,l);
+}
+function refreshBlockCard(){
+  var el=document.getElementById('blkcard');if(!el||!CUR.l)return;
+  var s=D.subjects.filter(function(x){return x.id===CUR.s})[0];if(!s)return;
+  el.outerHTML=blockCardHtml(s,CUR.l);
+}
 function subsCard(s,l){
   var subs=subsOf(s.id,l.id);if(!subs||!subs.length)return'';
   var cl=clipsOf(s.id,l.id);
@@ -410,7 +454,7 @@ function lecture(sid,lid){
   if(ytb){v+='<div class="ytrow">'+ytb+'</div>'+(ytn>1?'<div class="ytdots">'+new Array(ytn+1).join('<i></i>').replace(/^<i>/,'<i class="on">')+'</div>':'')}
   l.__k=s.id+':'+l.id;
   CUR.s=s.id;CUR.l=l;
-  var sm=subsCard(s,l)+'<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
+  var sm=blockCard(s,l)+'<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
   var h='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>'
    +'<div class="lechead"><button class="lbtn ldone'+(lecDone(s.id,l.id)?' on':'')+'" data-lec="1">'+IC.check+'<span>\u062e\u0644\u0635\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button>'
    +'<button class="lbtn lplay" data-lec="1">'+IC.play+'<span>\u0634\u063a\u0651\u0644 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button></div></div>';
