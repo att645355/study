@@ -56,6 +56,20 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .ytcover b{width:54px;height:54px;border-radius:50%;background:#0b0b0bcc;color:#b6e23a;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px #0007}
 .ytcover b svg{width:26px;height:26px}
 .ytdots{display:none}
+.subcard h2{margin:0 0 8px}
+.subbar{height:6px;background:#eceee8;border-radius:4px;overflow:hidden;margin:2px 0 6px}
+.subbar i{display:block;height:100%;background:#7fc400;border-radius:4px;transition:width .18s}
+.subcount{font-size:12.5px;color:var(--mut);margin:0 0 10px}
+.subrows{border-top:1px solid #eef1e7}
+.subrow{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;border-bottom:1px solid #eef1e7;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.subrow:last-child{border-bottom:0}
+.subrow .stk{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:1.5px solid #cfd6c0;display:flex;align-items:center;justify-content:center;margin-top:1px;color:transparent}
+.subrow .stk svg{width:13px;height:13px}
+.subrow.on .stk{background:#7fc400;border-color:#7fc400;color:#fff}
+.subrow .stx{font-size:14.5px;line-height:1.45}
+.subrow.on .stx{color:#5c6a4a}
+.subprog{margin:0 4px 14px}
+.subprog .subcount{margin:4px 0 0}
 @media(max-width:640px){
 .ytrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:12px 0 0;padding:0 0 2px;scrollbar-width:none}
 .ytrow::-webkit-scrollbar{display:none}
@@ -145,7 +159,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=44"></script>
+<script src="data.js?v=45"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -169,6 +183,31 @@ function ytId(v){if(!v)return"";var m=String(v).match(/(?:youtu\.be\/|v=|embed\/
 function lectureReady(l){return !!(l.summary&&l.quiz&&l.quiz.questions&&l.quiz.questions.length)}
 function setBack(h){if(h){back.classList.add("on");back.onclick=function(){location.hash=h}}else back.classList.remove("on")}
 function ar(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
+var SUBKEY='study.subs.v1';
+function subsMap(){try{return JSON.parse(localStorage.getItem(SUBKEY)||'{}')||{}}catch(e){return {}}}
+function subsSave(o){try{localStorage.setItem(SUBKEY,JSON.stringify(o))}catch(e){}}
+function subsOf(sid,lid){var m=window.SUBS||{};return (m[sid]&&m[sid][lid])||null}
+function subsOn(sid,lid,i){var d=subsMap()[sid+':'+lid]||{};return !!d[i]}
+function subsDone(sid,lid){var d=subsMap()[sid+':'+lid]||{};var n=0;for(var k in d)if(d[k])n++;return n}
+function subsTotal(sid){var m=(window.SUBS||{})[sid]||{};var n=0;for(var k in m)n+=m[k].length;return n}
+function subsDoneAll(sid){var m=(window.SUBS||{})[sid]||{};var n=0;for(var k in m)n+=subsDone(sid,k);return n}
+var CUR={s:'',l:null};
+function toggleSub(el){
+  if(!CUR.l)return;
+  var i=+el.getAttribute('data-i'),m=subsMap(),k=CUR.s+':'+CUR.l.id,d=m[k]||{};
+  if(d[i])delete d[i];else d[i]=1;
+  m[k]=d;subsSave(m);
+  el.className='subrow'+(d[i]?' on':'');
+  var subs=subsOf(CUR.s,CUR.l.id),n=subsDone(CUR.s,CUR.l.id);
+  var b=document.getElementById('subbar');if(b)b.firstChild.style.width=(subs.length?Math.round(n/subs.length*100):0)+'%';
+  var c=document.getElementById('subcount');if(c)c.textContent=ar(n)+' من '+ar(subs.length);
+}
+function subsCard(s,l){
+  var subs=subsOf(s.id,l.id);if(!subs||!subs.length)return'';
+  var n=subsDone(s.id,l.id),pct=Math.round(n/subs.length*100);
+  var rows=subs.map(function(t,i){return '<div class="subrow'+(subsOn(s.id,l.id,i)?' on':'')+'" data-i="'+i+'" onclick="toggleSub(this)"><span class="stk">'+IC.check+'</span><span class="stx">'+T(t)+'</span></div>'}).join('');
+  return '<div class="card subcard"><h2>'+IC.check+'اللي خلصته</h2><div class="subbar" id="subbar"><i style="width:'+pct+'%"></i></div><div class="subcount" id="subcount">'+ar(n)+' من '+ar(subs.length)+'</div><div class="subrows">'+rows+'</div></div>';
+}
 
 function home(){
   setBack(null);document.title="مذاكرة";
@@ -193,11 +232,14 @@ function subject(sid){
   var n=s.lectures.filter(function(l){return passed(s.id,l.id)}).length;
   var h='<h2 class="pt">'+esc(s.ar)+' <span dir="ltr" style="color:var(--mut);font-size:14px;font-weight:400">'+esc(s.title)+'</span></h2>';
   if(freeNow())h+='<div class="nt" style="margin:0 0 12px;font-size:13px">كل المحاضرات مفتوحة مؤقتًا لحد الأربع ٩ ديسمبر ١١:٥٩ بالليل.</div>';
+  var sTot=subsTotal(s.id);
+  if(sTot)h+='<div class="subprog"><div class="subbar"><i style="width:'+Math.round(subsDoneAll(s.id)/sTot*100)+'%"></i></div><div class="subcount">'+ar(subsDoneAll(s.id))+' من '+ar(sTot)+' فرع خلصتهم في المادة</div></div>';
   h+='<div class="list">';
   s.lectures.forEach(function(l,i){
     var ok=unlocked(s,i)&&!l.soon,pd=passed(s.id,l.id);
     var sub=pd?"خلصت":(l.soon?(l.soonMsg||"الفيديو هيتضاف قريب"):(ok?(lectureReady(l)?"جاهزة":"المحتوى لسه هيتضاف"):"اخلص امتحان المحاضرة اللي قبلها"));
-    h+='<div class="row'+(ok?'':' off')+'"'+(ok?' onclick="location.hash=\'#/s/'+s.id+'/'+l.id+'\'"':'')+'><div class="av '+(pd?'done':(ok?'':'lock'))+'">'+(pd?IC.check:((ok||l.soon)?ar(i+1):IC.lock))+'</div><div class="rt"><b>'+esc(l.title)+'</b><small>'+sub+'</small></div>'+(ok?IC.chev:'')+'</div>';
+    var lsub=subsOf(s.id,l.id);if(lsub)sub=sub+' · '+ar(subsDone(s.id,l.id))+'/'+ar(lsub.length);
+h+='<div class="row'+(ok?'':' off')+'"'+(ok?' onclick="location.hash=\'#/s/'+s.id+'/'+l.id+'\'"':'')+'><div class="av '+(pd?'done':(ok?'':'lock'))+'">'+(pd?IC.check:((ok||l.soon)?ar(i+1):IC.lock))+'</div><div class="rt"><b>'+esc(l.title)+'</b><small>'+sub+'</small></div>'+(ok?IC.chev:'')+'</div>';
   });
   h+='</div>';
   if(D.nights&&D.nights[s.id])h+='<div class="sec">ليالي الامتحان</div><div class="list"><div class="row" onclick="location.hash=\'#/n/'+s.id+'\'"><div class="av">'+IC.quiz+'</div><div class="rt"><b>ليالي الامتحان</b><small>مراجعة سريعة وامتحان قصير لكل محاضرة</small></div>'+IC.chev+'</div></div>';
@@ -255,7 +297,8 @@ function lecture(sid,lid){
   if(l.yt){ytb+=ytBlock(l.yt,'شرح تاني لنفس الموضوع على يوتيوب');ytn++}
   if(l.yt2){ytb+=ytBlock(l.yt2,'شرح لنفس المحاضرة من قناة MENOX على يوتيوب');ytn++}
   if(ytb){v+='<div class="ytrow">'+ytb+'</div>'+(ytn>1?'<div class="ytdots">'+new Array(ytn+1).join('<i></i>').replace(/^<i>/,'<i class="on">')+'</div>':'')}
-  var sm='<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
+  CUR.s=s.id;CUR.l=l;
+  var sm=subsCard(s,l)+'<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
   var h='<div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>';
   h+='<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';
   app.innerHTML=h;
