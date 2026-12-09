@@ -73,6 +73,17 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .subfoot{margin-top:12px;border-top:1px solid #eef1e7;padding-top:10px}
 .lec.one{display:block}
 .subbody{flex:1;min-width:0}
+.lhead{position:sticky;top:52px;z-index:4;background:#fff;padding:8px 0 2px;margin:-8px 0 6px;border-bottom:1px solid #eef1e6}
+.subnext{margin:7px 0 2px;padding:6px 11px;border:1px dashed #cfd8bb;background:#fff;color:#3d4a2b;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer}
+.qcard{margin:8px 0 4px;padding:10px 12px;border:1px solid #dfe5d2;background:#fbfcf6;border-radius:12px}
+.qcard .qq{font-size:13.5px;margin-bottom:8px;line-height:1.7}
+.qcard .qbtns{display:flex;gap:8px}
+.qcard .subans{padding:6px 16px;border:1px solid #7fc400;background:#fff;color:#3d4a2b;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.qcard .qfb{font-size:13px;font-weight:700;margin-bottom:4px}
+.qcard .qfb.ok{color:#4e7d00}
+.qcard .qfb.no{color:#b3261e}
+.qcard .qwhy{font-size:12.5px;color:#5b6650;margin-bottom:8px}
+.qcard .subgo{padding:6px 14px;border:1px solid #7fc400;background:#7fc400;color:#fff;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
 .lechead{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}
 .lechead .lbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #dfe5d2;background:#f7f9f0;color:#3d4a2b;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;line-height:1}
 .lechead .lbtn .i{width:13px;height:13px}
@@ -174,7 +185,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=64"></script>
+<script src="data.js?v=65"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -260,6 +271,32 @@ function openClip(chip){
   if(c.mp4){box.innerHTML='<video controls playsinline preload="metadata" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+c.mp4+'"></video>';var vd=box.querySelector('video');if(vd){vd.addEventListener('loadedmetadata',function(){if(c.s>0)vd.currentTime=c.s});vd.addEventListener('timeupdate',function(){if(c.e&&vd.currentTime>=c.e)vd.pause()})}return}
   box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+c.yt+'?start='+c.s+'&end='+c.e+'&rel=0" title="\u062c\u0632\u0621 \u0645\u0646 \u0634\u0631\u062d \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>';
 }
+function tfOf(sid,lid){var m=window.TF||{};return m[sid+':'+lid]||null}
+var TFKEY='study.tf.v1';
+function tfMap(){try{return JSON.parse(localStorage.getItem(TFKEY)||'{}')||{}}catch(e){return {}}}
+function tfSave(o){try{localStorage.setItem(TFKEY,JSON.stringify(o))}catch(e){}}
+function markBlock(sid,lid,i){var m=subsMap(),k=sid+':'+lid,d=m[k]||{};d[i]=1;m[k]=d;subsSave(m);
+  var rows=document.querySelectorAll('.subrow');if(rows[i])rows[i].className='subrow on';
+  var subs=subsOf(sid,lid)||[],n=subsDone(sid,lid),b=document.getElementById('subbar'),c=document.getElementById('subcount');
+  if(b&&b.firstChild)b.firstChild.style.width=(subs.length?Math.round(n/subs.length*100):0)+'%';
+  if(c)c.textContent=ar(n)+' \u0645\u0646 '+ar(subs.length);}
+function openGate(btn){
+  var i=+btn.getAttribute('data-next'),tf=tfOf(CUR.s,CUR.l.id);if(!tf||!tf[i])return;
+  var box=btn.parentNode.querySelector('.subq');if(!box)return;
+  if(box.getAttribute('data-open')==='1'){box.setAttribute('data-open','0');box.innerHTML='';return}
+  var q=tf[i];box.setAttribute('data-open','1');
+  box.innerHTML='<div class="qcard"><div class="qq">'+esc(q.q)+'</div><div class="qbtns"><button class="subans" data-a="1" data-i="'+i+'">\u0635\u062d</button><button class="subans" data-a="0" data-i="'+i+'">\u063a\u0644\u0637</button></div><div class="qres"></div></div>';
+}
+function answerGate(btn){
+  var box=btn.closest('.subq');if(!box)return;
+  var i=+btn.getAttribute('data-i'),picked=btn.getAttribute('data-a')==='1',tf=tfOf(CUR.s,CUR.l.id),q=tf&&tf[i];if(!q)return;
+  var ok=(picked===!!q.a),key=CUR.s+':'+CUR.l.id,m=tfMap(),d=m[key]||{};
+  d[i]=ok?1:0;m[key]=d;tfSave(m);
+  markBlock(CUR.s,CUR.l.id,i);
+  box.querySelector('.qbtns').style.display='none';
+  box.querySelector('.qres').innerHTML='<div class="qfb '+(ok?'ok':'no')+'">'+(ok?'\u0628\u0631\u0627\u0641\u0648 \u0639\u0644\u064a\u0643':'\u0645\u0634 \u0645\u0638\u0628\u0648\u0637')+'</div>'+(q.why?'<div class="qwhy">'+esc(q.why)+'</div>':'')+'<button class="subgo" data-to="'+(i+1)+'">\u0643\u0645\u0651\u0644 \u0644\u0644\u062c\u0632\u0621 \u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647</button>';
+}
+function goNext(btn){var to=+btn.getAttribute('data-to'),rows=document.querySelectorAll('.subrow');if(rows[to])rows[to].scrollIntoView({block:'start'})}
 function subsCard(s,l){
   var subs=subsOf(s.id,l.id);if(!subs||!subs.length)return'';
   var cl=clipsOf(s.id,l.id);
@@ -267,7 +304,8 @@ function subsCard(s,l){
   var rows=subs.map(function(t,i){
     var c=cl&&cl[i];
     var chip=c?'<button class="subplay" data-i="'+i+'">'+IC.play.replace('class="i"','class="i"')+'<span>\u0634\u063a\u0651\u0644</span></button><div class="subvid" data-open="0"></div>':(cl?'<div class="snoclip">\u0645\u0641\u064a\u0634 \u0645\u0642\u0637\u0639 \u0645\u0637\u0627\u0628\u0642 \u0644\u0644\u062c\u0632\u0621 \u062f\u0647 \u0641\u064a \u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</div>':'');
-    return '<div class="subrow'+(subsOn(s.id,l.id,i)?' on':'')+'" data-i="'+i+'"><span class="stk">'+IC.check+'</span><div class="subbody"><span class="stx">'+T(t)+'</span>'+chip+'</div></div>';
+    var gate=(i<subs.length-1)?'<button class="subnext" data-next="'+i+'">\u0643\u0645\u0651\u0644 \u0644\u0644\u062c\u0632\u0621 \u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647</button><div class="subq" data-open="0"></div>':'';
+    return '<div class="subrow'+(subsOn(s.id,l.id,i)?' on':'')+'" data-i="'+i+'"><span class="stk">'+IC.check+'</span><div class="subbody"><span class="stx">'+T(t)+'</span>'+chip+gate+'</div></div>';
   }).join('');
   var ttl=cl?'\u0623\u062c\u0632\u0627\u0621 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629':'\u0627\u0644\u0644\u064a \u062e\u0644\u0635\u062a\u0647';
   var foot='';
@@ -367,15 +405,19 @@ function lecture(sid,lid){
   l.__k=s.id+':'+l.id;
   CUR.s=s.id;CUR.l=l;
   var sm=subsCard(s,l)+'<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
-  var h='<div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>'
+  var h='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>'
    +'<div class="lechead"><button class="lbtn ldone'+(lecDone(s.id,l.id)?' on':'')+'" data-lec="1">'+IC.check+'<span>\u062e\u0644\u0635\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button>'
-   +'<button class="lbtn lplay" data-lec="1">'+IC.play+'<span>\u0634\u063a\u0651\u0644 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button></div>';
+   +'<button class="lbtn lplay" data-lec="1">'+IC.play+'<span>\u0634\u063a\u0651\u0644 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button></div></div>';
   if(clx){h+='<div class="lec one"><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';}
   else{h+='<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';}
   app.innerHTML=h;
   katex(app);
   if(!app.__dl){app.__dl=1;app.addEventListener('click',function(ev){
-    var t2=ev.target;if(t2.closest&&t2.closest('.ldone')){var on=lecToggle(CUR.s,CUR.l.id);var b=t2.closest('.ldone');b.className='lbtn ldone'+(on?' on':'');return}
+    var t2=ev.target;
+    if(t2.closest&&t2.closest('.subnext')){openGate(t2.closest('.subnext'));return}
+    if(t2.closest&&t2.closest('.subans')){answerGate(t2.closest('.subans'));return}
+    if(t2.closest&&t2.closest('.subgo')){goNext(t2.closest('.subgo'));return}
+    if(t2.closest&&t2.closest('.ldone')){var on=lecToggle(CUR.s,CUR.l.id);var b=t2.closest('.ldone');b.className='lbtn ldone'+(on?' on':'');return}
     if(t2.closest&&t2.closest('.lplay')){var fp=document.querySelector('.subfoot .subplay');if(fp){fp.scrollIntoView({block:'center'});fp.click()}return}
     var chip=t2.closest?t2.closest('.subplay'):null;
     if(chip){if(chip.getAttribute('data-full'))openFull(chip);else openClip(chip);return}
