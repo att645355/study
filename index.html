@@ -170,7 +170,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=57"></script>
+<script src="data.js?v=58"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -363,13 +363,12 @@ function lecture(sid,lid){
   else{h+='<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';}
   app.innerHTML=h;
   katex(app);
-  var sbx=app.querySelector('.subrows');
-  if(sbx)sbx.addEventListener('click',function(ev){
+  if(!app.__dl){app.__dl=1;app.addEventListener('click',function(ev){
     var t2=ev.target,chip=t2.closest?t2.closest('.subplay'):null;
     if(chip){if(chip.getAttribute('data-full'))openFull(chip);else openClip(chip);return}
     var row=t2.closest?t2.closest('.subrow'):null;
     if(row)toggleSub(row);
-  });
+  });}
   var yrow=app.querySelector('.ytrow');
   if(yrow){yrow.addEventListener('scroll',function(){var c=yrow.children[0];if(!c)return;var step=c.getBoundingClientRect().width+12;var k=Math.round(Math.abs(yrow.scrollLeft)/step);if(k<0)k=0;if(k>yrow.children.length-1)k=yrow.children.length-1;var dd=app.querySelectorAll('.ytdots i');for(var j=0;j<dd.length;j++)dd[j].className=(j===k?'on':'')},{passive:true})}
   quiz(s,i);
