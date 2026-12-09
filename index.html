@@ -170,7 +170,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=55"></script>
+<script src="data.js?v=56"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -217,9 +217,11 @@ function clipsOf(sid,lid){var m=window.CLIPS||{};return m[sid+':'+lid]||null}
 function fmtT(t){var m=Math.floor(t/60),x=t%60;return ar(m)+':'+(x<10?'0':'')+ar(x)}
 function fmtL(t){var h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60,ss=(x<10?'0':'')+x;return h?(h+':'+(m<10?'0':'')+m+':'+ss):(m+':'+ss)}
 function srcVideos(l){
-  var out=[];
+  var out=[],used=(window.CLIPS||{})[l.__k]||[];
+  var uids=used.filter(Boolean).map(function(c){return c.yt});
   if(/\.mp4$/.test(l.video||''))out.push({src:l.video,t:'\u0641\u064a\u062f\u064a\u0648 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629 \u0643\u0627\u0645\u0644\u0629'});
   (l.parts||[]).forEach(function(p2,k){if(/\.mp4$/.test(p2.video||''))out.push({src:p2.video,t:'\u0627\u0644\u062c\u0632\u0621 '+ar(k+1)})});
+  if(l.yt&&uids.indexOf(l.yt)<0)out.push({yt:l.yt,t:'\u0634\u0631\u062d \u062a\u0627\u0646\u064a \u0644\u0644\u0645\u062d\u0627\u0636\u0631\u0629'});
   return out;
 }
 function openFull(chip){
@@ -232,7 +234,8 @@ function openFull(chip){
   for(var k2=0;k2<chs.length;k2++)chs[k2].className='subplay';
   if(was)return;
   box.style.display='block';box.setAttribute('data-open','1');chip.className='subplay on';
-  box.innerHTML='<video controls playsinline preload="metadata" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+v.src+'"></video>';
+  if(v.yt)box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.yt+'?rel=0" title="\u0634\u0631\u062d \u062a\u0627\u0646\u064a" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>';
+  else box.innerHTML='<video controls playsinline preload="metadata" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+v.src+'"></video>';
 }
 function openClip(chip){
   var cl=clipsOf(CUR.s,CUR.l.id);if(!cl)return;
@@ -351,6 +354,7 @@ function lecture(sid,lid){
   if(l.yt){ytb+=ytBlock(l.yt,'شرح تاني لنفس الموضوع على يوتيوب');ytn++}
   if(l.yt2){ytb+=ytBlock(l.yt2,'شرح لنفس المحاضرة من قناة MENOX على يوتيوب');ytn++}
   if(ytb){v+='<div class="ytrow">'+ytb+'</div>'+(ytn>1?'<div class="ytdots">'+new Array(ytn+1).join('<i></i>').replace(/^<i>/,'<i class="on">')+'</div>':'')}
+  l.__k=s.id+':'+l.id;
   CUR.s=s.id;CUR.l=l;
   var sm=subsCard(s,l)+'<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
   var h='<div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>';
