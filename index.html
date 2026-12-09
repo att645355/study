@@ -77,6 +77,8 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .subplay .i{width:13px;height:13px}
 .subplay.on{background:#7fc400;border-color:#7fc400;color:#fff}
 .subplay bdi{direction:ltr;unicode-bidi:isolate;font-weight:600;font-variant-numeric:tabular-nums}
+.sfull{margin-bottom:8px}
+.snoclip{font-size:12px;color:var(--mut);margin:5px 0 2px}
 .subvid{display:none;position:relative;width:100%;padding-top:56.25%;margin:9px 0 4px;border-radius:12px;overflow:hidden;background:#000}
 .subvid iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 @media(max-width:640px){
@@ -168,7 +170,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=51"></script>
+<script src="data.js?v=52"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -214,7 +216,14 @@ function toggleSub(el){
 function clipsOf(sid,lid){var m=window.CLIPS||{};return m[sid+':'+lid]||null}
 function fmtT(t){var m=Math.floor(t/60),x=t%60;return ar(m)+':'+(x<10?'0':'')+ar(x)}
 function fmtL(t){var m=Math.floor(t/60),x=t%60;return m+':'+(x<10?'0':'')+x}
+function srcVideos(l){
+  var out=[];
+  if(/\.mp4$/.test(l.video||''))out.push({src:l.video,t:'\u0641\u064a\u062f\u064a\u0648 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629 \u0643\u0627\u0645\u0644\u0629'});
+  (l.parts||[]).forEach(function(p2,k){if(/\.mp4$/.test(p2.video||''))out.push({src:p2.video,t:'\u0627\u0644\u062c\u0632\u0621 '+ar(k+1)})});
+  return out;
+}
 function openFull(chip){
+  var srcs=srcVideos(CUR.l),v=srcs[+chip.getAttribute('data-full')];if(!v)return;
   var box=chip.parentNode.querySelector('.subvid');if(!box)return;
   var was=box.getAttribute('data-open')==='1';
   var all=document.querySelectorAll('.subvid');
@@ -223,7 +232,7 @@ function openFull(chip){
   for(var k2=0;k2<chs.length;k2++)chs[k2].className='subplay';
   if(was)return;
   box.style.display='block';box.setAttribute('data-open','1');chip.className='subplay on';
-  box.innerHTML='<video controls playsinline preload="metadata" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+CUR.l.video+'"></video>';
+  box.innerHTML='<video controls playsinline preload="metadata" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+v.src+'"></video>';
 }
 function openClip(chip){
   var cl=clipsOf(CUR.s,CUR.l.id);if(!cl)return;
@@ -244,12 +253,12 @@ function subsCard(s,l){
   var n=subsDone(s.id,l.id),pct=Math.round(n/subs.length*100);
   var rows=subs.map(function(t,i){
     var c=cl&&cl[i];
-    var chip=c?'<button class="subplay" data-i="'+i+'">'+IC.play.replace('class="i"','class="i"')+'<span>\u0634\u0648\u0641 \u0645\u0646 <bdi dir="ltr">'+fmtL(c.s)+'</bdi> \u0625\u0644\u0649 <bdi dir="ltr">'+fmtL(c.e)+'</bdi></span></button><div class="subvid" data-open="0"></div>':'';
+    var chip=c?'<button class="subplay" data-i="'+i+'">'+IC.play.replace('class="i"','class="i"')+'<span>\u0634\u0648\u0641 \u0645\u0646 <bdi dir="ltr">'+fmtL(c.s)+'</bdi> \u0625\u0644\u0649 <bdi dir="ltr">'+fmtL(c.e)+'</bdi></span></button><div class="subvid" data-open="0"></div>':(cl?'<div class="snoclip">\u0645\u0641\u064a\u0634 \u0645\u0642\u0637\u0639 \u0645\u0637\u0627\u0628\u0642 \u0644\u0644\u062c\u0632\u0621 \u062f\u0647 \u0641\u064a \u0627\u0644\u0641\u064a\u062f\u064a\u0648</div>':'');
     return '<div class="subrow'+(subsOn(s.id,l.id,i)?' on':'')+'" data-i="'+i+'"><span class="stk">'+IC.check+'</span><div class="subbody"><span class="stx">'+T(t)+'</span>'+chip+'</div></div>';
   }).join('');
   var ttl=cl?'\u0623\u062c\u0632\u0627\u0621 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629':'\u0627\u0644\u0644\u064a \u062e\u0644\u0635\u062a\u0647';
   var foot='';
-  if(cl&&/\.mp4$/.test(l.video||''))foot='<div class="subfoot"><button class="subplay" data-full="1">'+IC.play+'<span>\u0641\u064a\u062f\u064a\u0648 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629 \u0643\u0627\u0645\u0644\u0629</span></button><div class="subvid" data-open="0"></div></div>';
+  if(cl){var srcs=srcVideos(l);if(srcs.length)foot='<div class="subfoot">'+srcs.map(function(v,i){return '<div class="sfull"><button class="subplay" data-full="'+i+'">'+IC.play+'<span>'+esc(v.t)+'</span></button><div class="subvid" data-open="0"></div></div>'}).join('')+'</div>';}
   return '<div class="card subcard"><h2>'+IC.check+ttl+'</h2><div class="subbar" id="subbar"><i style="width:'+pct+'%"></i></div><div class="subcount" id="subcount">'+ar(n)+' \u0645\u0646 '+ar(subs.length)+'</div><div class="subrows">'+rows+'</div>'+foot+'</div>';
 }
 
