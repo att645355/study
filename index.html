@@ -191,7 +191,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=72"></script>
+<script src="data.js?v=73"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -410,6 +410,7 @@ h+='<div class="row'+(ok?'':' off')+'"'+(ok?' onclick="location.hash=\'#/s/'+s.i
 var RUN=/[A-Za-z0-9(|\u2212\u00b1\u221e][A-Za-z0-9 .,+\-\u2212\u00d7=<>\u2264\u2265\u2260\/()|^\u00b1\u21d2\u21d4\u221e:!]*/g;
 function T(s){s=String(s==null?"":s);if(!/[\u0600-\u06FF]/.test(s))return esc(s);return s.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/).map(function(p,i){if(i%2)return esc(p);var o="",last=0,m;RUN.lastIndex=0;while((m=RUN.exec(p))){var t=m[0],tail=t.match(/[\s.,:]*$/)[0],core=t.slice(0,t.length-tail.length);o+=esc(p.slice(last,m.index));if(core)o+='<span class="lt">'+esc(core)+'</span>';o+=esc(tail);last=m.index+t.length}return o+esc(p.slice(last))}).join("")}
 function AR(l){l=String(l);var m=l.match(/^([^\u0600-\u06FF]{6,}?)\s+([\u0600-\u06FF][\s\S]*)$/);if(m&&/[=<>\u2264\u2265|]/.test(m[1])&&m[1].indexOf("$")<0)return'<span class="ltrb" dir="ltr">'+esc(m[1])+'</span>'+T(m[2]);return T(l)}
+function sumOf(s,l){return (window.SUM||{})[s.id+':'+l.id]||l.summary}
 function summaryHtml(blocks){
   return blocks.map(function(b){
     if(b.t==="h")return"<h3>"+T(b.x)+"</h3>";
@@ -459,7 +460,7 @@ function lecture(sid,lid){
   if(ytb){v+='<div class="ytrow">'+ytb+'</div>'+(ytn>1?'<div class="ytdots">'+new Array(ytn+1).join('<i></i>').replace(/^<i>/,'<i class="on">')+'</div>':'')}
   l.__k=s.id+':'+l.id;
   CUR.s=s.id;CUR.l=l;
-  var sm=blockCard(s,l)+'<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
+  var sm=blockCard(s,l)+'<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(sumOf(s,l))+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
   var lh='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>'
    +'<div class="lechead"><button class="lbtn ldone'+(lecDone(s.id,l.id)?' on':'')+'" data-lec="1">'+IC.check+'<span>\u062e\u0644\u0635\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button>'
    +'<button class="lbtn lplay" data-lec="1">'+IC.play+'<span>\u0634\u063a\u0651\u0644 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button></div></div>';
@@ -468,7 +469,7 @@ function lecture(sid,lid){
   if(simple){
     var sy=l.yt||(clx&&clx[0]&&clx[0].yt)||'';
     var sv=sy?('<div class="card"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+sy+'?rel=0" title="فيديو المحاضرة" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div></div>'):'';
-    var sc='<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب بعد ما تبعتها</div>')+'</div>';
+    var sc='<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(sumOf(s,l)?'<div class="sm" id="sm">'+summaryHtml(sumOf(s,l))+'</div>':'<div class="ph">الملخص هيتكتب بعد ما تبعتها</div>')+'</div>';
     h='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2></div>'+sv+sc+bankCard(l,s.id)+'<div id="qz"></div>';
   }
   else if(clx){h=lh+'<div class="lec one"><div>'+sm+'</div></div>'+bankCard(l,s.id)+'<div id="qz"></div>';}
