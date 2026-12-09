@@ -60,6 +60,8 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .subbar{height:6px;background:#eceee8;border-radius:4px;overflow:hidden;margin:2px 0 6px}
 .subbar i{display:block;height:100%;background:#7fc400;border-radius:4px;transition:width .18s}
 .subcount{font-size:12.5px;color:var(--mut);margin:0 0 10px}
+.allprog{font-size:12.5px;color:var(--mut);margin:-4px 0 10px}
+.allprog b{color:#3d4a2b;font-weight:600}
 .subrows{border-top:1px solid #eef1e7}
 .subrow{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;border-bottom:1px solid #eef1e7;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .subrow:last-child{border-bottom:0}
@@ -185,7 +187,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=65"></script>
+<script src="data.js?v=66"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -275,6 +277,9 @@ function tfOf(sid,lid){var m=window.TF||{};return m[sid+':'+lid]||null}
 var TFKEY='study.tf.v1';
 function tfMap(){try{return JSON.parse(localStorage.getItem(TFKEY)||'{}')||{}}catch(e){return {}}}
 function tfSave(o){try{localStorage.setItem(TFKEY,JSON.stringify(o))}catch(e){}}
+function tfTotals(){var m=window.TF||{},st=tfMap(),ok=0,tot=0,k,i;for(k in m)tot+=(m[k]||[]).length;for(k in st){var d=st[k]||{};for(i in d)if(d[i])ok++;}return{ok:ok,tot:tot}}
+function tfText(){var t=tfTotals();return 'التقدم الكلي في الأسئلة: <b>'+ar(t.ok)+'</b> من <b>'+ar(t.tot)+'</b> سؤال صح'}
+function tfRefresh(){var ap=document.getElementById('allprog');if(ap)ap.innerHTML=tfText()}
 function markBlock(sid,lid,i){var m=subsMap(),k=sid+':'+lid,d=m[k]||{};d[i]=1;m[k]=d;subsSave(m);
   var rows=document.querySelectorAll('.subrow');if(rows[i])rows[i].className='subrow on';
   var subs=subsOf(sid,lid)||[],n=subsDone(sid,lid),b=document.getElementById('subbar'),c=document.getElementById('subcount');
@@ -292,7 +297,7 @@ function answerGate(btn){
   var i=+btn.getAttribute('data-i'),picked=btn.getAttribute('data-a')==='1',tf=tfOf(CUR.s,CUR.l.id),q=tf&&tf[i];if(!q)return;
   var ok=(picked===!!q.a),key=CUR.s+':'+CUR.l.id,m=tfMap(),d=m[key]||{};
   d[i]=ok?1:0;m[key]=d;tfSave(m);
-  markBlock(CUR.s,CUR.l.id,i);
+  markBlock(CUR.s,CUR.l.id,i);tfRefresh();
   box.querySelector('.qbtns').style.display='none';
   box.querySelector('.qres').innerHTML='<div class="qfb '+(ok?'ok':'no')+'">'+(ok?'\u0628\u0631\u0627\u0641\u0648 \u0639\u0644\u064a\u0643':'\u0645\u0634 \u0645\u0638\u0628\u0648\u0637')+'</div>'+(q.why?'<div class="qwhy">'+esc(q.why)+'</div>':'')+'<button class="subgo" data-to="'+(i+1)+'">\u0643\u0645\u0651\u0644 \u0644\u0644\u062c\u0632\u0621 \u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647</button>';
 }
@@ -310,13 +315,14 @@ function subsCard(s,l){
   var ttl=cl?'\u0623\u062c\u0632\u0627\u0621 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629':'\u0627\u0644\u0644\u064a \u062e\u0644\u0635\u062a\u0647';
   var foot='';
   if(cl){var srcs=srcVideos(l);if(srcs.length)foot='<div class="subfoot">'+srcs.map(function(v,i){return '<div class="sfull"><button class="subplay" data-full="'+i+'">'+IC.play+'<span>'+esc(v.t)+'</span></button><div class="subvid" data-open="0"></div></div>'}).join('')+'</div>';}
-  return '<div class="card subcard"><h2>'+IC.check+ttl+'</h2><div class="subbar" id="subbar"><i style="width:'+pct+'%"></i></div><div class="subcount" id="subcount">'+ar(n)+' \u0645\u0646 '+ar(subs.length)+'</div><div class="subrows">'+rows+'</div>'+foot+'</div>';
+  return '<div class="card subcard"><h2>'+IC.check+ttl+'</h2><div class="subbar" id="subbar"><i style="width:'+pct+'%"></i></div><div class="subcount" id="subcount">'+ar(n)+' \u0645\u0646 '+ar(subs.length)+'</div>'+(tfTotals().tot?'<div class="allprog" id="allprog">'+tfText()+'</div>':'')+'<div class="subrows">'+rows+'</div>'+foot+'</div>';
 }
 
 function home(){
   setBack(null);document.title="مذاكرة";
   var done=0;D.subjects.forEach(function(s){s.lectures.forEach(function(l){if(passed(s.id,l.id))done++})});
   var h='<div class="hero"><b>يلا نذاكر يا أحمودي</b><span>'+(done?("خلصت "+ar(done)+" محاضرة لحد دلوقتي"):"ابدأ بأول محاضرة في Math 0")+'</span></div>';
+  if(tfTotals().tot)h+='<div class="allprog" style="margin:-4px 0 14px">'+tfText()+'</div>';
   if(freeNow())h+='<div class="nt" style="margin:0 0 12px;font-size:13px">كل المحاضرات مفتوحة مؤقتًا لحد الأربع ٩ ديسمبر ١١:٥٩ بالليل، وبعدها بترجع تتقفل لوحدها.</div>';
   h+='<div class="sec">المواد</div><div class="list">';
   D.subjects.forEach(function(s){
@@ -337,7 +343,7 @@ function subject(sid){
   var h='<h2 class="pt">'+esc(s.ar)+' <span dir="ltr" style="color:var(--mut);font-size:14px;font-weight:400">'+esc(s.title)+'</span></h2>';
   if(freeNow())h+='<div class="nt" style="margin:0 0 12px;font-size:13px">كل المحاضرات مفتوحة مؤقتًا لحد الأربع ٩ ديسمبر ١١:٥٩ بالليل.</div>';
   var sTot=subsTotal(s.id);
-  if(sTot)h+='<div class="subprog"><div class="subbar"><i style="width:'+Math.round(subsDoneAll(s.id)/sTot*100)+'%"></i></div><div class="subcount">'+ar(subsDoneAll(s.id))+' من '+ar(sTot)+' فرع خلصتهم في المادة</div></div>';
+  if(sTot)h+='<div class="subprog"><div class="subbar"><i style="width:'+Math.round(subsDoneAll(s.id)/sTot*100)+'%"></i></div><div class="subcount">'+ar(subsDoneAll(s.id))+' من '+ar(sTot)+' فرع خلصتهم في المادة</div>'+(tfTotals().tot?'<div class="subcount" style="margin:4px 0 0">'+tfText()+'</div>':'')+'</div>';
   h+='<div class="list">';
   s.lectures.forEach(function(l,i){
     var ok=unlocked(s,i)&&!l.soon,pd=passed(s.id,l.id);
