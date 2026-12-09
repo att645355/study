@@ -170,7 +170,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=53"></script>
+<script src="data.js?v=54"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -253,7 +253,7 @@ function subsCard(s,l){
   var n=subsDone(s.id,l.id),pct=Math.round(n/subs.length*100);
   var rows=subs.map(function(t,i){
     var c=cl&&cl[i];
-    var chip=c?'<button class="subplay" data-i="'+i+'">'+IC.play.replace('class="i"','class="i"')+'<span>\u0634\u0648\u0641 \u0645\u0646 <bdi dir="ltr">'+fmtL(c.s)+'</bdi> \u0625\u0644\u0649 <bdi dir="ltr">'+fmtL(c.e)+'</bdi></span></button><div class="subvid" data-open="0"></div>':(cl?'<div class="snoclip">\u0645\u0641\u064a\u0634 \u0645\u0642\u0637\u0639 \u0645\u0637\u0627\u0628\u0642 \u0644\u0644\u062c\u0632\u0621 \u062f\u0647 \u0641\u064a \u0627\u0644\u0641\u064a\u062f\u064a\u0648</div>':'');
+    var chip=c?'<button class="subplay" data-i="'+i+'">'+IC.play.replace('class="i"','class="i"')+'<span>\u0634\u0648\u0641 \u0645\u0646 <bdi dir="ltr">'+fmtL(c.s)+'</bdi> \u0625\u0644\u0649 <bdi dir="ltr">'+fmtL(c.e)+'</bdi></span></button><div class="subvid" data-open="0"></div>':(cl?'<div class="snoclip">\u0645\u0641\u064a\u0634 \u0645\u0642\u0637\u0639 \u0645\u0637\u0627\u0628\u0642 \u0644\u0644\u062c\u0632\u0621 \u062f\u0647 \u0641\u064a \u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</div>':'');
     return '<div class="subrow'+(subsOn(s.id,l.id,i)?' on':'')+'" data-i="'+i+'"><span class="stk">'+IC.check+'</span><div class="subbody"><span class="stx">'+T(t)+'</span>'+chip+'</div></div>';
   }).join('');
   var ttl=cl?'\u0623\u062c\u0632\u0627\u0621 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629':'\u0627\u0644\u0644\u064a \u062e\u0644\u0635\u062a\u0647';
