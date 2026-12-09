@@ -73,6 +73,10 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .subfoot{margin-top:12px;border-top:1px solid #eef1e7;padding-top:10px}
 .lec.one{display:block}
 .subbody{flex:1;min-width:0}
+.lechead{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}
+.lechead .lbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #dfe5d2;background:#f7f9f0;color:#3d4a2b;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;line-height:1}
+.lechead .lbtn .i{width:13px;height:13px}
+.lechead .ldone.on{background:#7fc400;border-color:#7fc400;color:#fff}
 .subplay{display:flex;width:max-content;max-width:100%;align-items:center;gap:6px;margin:7px 0 2px;padding:6px 11px;border:1px solid #dfe5d2;background:#f7f9f0;color:#3d4a2b;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;line-height:1}
 .subplay .i{width:13px;height:13px}
 .subplay.on{background:#7fc400;border-color:#7fc400;color:#fff}
@@ -170,7 +174,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=63"></script>
+<script src="data.js?v=64"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -202,6 +206,11 @@ function subsOn(sid,lid,i){var d=subsMap()[sid+':'+lid]||{};return !!d[i]}
 function subsDone(sid,lid){var d=subsMap()[sid+':'+lid]||{};var n=0;for(var k in d)if(d[k])n++;return n}
 function subsTotal(sid){var m=(window.SUBS||{})[sid]||{};var n=0;for(var k in m)n+=m[k].length;return n}
 function subsDoneAll(sid){var m=(window.SUBS||{})[sid]||{};var n=0;for(var k in m)n+=subsDone(sid,k);return n}
+var LECKEY='study.lecs.v1';
+function lecMap(){try{return JSON.parse(localStorage.getItem(LECKEY)||'{}')||{}}catch(e){return {}}}
+function lecSave(o){try{localStorage.setItem(LECKEY,JSON.stringify(o))}catch(e){}}
+function lecDone(sid,lid){return !!lecMap()[sid+':'+lid]}
+function lecToggle(sid,lid){var m=lecMap(),k=sid+':'+lid;if(m[k])delete m[k];else m[k]=1;lecSave(m);return !!m[k]}
 var CUR={s:'',l:null};
 function toggleSub(el){
   if(!CUR.l)return;
@@ -358,13 +367,17 @@ function lecture(sid,lid){
   l.__k=s.id+':'+l.id;
   CUR.s=s.id;CUR.l=l;
   var sm=subsCard(s,l)+'<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
-  var h='<div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>';
+  var h='<div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>'
+   +'<div class="lechead"><button class="lbtn ldone'+(lecDone(s.id,l.id)?' on':'')+'" data-lec="1">'+IC.check+'<span>\u062e\u0644\u0635\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button>'
+   +'<button class="lbtn lplay" data-lec="1">'+IC.play+'<span>\u0634\u063a\u0651\u0644 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button></div>';
   if(clx){h+='<div class="lec one"><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';}
   else{h+='<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';}
   app.innerHTML=h;
   katex(app);
   if(!app.__dl){app.__dl=1;app.addEventListener('click',function(ev){
-    var t2=ev.target,chip=t2.closest?t2.closest('.subplay'):null;
+    var t2=ev.target;if(t2.closest&&t2.closest('.ldone')){var on=lecToggle(CUR.s,CUR.l.id);var b=t2.closest('.ldone');b.className='lbtn ldone'+(on?' on':'');return}
+    if(t2.closest&&t2.closest('.lplay')){var fp=document.querySelector('.subfoot .subplay');if(fp){fp.scrollIntoView({block:'center'});fp.click()}return}
+    var chip=t2.closest?t2.closest('.subplay'):null;
     if(chip){if(chip.getAttribute('data-full'))openFull(chip);else openClip(chip);return}
     var row=t2.closest?t2.closest('.subrow'):null;
     if(row)toggleSub(row);
