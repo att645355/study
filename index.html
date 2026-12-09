@@ -78,7 +78,7 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .lhead{position:sticky;top:52px;z-index:4;background:#fff;padding:8px 0 2px;margin:-8px 0 6px;border-bottom:1px solid #eef1e6}
 .subnext{margin:7px 0 2px;padding:6px 11px;border:1px dashed #cfd8bb;background:#fff;color:#3d4a2b;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer}
 .qcard{margin:8px 0 4px;padding:10px 12px;border:1px solid #dfe5d2;background:#fbfcf6;border-radius:12px}
-.qcard .qq{font-size:13.5px;margin-bottom:8px;line-height:1.7}
+.qcard .gtq{font-size:13.5px;margin-bottom:8px;line-height:1.7;direction:rtl;text-align:right}
 .qcard .qbtns{display:flex;gap:8px}
 .qcard .subans{padding:6px 16px;border:1px solid #7fc400;background:#fff;color:#3d4a2b;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
 .qcard .qfb{font-size:13px;font-weight:700;margin-bottom:4px}
@@ -187,7 +187,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=66"></script>
+<script src="data.js?v=67"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -290,7 +290,7 @@ function openGate(btn){
   var box=btn.parentNode.querySelector('.subq');if(!box)return;
   if(box.getAttribute('data-open')==='1'){box.setAttribute('data-open','0');box.innerHTML='';return}
   var q=tf[i];box.setAttribute('data-open','1');
-  box.innerHTML='<div class="qcard"><div class="qq">'+esc(q.q)+'</div><div class="qbtns"><button class="subans" data-a="1" data-i="'+i+'">\u0635\u062d</button><button class="subans" data-a="0" data-i="'+i+'">\u063a\u0644\u0637</button></div><div class="qres"></div></div>';
+  box.innerHTML='<div class="qcard"><div class="gtq">'+esc(q.q)+'</div><div class="qbtns"><button class="subans" data-a="1" data-i="'+i+'">\u0635\u062d</button><button class="subans" data-a="0" data-i="'+i+'">\u063a\u0644\u0637</button></div><div class="qres"></div></div>';
 }
 function answerGate(btn){
   var box=btn.closest('.subq');if(!box)return;
