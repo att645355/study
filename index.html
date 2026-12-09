@@ -76,6 +76,7 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .subplay{display:inline-flex;align-items:center;gap:6px;margin:7px 0 2px;padding:6px 11px;border:1px solid #dfe5d2;background:#f7f9f0;color:#3d4a2b;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;line-height:1}
 .subplay .i{width:13px;height:13px}
 .subplay.on{background:#7fc400;border-color:#7fc400;color:#fff}
+.subplay bdi{direction:ltr;unicode-bidi:isolate;font-weight:600;font-variant-numeric:tabular-nums}
 .subvid{display:none;position:relative;width:100%;padding-top:56.25%;margin:9px 0 4px;border-radius:12px;overflow:hidden;background:#000}
 .subvid iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 @media(max-width:640px){
@@ -167,7 +168,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=50"></script>
+<script src="data.js?v=51"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -212,6 +213,7 @@ function toggleSub(el){
 }
 function clipsOf(sid,lid){var m=window.CLIPS||{};return m[sid+':'+lid]||null}
 function fmtT(t){var m=Math.floor(t/60),x=t%60;return ar(m)+':'+(x<10?'0':'')+ar(x)}
+function fmtL(t){var m=Math.floor(t/60),x=t%60;return m+':'+(x<10?'0':'')+x}
 function openFull(chip){
   var box=chip.parentNode.querySelector('.subvid');if(!box)return;
   var was=box.getAttribute('data-open')==='1';
@@ -242,7 +244,7 @@ function subsCard(s,l){
   var n=subsDone(s.id,l.id),pct=Math.round(n/subs.length*100);
   var rows=subs.map(function(t,i){
     var c=cl&&cl[i];
-    var chip=c?'<button class="subplay" data-i="'+i+'">'+IC.play.replace('class="i"','class="i"')+'<span>\u0634\u0648\u0641 \u0627\u0644\u062c\u0632\u0621 \u062f\u0647 \u00b7 '+ar(Math.max(1,Math.round((c.e-c.s)/60)))+(Math.max(1,Math.round((c.e-c.s)/60))<=10?' \u062f\u0642\u0627\u064a\u0642':' \u062f\u0642\u064a\u0642\u0629')+'</span></button><div class="subvid" data-open="0"></div>':'';
+    var chip=c?'<button class="subplay" data-i="'+i+'">'+IC.play.replace('class="i"','class="i"')+'<span>\u0634\u0648\u0641 \u0645\u0646 <bdi dir="ltr">'+fmtL(c.s)+'</bdi> \u0625\u0644\u0649 <bdi dir="ltr">'+fmtL(c.e)+'</bdi></span></button><div class="subvid" data-open="0"></div>':'';
     return '<div class="subrow'+(subsOn(s.id,l.id,i)?' on':'')+'" data-i="'+i+'"><span class="stk">'+IC.check+'</span><div class="subbody"><span class="stx">'+T(t)+'</span>'+chip+'</div></div>';
   }).join('');
   var ttl=cl?'\u0623\u062c\u0632\u0627\u0621 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629':'\u0627\u0644\u0644\u064a \u062e\u0644\u0635\u062a\u0647';
