@@ -70,6 +70,8 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .subrow.on .stx{color:#5c6a4a}
 .subprog{margin:0 4px 14px}
 .subprog .subcount{margin:4px 0 0}
+.subfoot{margin-top:12px;border-top:1px solid #eef1e7;padding-top:10px}
+.lec.one{display:block}
 .subbody{flex:1;min-width:0}
 .subplay{display:inline-flex;align-items:center;gap:6px;margin:7px 0 2px;padding:6px 11px;border:1px solid #dfe5d2;background:#f7f9f0;color:#3d4a2b;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;line-height:1}
 .subplay .i{width:13px;height:13px}
@@ -165,7 +167,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=47"></script>
+<script src="data.js?v=48"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -210,6 +212,17 @@ function toggleSub(el){
 }
 function clipsOf(sid,lid){var m=window.CLIPS||{};return m[sid+':'+lid]||null}
 function fmtT(t){var m=Math.floor(t/60),x=t%60;return ar(m)+':'+(x<10?'0':'')+ar(x)}
+function openFull(chip){
+  var box=chip.parentNode.querySelector('.subvid');if(!box)return;
+  var was=box.getAttribute('data-open')==='1';
+  var all=document.querySelectorAll('.subvid');
+  for(var k=0;k<all.length;k++){all[k].setAttribute('data-open','0');all[k].innerHTML='';all[k].style.display='none'}
+  var chs=document.querySelectorAll('.subplay');
+  for(var k2=0;k2<chs.length;k2++)chs[k2].className='subplay';
+  if(was)return;
+  box.style.display='block';box.setAttribute('data-open','1');chip.className='subplay on';
+  box.innerHTML='<video controls playsinline preload="metadata" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+CUR.l.video+'"></video>';
+}
 function openClip(chip){
   var cl=clipsOf(CUR.s,CUR.l.id);if(!cl)return;
   var i=+chip.getAttribute('data-i'),c=cl[i];if(!c)return;
@@ -233,7 +246,9 @@ function subsCard(s,l){
     return '<div class="subrow'+(subsOn(s.id,l.id,i)?' on':'')+'" data-i="'+i+'"><span class="stk">'+IC.check+'</span><div class="subbody"><span class="stx">'+T(t)+'</span>'+chip+'</div></div>';
   }).join('');
   var ttl=cl?'\u0623\u062c\u0632\u0627\u0621 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629':'\u0627\u0644\u0644\u064a \u062e\u0644\u0635\u062a\u0647';
-  return '<div class="card subcard"><h2>'+IC.check+ttl+'</h2><div class="subbar" id="subbar"><i style="width:'+pct+'%"></i></div><div class="subcount" id="subcount">'+ar(n)+' \u0645\u0646 '+ar(subs.length)+'</div><div class="subrows">'+rows+'</div></div>';
+  var foot='';
+  if(cl&&/\.mp4$/.test(l.video||''))foot='<div class="subfoot"><button class="subplay" data-full="1">'+IC.play+'<span>\u0641\u064a\u062f\u064a\u0648 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629 \u0643\u0627\u0645\u0644\u0629</span></button><div class="subvid" data-open="0"></div></div>';
+  return '<div class="card subcard"><h2>'+IC.check+ttl+'</h2><div class="subbar" id="subbar"><i style="width:'+pct+'%"></i></div><div class="subcount" id="subcount">'+ar(n)+' \u0645\u0646 '+ar(subs.length)+'</div><div class="subrows">'+rows+'</div>'+foot+'</div>';
 }
 
 function home(){
@@ -309,6 +324,7 @@ function lecture(sid,lid){
   var i=-1;s.lectures.forEach(function(l,k){if(String(l.id)===String(lid))i=k});
   if(i<0||!unlocked(s,i)){location.hash="#/s/"+sid;return}
   var l=s.lectures[i];setBack("#/s/"+sid);document.title=l.title+" | "+s.ar;
+  var clx=clipsOf(s.id,l.id);
   var vid=ytId(l.video);
   var v='<div class="vid">'+(vid?'<iframe src="https://www.youtube-nocookie.com/embed/'+vid+'" title="فيديو المحاضرة" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>':'<div class="vph">'+IC.play.replace('class="i"','class="i" style="width:34px;height:34px"')+(l.soon?'الفيديو هيتضاف قريب':'فيديو المعيد هيتضاف هنا')+'</div>')+'</div>';
   if(/^assets\/.*\.mp4$/.test(l.video||''))v='<div class="vid"><video controls playsinline preload="metadata" style="width:100%;height:100%;border-radius:14px;background:#000" src="'+l.video+'"></video></div>';
@@ -327,13 +343,14 @@ function lecture(sid,lid){
   CUR.s=s.id;CUR.l=l;
   var sm=subsCard(s,l)+'<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(l.summary)+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
   var h='<div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>';
-  h+='<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';
+  if(clx){h+='<div class="lec one"><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';}
+  else{h+='<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+bankCard(l)+'<div id="qz"></div>';}
   app.innerHTML=h;
   katex(app);
   var sbx=app.querySelector('.subrows');
   if(sbx)sbx.addEventListener('click',function(ev){
     var t2=ev.target,chip=t2.closest?t2.closest('.subplay'):null;
-    if(chip){openClip(chip);return}
+    if(chip){if(chip.getAttribute('data-full'))openFull(chip);else openClip(chip);return}
     var row=t2.closest?t2.closest('.subrow'):null;
     if(row)toggleSub(row);
   });
