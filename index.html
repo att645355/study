@@ -350,7 +350,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=155"></script>
+<script src="data.js?v=156"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -900,6 +900,23 @@ function orbInit(){
     orbStatus("inapp","جوه متصفح التطبيق: الصوت مش شغال. اكتب تحت أو افتح في كروم.");
   }
 }
+/* ---- علامة إن الصفحة اتفتحت بعد reload ---- */
+if(/[?&]v=/.test(location.search)){try{document.documentElement.setAttribute("data-rlv","1")}catch(e){}}
+/* ---- فحص النسخة: لو اللي محمّل أقدم من اللي على السيرفر، اعمل reload مرة واحدة ---- */
+(function(){
+  if(!window.fetch)return;
+  var host=location.hostname;
+  var local=/^(127\.0\.0\.1|localhost)$/.test(host);
+  var url=local?"ver.txt?t="+Date.now():"https://raw.githubusercontent.com/att645355/study/main/ver.txt?t="+Date.now();
+  fetch(url,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+    var live=String(t||"").trim();
+    if(!live||!window.STUDY_VER||live===window.STUDY_VER)return;
+    var k="verreload_"+live;
+    try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}
+    var clean=live.replace(/[^0-9a-z]/gi,"");
+    location.replace(location.pathname+"?v="+clean+location.hash);
+  }).catch(function(){});
+})();
 function orbHTML(){
   var sr=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
   return '<div class="orbwrap" id="orbwrap" data-s="idle">'
