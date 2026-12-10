@@ -378,6 +378,15 @@ body.nohead main{padding-top:14px}
 .rrow.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .remtoast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#14170f;color:#fff;font-size:12.5px;font-weight:600;padding:9px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.18s;z-index:99}
 .remtoast.on{opacity:1;transform:translate(-50%,0)}
+.altblk{margin:0 0 14px}
+.altblk:last-child{margin-bottom:0}
+.altcap{font-size:12.5px;font-weight:600;color:#3a3f36;margin:0 0 6px}
+.altcard .vid{border-radius:12px;overflow:hidden;margin-top:10px}
+.altplay{display:flex;align-items:center;gap:9px;width:100%;border:1px solid #ececef;background:#fafafa;border-radius:12px;padding:11px 12px;font:inherit;text-align:right;color:#222}
+.altplay.on{background:#f0f7e6;border-color:#cfe3ab}
+.altplayi{flex:0 0 26px;height:26px;border-radius:50%;background:var(--m);display:flex;align-items:center;justify-content:center}
+.altplayi svg{width:14px;height:14px;fill:#fff}
+.altplayt{flex:1;font-size:12.5px;font-weight:600;line-height:1.35}
 </style>
 </head>
 <body>
@@ -386,7 +395,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=168"></script>
+<script src="data.js?v=170"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1410,6 +1419,7 @@ h+='<div class="row'+(ok?'':' off')+'"'+(ok?' onclick="location.hash=\'#/s/'+s.i
   });
   h+='</div>';
   if(D.nights&&D.nights[s.id])h+='<div class="sec">ليالي الامتحان</div><div class="list"><div class="row" onclick="location.hash=\'#/n/'+s.id+'\'"><div class="av">'+IC.quiz+'</div><div class="rt"><b>ليالي الامتحان</b><small>مراجعة سريعة وامتحان قصير لكل محاضرة</small></div>'+IC.chev+'</div></div>';
+  if(s.id==='discrete')h+='<div class="sec">شرح عربي على يوتيوب</div><div class="list"><a class="row" style="text-decoration:none;color:inherit" href="'+ALTCH.url+'" target="_blank" rel="noopener"><div class="av">'+IC.play+'</div><div class="rt"><b>الرياضيات المتقطعة — '+esc(ALTCH.name)+'</b><small>قناة يوتيوب · شرح عربي لكل مواضيع المادة</small></div>'+IC.chev+'</a></div>';
   if(s.refs){h+='<div class="sec">مراجع</div><div class="list">'+s.refs.map(function(r){return'<a class="row" style="text-decoration:none;color:inherit" href="'+esc(r.href)+'" target="_blank" rel="noopener"><div class="av">'+IC.book+'</div><div class="rt"><b>'+esc(r.title)+'</b><small>'+esc(r.sub)+'</small></div>'+IC.chev+'</a>'}).join("")+'</div>'}
   if(s.soon)h+='<div class="sec" style="text-align:center;font-weight:400">'+esc(s.soon)+'</div>';
   app.innerHTML=h;
@@ -1506,6 +1516,49 @@ function fourHtml(l){
     +'<div class="card"><h2>'+IC.quiz+'سؤال من عندك</h2><p class="qtxt">'+bt(f.q)+'</p><button class="qshow" type="button">اعرض الحل</button><div class="qans" data-open="0">'+bt(f.a)+'</div></div>';
   return h;
 }
+/* ===== مشغل تاني: شرح عربي للرياضيات المنفصلة — د. أحمد حجاج ===== */
+var ALTCH={
+  name:"د. أحمد حجاج",
+  url:"https://www.youtube.com/playlist?list=PLxIvc-MGOs6gZlMVYOOEtUHJmfUquCjwz",
+  vids:{
+    "1":[["dOZ6Bam4Bks","المنطق والقضايا — المفاهيم الأساسية"],["-BxvBFJaN6E","القضايا المركبة"]],
+    "2":[["MipjqNYp3T4","التكافؤ المنطقي"]],
+    "3":[["nYtOiEtcYIs","المحمولات والمكممات"]],
+    "4":[["mk0krQZNzoE","العبارات المكممة"]],
+    "5":[["bNNpZa3fwq0","قواعد الاستدلال المنطقي"]],
+    "6":[["BAfbs5N4uC8","أساليب البرهان الرياضي"]],
+    "7":[["1FEEjRCWo6E","المجموعات — جزء ١"],["RdbOHQddn3Y","المجموعات — جزء ٢"]],
+    "8":[["iSuD96uQ2zU","عمليات على المجموعات"],["0E8ek2FSxWE","الدوال — جزء ١"]],
+    "9":[["S7jh1BH_UU8","الدوال — جزء ٢"]]
+  }
+};
+function altCard(l){
+  var v=ALTCH.vids[String(l.id)];if(!v||!v.length)return"";
+  var body=v.map(function(x){
+    return '<div class="altblk"><button class="altplay" type="button" data-yt="'+ytSrc(x[0],0)+'" data-w="https://www.youtube.com/watch?v='+x[0]+'">'
+     +'<span class="altplayi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>'
+     +'<span class="altplayt">'+esc(x[1])+'</span></button><div class="altbox"></div></div>';
+  }).join("");
+  return '<div class="card altcard"><h2>'+IC.play+'مشغل تاني — شرح عربي</h2>'
+   +'<div class="nt" style="margin:0 0 12px;font-size:12.5px">نفس موضوع المحاضرة بشرح عربي من قناة '+esc(ALTCH.name)+' على يوتيوب. <a href="'+ALTCH.url+'" target="_blank" rel="noopener">قائمة التشغيل كاملة</a></div>'
+   +body+'</div>';
+}
+function altOpen(chip){
+  var box=chip.parentNode.querySelector(".altbox");if(!box)return;
+  if(box.getAttribute("data-open")==="1"){box.innerHTML="";box.setAttribute("data-open","0");chip.className="altplay";return}
+  var all=document.querySelectorAll(".altbox");
+  for(var i=0;i<all.length;i++){all[i].innerHTML="";all[i].setAttribute("data-open","0")}
+  var chs=document.querySelectorAll(".altplay");
+  for(var k=0;k<chs.length;k++)chs[k].className="altplay";
+  chip.className="altplay on";box.setAttribute("data-open","1");
+  box.innerHTML='<div class="vid"><iframe src="'+chip.getAttribute("data-yt")+'" title="شرح عربي" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>'
+   +'<div class="ythint" style="margin-top:6px">لو يوتيوب طلب تسجيل دخول، <a href="'+chip.getAttribute("data-w")+'" target="_blank" rel="noopener">افتحه على يوتيوب</a>.</div>';
+}
+document.addEventListener("click",function(ev){
+  var t=ev.target;
+  var c=t.closest?t.closest(".altplay"):null;
+  if(c){ev.preventDefault();altOpen(c)}
+},false);
 function lecture(sid,lid){
   var s=D.subjects.filter(function(x){return x.id===sid})[0];
   if(!s){location.hash="#/";return}
@@ -1537,7 +1590,7 @@ function lecture(sid,lid){
    +'<button class="lbtn lplay" data-lec="1">'+IC.play+'<span>\u0634\u063a\u0651\u0644 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button></div></div>';
   if(s.id==="discrete"){
     var _p=discParts(l);
-    h=topPlayer(l)+fourHtml(l)+_p.join("")+bankCard(l,s.id)+'<div id="qz"></div>';
+    h=topPlayer(l)+altCard(l)+fourHtml(l)+_p.join("")+bankCard(l,s.id)+'<div id="qz"></div>';
     app.innerHTML=h;
     katex(app);
     if(!app.__dl2){app.__dl2=1;app.addEventListener("click",function(ev){
