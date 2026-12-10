@@ -247,6 +247,33 @@ table.tb td.l{direction:ltr;text-align:left}
 .pfplay .ytp{width:34px;height:34px;border-radius:50%;background:#c4302b;display:inline-flex;align-items:center;justify-content:center}
 .pfplay .ytp svg{width:18px;height:18px;fill:#fff}
 .pfplay .ytt{font-size:12px}
+
+.bigbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 16px}
+.bigbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px 10px;border-radius:18px;text-decoration:none;color:#fff;background:#1f7a1f}
+.bigbtn.train{background:#b3541e}
+.bigbtn b{font-size:20px}
+.bigbtn small{font-size:12px;opacity:.85}
+.bigbtn .bic svg{width:26px;height:26px;fill:currentColor}
+.prays{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pray{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:12px;border:1px solid #e6e6e6;background:#fafafa;font:inherit;font-size:14px;color:#333;cursor:pointer}
+.pray .pk{width:18px;height:18px;border-radius:50%;border:1px solid #cfcfcf;display:inline-flex;align-items:center;justify-content:center;color:transparent}
+.pray.on{border-color:#1f7a1f;background:#f0f8ef;color:#1f7a1f}
+.pray.on .pk{background:#1f7a1f;border-color:#1f7a1f;color:#fff}
+.pray .pk svg{width:12px;height:12px;fill:currentColor}
+.h2sub{font-size:12px;color:#888;font-weight:400;margin-inline-start:8px}
+.frow{display:grid;grid-template-columns:auto 90px 1fr auto;gap:8px;align-items:center;margin:0 0 10px}
+.flab{font-size:14px}
+.fin,.ftin{width:100%;padding:8px;border:1px solid #ddd;border-radius:10px;font:inherit;text-align:center}
+.fleft{font-size:13px;color:#1f7a1f}
+.fleft.over{color:#b3261e}
+.fof{font-size:11px;color:#999}
+.fset{margin-top:12px;padding-top:10px;border-top:1px dashed #e2e2e2;font-size:12px;color:#666;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ftin{width:64px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sday{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;background:#fafafa;border:1px solid #eee;font-size:13px}
+.sday b{color:#b3541e}
+.wlist{display:flex;flex-direction:column;gap:6px}
+.wrow{display:flex;justify-content:space-between;padding:7px 10px;border-radius:10px;background:#fafafa;border:1px solid #f0f0f0;font-size:13px}
 </style>
 </head>
 <body>
@@ -255,7 +282,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=130"></script>
+<script src="data.js?v=131"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -427,8 +454,79 @@ function subsCard(s,l){
   return '<div class="card subcard"><h2>'+IC.check+ttl+'</h2><div class="subbar" id="subbar"><i style="width:'+pct+'%"></i></div><div class="subcount" id="subcount">'+ar(n)+' \u0645\u0646 '+ar(subs.length)+'</div>'+(tfTotals().tot?'<div class="allprog" id="allprog">'+tfText()+'</div>':'')+'<div class="subrows">'+rows+'</div>'+foot+'</div>';
 }
 
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var PRAYERS=["الفجر","الظهر","العصر","المغرب","العشاء"];
+function prayKey(){return "pray:"+todayKey()}
+function prayState(){return lsGet(prayKey(),{})}
+function fitKey(){return "fit:"+todayKey()}
+function fitState(){return lsGet(fitKey(),{eaten:{kcal:0,p:0,c:0}})}
+function fitTargets(){return lsGet("fitTargets",{kcal:2900,p:150,c:400})}
 function home(){
-  setBack(null);document.title="مذاكرة";
+  setBack(null);document.title="الرئيسية";
+  var pr=prayState(), done=PRAYERS.filter(function(x){return pr[x]}).length;
+  var h='<div class="bigbtns"><a class="bigbtn study" href="#/study"><span class="bic">'+IC.book+'</span><b>دراسة</b><small>المواد والمحاضرات</small></a>'
+   +'<a class="bigbtn train" href="#/train"><span class="bic">'+IC.check+'</span><b>تمرين</b><small>السعرات والتمارين</small></a></div>';
+  h+='<div class="card"><h2>'+IC.check+'الصلوات <span class="h2sub">'+ar(done)+' من '+ar(PRAYERS.length)+' النهارده</span></h2><div class="prays">';
+  PRAYERS.forEach(function(x){
+    h+='<button class="pray'+(pr[x]?' on':'')+'" data-pray="'+x+'"><span class="pk">'+IC.check+'</span><span>'+x+'</span></button>';
+  });
+  h+='</div></div>';
+  app.innerHTML=h;
+  app.querySelectorAll(".pray").forEach(function(b){
+    b.onclick=function(){
+      var st=prayState(),k=b.getAttribute("data-pray");
+      if(st[k])delete st[k];else st[k]=1;
+      lsSet(prayKey(),st);
+      b.className="pray"+(st[k]?" on":"");
+      var d=PRAYERS.filter(function(x){return st[x]}).length;
+      var sub=app.querySelector(".h2sub");if(sub)sub.textContent=ar(d)+" من "+ar(PRAYERS.length)+" النهارده";
+    };
+  });
+}
+function trainPage(){
+  setBack("#/");document.title="تمرين";
+  var t=fitTargets(), st=fitState();
+  function row(key,label,unit){
+    var tg=t[key]||0, e=st.eaten[key]||0, left=tg-e;
+    return '<div class="frow"><div class="flab">'+label+'</div>'
+      +'<input class="fin" type="number" inputmode="numeric" min="0" data-k="'+key+'" value="'+(e||"")+'" placeholder="0">'
+      +'<div class="fleft '+(left<0?'over':'')+'">فاضل '+ar(Math.max(0,left))+' '+unit+'</div>'
+      +'<div class="fof">من '+ar(tg)+'</div></div>';
+  }
+  var h='<div class="card"><h2>'+IC.check+'السعرات والماكروز</h2>'
+   +'<div class="nt" style="margin:0 0 10px;font-size:12px">اكتب اللي أكلته النهارده، والباقي بيتحسب لوحده. الأرقام بتترجع صفر كل يوم.</div>'
+   +row("kcal","سعرات","سعرة")+row("p","بروتين","جم")+row("c","كارب","جم")
+   +'<div class="fset"><span>هدفي اليومي:</span>'
+   +'<input class="ftin" type="number" data-t="kcal" value="'+(t.kcal||0)+'"> سعرة'
+   +'<input class="ftin" type="number" data-t="p" value="'+(t.p||0)+'"> جم بروتين'
+   +'<input class="ftin" type="number" data-t="c" value="'+(t.c||0)+'"> جم كارب</div></div>';
+  h+='<div class="card"><h2>'+IC.book+'التمارين</h2>'
+   +'<div class="split"><div class="sday"><b>الأحد</b><span>صدر + ظهر</span></div><div class="sday"><b>الاتنين</b><span>ذراع + أكتاف</span></div><div class="sday"><b>الأربع</b><span>رجل + بطن + كارديو</span></div><div class="sday"><b>الخميس</b><span>صدر + ظهر</span></div></div>'
+   +'<div class="nt" style="margin:12px 0 6px;font-size:12px">آخر أوزان سجلتها (ذراع وأكتاف):</div>'
+   +'<div class="wlist"><div class="wrow"><span>دلت أمامي (ماكينة)</span><b>٢ بلاطات</b></div><div class="wrow"><span>رفرفة أمامي كابل</span><b>٢ بلاطات</b></div><div class="wrow"><span>دلت جانبي (ذراع واحد)</span><b>٣٠ كجم</b></div><div class="wrow"><span>بايسبس</span><b>٢٥.٦</b></div><div class="wrow"><span>هامر كيرل كابل</span><b>٥٥</b></div><div class="wrow"><span>ترايسبس ماكينة</span><b>٨</b></div><div class="wrow"><span>ترايسبس كابل فوق الراس</span><b>١٥ كجم</b></div><div class="wrow"><span>ساعد كابل</span><b>٣٠ كجم</b></div><div class="wrow"><span>رسغ</span><b>٥٠ كجم</b></div></div>'
+   +'<div class="nt" style="margin-top:10px;font-size:12px">باقي التمارين وأوزان الرجل هتتضاف هنا بعدين.</div></div>';
+  app.innerHTML=h;
+  app.querySelectorAll(".fin").forEach(function(inp){
+    inp.oninput=function(){
+      var k=inp.getAttribute("data-k"), v=parseInt(inp.value,10)||0;
+      var s2=fitState(); s2.eaten[k]=v; lsSet(fitKey(),s2);
+      var tg=(fitTargets()[k]||0), left=tg-v, lab=inp.parentNode.querySelector(".fleft");
+      lab.textContent="فاضل "+ar(Math.max(0,left))+" "+(k==="kcal"?"سعرة":(k==="p"?"جم بروتين":"جم كارب"));
+      lab.className="fleft"+(left<0?" over":"");
+    };
+  });
+  app.querySelectorAll(".ftin").forEach(function(inp){
+    inp.oninput=function(){
+      var k=inp.getAttribute("data-t"), v=parseInt(inp.value,10)||0;
+      var t2=fitTargets(); t2[k]=v; lsSet("fitTargets",t2);
+      app.querySelectorAll(".fin").forEach(function(f){ if(f.getAttribute("data-k")===k) f.oninput(); });
+    };
+  });
+}
+function studyHome(){
+  setBack("#/");document.title="الدراسة";
   var done=0;D.subjects.forEach(function(s){s.lectures.forEach(function(l){if(passed(s.id,l.id))done++})});
   var h='<div class="hero"><b>يلا نذاكر يا أحمودي</b><span>'+(done?("خلصت "+ar(done)+" محاضرة لحد دلوقتي"):"ابدأ بأول محاضرة في Math 0")+'</span></div>';
   if(tfTotals().tot)h+='<div class="allprog" style="margin:-4px 0 14px">'+tfText()+'</div>';
@@ -446,8 +544,8 @@ function home(){
 
 function subject(sid){
   var s=D.subjects.filter(function(x){return x.id===sid})[0];
-  if(!s||!s.active){location.hash="#/";return}
-  setBack("#/");document.title=s.ar+" | مذاكرة";
+  if(!s||!s.active){location.hash="#/study";return}
+  setBack("#/study");document.title=s.ar;
   var n=s.lectures.filter(function(l){return passed(s.id,l.id)}).length;
   var h='<h2 class="pt">'+esc(s.ar)+' <span dir="ltr" style="color:var(--mut);font-size:14px;font-weight:400">'+esc(s.title)+'</span></h2>';
   if(freeNow())h+='<div class="nt" style="margin:0 0 12px;font-size:13px">كل المحاضرات مفتوحة مؤقتًا لحد الأربع ٩ ديسمبر ١١:٥٩ بالليل.</div>';
@@ -734,6 +832,8 @@ function route(){
   if(p[0]==="n"&&p[1])nights(p[1]);
   else if(p[0]==="s"&&p[1]&&p[2])lecture(p[1],p[2]);
   else if(p[0]==="s"&&p[1])subject(p[1]);
+  else if(p[0]==="study")studyHome();
+  else if(p[0]==="train")trainPage();
   else home();
 }
 window.addEventListener("hashchange",route);route();
