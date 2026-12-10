@@ -290,7 +290,7 @@ L.push({ id: 5, title: "Class 5: نفي المكممات وطرق الإثبات
   Q("In a proof by contradiction of p -> q, we assume:", ["p and q", "p and not q", "not p and q", "not p and not q"], 1, "We assume the hypothesis and the negation of the conclusion, then reach a contradiction."),
   Q("A direct proof of p -> q starts by assuming:", ["q is true", "p is true", "q is false", "p is false"], 1, "A direct proof assumes p and shows q follows.")
  ] } });
-L.push({ id: 6, title: "Class 6: باقي طرق الإثبات (Proof Methods)", video: "", note: NOTE,
+L.push({ id: 6, title: "Class 6: باقي طرق الإثبات (Proof Methods)", video: "assets/videos/disc-l6.mp4", note: NOTE,
  summary: [
   H("الإثبات بالتناقض (Proof by Contradiction)"),
   S(["We want to prove p → q. The only way to reject (or disprove) p → q is to show that (p ∧ ¬q ) can be true.", "However, if we manage to prove that either q or ¬ p is True then we contradict (p ∧ ¬q ) — and subsequently p → q must be true.", "Proof by contradiction: Show that the assumption (p ∧ ¬q ) leads either to q or ¬ p which generates a contradiction.", "Example: Assume 3n + 2 is odd and n is even, that is n = 2k. Then: 3n + 2 = 3(2k) + 2 = 2(3k + 1). Thus 3n + 2 is even. This is a contradiction with the assumption that 3n + 2 is odd. Therefore n is odd."],
