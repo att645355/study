@@ -137,7 +137,7 @@ L.push({ id: 2, title: "Class 2: قوانين التكافؤ وتمثيل الص
   Q("A proposition that is always false is called:", ["A tautology", "A contradiction", "A contingency", "A proposition"], 1, "A contradiction is false for all truth values."),
   Q(r`Which one is DeMorgan's law?`, [r`$\neg(p\vee q) \equiv \neg p \wedge \neg q$`, r`$\neg(p\vee q) \equiv \neg p \vee \neg q$`, r`$p\rightarrow q \equiv q\rightarrow p$`, r`$\neg(\neg p) \equiv \neg p$`], 0, "DeMorgan: the negation of or becomes and with both parts negated.")
  ] } });
-L.push({ id: 3, title: "Class 3: منطق المحمولات (Predicate Logic)", video: "", note: NOTE,
+L.push({ id: 3, title: "Class 3: منطق المحمولات (Predicate Logic)", video: "assets/videos/disc-l3.mp4", note: NOTE,
  summary: [
   H("ليه منطق القضايا مش كفاية؟ (Limitations of Propositional Logic)"),
   S(["Propositional logic: the world is described in terms of elementary propositions and their logical combinations", "Elementary statements typically refer to objects, their properties and relations. But these are not explicitly represented in the propositional logic", "Example: John is a UPitt student.  John = object, a Upitt student = a property", "Objects and properties are hidden in the statement, it is not possible to reason about them", "(1) Statements that must be repeated for many objects must be exhaustively enumerated", "Solution: make statements with variables — If x is a CS Upitt graduate then x has passed cs441", "(2) Statements that define the property of the group of objects: All new cars must be registered. Some of the CS graduates graduate with honors.", "Solution: make statements with quantifiers"],
