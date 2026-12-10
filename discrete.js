@@ -463,7 +463,7 @@ L.push({ id: 8, title: "Class 8: متممات المجموعات والدوال 
   Q("A function must assign to each element of A:", ["No element of B", "Exactly one element of B", "At least two elements of B", "Any number of elements of B"], 1, "Each element of A gets exactly one element of B."),
   Q("A function that is both one-to-one and onto is called:", ["An injection", "A surjection", "A bijection", "A relation"], 2, "A bijection is one-to-one and onto.")
  ] } });
-L.push({ id: 9, title: "Class 9: الدوال — التزايد والعكس والتركيب (Functions)", video: "", note: NOTE,
+L.push({ id: 9, title: "Class 9: الدوال — التزايد والعكس والتركيب (Functions)", video: "assets/videos/disc-l9.mp4", note: NOTE,
  summary: [
   H("الدالة والمجال والمدى (Functions: Domain, Codomain, Range)"),
   S(["Definition: Let A and B be two sets. A function from A to B, denoted f : A → B, is an assignment of exactly one element of B to each element of A.", "Let A = {1,2,3} and B = {a,b,c}, f: 1→c, 2→a, 3→c. Image of 1 is c. Pre-image of a is 2. Domain {1,2,3}. Codomain {a,b,c}. Range {a,c}.", "Image of a subset: f(S) = { f(s) | s ∈ S }. Let S = {1,3} then image f(S) = {c}."],
