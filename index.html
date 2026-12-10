@@ -276,6 +276,18 @@ table.tb td.l{direction:ltr;text-align:left}
 .wrow{display:flex;justify-content:space-between;padding:7px 10px;border-radius:10px;background:#fafafa;border:1px solid #f0f0f0;font-size:13px}
 body.nohead header{display:none}
 body.nohead main{padding-top:14px}
+#mt{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.mcard{background:#fff;border:1px solid #eee;border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.mcomp{font-size:11px;color:#888;margin-bottom:8px;text-align:center}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mteam{display:flex;align-items:center;gap:8px;flex:1;font-size:13px;font-weight:600;color:#222}
+.mteam img{width:26px;height:26px;object-fit:contain}
+.mteam:last-child{justify-content:flex-end;text-align:left}
+.mvs{display:flex;flex-direction:column;align-items:center;min-width:74px}
+.mvs b{font-size:15px;color:#1f7a1f}
+.mvs .mlive{color:#c62828}
+.mvs small{font-size:10px;color:#999;margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -284,7 +296,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=133"></script>
+<script src="data.js?v=135"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -465,17 +477,69 @@ function prayState(){return lsGet(prayKey(),{})}
 function fitKey(){return "fit:"+todayKey()}
 function fitState(){return lsGet(fitKey(),{eaten:{kcal:0,p:0,c:0}})}
 function fitTargets(){return lsGet("fitTargets",{kcal:2900,p:150,c:400})}
+
+var MTEAMS=[["133738","ريال مدريد"],["133612","مانشستر يونايتد"]];
+var MAR={"Real Madrid":"ريال مدريد","Manchester United":"اليونايتد","Osasuna":"أوساسونا","Crystal Palace":"كريستال بالاس"};
+var MLG={"Spanish La Liga":"الدوري الإسباني","English Premier League":"الدوري الإنجليزي","UEFA Champions League":"دوري الأبطال","UEFA Europa League":"الدوري الأوروبي","Copa del Rey":"كأس الملك","FA Cup":"كأس إنجلترا","EFL Cup":"كأس الرابطة"};
+var MWK={Sun:"الأحد",Mon:"الاتنين",Tue:"التلات",Wed:"الأربع",Thu:"الخميس",Fri:"الجمعة",Sat:"السبت"};
+var MMO={Jan:"يناير",Feb:"فبراير",Mar:"مارس",Apr:"أبريل",May:"مايو",Jun:"يونيو",Jul:"يوليو",Aug:"أغسطس",Sep:"سبتمبر",Oct:"أكتوبر",Nov:"نوفمبر",Dec:"ديسمبر"};
+function mAr(n){return MAR[n]||n}
+function mWhen(iso){
+  var d=new Date(/[Zz]$/.test(iso)?iso:iso+"Z");
+  var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d);
+  var o={};p.forEach(function(x){o[x.type]=x.value});
+  var now=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  var day=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+  var tm=ar(+o.hour)+":"+ar(+o.minute);
+  var rel=(day===now)?"النهارده":MWK[o.weekday]+" "+ar(+o.day)+" "+MMO[o.month];
+  return {rel:rel,time:tm};
+}
+function mCardHTML(list){
+  if(!list.length)return "";
+  return list.map(function(m){
+    var w=mWhen(m.iso);
+    var mid=m.live?('<b class="mlive">'+ar(m.hs)+" - "+ar(m.as)+'</b><small class="mlab">مباشر</small>'):('<b class="mtime" dir="ltr">'+w.time+'</b><small>'+w.rel+'</small>');
+    return '<div class="mcard"><div class="mcomp">'+esc(MLG[m.comp]||m.comp)+'</div><div class="mrow">'
+      +'<div class="mteam"><img src="'+esc(m.hb)+'" alt=""><span>'+esc(mAr(m.home))+'</span></div>'
+      +'<div class="mvs">'+mid+'</div>'
+      +'<div class="mteam"><img src="'+esc(m.ab)+'" alt=""><span>'+esc(mAr(m.away))+'</span></div>'
+      +'</div></div>';
+  }).join("");
+}
+function loadMatches(){
+  var box=document.getElementById("mt"); if(!box)return;
+  var c=lsGet("matches",null);
+  if(c&&Date.now()-c.t<20*60000){box.innerHTML=mCardHTML(c.d);return}
+  var jobs=MTEAMS.map(function(t){
+    return fetch("https://www.thesportsdb.com/api/v1/json/123/eventsnext.php?id="+t[0]).then(function(r){return r.json()}).catch(function(){return null});
+  });
+  jobs.push(fetch("https://www.thesportsdb.com/api/v1/json/123/livescore.php?s=Soccer").then(function(r){return r.json()}).catch(function(){return null}));
+  Promise.all(jobs).then(function(res){
+    var live=(res[2]&&res[2].livescore)||[];
+    var out=[];
+    MTEAMS.forEach(function(t,i){
+      var ev=(res[i]&&res[i].events&&res[i].events[0])||null;
+      if(!ev)return;
+      var lv=live.filter(function(x){return x.strHomeTeam===t[1]||x.strAwayTeam===t[1]})[0];
+      out.push({comp:ev.strLeague||"",home:ev.strHomeTeam,away:ev.strAwayTeam,hb:ev.strHomeTeamBadge||"",ab:ev.strAwayTeamBadge||"",iso:ev.strTimestamp||(ev.dateEvent+"T"+ev.strTime),live:!!lv,hs:lv?lv.intHomeScore:"",as:lv?lv.intAwayScore:""});
+    });
+    if(out.length){box.innerHTML=mCardHTML(out);lsSet("matches",{t:Date.now(),d:out})}
+  }).catch(function(){});
+}
+
 function home(){
   setBack(null);document.title="دراسة";document.body.classList.add("nohead");
   var pr=prayState(), done=PRAYERS.filter(function(x){return pr[x]}).length;
   var h='<div class="bigbtns"><a class="bigbtn study" href="#/study"><span class="bic">'+IC.book+'</span><b>دراسة</b><small>المواد والمحاضرات</small></a>'
-   +'<a class="bigbtn train" href="#/train"><span class="bic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h2v6H4zM7 7h2v10H7zM17 7h2v10h-2zM20 9h2v6h-2zM10 11h4v2h-4z"/></svg></span><b>تمرين</b><small>السعرات والتمارين</small></a></div>';
+   +'<a class="bigbtn train" href="#/train"><span class="bic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h2v6H4zM7 7h2v10H7zM17 7h2v10h-2zM20 9h2v6h-2zM10 11h4v2h-4z"/></svg></span><b>تمرين</b><small>السعرات والتمارين</small></a></div>'
+   +'<div id="mt"></div>';
   h+='<div class="card"><h2>'+IC.check+'الصلوات <span class="h2sub"><span dir="ltr">'+ar(done)+' / '+ar(PRAYERS.length)+'</span></span></h2><div class="prays">';
   PRAYERS.forEach(function(x){
     h+='<button class="pray'+(pr[x]?' on':'')+'" data-pray="'+x+'"><span class="pk">'+IC.check+'</span><span>'+x+'</span></button>';
   });
   h+='</div></div>';
   app.innerHTML=h;
+  loadMatches();
   app.querySelectorAll(".pray").forEach(function(b){
     b.onclick=function(){
       var st=prayState(),k=b.getAttribute("data-pray");
