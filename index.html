@@ -133,6 +133,10 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .exp.s{background:#f1f8e6}.exp.d{background:#eef4fb}.exp.r{background:#fff6dd}
 .exp.s .lb{background:#cfe6a3;color:#2f5200}.exp.d .lb{background:#c9dcf3;color:#1f4a7a}.exp.r .lb{background:#f3dd8a;color:#6b5200}
 .exp p,.exp ul{font-size:15px}
+.kh{background:#f1f8e6;border:1px solid #d6e8b6;border-radius:12px;padding:12px 14px;margin:16px 0 0}
+.kh .lb{display:inline-block;font-size:11.5px;font-weight:700;border-radius:20px;padding:1px 10px;margin-bottom:6px;background:#cfe6a3;color:#2f5200}
+.kh p{margin:6px 0;font-size:15.5px}
+.kh p:last-child{margin-bottom:0}
 .katex{direction:ltr;unicode-bidi:isolate}
 .lt{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
 .ltrb{display:block;text-align:left;unicode-bidi:isolate}
@@ -195,7 +199,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=89"></script>
+<script src="data.js?v=90"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -424,6 +428,7 @@ function summaryHtml(blocks){
     if(b.t==="n")return'<div class="nt">'+T(b.x)+"</div>";
     if(b.t==="src")return'<div class="src"><div class="en" dir="ltr"><span class="lb">من الكتاب</span><br>'+[].concat(b.en).map(esc).join("<br>")+'</div><div class="arx"><span class="lb">الترجمة</span><br>'+[].concat(b.ar).map(AR).join("<br>")+'</div></div>';
     if(b.t==="ex"){var lab={s:"شرح بسيط",d:"شرح أعمق",r:"تلخيص: اتأكد إنك فهمت"}[b.k];return'<div class="exp '+b.k+'"><span class="lb">'+lab+'</span>'+summaryHtml(b.x)+'</div>'}
+    if(b.t==="kh")return'<div class="kh"><span class="lb">خلاصة</span>'+summaryHtml(b.x)+'</div>'
     if(b.t==="tb")return'<div class="tw"><table class="tb'+(b.l&&b.l.length?' ltr':'')+'"><tr>'+b.h.map(function(c){return"<th>"+esc(c)+"</th>"}).join("")+'</tr>'+b.rows.map(function(rw){return"<tr>"+rw.map(function(c,ci){return'<td'+(b.l&&b.l.indexOf(ci)>-1?' class="l"':'')+'>'+esc(c)+"</td>"}).join("")+"</tr>"}).join("")+'</table></div>';
     if(b.t==="gl")return'<div class="tw"><table class="tb"><tr><th>المصطلح</th><th>المعنى</th><th>النطق</th></tr>'+b.rows.map(function(rw){return'<tr><td class="l"><b>'+esc(rw[0])+'</b></td><td>'+esc(rw[1])+'</td><td>'+esc(rw[2])+'</td></tr>'}).join("")+'</table></div>';
     return"";
