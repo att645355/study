@@ -910,7 +910,8 @@ if(/[?&]v=/.test(location.search)){try{document.documentElement.setAttribute("da
   var url=local?"ver.txt?t="+Date.now():"https://raw.githubusercontent.com/att645355/study/main/ver.txt?t="+Date.now();
   fetch(url,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
     var live=String(t||"").trim();
-    if(!live||!window.STUDY_VER||live===window.STUDY_VER)return;
+    if(!/^v[0-9]{1,4}$/.test(live))return;
+    if(!window.STUDY_VER||live===window.STUDY_VER)return;
     var k="verreload_"+live;
     try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}
     var clean=live.replace(/[^0-9a-z]/gi,"");
