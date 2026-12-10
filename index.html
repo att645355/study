@@ -343,7 +343,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=150"></script>
+<script src="data.js?v=151"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -614,7 +614,9 @@ function orbSet(st){
 function orbBubble(t){var b=document.getElementById("orbsay");if(b){b.textContent=t}}
 function orbSpeak(t,cb){
   orbBubble(t);
-  if(!window.speechSynthesis){orbSet("idle");if(cb)cb();return}
+  var done=false;
+  function fin(){if(done)return;done=1;orbSet("idle");if(cb)cb()}
+  if(!window.speechSynthesis){fin();return}
   try{speechSynthesis.cancel()}catch(e){}
   var u=new SpeechSynthesisUtterance(t);
   u.lang="ar-EG";u.rate=1;u.pitch=1.03;
@@ -622,9 +624,9 @@ function orbSpeak(t,cb){
   var v=vs.filter(function(x){return /^ar/i.test(x.lang)})[0]||null;
   if(v)u.voice=v;
   orbSet("speaking");
-  u.onend=function(){orbSet("idle");if(cb)cb()};
-  u.onerror=function(){orbSet("idle");if(cb)cb()};
-  try{speechSynthesis.speak(u)}catch(e){orbSet("idle");if(cb)cb()}
+  u.onend=fin;u.onerror=fin;
+  setTimeout(function(){if(!done){try{speechSynthesis.cancel()}catch(e){}fin()}},1100+t.length*95);
+  try{speechSynthesis.speak(u)}catch(e){fin()}
 }
 function orbSubject(t){
   var n=orbNorm(t),hit=null;
