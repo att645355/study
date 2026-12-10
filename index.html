@@ -296,7 +296,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=136"></script>
+<script src="data.js?v=138"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -478,56 +478,65 @@ function fitKey(){return "fit:"+todayKey()}
 function fitState(){return lsGet(fitKey(),{eaten:{kcal:0,p:0,c:0}})}
 function fitTargets(){return lsGet("fitTargets",{kcal:2900,p:150,c:400})}
 
-var MTEAMS=[["133738","ريال مدريد"],["133612","مانشستر يونايتد"]];
-var MAR={"Real Madrid":"ريال مدريد","Manchester United":"اليونايتد","Osasuna":"أوساسونا","Crystal Palace":"كريستال بالاس"};
+var MTEAMS=[["133738","ريال مدريد"],["133612","اليونايتد"]];
+var MAR={"Real Madrid":"ريال مدريد","Manchester United":"اليونايتد","Osasuna":"أواسونا","Crystal Palace":"كريستال بالاس","CA Osasuna":"أوساسونا"};
 var MLG={"Spanish La Liga":"الدوري الإسباني","English Premier League":"الدوري الإنجليزي","UEFA Champions League":"دوري الأبطال","UEFA Europa League":"الدوري الأوروبي","Copa del Rey":"كأس الملك","FA Cup":"كأس إنجلترا","EFL Cup":"كأس الرابطة"};
 var MWK={Sun:"الأحد",Mon:"الاتنين",Tue:"التلات",Wed:"الأربع",Thu:"الخميس",Fri:"الجمعة",Sat:"السبت"};
 var MMO={Jan:"يناير",Feb:"فبراير",Mar:"مارس",Apr:"أبريل",May:"مايو",Jun:"يونيو",Jul:"يوليو",Aug:"أغسطس",Sep:"سبتمبر",Oct:"أكتوبر",Nov:"نوفمبر",Dec:"ديسمبر"};
 function mAr(n){return MAR[n]||n}
-function arD(s){return String(s).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
+function arD(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
 function mWhen(iso){
   var d=new Date(/[Zz]$/.test(iso)?iso:iso+"Z");
   var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d);
   var o={};p.forEach(function(x){o[x.type]=x.value});
-  var now=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-  var day=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
-  var tm=arD(o.hour)+":"+arD(o.minute);
-  var rel=(day===now)?"النهارده":MWK[o.weekday]+" "+ar(+o.day)+" "+MMO[o.month];
-  return {rel:rel,time:tm};
+  var fmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"});
+  var day=fmt.format(d), today=fmt.format(new Date());
+  return {rel:(day===today?"النهارده":MWK[o.weekday]+" "+arD(o.day)+" "+MMO[o.month]),time:arD(o.hour)+":"+arD(o.minute),day:day,today:today};
 }
 function mCardHTML(list){
   if(!list.length)return "";
   return list.map(function(m){
     var w=mWhen(m.iso);
-    var mid=m.live?('<b class="mlive">'+ar(m.hs)+" - "+ar(m.as)+'</b><small class="mlab">مباشر</small>'):('<b class="mtime" dir="ltr">'+w.time+'</b><small>'+w.rel+'</small>');
+    var mid=m.live?('<b class="mlive" dir="ltr">'+arD(m.hs)+" - "+arD(m.as)+'</b><small class="mlab">مباشر</small>'):('<b class="mtime" dir="ltr">'+w.time+'</b><small>'+w.rel+'</small>');
     return '<div class="mcard"><div class="mcomp">'+esc(MLG[m.comp]||m.comp)+'</div><div class="mrow">'
-      +'<div class="mteam"><img src="'+esc(m.hb)+'" alt=""><span>'+esc(mAr(m.home))+'</span></div>'
+      +'<div class="mteam"><img src="'+esc(m.hb)+'" alt="" loading="lazy"><span>'+esc(mAr(m.home))+'</span></div>'
       +'<div class="mvs">'+mid+'</div>'
-      +'<div class="mteam"><img src="'+esc(m.ab)+'" alt=""><span>'+esc(mAr(m.away))+'</span></div>'
+      +'<div class="mteam"><img src="'+esc(m.ab)+'" alt="" loading="lazy"><span>'+esc(mAr(m.away))+'</span></div>'
       +'</div></div>';
   }).join("");
 }
 function loadMatches(){
   var box=document.getElementById("mt"); if(!box)return;
   var c=lsGet("matches",null);
-  if(c&&Date.now()-c.t<20*60000){box.innerHTML=mCardHTML(c.d);return}
+  if(c&&c.d&&c.d.length)box.innerHTML=mCardHTML(c.d);
+  if(c&&Date.now()-c.t<30*60000)return;
+  var base="https://www.thesportsdb.com/api/v1/json/123/";
   var jobs=MTEAMS.map(function(t){
-    return fetch("https://www.thesportsdb.com/api/v1/json/123/eventsnext.php?id="+t[0]).then(function(r){return r.json()}).catch(function(){return null});
+    return fetch(base+"eventsnext.php?id="+t[0]).then(function(r){return r.json()}).catch(function(){return null});
   });
-  jobs.push(fetch("https://www.thesportsdb.com/api/v1/json/123/livescore.php?s=Soccer").then(function(r){return r.json()}).catch(function(){return null}));
   Promise.all(jobs).then(function(res){
-    var live=(res[2]&&res[2].livescore)||[];
-    var out=[];
+    var out=[], todayIds=[];
     MTEAMS.forEach(function(t,i){
       var ev=(res[i]&&res[i].events&&res[i].events[0])||null;
       if(!ev)return;
-      var lv=live.filter(function(x){return x.strHomeTeam===t[1]||x.strAwayTeam===t[1]})[0];
-      out.push({comp:ev.strLeague||"",home:ev.strHomeTeam,away:ev.strAwayTeam,hb:ev.strHomeTeamBadge||"",ab:ev.strAwayTeamBadge||"",iso:ev.strTimestamp||(ev.dateEvent+"T"+ev.strTime),live:!!lv,hs:lv?lv.intHomeScore:"",as:lv?lv.intAwayScore:""});
+      var iso=ev.strTimestamp||((ev.dateEvent||"")+"T"+((ev.strTime||"00:00:00")));
+      var w=mWhen(iso);
+      var rec={comp:ev.strLeague||"",home:ev.strHomeTeam||"",away:ev.strAwayTeam||"",hb:ev.strHomeTeamBadge||"",ab:ev.strAwayTeamBadge||"",iso:iso,live:false,hs:"",as:"",tid:t[0],today:w.day===w.today};
+      out.push(rec);
+      if(rec.today)todayIds.push(t[0]);
     });
-    if(out.length){box.innerHTML=mCardHTML(out);lsSet("matches",{t:Date.now(),d:out})}
+    if(!out.length)return;
+    if(!todayIds.length){box.innerHTML=mCardHTML(out);lsSet("matches",{t:Date.now(),d:out});return}
+    fetch(base+"livescore.php?s=Soccer").then(function(r){return r.json()}).catch(function(){return null}).then(function(lv){
+      var live=(lv&&lv.livescore)||[];
+      out.forEach(function(rec){
+        var hit=live.filter(function(x){return x.strHomeTeam===rec.home&&x.strAwayTeam===rec.away})[0];
+        if(hit){rec.live=true;rec.hs=hit.intHomeScore;rec.as=hit.intAwayScore}
+      });
+      box.innerHTML=mCardHTML(out);lsSet("matches",{t:Date.now(),d:out});
+    });
   }).catch(function(){});
 }
-
 function home(){
   setBack(null);document.title="دراسة";document.body.classList.add("nohead");
   var pr=prayState(), done=PRAYERS.filter(function(x){return pr[x]}).length;
