@@ -292,16 +292,16 @@ body.nohead main{padding-top:14px}
 @keyframes orbhue{0%{filter:blur(8px) hue-rotate(0deg)}100%{filter:blur(8px) hue-rotate(360deg)}}
 .orb .ring{inset:-10px;border:1px solid rgba(58,160,255,.30);animation:orbpulse 3s ease-out infinite}
 .orb .ring.r2{inset:-10px;animation-delay:1.5s}
-.orb .core{position:absolute;inset:22px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#2a3648,#0b0f16 72%);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 26px rgba(120,180,255,.20),0 8px 22px rgba(16,32,64,.28);transition:background .35s}
-.orb .core svg{width:24px;height:24px;fill:#e6efff;opacity:.94}
+.orb .core{position:absolute;inset:0;border-radius:50%;background:none;box-shadow:none;display:flex;align-items:center;justify-content:center;transition:transform .35s}
+.orb .core svg{width:30px;height:30px;fill:#0f3d2a;opacity:.9;filter:drop-shadow(0 1px 6px rgba(255,255,255,.85))}
 .orbwrap[data-s="listening"] .orb{animation-duration:2.2s}
 .orbwrap[data-s="listening"] .g1{animation-duration:1.5s;filter:blur(9px)}
 .orbwrap[data-s="listening"] .halo{background:radial-gradient(circle,rgba(94,242,183,.45),rgba(58,160,255,.18) 45%,transparent 70%)}
-.orbwrap[data-s="listening"] .core{background:radial-gradient(circle at 35% 28%,#1f5a44,#07130f 72%)}
+.orbwrap[data-s="listening"] .core{transform:scale(1.06)}
 .orbwrap[data-s="listening"] .ring{border-color:rgba(94,242,183,.6);animation-duration:1.2s}
 .orbwrap[data-s="speaking"] .g1{animation-duration:2.4s;filter:blur(8px)}
 .orbwrap[data-s="speaking"] .halo{background:radial-gradient(circle,rgba(168,107,255,.45),rgba(255,94,168,.18) 45%,transparent 70%)}
-.orbwrap[data-s="speaking"] .core{background:radial-gradient(circle at 35% 28%,#3a2f6e,#0d0b1a 72%)}
+.orbwrap[data-s="speaking"] .core{transform:scale(1.03)}
 @keyframes orbspin{to{transform:rotate(360deg)}}
 @keyframes orbpulse{0%{transform:scale(.9);opacity:.8}70%{transform:scale(1.22);opacity:0}100%{opacity:0}}
 @keyframes orbbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
@@ -317,16 +317,7 @@ body.nohead main{padding-top:14px}
 .orbform button{padding:0 14px;border:0;border-radius:12px;background:#1f7a1f;color:#fff;font:inherit;font-size:13px}
 .orbchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .orbchips button{border:1px solid #e6e6e6;background:#fff;color:#555;border-radius:999px;padding:5px 11px;font:inherit;font-size:12px}
-.orbvt{border:1px solid #cfe0d5;background:#fff;color:#157a3f;border-radius:999px;padding:7px 14px;font:inherit;font-size:12px;cursor:pointer}
-.orbvt:active{background:#eef7f0}
 .orbnote{font-size:11.5px;color:#a06000;text-align:center;max-width:330px;line-height:1.5}
-.orbstat{display:none;align-items:center;gap:6px;font-size:11.5px;color:#8a4b00;background:#fff6e6;border:1px solid #ffdca8;border-radius:10px;padding:6px 10px;max-width:330px;text-align:center}
-.orbstat b{font-weight:700}
-.orbstat.on{display:inline-flex}
-.orbban{display:none;flex-direction:column;gap:8px;align-items:center;background:#eef7f0;border:1px solid #cfe6d5;border-radius:14px;padding:10px 12px;max-width:340px;text-align:center;font-size:12.5px;line-height:1.6;color:#14532d}
-.orbban.on{display:flex}
-.orbban a{display:inline-flex;align-items:center;gap:6px;background:#157a3f;color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px}
-.orbban .cp{border:0;background:#fff;color:#157a3f;border:1px solid #bfe0c8;padding:7px 12px;border-radius:999px;font:inherit;font-size:12px}
 
 .lt{unicode-bidi:isolate}
 .ythint{font-size:11px;color:#999;margin-top:6px}
@@ -353,7 +344,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=162"></script>
+<script src="data.js?v=163"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -614,13 +605,7 @@ function orbNorm(s){
     .replace(/[ًٌٍَُِّْـ]/g,"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})
     .replace(/\s+/g," ").trim();
 }
-function orbStatus(kind,text){
-  var box=document.getElementById("orbstat"),tx=document.getElementById("orbstatx");
-  if(!box||!tx)return;
-  if(!kind){box.className="orbstat";tx.textContent="";return}
-  box.className="orbstat on";tx.textContent=text;
-  box.setAttribute("data-k",kind);
-}
+function orbStatus(){}
 function orbState(){return ORB.state}
 function orbSet(st){
   ORB.state=st;
@@ -946,11 +931,7 @@ function orbListen(){
 }
 function orbGreet(){
   ORB.greeted=1;
-  orbSpeak("hello baby، عايز نبدأ فين؟",function(){
-    if(ORB.gesture){orbListen();return}
-    var nn=document.getElementById("orbnote");
-    if(nn)nn.textContent="دوس في أي حتة في الصفحة وأنا هسمعك.";
-  });
+  orbSpeak("أهلاً يا أحمودي، أنا هنا معاك. قولي عايز تذاكر إيه النهاردة.");
 }
 function orbTap(){
   var now=Date.now();
@@ -962,9 +943,7 @@ function orbTap(){
     orbStatus(null);
     if(TTS.waiting){var wc=TTS.cb;TTS.waiting=false;TTS.i=0;TTS.cb=wc;ttsNext();return}
   }
-  if(orbState()==="speaking"){try{speechSynthesis.cancel()}catch(e){}ttsStop();orbSet("idle");return}
   if(!ORB.greeted){orbGreet();return}
-  orbListen();
 }
 function orbInit(){
   var o=document.getElementById("orb");if(!o)return;
@@ -972,35 +951,16 @@ function orbInit(){
   o.onclick=function(e){if(e&&e.stopPropagation)e.stopPropagation();orbTap()};
   document.addEventListener("pointerdown",orbTap,{once:true});
   setTimeout(function(){if(!ORB.greeted)orbGreet()},450);
-  var vt=document.getElementById("orbvt");
-  if(vt)vt.onclick=function(e){
-    if(e&&e.stopPropagation)e.stopPropagation();
-    TTS.unlocked=true;TTS.waiting=false;
-    orbSpeak("أهلاً يا أحمودي، صوتي شغال تمام.");
-  };
   var f=document.getElementById("orbfrm");
   if(f)f.onsubmit=function(e){
     e.preventDefault();
     var i=document.getElementById("orbin"),v=i?i.value:"";
-    if(!v.trim()){orbListen();return}
+    if(!v.trim()){return}
     i.value="";orbBubble(v);orbHandle(v);
   };
   var c=document.getElementById("orbchips");
   if(c)c.querySelectorAll("[data-say]").forEach(function(b){b.onclick=function(){orbHandle(b.getAttribute("data-say"))}});
-  if(inApp()){
-    var bn=document.getElementById("orbban"),bl=document.getElementById("orbbanlink"),bc=document.getElementById("orbbancopy");
-    if(bn)bn.className="orbban on";
-    var bt=document.getElementById("orbbantxt"),ua=navigator.userAgent;
-    if(bt){var nm=/WhatsApp/i.test(ua)?"واتساب":(/Instagram/i.test(ua)?"انستجرام":(/FBAN|FBAV/i.test(ua)?"فيسبوك":"التطبيق"));
-      bt.textContent="إنت جوه متصفح "+nm+" — الصوت والميك مش بيشتغلوا هنا. افتح الصفحة في كروم وكل حاجة هتشتغل."}
-    if(bl)bl.href=location.href;
-    if(bc)bc.onclick=function(){
-      var u=location.href;
-      try{navigator.clipboard.writeText(u);bc.textContent="اتنسخ ✓"}catch(e){bc.textContent="اضغط مطول على اللينك"}
-      setTimeout(function(){bc.textContent="انسخ اللينك"},2200);
-    };
-    orbStatus("inapp","جوه متصفح التطبيق: الصوت مش شغال. اكتب تحت أو افتح في كروم.");
-  }
+
 }
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
 /* ---- علامة إن الصفحة اتفتحت بعد reload ---- */
@@ -1031,11 +991,8 @@ function orbHTML(){
    +'</button></div>'
    +'<div class="wave">'+[0,1,2,3,4,5,6,7].map(function(i){return '<span style="animation-delay:'+(i*0.07)+'s"></span>'}).join("")+'</div>'
    +'<div class="orbsay" id="orbsay">hello baby — عايز نبدأ فين؟</div>'
-   +'<form class="orbform" id="orbfrm" autocomplete="off"><input id="orbin" type="text" placeholder="'+(sr?"دوس على الدايرة واتكلم، أو اكتب هنا":"اكتب: ديسكريت، محاضرة ٣، صليت الفجر، أكلت ٥٠٠ سعرة")+'"><button type="submit">يلا</button></form>'
+   +'<form class="orbform" id="orbfrm" autocomplete="off"><input id="orbin" type="text" placeholder="اكتب هنا: ديسكريت، محاضرة ٣، صليت الفجر، أكلت ٥٠٠ سعرة"><button type="submit">يلا</button></form>'
    +'<div class="orbchips" id="orbchips"><button data-say="ديسكريت">ديسكريت</button><button data-say="ماث">ماث</button><button data-say="المحاضرة الجاية">المحاضرة الجاية</button><button data-say="ورايا إيه النهاردة؟">ورايا إيه النهاردة؟</button><button data-say="صليت الفجر">صليت الفجر</button></div>'
-   +'<button class="orbvt" id="orbvt" type="button"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="vertical-align:-3px;margin-inline-end:5px"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 2.2v2.1a7.5 7.5 0 0 1 0 15.4v2.1A9.6 9.6 0 0 0 14 2.2z"/></svg>اختبار الصوت</button>'
-   +'<div class="orbstat" id="orbstat"><span id="orbstatx"></span></div>'
-   +'<div class="orbban" id="orbban"><span id="orbbantxt">إنت جوه متصفح التطبيق ده — الصوت والميك مش بيشتغلوا هنا. افتح الصفحة في كروم وكل حاجة هتشتغل.</span><a id="orbbanlink" href="#" target="_blank" rel="noopener">افتح في كروم</a><button class="cp" id="orbbancopy" type="button">انسخ اللينك</button></div>'
    +'<div class="orbnote" id="orbnote"></div>'
    +'</div>';
 }
