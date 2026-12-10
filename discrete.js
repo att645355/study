@@ -72,7 +72,7 @@ L.push({ id: 1, title: "Class 1: المنطق والقضايا (Propositional Lo
   Q(r`When is $p\rightarrow q$ false?`, ["p is false and q is true", "p is true and q is false", "p and q are both false", "p and q are both true"], 1, "An implication is false only when p is true and q is false."),
   Q(r`Which statement is the contrapositive of $p\rightarrow q$?`, [r`$q\rightarrow p$`, r`$\neg p\rightarrow\neg q$`, r`$\neg q\rightarrow\neg p$`, r`$\neg p\rightarrow q$`], 2, "The contrapositive reverses the order and negates both parts.")
  ] } });
-L.push({ id: 2, title: "Class 2: قوانين التكافؤ وتمثيل الصدق في الكمبيوتر (Propositional Logic)", video: "", note: NOTE,
+L.push({ id: 2, title: "Class 2: قوانين التكافؤ وتمثيل الصدق في الكمبيوتر (Propositional Logic)", video: "assets/videos/disc-l2.mp4", note: NOTE,
  summary: [
   H("مراجعة سريعة وحساب قيمة قضية مركبة"),
   S(["Let p: 2 is a prime ….. T", "q: 6 is a prime ….. F", "Determine the truth value of the following statements:", "¬ p: F", "p ∧ q: F", "p ∧ ¬q: T", "p ∨ q: T", "p ⊕ q: T", "p → q: F", "q → p: T"],
