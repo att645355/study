@@ -202,7 +202,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=94"></script>
+<script src="data.js?v=95"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -221,7 +221,7 @@ chev:'<svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'};
 function passed(s,l){return !!(P[s]&&P[s][l])}
 var FREE_UNTIL=Date.parse("2026-12-09T23:59:59+02:00");
 function freeNow(){return Date.now()<FREE_UNTIL}
-function unlocked(sub,i){if(sub&&sub.id==='math0')return true;if(freeNow())return true;if(i===0)return true;var p=sub.lectures[i-1];return passed(sub.id,p.id)||(!!p.soon&&unlocked(sub,i-1))}
+function unlocked(sub,i){if(sub&&(sub.id==='math0'||sub.id==='report'))return true;if(freeNow())return true;if(i===0)return true;var p=sub.lectures[i-1];return passed(sub.id,p.id)||(!!p.soon&&unlocked(sub,i-1))}
 function ytId(v){if(!v)return"";var m=String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(v)?v:"")}
 function lectureReady(l){return !!(l.summary&&l.quiz&&l.quiz.questions&&l.quiz.questions.length)}
 function setBack(h){if(h){back.classList.add("on");back.onclick=function(){location.hash=h}}else back.classList.remove("on")}
@@ -398,7 +398,7 @@ function subject(sid){
   var h='<h2 class="pt">'+esc(s.ar)+' <span dir="ltr" style="color:var(--mut);font-size:14px;font-weight:400">'+esc(s.title)+'</span></h2>';
   if(freeNow())h+='<div class="nt" style="margin:0 0 12px;font-size:13px">كل المحاضرات مفتوحة مؤقتًا لحد الأربع ٩ ديسمبر ١١:٥٩ بالليل.</div>';
   var sTot=subsTotal(s.id);
-  if(s.id==='math0'){
+  if(s.id==='math0'||s.id==='report'){
     var lTot=s.lectures.length, lDn=s.lectures.filter(function(l){return passed(s.id,l.id)}).length;
     h+='<div class="subprog"><div class="subbar"><i style="width:'+Math.round(lDn/lTot*100)+'%"></i></div><div class="subcount">خلصت '+ar(lDn)+' من '+ar(lTot)+' محاضرة</div></div>';
     sTot=0;
@@ -476,11 +476,12 @@ function lecture(sid,lid){
   var lh='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>'
    +'<div class="lechead"><button class="lbtn ldone'+(lecDone(s.id,l.id)?' on':'')+'" data-lec="1">'+IC.check+'<span>\u062e\u0644\u0635\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button>'
    +'<button class="lbtn lplay" data-lec="1">'+IC.play+'<span>\u0634\u063a\u0651\u0644 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button></div></div>';
-  var simple=(s.id==='math0');
+  var simple=(s.id==='math0'||s.id==='report');
   var h;
   if(simple){
     var sy=ytId(l.video)||l.yt||(clx&&clx[0]&&clx[0].yt)||'';
-    var sv=sy?('<div class="card"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+sy+'?rel=0" title="فيديو المحاضرة" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div></div>'):'';
+    var smp4=/^assets\/.*\.mp4$/.test(l.video||'');
+    var sv=smp4?('<div class="card"><div class="vid"><video controls playsinline preload="metadata" style="width:100%;height:100%;border-radius:14px;background:#000" src="'+l.video+'"></video></div></div>'):(sy?('<div class="card"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+sy+'?rel=0" title="فيديو المحاضرة" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div></div>'):'');
     var sc='<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(sumOf(s,l)?'<div class="sm" id="sm">'+summaryHtml(sumOf(s,l))+'</div>':'<div class="ph">الملخص هيتكتب بعد ما تبعتها</div>')+'</div>';
     h='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2></div>'+sv+sc+bankCard(l,s.id)+'<div id="qz"></div>';
   }
@@ -533,7 +534,7 @@ function quiz(s,i){
   var next=s.lectures[i+1];
   function nextBtn(){return next?'<button class="btn" onclick="location.hash=\'#/s/'+s.id+'/'+next.id+'\'">المحاضرة الجاية</button>':'<button class="btn" onclick="location.hash=\'#/s/'+s.id+'\'">رجوع للمحاضرات</button>'}
   if(!lectureReady(l)){el.innerHTML=box('<div class="ph">الامتحان هيتضاف مع محتوى المحاضرة. المحاضرة الجاية بتفتح بعد ما تنجح فيه.</div>');return}
-  var Q=l.quiz.questions,pass=l.quiz.pass||70,free=s.id==='math0';
+  var Q=l.quiz.questions,pass=l.quiz.pass||70,free=(s.id==='math0'||s.id==='report');
   if(passed(s.id,l.id)){el.innerHTML=box('<div class="res p"><b>نجحت</b>خلصت امتحان المحاضرة دي</div>'+nextBtn()+'<button class="btn sec2" id="rt">اعمل الامتحان تاني</button>');document.getElementById("rt").onclick=function(){start()};return}
   start();
   function start(){
