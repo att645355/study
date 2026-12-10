@@ -255,7 +255,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=129"></script>
+<script src="data.js?v=130"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -549,7 +549,7 @@ function discParts(l){
     html+='</div>';
     out.push(html);
   });
-  return out.join("");
+  return out;
 }
 function fourHtml(l){
   var f=(window.D4||{})[l.id]; if(!f)return"";
@@ -590,8 +590,8 @@ function lecture(sid,lid){
    +'<div class="lechead"><button class="lbtn ldone'+(lecDone(s.id,l.id)?' on':'')+'" data-lec="1">'+IC.check+'<span>\u062e\u0644\u0635\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button>'
    +'<button class="lbtn lplay" data-lec="1">'+IC.play+'<span>\u0634\u063a\u0651\u0644 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button></div></div>';
   if(s.id==="discrete"){
-    h='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2></div>'
-      +discParts(l)+fourHtml(l)+bankCard(l,s.id)+'<div id="qz"></div>';
+    var _p=discParts(l);
+    h=(_p.length?_p[0]:"")+fourHtml(l)+_p.slice(1).join("")+bankCard(l,s.id)+'<div id="qz"></div>';
     app.innerHTML=h;
     katex(app);
     if(!app.__dl2){app.__dl2=1;app.addEventListener("click",function(ev){
