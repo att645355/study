@@ -195,7 +195,10 @@ table.tb td.l{direction:ltr;text-align:left}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .opt{display:flex;gap:6px;align-items:center;font-size:14px;border:1px solid #e6e6e6;border-radius:10px;padding:6px 10px;cursor:pointer}
 
-.vrow2{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(148px,1fr);gap:6px;align-items:start;margin-bottom:10px;overflow-x:auto;padding-bottom:2px}
+.vrow2{display:grid;gap:8px;align-items:start;margin:8px 0 14px}
+.vrow2.two{grid-template-columns:1fr 1fr}
+.ytrng{font-size:11px;color:#bdbdbd;padding:6px 2px 0;text-align:center}
+.vcell .ytnote{margin-top:6px}
 .vcell{min-width:0;display:flex;flex-direction:column}
 .vcell .vid{min-width:0;width:100%}
 .vcell video{max-width:100%}
@@ -231,7 +234,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=127"></script>
+<script src="data.js?v=128"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -453,7 +456,7 @@ function AR(l){l=String(l);var m=l.match(/^([^\u0600-\u06FF]{6,}?)\s+([\u0600-\u
 function sumOf(s,l){return (window.SUM||{})[s.id+':'+l.id]||l.summary}
 function summaryHtml(blocks){
   return blocks.map(function(b){
-    if(b.t==="ytv")return ytvBlock(b.v,b.s,b.n);
+    if(b.t==="ytv")return ytvBlock(b.v,b.s,b.e,b.n);
     if(b.t==="h")return"<h3>"+T(b.x)+"</h3>";
     if(b.t==="p")return"<p>"+T(b.x)+"</p>";
     if(b.t==="ul")return"<ul>"+b.x.map(function(i){return"<li>"+T(i)+"</li>"}).join("")+"</ul>";
@@ -479,24 +482,25 @@ function katex(el){
 
 var YTV_SEEN={};
 function fmtT(t){t=parseInt(t,10)||0;var m=Math.floor(t/60),x=t%60;return m+":"+(x<10?"0":"")+x}
-function ytvBlock(id,s,note){
+function ytvBlock(id,s,e,note){
   var bv=(window.YTV_LEC&&/^assets\/.*\.mp4$/.test(window.YTV_LEC))?window.YTV_LEC:'';
-  var left=bv?('<div class="ytbv"><video controls playsinline preload="metadata" poster="'+bv.replace(/\.mp4$/,'.jpg')+'" src="'+bv+'"></video></div>'):'';
+  var left=bv?('<div class="vcell"><div class="vid"><video controls playsinline preload="metadata" poster="'+bv.replace(/\.mp4$/,'.jpg')+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+bv+'"></video></div></div>')
+             :('<div class="vcell"><div class="vid"><div class="vph">'+IC.play.replace('class="i"','class="i" style="width:26px;height:26px"')+'فيديو المعيد هيتضاف هنا</div></div></div>');
   if(!id)return '<div class="ytno">'+(note||'مفيش فيديو بيشرح الجزء ده.')+'</div>';
-  var t=parseInt(s,10)||0, key=id+':'+t;
+  var t=parseInt(s,10)||0, en=parseInt(e,10)||0, key=id+':'+t;
   var yt='https://www.youtube.com/watch?v='+id+(t?'&t='+t+'s':'');
-  if(YTV_SEEN[key])return '<div class="ytv2'+(bv?' two':'')+'"><div class="ytrow2">'+left+'<div class="ytrcol"><div class="ytagain"><a href="'+yt+'" target="_blank" rel="noopener">نفس الفيديو على يوتيوب'+(t?' — من '+fmtT(t):'')+'</a></div></div></div></div>';
-  YTV_SEEN[key]=1;
-  var src='https://www.youtube-nocookie.com/embed/'+id+'?start='+t+'&rel=0';
-  return '<div class="ytv2'+(bv?' two':'')+'"><div class="ytrow2">'+left
-   +'<div class="ytrcol">'
-   +'<button class="ytgo" type="button" data-src="'+src+'"><span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>'
-   +'<span class="ytt">اتفرج على الشرح ده من يوتيوب'+(t?' — من '+fmtT(t):'')+'</span></button>'
-   +'<div class="ytin"></div>'
-   +'<a class="ytlink" href="'+yt+'" target="_blank" rel="noopener">افتحه على يوتيوب</a>'
-   +'</div></div>'
-   +(note?'<div class="ytnote">'+esc(note)+'</div>':'')
-   +'</div>';
+  var rng=(t&&en)?('من '+fmtT(t)+' لـ '+fmtT(en)):(t?('من '+fmtT(t)):'الفيديو كامل من الأول');
+  var right='';
+  if(YTV_SEEN[key]){right='<div class="ytagain"><a href="'+yt+'" target="_blank" rel="noopener">'+rng+' — على يوتيوب</a></div>';}
+  else{
+    YTV_SEEN[key]=1;
+    var src='https://www.youtube-nocookie.com/embed/'+id+'?start='+t+'&rel=0';
+    right='<button class="ytgo" type="button" data-src="'+src+'"><span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ytt">اتفرج على الشرح ده من يوتيوب</span></button>'
+      +'<div class="ytin"></div>'
+      +'<div class="ytrng">'+rng+'</div>'
+      +'<a class="ytlink" href="'+yt+'" target="_blank" rel="noopener">افتحه على يوتيوب</a>';
+  }
+  return '<div class="vrow2 two">'+left+'<div class="vcell">'+right+(note?'<div class="ytnote">'+esc(note)+'</div>':'')+'</div></div>';
 }
 function ytBlock(id,label){return id?('<div class="ytx"><div class="ytl">'+label+'</div><div class="vid ytv"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe><div class="ytcover" onclick="this.parentNode.classList.add(\'live\')"><b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></b></div></div></div>'):''}
 function lecture(sid,lid){
@@ -504,21 +508,13 @@ function lecture(sid,lid){
   if(!s){location.hash="#/";return}
   var i=-1;s.lectures.forEach(function(l,k){if(String(l.id)===String(lid))i=k});
   if(i<0||!unlocked(s,i)){location.hash="#/s/"+sid;return}
-  YTV_SEEN={};window.YTV_LEC=(l&&l.video)||"";
-  var l=s.lectures[i];setBack("#/s/"+sid);document.title=l.title+" | "+s.ar;
+  YTV_SEEN={};
+  var l=s.lectures[i];window.YTV_LEC=l.video||"";setBack("#/s/"+sid);document.title=l.title+" | "+s.ar;
   var clx=clipsOf(s.id,l.id);
   var vid=ytId(l.video);
   var v='<div class="vid">'+(vid?'<iframe src="https://www.youtube-nocookie.com/embed/'+vid+'" title="فيديو المحاضرة" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>':'<div class="vph">'+IC.play.replace('class="i"','class="i" style="width:34px;height:34px"')+(l.soon?'الفيديو هيتضاف قريب':'فيديو المعيد هيتضاف هنا')+'</div>')+'</div>';
   if(/^assets\/.*\.mp4$/.test(l.video||''))v='<div class="vid"><video controls playsinline preload="metadata" poster="'+l.video.replace(/\.mp4$/,'.jpg')+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+l.video+'"></video></div>';
   if(l.video==='none')v='';
-  if(l.ytfull&&l.ytfull.length){
-    var cells='<div class="vcell">'+(v||'')+'</div>';
-    l.ytfull.forEach(function(id){
-      var yt='https://www.youtube.com/watch?v='+id;
-      cells+='<div class="vcell"><button class="ytgo" type="button" data-src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0"><span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ytt">شغّله من يوتيوب</span></button><div class="ytin"></div><a class="ytlink" href="'+yt+'" target="_blank" rel="noopener">افتحه على يوتيوب</a></div>';
-    });
-    v='<div class="vrow2">'+cells+'</div>';
-  }
   if(l.parts&&l.parts.length){
     v=l.parts.map(function(p,k){
       var body=p.video?'<div class="vid"><video controls playsinline preload="metadata" poster="'+p.video.replace(/\.mp4$/,'.jpg')+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+p.video+'"></video></div>':'<div class="vid"><div class="vph">'+IC.play.replace('class="i"','class="i" style="width:34px;height:34px"')+'هيتنزل قريب</div></div>';
