@@ -296,7 +296,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=135"></script>
+<script src="data.js?v=136"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -484,13 +484,14 @@ var MLG={"Spanish La Liga":"الدوري الإسباني","English Premier Leag
 var MWK={Sun:"الأحد",Mon:"الاتنين",Tue:"التلات",Wed:"الأربع",Thu:"الخميس",Fri:"الجمعة",Sat:"السبت"};
 var MMO={Jan:"يناير",Feb:"فبراير",Mar:"مارس",Apr:"أبريل",May:"مايو",Jun:"يونيو",Jul:"يوليو",Aug:"أغسطس",Sep:"سبتمبر",Oct:"أكتوبر",Nov:"نوفمبر",Dec:"ديسمبر"};
 function mAr(n){return MAR[n]||n}
+function arD(s){return String(s).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
 function mWhen(iso){
   var d=new Date(/[Zz]$/.test(iso)?iso:iso+"Z");
   var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d);
   var o={};p.forEach(function(x){o[x.type]=x.value});
   var now=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   var day=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
-  var tm=ar(+o.hour)+":"+ar(+o.minute);
+  var tm=arD(o.hour)+":"+arD(o.minute);
   var rel=(day===now)?"النهارده":MWK[o.weekday]+" "+ar(+o.day)+" "+MMO[o.month];
   return {rel:rel,time:tm};
 }
