@@ -277,6 +277,7 @@ table.tb td.l{direction:ltr;text-align:left}
 body.nohead header{display:none}
 body.nohead main{padding-top:14px}
 .lt{unicode-bidi:isolate}
+.ythint{font-size:11px;color:#999;margin-top:6px}
 #mt{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
 .mcard{background:#fff;border:1px solid #eee;border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .mcomp{font-size:11px;color:#888;margin-bottom:8px;text-align:center}
@@ -297,7 +298,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=142"></script>
+<script src="data.js?v=143"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -318,6 +319,7 @@ function passed(s,l){return !!(P[s]&&P[s][l])}
 var FREE_UNTIL=Date.parse("2026-12-09T23:59:59+02:00");
 function freeNow(){return Date.now()<FREE_UNTIL}
 function unlocked(sub,i){if(sub&&(sub.id==='math0'||sub.id==='report'||sub.id==='discrete'))return true;if(freeNow())return true;if(i===0)return true;var p=sub.lectures[i-1];return passed(sub.id,p.id)||(!!p.soon&&unlocked(sub,i-1))}
+function ytSrc(id,st){return "https://www.youtube.com/embed/"+id+"?rel=0&playsinline=1&modestbranding=1"+(st?"&start="+st:"")+"&origin="+encodeURIComponent(location.origin)}
 function ytId(v){if(!v)return"";var m=String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(v)?v:"")}
 function lectureReady(l){return !!(l.summary&&l.quiz&&l.quiz.questions&&l.quiz.questions.length)}
 function setBack(h){if(h){back.classList.add("on");back.onclick=function(){location.hash=h}}else back.classList.remove("on")}
@@ -367,7 +369,7 @@ function openFull(chip){
   for(var k2=0;k2<chs.length;k2++)chs[k2].className='subplay';
   if(was)return;
   box.style.display='block';box.setAttribute('data-open','1');chip.className='subplay on';
-  if(v.yt)box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.yt+'?rel=0" title="\u0634\u0631\u062d \u062a\u0627\u0646\u064a" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>';
+  if(v.yt)box.innerHTML='<iframe src="'+ytSrc(v.yt)+'" title="\u0634\u0631\u062d \u062a\u0627\u0646\u064a" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>';
   else box.innerHTML='<video controls playsinline preload="metadata" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+v.src+'"></video>';
 }
 function openClip(chip){
@@ -382,7 +384,7 @@ function openClip(chip){
   if(wasOpen){box.setAttribute('data-open','0');box.innerHTML='';box.style.display='none';chip.className='subplay';return}
   box.style.display='block';box.setAttribute('data-open','1');chip.className='subplay on';
   if(c.mp4){box.innerHTML='<video controls playsinline preload="metadata" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+c.mp4+'"></video>';var vd=box.querySelector('video');if(vd){vd.addEventListener('loadedmetadata',function(){if(c.s>0)vd.currentTime=c.s});vd.addEventListener('timeupdate',function(){if(c.e&&vd.currentTime>=c.e)vd.pause()})}return}
-  box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+c.yt+'?start='+c.s+'&end='+c.e+'&rel=0" title="\u062c\u0632\u0621 \u0645\u0646 \u0634\u0631\u062d \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>';
+  box.innerHTML='<iframe src="'+ytSrc(c.yt,c.s)+'&end='+c.e+'" title="\u062c\u0632\u0621 \u0645\u0646 \u0634\u0631\u062d \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>';
 }
 function tfOf(sid,lid){var m=window.TF||{};return m[sid+':'+lid]||null}
 var TFKEY='study.tf.v1';
@@ -691,7 +693,7 @@ function ytvBlock(id,s,e,note){
   if(YTV_SEEN[key]){right='<div class="ytagain"><a href="'+yt+'" target="_blank" rel="noopener">'+rng+' — على يوتيوب</a></div>';}
   else{
     YTV_SEEN[key]=1;
-    var src='https://www.youtube-nocookie.com/embed/'+id+'?start='+t+'&rel=0';
+    var src=ytSrc(id,t);
     right='<button class="ytgo" type="button" data-src="'+src+'"><span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ytt">اتفرج على الشرح ده من يوتيوب</span></button>'
       +'<div class="ytin"></div>'
       +'<div class="ytrng">'+rng+'</div>'
@@ -699,7 +701,7 @@ function ytvBlock(id,s,e,note){
   }
   return '<div class="vrow2 two">'+left+'<div class="vcell">'+right+(note?'<div class="ytnote">'+esc(note)+'</div>':'')+'</div></div>';
 }
-function ytBlock(id,label){return id?('<div class="ytx"><div class="ytl">'+label+'</div><div class="vid ytv"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe><div class="ytcover" onclick="this.parentNode.classList.add(\'live\')"><b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></b></div></div></div>'):''}
+function ytBlock(id,label){return id?('<div class="ytx"><div class="ytl">'+label+'</div><div class="vid ytv"><iframe src="'+ytSrc(id)+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe><div class="ytcover" onclick="this.parentNode.classList.add(\'live\')"><b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></b></div></div></div>'):''}
 function discParts(l){
   var out=[],cur="";
   (l.summary||[]).forEach(function(b){
@@ -712,12 +714,12 @@ function discParts(l){
     var html='<div class="pcard"><h3 class="ptt">'+T(cur)+'</h3>';
     if(id){
       if(bv)html+='<button class="psw" type="button">شغّل نسخة يوتيوب</button>';
-      var emb='https://www.youtube-nocookie.com/embed/'+id+'?start='+st+'&rel=0';
+      var emb=ytSrc(id,st);
       html+='<div class="vid pf" data-cur="'+(bv?'b':'n')+'" data-bv="'+bv+'" data-yt="'+emb+'">'
         +(bv?'<video controls playsinline preload="metadata" poster="'+bv.replace(/\.mp4$/,".jpg")+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+bv+'"></video>'
             :'<button class="pfplay" type="button"><span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ytt">شغّل فيديو يوتيوب</span></button>')
         +'</div>';
-      if(rng||note)html+='<div class="pmeta">'+rng+(rng?' <a href="'+yt+'" target="_blank" rel="noopener">افتحه على يوتيوب</a>':'')+(note?'<div class="ytnote">'+esc(note)+'</div>':'')+'</div>';
+      if(rng||note)html+='<div class="pmeta">'+rng+(rng?' <a href="'+yt+'" target="_blank" rel="noopener">افتحه على يوتيوب</a>':'')+(note?'<div class="ytnote">'+esc(note)+'</div>':'')+'<div class="ythint">لو يوتيوب طلب تسجيل دخول أو تأكيد إنك مش روبوت، دوس «افتحه على يوتيوب».</div></div>';
     } else {
       html+='<div class="ytno">'+(note||'مفيش فيديو بيشرح الجزء ده.')+'</div>';
     }
@@ -745,7 +747,7 @@ function lecture(sid,lid){
   var l=s.lectures[i];window.YTV_LEC=l.video||"";setBack("#/s/"+sid);document.title=l.title+" | "+s.ar;
   var clx=clipsOf(s.id,l.id);
   var vid=ytId(l.video);
-  var v='<div class="vid">'+(vid?'<iframe src="https://www.youtube-nocookie.com/embed/'+vid+'" title="فيديو المحاضرة" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>':'<div class="vph">'+IC.play.replace('class="i"','class="i" style="width:34px;height:34px"')+(l.soon?'الفيديو هيتضاف قريب':'فيديو المعيد هيتضاف هنا')+'</div>')+'</div>';
+  var v='<div class="vid">'+(vid?'<iframe src="'+ytSrc(vid)+'" title="فيديو المحاضرة" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>':'<div class="vph">'+IC.play.replace('class="i"','class="i" style="width:34px;height:34px"')+(l.soon?'الفيديو هيتضاف قريب':'فيديو المعيد هيتضاف هنا')+'</div>')+'</div>';
   if(/^assets\/.*\.mp4$/.test(l.video||''))v='<div class="vid"><video controls playsinline preload="metadata" poster="'+l.video.replace(/\.mp4$/,'.jpg')+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+l.video+'"></video></div>';
   if(l.video==='none')v='';
   if(l.parts&&l.parts.length){
@@ -792,7 +794,7 @@ function lecture(sid,lid){
   if(simple){
     var sy=ytId(l.video)||l.yt||(clx&&clx[0]&&clx[0].yt)||'';
     var smp4=/^assets\/.*\.mp4$/.test(l.video||'');
-    var sv=smp4?('<div class="card"><div class="vid"><video controls playsinline preload="metadata" poster="'+l.video.replace(/\.mp4$/,'.jpg')+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+l.video+'"></video></div></div>'):(sy?('<div class="card"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+sy+'?rel=0" title="فيديو المحاضرة" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div></div>'):'');
+    var sv=smp4?('<div class="card"><div class="vid"><video controls playsinline preload="metadata" poster="'+l.video.replace(/\.mp4$/,'.jpg')+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+l.video+'"></video></div></div>'):(sy?('<div class="card"><div class="vid"><iframe src="'+ytSrc(sy)+'" title="فيديو المحاضرة" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div></div>'):'');
     var sc='<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(sumOf(s,l)?'<div class="sm" id="sm">'+summaryHtml(sumOf(s,l))+'</div>':'<div class="ph">الملخص هيتكتب بعد ما تبعتها</div>')+'</div>';
     h='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2></div>'+sv+sc+bankCard(l,s.id)+'<div id="qz"></div>';
   }
