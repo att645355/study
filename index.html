@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>مذاكرة</title>
+<title>دراسة</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="manifest" href="manifest.webmanifest">
@@ -274,15 +274,17 @@ table.tb td.l{direction:ltr;text-align:left}
 .sday b{color:#b3541e}
 .wlist{display:flex;flex-direction:column;gap:6px}
 .wrow{display:flex;justify-content:space-between;padding:7px 10px;border-radius:10px;background:#fafafa;border:1px solid #f0f0f0;font-size:13px}
+body.nohead header{display:none}
+body.nohead main{padding-top:14px}
 </style>
 </head>
 <body>
 <header>
   <button class="hb" id="back" aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-  <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
+  <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=131"></script>
+<script src="data.js?v=133"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -464,11 +466,11 @@ function fitKey(){return "fit:"+todayKey()}
 function fitState(){return lsGet(fitKey(),{eaten:{kcal:0,p:0,c:0}})}
 function fitTargets(){return lsGet("fitTargets",{kcal:2900,p:150,c:400})}
 function home(){
-  setBack(null);document.title="الرئيسية";
+  setBack(null);document.title="دراسة";document.body.classList.add("nohead");
   var pr=prayState(), done=PRAYERS.filter(function(x){return pr[x]}).length;
   var h='<div class="bigbtns"><a class="bigbtn study" href="#/study"><span class="bic">'+IC.book+'</span><b>دراسة</b><small>المواد والمحاضرات</small></a>'
-   +'<a class="bigbtn train" href="#/train"><span class="bic">'+IC.check+'</span><b>تمرين</b><small>السعرات والتمارين</small></a></div>';
-  h+='<div class="card"><h2>'+IC.check+'الصلوات <span class="h2sub">'+ar(done)+' من '+ar(PRAYERS.length)+' النهارده</span></h2><div class="prays">';
+   +'<a class="bigbtn train" href="#/train"><span class="bic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h2v6H4zM7 7h2v10H7zM17 7h2v10h-2zM20 9h2v6h-2zM10 11h4v2h-4z"/></svg></span><b>تمرين</b><small>السعرات والتمارين</small></a></div>';
+  h+='<div class="card"><h2>'+IC.check+'الصلوات <span class="h2sub"><span dir="ltr">'+ar(done)+' / '+ar(PRAYERS.length)+'</span></span></h2><div class="prays">';
   PRAYERS.forEach(function(x){
     h+='<button class="pray'+(pr[x]?' on':'')+'" data-pray="'+x+'"><span class="pk">'+IC.check+'</span><span>'+x+'</span></button>';
   });
@@ -481,7 +483,7 @@ function home(){
       lsSet(prayKey(),st);
       b.className="pray"+(st[k]?" on":"");
       var d=PRAYERS.filter(function(x){return st[x]}).length;
-      var sub=app.querySelector(".h2sub");if(sub)sub.textContent=ar(d)+" من "+ar(PRAYERS.length)+" النهارده";
+      var sub=app.querySelector(".h2sub");if(sub)sub.innerHTML='<span dir="ltr">'+ar(d)+" / "+ar(PRAYERS.length)+"</span>";
     };
   });
 }
@@ -827,6 +829,7 @@ function nights(sid){
 }
 
 function route(){
+  document.body.classList.remove("nohead");
   var p=(location.hash||"#/").replace(/^#\/?/,"").split("/");
   window.scrollTo(0,0);
   if(p[0]==="n"&&p[1])nights(p[1]);
