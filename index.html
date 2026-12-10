@@ -316,7 +316,14 @@ body.nohead main{padding-top:14px}
 .orbform button{padding:0 14px;border:0;border-radius:12px;background:#1f7a1f;color:#fff;font:inherit;font-size:13px}
 .orbchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .orbchips button{border:1px solid #e6e6e6;background:#fff;color:#555;border-radius:999px;padding:5px 11px;font:inherit;font-size:12px}
-.orbnote{font-size:11px;color:#a06000;text-align:center;max-width:320px}
+.orbnote{font-size:11.5px;color:#a06000;text-align:center;max-width:330px;line-height:1.5}
+.orbstat{display:none;align-items:center;gap:6px;font-size:11.5px;color:#8a4b00;background:#fff6e6;border:1px solid #ffdca8;border-radius:10px;padding:6px 10px;max-width:330px;text-align:center}
+.orbstat b{font-weight:700}
+.orbstat.on{display:inline-flex}
+.orbban{display:none;flex-direction:column;gap:8px;align-items:center;background:#eef7f0;border:1px solid #cfe6d5;border-radius:14px;padding:10px 12px;max-width:340px;text-align:center;font-size:12.5px;line-height:1.6;color:#14532d}
+.orbban.on{display:flex}
+.orbban a{display:inline-flex;align-items:center;gap:6px;background:#157a3f;color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px}
+.orbban .cp{border:0;background:#fff;color:#157a3f;border:1px solid #bfe0c8;padding:7px 12px;border-radius:999px;font:inherit;font-size:12px}
 
 .lt{unicode-bidi:isolate}
 .ythint{font-size:11px;color:#999;margin-top:6px}
@@ -343,7 +350,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=154"></script>
+<script src="data.js?v=155"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -604,6 +611,13 @@ function orbNorm(s){
     .replace(/[ًٌٍَُِّْـ]/g,"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})
     .replace(/\s+/g," ").trim();
 }
+function orbStatus(kind,text){
+  var box=document.getElementById("orbstat"),tx=document.getElementById("orbstatx");
+  if(!box||!tx)return;
+  if(!kind){box.className="orbstat";tx.textContent="";return}
+  box.className="orbstat on";tx.textContent=text;
+  box.setAttribute("data-k",kind);
+}
 function orbState(){return ORB.state}
 function orbSet(st){
   ORB.state=st;
@@ -637,7 +651,7 @@ function orbSpeak(t,cb){
   var u=new SpeechSynthesisUtterance(t);
   u.lang="ar-EG";u.rate=0.95;u.pitch=1.14;
   var v=orbPickVoice();
-  if(!v){fin();return}
+  if(!v){orbStatus("novoice","مفيش صوت عربي على الجهاز — هكتب الكلام على الشاشة، والمايك شغال عادي.");fin();return}
   u.voice=v;
   orbSet("speaking");
   u.onend=fin;u.onerror=fin;
@@ -824,7 +838,7 @@ function orbHandle(raw){
 }
 function orbListen(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){orbSpeak("المتصفح ده مش بيدعم الكلام. اكتب في الخانة تحت.");return}
+  if(!SR){orbStatus("nosr","المتصفح ده مش بيدعم الكلام — اكتب تحت وأنا هفهم.");orbSpeak("المتصفح ده مش بيدعم الكلام. اكتب في الخانة تحت.");return}
   if(ORB.rec){try{ORB.rec.stop()}catch(e){}}
   var r=new SR();
   r.lang="ar-EG";r.interimResults=false;r.maxAlternatives=1;r.continuous=false;
@@ -832,7 +846,7 @@ function orbListen(){
   r.onresult=function(e){orbSet("idle");var t=e.results[0][0].transcript;orbBubble(t);orbHandle(t)};
   r.onerror=function(e){
     orbSet("idle");
-    if(e.error==="not-allowed"||e.error==="service-not-allowed")orbSpeak("لازم تسمح للميكروفون من إعدادات المتصفح، أو اكتب اللي عايزه تحت.");
+    if(e.error==="not-allowed"||e.error==="service-not-allowed"){orbStatus("mic","الميك مرفوض. اسمح للميكروفون من علامة القفل في شريط العنوان، أو اكتب تحت.");orbSpeak("لازم تسمح للميكروفون من إعدادات المتصفح، أو اكتب اللي عايزه تحت.")}
     else if(e.error==="no-speech")orbBubble("مسمعتش حاجه. دوس تاني أو اكتب.");
     else orbBubble("مش عارف أسمع دلوقتي. اكتب اللي عايزه.");
   };
@@ -871,7 +885,20 @@ function orbInit(){
   };
   var c=document.getElementById("orbchips");
   if(c)c.querySelectorAll("[data-say]").forEach(function(b){b.onclick=function(){orbHandle(b.getAttribute("data-say"))}});
-  if(inApp()){var nn=document.getElementById("orbnote");if(nn)nn.textContent="جوه متصفح واتساب الصوت غالبًا مش هيشتغل — اكتب أو دوس الأزرار، وكل حاجة شغالة."}
+  if(inApp()){
+    var bn=document.getElementById("orbban"),bl=document.getElementById("orbbanlink"),bc=document.getElementById("orbbancopy");
+    if(bn)bn.className="orbban on";
+    var bt=document.getElementById("orbbantxt"),ua=navigator.userAgent;
+    if(bt){var nm=/WhatsApp/i.test(ua)?"واتساب":(/Instagram/i.test(ua)?"انستجرام":(/FBAN|FBAV/i.test(ua)?"فيسبوك":"التطبيق"));
+      bt.textContent="إنت جوه متصفح "+nm+" — الصوت والميك مش بيشتغلوا هنا. افتح الصفحة في كروم وكل حاجة هتشتغل."}
+    if(bl)bl.href=location.href;
+    if(bc)bc.onclick=function(){
+      var u=location.href;
+      try{navigator.clipboard.writeText(u);bc.textContent="اتنسخ ✓"}catch(e){bc.textContent="اضغط مطول على اللينك"}
+      setTimeout(function(){bc.textContent="انسخ اللينك"},2200);
+    };
+    orbStatus("inapp","جوه متصفح التطبيق: الصوت مش شغال. اكتب تحت أو افتح في كروم.");
+  }
 }
 function orbHTML(){
   var sr=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
@@ -885,6 +912,8 @@ function orbHTML(){
    +'<div class="orbsay" id="orbsay">hello baby — عايز نبدأ فين؟</div>'
    +'<form class="orbform" id="orbfrm" autocomplete="off"><input id="orbin" type="text" placeholder="'+(sr?"دوس على الدايرة واتكلم، أو اكتب هنا":"اكتب: ديسكريت، محاضرة ٣، صليت الفجر، أكلت ٥٠٠ سعرة")+'"><button type="submit">يلا</button></form>'
    +'<div class="orbchips" id="orbchips"><button data-say="ديسكريت">ديسكريت</button><button data-say="ماث">ماث</button><button data-say="المحاضرة الجاية">المحاضرة الجاية</button><button data-say="ورايا إيه النهاردة؟">ورايا إيه النهاردة؟</button><button data-say="صليت الفجر">صليت الفجر</button></div>'
+   +'<div class="orbstat" id="orbstat"><span id="orbstatx"></span></div>'
+   +'<div class="orbban" id="orbban"><span id="orbbantxt">إنت جوه متصفح التطبيق ده — الصوت والميك مش بيشتغلوا هنا. افتح الصفحة في كروم وكل حاجة هتشتغل.</span><a id="orbbanlink" href="#" target="_blank" rel="noopener">افتح في كروم</a><button class="cp" id="orbbancopy" type="button">انسخ اللينك</button></div>'
    +'<div class="orbnote" id="orbnote"></div>'
    +'</div>';
 }
