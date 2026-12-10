@@ -277,29 +277,42 @@ table.tb td.l{direction:ltr;text-align:left}
 body.nohead header{display:none}
 body.nohead main{padding-top:14px}
 
-.orbwrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 18px}
-.orb{position:relative;width:128px;height:128px;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.orb i{position:absolute;inset:0;border-radius:50%;display:block}
-.orb .g1{background:conic-gradient(from 0deg,#5ef2b7,#3aa0ff,#a86bff,#ff5ea8,#ffd166,#5ef2b7);filter:blur(7px);animation:orbspin 7s linear infinite}
-.orb .g2{background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%);opacity:.5;mix-blend-mode:screen}
-.orb .ring{inset:-12px;border:1px solid rgba(58,160,255,.35);animation:orbpulse 2.8s ease-out infinite}
-.orb .core{position:absolute;inset:20px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#2a3648,#0d1219 70%);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 24px rgba(120,180,255,.18),0 6px 18px rgba(20,40,80,.25)}
-.orb .core svg{width:24px;height:24px;fill:#dfe9ff;opacity:.92}
-.orbwrap[data-s="listening"] .g1{animation-duration:1.4s;filter:blur(10px)}
-.orbwrap[data-s="listening"] .ring{border-color:rgba(94,242,183,.65);animation-duration:1.1s}
-.orbwrap[data-s="speaking"] .g1{animation-duration:2.6s;filter:blur(9px)}
-.orbwrap[data-s="listening"] .core{background:radial-gradient(circle at 35% 28%,#1f5a44,#0b1a14 70%)}
-.orbwrap[data-s="speaking"] .core{background:radial-gradient(circle at 35% 28%,#3b2f6e,#12101f 70%)}
+.orbwrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px 0 18px}
+.orbstage{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center}
+.orb{position:relative;width:132px;height:132px;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:orbbreath 5s ease-in-out infinite}
+.orb i{position:absolute;border-radius:50%;display:block;inset:0}
+.orb .halo{inset:-22px;background:radial-gradient(circle,rgba(90,170,255,.30),rgba(168,107,255,.14) 45%,transparent 70%);filter:blur(8px);animation:orbhalo 4s ease-in-out infinite}
+.orb .g1{background:conic-gradient(from 0deg,#5ef2b7,#3aa0ff,#a86bff,#ff5ea8,#ffd166,#5ef2b7);filter:blur(6px);animation:orbspin 6s linear infinite}
+.orb .g2{background:conic-gradient(from 180deg,transparent,rgba(255,255,255,.85),transparent 55%);filter:blur(4px);mix-blend-mode:screen;animation:orbspin 3.4s linear infinite reverse;opacity:.55}
+.orb .g3{inset:8px;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 52%);opacity:.5}
+.orb .arc{inset:-3px;background:conic-gradient(from 0deg,transparent 0 288deg,rgba(255,255,255,.9) 326deg,transparent 360deg);filter:blur(1.5px);opacity:.85;animation:orbspin 4.6s linear infinite}
+.orb .arc.a2{inset:6px;background:conic-gradient(from 180deg,transparent 0 300deg,rgba(160,220,255,.85) 338deg,transparent 360deg);animation-duration:6.8s;animation-direction:reverse;opacity:.6}
+.orb .halo{animation:orbhalo 4s ease-in-out infinite,orbhue 9s linear infinite}
+@keyframes orbhue{0%{filter:blur(8px) hue-rotate(0deg)}100%{filter:blur(8px) hue-rotate(360deg)}}
+.orb .ring{inset:-10px;border:1px solid rgba(58,160,255,.30);animation:orbpulse 3s ease-out infinite}
+.orb .ring.r2{inset:-10px;animation-delay:1.5s}
+.orb .core{position:absolute;inset:22px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#2a3648,#0b0f16 72%);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 26px rgba(120,180,255,.20),0 8px 22px rgba(16,32,64,.28);transition:background .35s}
+.orb .core svg{width:24px;height:24px;fill:#e6efff;opacity:.94}
+.orbwrap[data-s="listening"] .orb{animation-duration:2.2s}
+.orbwrap[data-s="listening"] .g1{animation-duration:1.5s;filter:blur(9px)}
+.orbwrap[data-s="listening"] .halo{background:radial-gradient(circle,rgba(94,242,183,.45),rgba(58,160,255,.18) 45%,transparent 70%)}
+.orbwrap[data-s="listening"] .core{background:radial-gradient(circle at 35% 28%,#1f5a44,#07130f 72%)}
+.orbwrap[data-s="listening"] .ring{border-color:rgba(94,242,183,.6);animation-duration:1.2s}
+.orbwrap[data-s="speaking"] .g1{animation-duration:2.4s;filter:blur(8px)}
+.orbwrap[data-s="speaking"] .halo{background:radial-gradient(circle,rgba(168,107,255,.45),rgba(255,94,168,.18) 45%,transparent 70%)}
+.orbwrap[data-s="speaking"] .core{background:radial-gradient(circle at 35% 28%,#3a2f6e,#0d0b1a 72%)}
 @keyframes orbspin{to{transform:rotate(360deg)}}
-@keyframes orbpulse{0%{transform:scale(.9);opacity:.75}70%{transform:scale(1.2);opacity:0}100%{opacity:0}}
-.wave{display:flex;gap:4px;height:20px;align-items:flex-end;opacity:0;transition:opacity .25s}
+@keyframes orbpulse{0%{transform:scale(.9);opacity:.8}70%{transform:scale(1.22);opacity:0}100%{opacity:0}}
+@keyframes orbbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes orbhalo{0%,100%{opacity:.75}50%{opacity:1}}
+.wave{display:flex;gap:4px;height:18px;align-items:flex-end;opacity:0;transition:opacity .25s}
 .orbwrap[data-s="listening"] .wave,.orbwrap[data-s="speaking"] .wave{opacity:1}
-.wave span{width:4px;height:100%;border-radius:2px;background:linear-gradient(#3aa0ff,#a86bff);transform-origin:bottom;animation:orbwv .9s ease-in-out infinite}
+.wave span{width:4px;height:100%;border-radius:2px;background:linear-gradient(#3aa0ff,#a86bff);transform-origin:bottom;animation:orbwv .85s ease-in-out infinite}
 .orbwrap[data-s="speaking"] .wave span{background:linear-gradient(#5ef2b7,#3aa0ff)}
-@keyframes orbwv{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
-.orbsay{font-size:14px;color:#444;text-align:center;min-height:20px;padding:0 8px}
-.orbform{display:flex;gap:6px;width:100%;max-width:320px}
-.orbform input{flex:1;padding:9px 12px;border:1px solid #e2e2e2;border-radius:12px;font:inherit;font-size:13px;background:#fafafa}
+@keyframes orbwv{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
+.orbsay{font-size:14px;color:#3a3a3a;text-align:center;min-height:20px;padding:0 10px;line-height:1.5}
+.orbform{display:flex;gap:6px;width:100%;max-width:330px}
+.orbform input{flex:1;padding:9px 12px;border:1px solid #e2e2e2;border-radius:12px;font:inherit;font-size:12.5px;background:#fafafa}
 .orbform button{padding:0 14px;border:0;border-radius:12px;background:#1f7a1f;color:#fff;font:inherit;font-size:13px}
 .orbchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .orbchips button{border:1px solid #e6e6e6;background:#fff;color:#555;border-radius:999px;padding:5px 11px;font:inherit;font-size:12px}
@@ -330,7 +343,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=147"></script>
+<script src="data.js?v=150"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -574,7 +587,7 @@ function loadMatches(){
   }).catch(function(){});
 }
 /* ===== المساعد الصوتي ===== */
-var ORB={rec:null,state:"idle",busy:false};
+var ORB={rec:null,state:"idle",greeted:false};
 var SKW=[
  {id:"discrete",w:["ديسكريت","ديسكرت","منفصله","منطق","discrete","discreet"]},
  {id:"math1",w:["رياضه 1","ماث 1","كالكولس","كالك","calculus"]},
@@ -584,14 +597,12 @@ var SKW=[
  {id:"creative",w:["ابداعي","creative","تفكير ابداعي"]}
 ];
 var AMBIG=[{id:"math0",t:"رياضة 0"},{id:"math1",t:"رياضة 1 (كالكولس)"}];
-function orbIsMathWord(t){
-  var n=orbNorm(t);
-  return /(^|\s)(ماث|رياضه|رياضيات|math|ماتش)(\s|$)/.test(n) && !/\d/.test(n);
-}
+var PRAYW=[["الفجر","فجر"],["الظهر","ظهر"],["العصر","عصر"],["المغرب","مغرب"],["العشاء","عشا"]];
 function orbNorm(s){
   return String(s||"").toLowerCase()
     .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
-    .replace(/[ًٌٍَُِّْـ]/g,"").replace(/\s+/g," ").trim();
+    .replace(/[ًٌٍَُِّْـ]/g,"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})
+    .replace(/\s+/g," ").trim();
 }
 function orbState(){return ORB.state}
 function orbSet(st){
@@ -600,10 +611,7 @@ function orbSet(st){
   if(o)o.setAttribute("data-s",st);
   if(w)w.setAttribute("data-s",st);
 }
-function orbBubble(t){
-  var b=document.getElementById("orbsay");
-  if(b){b.textContent=t;b.classList.add("on")}
-}
+function orbBubble(t){var b=document.getElementById("orbsay");if(b){b.textContent=t}}
 function orbSpeak(t,cb){
   orbBubble(t);
   if(!window.speechSynthesis){orbSet("idle");if(cb)cb();return}
@@ -626,14 +634,20 @@ function orbSubject(t){
   });
   return hit;
 }
+function orbIsMathWord(t){
+  var n=orbNorm(t);
+  return /(^|\s)(ماث|رياضه|رياضيات|math|ماتش)(\s|$)/.test(n)&&!/\d/.test(n);
+}
 function orbLectNum(t){
   var n=orbNorm(t);
-  var m=n.match(/(?:محاضره|محاضرة|ليكشر|lecture|درس)\s*(\d{1,2})/);
+  var m=n.match(/(?:محاضره|ليكشر|lecture|درس)\s*(\d{1,2})/);
   if(m)return parseInt(m[1],10);
-  var ar2=[["الاولي",1],["اولي",1],["التانيه",2],["تانيه",2],["التالته",3],["تالته",3],["الرابعه",4],["رابعه",4],["الخامسه",5],["خامسه",5],["السادسه",6],["سادسه",6],["السابعه",7],["سابعه",7],["التامنه",8],["تامنه",8],["التاسعه",9],["تاسعه",9],["العاشره",10],["عاشره",10]];
-  for(var i=0;i<ar2.length;i++){if(n.indexOf(ar2[i][0])>-1)return ar2[i][1]}
-  var d=n.match(/\b(\d{1,2})\b/);
-  return d?parseInt(d[1],10):0;
+  var w=[["الاولي",1],["اولي",1],["التانيه",2],["تانيه",2],["التالته",3],["تالته",3],["الرابعه",4],["رابعه",4],["الخامسه",5],["خامسه",5],["السادسه",6],["سادسه",6],["السابعه",7],["سابعه",7],["التامنه",8],["تامنه",8],["التاسعه",9],["تاسعه",9],["العاشره",10],["عاشره",10]];
+  for(var i=0;i<w.length;i++){if(n.indexOf(w[i][0])>-1)return w[i][1]}
+  var d=n.match(/(?:محاضره|ليكشر|lecture)\D{0,6}(\d{1,2})/);
+  if(d)return parseInt(d[1],10);
+  var d2=n.match(/^\s*(\d{1,2})\s*$/);
+  return d2?parseInt(d2[1],10):0;
 }
 function subById(id){return D.subjects.filter(function(s){return s.id===id})[0]}
 function nextLec(s){
@@ -643,17 +657,96 @@ function nextLec(s){
 }
 function lastSub(){return lsGet("lastSub","")}
 function setLastSub(id){lsSet("lastSub",id)}
-function orbGo(sid,lid){
+function orbGo(sid,lid,after){
   setLastSub(sid);
-  if(lid){location.hash="#/s/"+sid+"/"+lid;return true}
-  location.hash="#/s/"+sid;return true;
+  location.hash=lid?("#/s/"+sid+"/"+lid):("#/s/"+sid);
+  if(after)setTimeout(after,700);
+  return true;
 }
+function orbChoice(opts,prefix,handler){
+  var box=document.getElementById("orbchips");if(!box)return;
+  box.innerHTML=opts.map(function(o){return '<button data-pick="'+o.id+'">'+esc(o.t)+'</button>'}).join("");
+  box.querySelectorAll("[data-pick]").forEach(function(b){
+    b.onclick=function(){
+      var id=b.getAttribute("data-pick");
+      if(handler){handler(id);return}
+      orbPick(id);
+    }
+  });
+  if(prefix)orbBubble(prefix);
+}
+function orbPick(id){
+  var s=subById(id);if(!s)return;
+  orbSpeak("تمام، "+s.ar);
+  setTimeout(function(){orbGo(id)},800);
+}
+/* ---- أوامر ---- */
+function orbPrayer(t){
+  var n=orbNorm(t);
+  if(!/(صليت|صلي|صلاه|صلاة|صليتها)/.test(n))return false;
+  for(var i=0;i<PRAYW.length;i++){
+    var name=PRAYW[i][0];
+    if(n.indexOf(orbNorm(PRAYW[i][1]))>-1||n.indexOf(orbNorm(name))>-1){
+      var st=prayState();st[name]=1;lsSet(prayKey(),st);
+      var done=PRAYERS.filter(function(x){return st[x]}).length;
+      orbSpeak("تمام، سجلت "+name+". باقي "+ar(PRAYERS.length-done)+" من خمسه النهارده.");
+      return true;
+    }
+  }
+  orbSpeak("قولي الصلاه: الفجر، الظهر، العصر، المغرب، أو العشاء.");
+  return true;
+}
+function orbMacros(t){
+  var n=orbNorm(t);
+  var kind=null;
+  if(/(سعر|كالور|kcal|calorie)/.test(n))kind="kcal";
+  else if(/(بروتين|protein)/.test(n))kind="p";
+  else if(/(كارب|carb)/.test(n))kind="c";
+  if(!kind)return false;
+  if(!/(اكلت|اخدت|سجل|حسب|ضيف|زود|خدت)/.test(n))return false;
+  var m=n.match(/(\d{1,5})/);
+  if(!m){orbSpeak("قولي الرقم كام.");return true}
+  var v=parseInt(m[1],10);
+  var st=fitState();st.eaten[kind]=(st.eaten[kind]||0)+v;lsSet(fitKey(),st);
+  var t2=fitTargets(),left=Math.max(0,(t2[kind]||0)-st.eaten[kind]);
+  var lbl=kind==="kcal"?"سعره":(kind==="p"?"جرام بروتين":"جرام كارب");
+  orbSpeak("سجلت "+ar(v)+" "+lbl+". فاضل النهارده "+ar(left)+" من "+ar(t2[kind]||0)+".");
+  return true;
+}
+function orbBrief(){
+  var d=new Date(), day=d.getDay();
+  var wd=["الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"][day];
+  var split={0:"صدر وظهر",1:"ذراع وأكتاف",3:"رجل وبطن وكارديو",4:"صدر وظهر"};
+  var workout=split[day]?("تمرينك النهارده "+split[day]):"النهارده راحه من الجيم";
+  var nexts=[];
+  D.subjects.forEach(function(sb){
+    if(!sb.active)return;
+    var n=nextLec(sb);
+    if(n&&n.title)nexts.push(sb.ar.replace(/\s*\(.*\)/,"")+": "+n.title);
+  });
+  var study=nexts.length?("المذاكرة: "+nexts.slice(0,2).join("، ")):"المذاكرة خلصت كلها";
+  var st=fitState(),t=fitTargets();
+  var leftK=Math.max(0,(t.kcal||0)-(st.eaten.kcal||0));
+  var leftP=Math.max(0,(t.p||0)-(st.eaten.p||0));
+  var food="فاضل من أكلك "+ar(leftK)+" سعره و"+ar(leftP)+" جرام بروتين";
+  var pr=prayState(),pd=PRAYERS.filter(function(x){return pr[x]}).length;
+  var prayLeft=PRAYERS.filter(function(x){return !pr[x]});
+  var pray=prayLeft.length?("فاضل صلوات: "+prayLeft.join(" و")):"صلوات النهارده كلها تمت";
+  var txt="النهارده "+wd+". "+workout+". "+study+". "+food+". "+pray+".";
+  return txt;
+}
+
 function orbHandle(raw){
   var txt=String(raw||"").trim();
   if(!txt){orbSpeak("مسمعتش حاجه، جرب تاني.");return}
-  var sid=orbSubject(txt);
-  var num=orbLectNum(txt);
-  if(!sid&&orbIsMathWord(txt)&&!num){
+  if(/(ورايا|ورايا ايه|عندي ايه|خطه اليوم|النهارده ايه|يومي)/.test(orbNorm(txt))){orbSpeak(orbBrief());return}
+  if(orbPrayer(txt))return;
+  if(orbMacros(txt))return;
+  var n=orbNorm(txt);
+  var sid=orbSubject(txt),num=orbLectNum(txt);
+  var wantsExam=/(امتحان|اختبار|كويز|quiz)/.test(n);
+  var wantsPlay=/(شغل|فيديو|فديو|اشرح|play)/.test(n);
+  if(!sid&&orbIsMathWord(txt)&&!num&&!wantsExam&&!wantsPlay){
     orbSpeak("ماث ٠ ولا ماث ١؟ اختار من تحت.");
     orbChoice(AMBIG,"اختار الماده");
     return;
@@ -661,37 +754,48 @@ function orbHandle(raw){
   if(!sid){sid=lastSub()||"discrete"}
   var s=subById(sid);
   if(!s){orbSpeak("الماده دي مش موجوده عندي.");return}
-  if(!s.lectures.length){orbSpeak("الماده دي لسه فاضيه، هنضيف محاضراتها قريب.");return}
+  if(!s.lectures.length){orbSpeak("الماده دي لسه فاضيه.");return}
+  var target=null;
   if(num){
-    var l=s.lectures[num-1];
-    if(!l){orbSpeak("الماده دي فيها "+ar(s.lectures.length)+" محاضره بس.");return}
-    orbSpeak("تمام، فتحتلك "+s.ar+" — "+l.title);
-    setTimeout(function(){orbGo(sid,l.id)},900);return;
+    target=s.lectures[num-1];
+    if(!target){orbSpeak("الماده دي فيها "+ar(s.lectures.length)+" محاضره بس.");return}
+    orbSpeak("تمام، فتحتلك "+s.ar+" — "+target.title);
+    setTimeout(function(){orbGo(sid,target.id)},900);
+    return;
   }
-  var nl=nextLec(s);
-  if(!nl){
-    orbSpeak("انت خلصت كل محاضرات "+s.ar+". تحب نراجع حاجه؟");
-    setTimeout(function(){orbGo(sid)},900);return;
+  if(wantsExam||wantsPlay){target=nextLec(s)||s.lectures[0]}
+  else{target=nextLec(s)}
+  if(!target){
+    orbSpeak("انت خلصت كل محاضرات "+s.ar+".");
+    setTimeout(function(){orbGo(sid)},800);return;
   }
-  orbSpeak("يلا نبدأ في "+s.ar+". الجاي عندك: "+nl.title);
-  setTimeout(function(){orbGo(sid,nl.id)},1100);
+  if(wantsExam){
+    orbSpeak("فتحتلك امتحان "+target.title);
+    orbGo(sid,target.id,function(){var q=document.getElementById("qz");if(q)q.scrollIntoView({behavior:"smooth",block:"start"})});
+    return;
+  }
+  if(wantsPlay){
+    orbSpeak("شغلتلك فيديو "+target.title);
+    orbGo(sid,target.id,function(){
+      var pl=document.querySelector(".pfplay")||document.querySelector(".pf video")||document.querySelector(".vid video");
+      if(pl){if(pl.tagName==="VIDEO"){try{pl.play()}catch(e){}}else pl.click()}
+    });
+    return;
+  }
+  orbSpeak("يلا نبدأ في "+s.ar+". الجاي عندك: "+target.title);
+  setTimeout(function(){orbGo(sid,target.id)},1100);
 }
 function orbListen(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){orbSpeak("المتصفح ده مش بيدعم الكلام. اكتب في الخانة تحت وأنا أوديك.");return}
+  if(!SR){orbSpeak("المتصفح ده مش بيدعم الكلام. اكتب في الخانة تحت.");return}
   if(ORB.rec){try{ORB.rec.stop()}catch(e){}}
   var r=new SR();
   r.lang="ar-EG";r.interimResults=false;r.maxAlternatives=1;r.continuous=false;
   r.onstart=function(){orbSet("listening");orbBubble("بسمعك…")};
-  r.onresult=function(e){
-    var t=e.results[0][0].transcript;
-    orbSet("idle");
-    orbBubble(t);
-    orbHandle(t);
-  };
+  r.onresult=function(e){orbSet("idle");var t=e.results[0][0].transcript;orbBubble(t);orbHandle(t)};
   r.onerror=function(e){
     orbSet("idle");
-    if(e.error==="not-allowed"||e.error==="service-not-allowed")orbSpeak("لازم تسمح للميكروفون من إعدادات المتصفح عشان أسمعك.");
+    if(e.error==="not-allowed"||e.error==="service-not-allowed")orbSpeak("لازم تسمح للميكروفون من إعدادات المتصفح، أو اكتب اللي عايزه تحت.");
     else if(e.error==="no-speech")orbBubble("مسمعتش حاجه. دوس تاني أو اكتب.");
     else orbBubble("مش عارف أسمع دلوقتي. اكتب اللي عايزه.");
   };
@@ -699,30 +803,11 @@ function orbListen(){
   ORB.rec=r;
   try{r.start()}catch(e){orbBubble("دوس على الدايرة تاني.")}
 }
-function orbChoice(opts,prefix){
-  var box=document.getElementById("orbchips");
-  if(!box)return;
-  box.innerHTML=opts.map(function(o){return '<button data-pick="'+o.id+'">'+esc(o.t)+'</button>'}).join("");
-  box.querySelectorAll("[data-pick]").forEach(function(b){
-    b.onclick=function(){orbPick(b.getAttribute("data-pick"))}
-  });
-  if(prefix)orbBubble(prefix);
-}
-function orbPick(id){
-  var s=subById(id);
-  if(!s)return;
-  orbSpeak("تمام، "+s.ar);
-  setTimeout(function(){orbGo(id)},800);
-}
 function orbInit(){
   var o=document.getElementById("orb");if(!o)return;
   o.onclick=function(){
     if(orbState()==="speaking"){try{speechSynthesis.cancel()}catch(e){}orbSet("idle");return}
-    if(!ORB.greeted){
-      ORB.greeted=1;
-      orbSpeak("hello baby، عايز نبدأ فين؟",function(){orbListen()});
-      return;
-    }
+    if(!ORB.greeted){ORB.greeted=1;orbSpeak("hello baby، عايز نبدأ فين؟",function(){orbListen()});return}
     orbListen();
   };
   var f=document.getElementById("orbfrm");
@@ -730,28 +815,26 @@ function orbInit(){
     e.preventDefault();
     var i=document.getElementById("orbin"),v=i?i.value:"";
     if(!v.trim()){orbListen();return}
-    i.value="";orbHandle(v);
+    i.value="";orbBubble(v);orbHandle(v);
   };
   var c=document.getElementById("orbchips");
-  if(c)c.querySelectorAll("[data-say]").forEach(function(b){
-    b.onclick=function(){orbHandle(b.getAttribute("data-say"))}
-  });
-  if(inApp()){
-    var n=document.getElementById("orbnote");
-    if(n)n.textContent="انت جوه متصفح واتساب، الصوت غالبًا مش هيشتغل — استخدم الكتابة أو الأزرار تحت، وكل حاجة شغالة.";
-  }
+  if(c)c.querySelectorAll("[data-say]").forEach(function(b){b.onclick=function(){orbHandle(b.getAttribute("data-say"))}});
+  if(inApp()){var nn=document.getElementById("orbnote");if(nn)nn.textContent="جوه متصفح واتساب الصوت غالبًا مش هيشتغل — اكتب أو دوس الأزرار، وكل حاجة شغالة."}
 }
 function orbHTML(){
   var sr=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
-  var h='<div class="orbwrap" id="orbwrap" data-s="idle">'
-   +'<button class="orb" id="orb" type="button" aria-label="مساعد"><i class="g1"></i><i class="g2"></i><i class="ring"></i><span class="core"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12z"/></svg></span></button>'
-   +'<div class="wave">'+[0,1,2,3,4,5,6].map(function(i){return '<span style="animation-delay:'+(i*0.08)+'s"></span>'}).join("")+'</div>'
+  return '<div class="orbwrap" id="orbwrap" data-s="idle">'
+   +'<div class="orbstage">'
+   +'<button class="orb" id="orb" type="button" aria-label="مساعد">'
+   +'<i class="halo"></i><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="arc"></i><i class="arc a2"></i><i class="ring"></i><i class="ring r2"></i>'
+   +'<span class="core"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12z"/></svg></span>'
+   +'</button></div>'
+   +'<div class="wave">'+[0,1,2,3,4,5,6,7].map(function(i){return '<span style="animation-delay:'+(i*0.07)+'s"></span>'}).join("")+'</div>'
    +'<div class="orbsay" id="orbsay">hello baby — عايز نبدأ فين؟</div>'
-   +'<form class="orbform" id="orbfrm" autocomplete="off"><input id="orbin" type="text" placeholder="'+(sr?"دوس على الدايرة واتكلم، أو اكتب هنا":"اكتب هنا: ماث، ديسكريت، المحاضرة الجاية")+'"><button type="submit">يلا</button></form>'
-   +'<div class="orbchips" id="orbchips"><button data-say="ماث">ماث</button><button data-say="ديسكريت">ديسكريت</button><button data-say="المحاضرة الجاية">المحاضرة الجاية</button></div>'
+   +'<form class="orbform" id="orbfrm" autocomplete="off"><input id="orbin" type="text" placeholder="'+(sr?"دوس على الدايرة واتكلم، أو اكتب هنا":"اكتب: ديسكريت، محاضرة ٣، صليت الفجر، أكلت ٥٠٠ سعرة")+'"><button type="submit">يلا</button></form>'
+   +'<div class="orbchips" id="orbchips"><button data-say="ديسكريت">ديسكريت</button><button data-say="ماث">ماث</button><button data-say="المحاضرة الجاية">المحاضرة الجاية</button><button data-say="ورايا إيه النهاردة؟">ورايا إيه النهاردة؟</button><button data-say="صليت الفجر">صليت الفجر</button></div>'
    +'<div class="orbnote" id="orbnote"></div>'
    +'</div>';
-  return h;
 }
 
 function home(){
