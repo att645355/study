@@ -352,7 +352,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=160"></script>
+<script src="data.js?v=161"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -695,8 +695,14 @@ function ttsNext(){
   TTS.wd=setTimeout(function(){try{if(a.currentTime<0.05)ttsFail("stall")}catch(e){ttsFail("stall")}},6000);
   try{
     var p=a.play();
-    if(p&&p.catch)p.catch(function(){ttsFail("blocked")});
-  }catch(e){ttsFail("blocked")}
+    if(p&&p.catch)p.catch(function(err){
+      if(err&&/NotAllowed/i.test(err.name||"")){TTS.waiting=true;TTS.i=Math.max(0,TTS.i-1);orbStatus("tap","دوس في أي حتة في الصفحة وأنا هكلمك.");return}
+      ttsFail("blocked");
+    });
+  }catch(e){
+    if(e&&/NotAllowed/i.test(e.name||"")){TTS.waiting=true;TTS.i=Math.max(0,TTS.i-1);orbStatus("tap","دوس في أي حتة في الصفحة وأنا هكلمك.");return}
+    ttsFail("blocked");
+  }
 }
 function ttsFail(why){
   clearTimeout(TTS.wd);
@@ -714,11 +720,6 @@ function orbSpeak(t,cb){
   orbBubble(t);
   orbSet("speaking");
   TTS.cur=t;
-  if(!TTS.unlocked){
-    TTS.waiting=true;TTS.q=ttsChunks(t);TTS.i=0;TTS.cb=function(){orbSet("idle");if(cb)cb()};
-    orbStatus("tap","دوس في أي حتة في الصفحة وأنا هسمعك وأكلمك.");
-    return;
-  }
   ttsStop();
   TTS.q=ttsChunks(t);TTS.i=0;TTS.cb=function(){orbSet("idle");if(cb)cb()};
   ttsNext();
@@ -973,7 +974,7 @@ function orbInit(){
   var vt=document.getElementById("orbvt");
   if(vt)vt.onclick=function(e){
     if(e&&e.stopPropagation)e.stopPropagation();
-    if(!window.speechSynthesis){orbStatus("novoice","المتصفح ده مش بيدعم الصوت — اكتب وأنا هفهم.");return}
+    TTS.unlocked=true;TTS.waiting=false;
     orbSpeak("أهلاً يا أحمودي، صوتي شغال تمام.");
   };
   var f=document.getElementById("orbfrm");
