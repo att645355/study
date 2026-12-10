@@ -197,7 +197,7 @@ L.push({ id: 3, title: "Class 3: منطق المحمولات (Predicate Logic)",
   Q("A constant models:", ["A specific object", "A property", "A relation", "A truth value"], 0, "A constant is a specific object like John or 7."),
   Q(r`$\forall x\,P(x)$ is false when:`, ["P(x) is true for all x", "There is an x where P(x) is false", "There is an x where P(x) is true", "P(x) is never true"], 1, "One counterexample is enough to make a universal statement false.")
  ] } });
-L.push({ id: 4, title: "Class 4: الترجمة بالمكممات والمكممات المتداخلة", video: "", note: NOTE,
+L.push({ id: 4, title: "Class 4: الترجمة بالمكممات والمكممات المتداخلة", video: "assets/videos/disc-l4.mp4", note: NOTE,
  summary: [
   H("ترجمة الجمل بالمكممات (Translation with Quantifiers)"),
   S(["Sentence: All Upitt students are smart.", "Assume: the domain of discourse of x are Upitt students — Translation: ∀x Smart(x)", "Assume: the universe of discourse are students (all students): ∀x at(x,Upitt) → Smart(x)", "Assume: the universe of discourse are people: ∀x student(x) ∧ at(x,Upitt) → Smart(x)", "Someone at CMU is smart. Assume: the domain of discourse are all CMU affiliates — ∃ x Smart(x)", "∃ x at(x,CMU) ∧ Smart(x)"],
