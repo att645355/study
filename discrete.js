@@ -336,7 +336,7 @@ L.push({ id: 6, title: "Class 6: باقي طرق الإثبات (Proof Methods)"
   Q(r`To prove $p\leftrightarrow q$, we must prove:`, [r`$p\rightarrow q$ only`, r`$q\rightarrow p$ only`, r`Both $p\rightarrow q$ and $q\rightarrow p$`, r`$\neg p\rightarrow\neg q$`], 2, "An equivalence needs both directions."),
   Q("A constructive existence proof:", ["Shows an example that satisfies the statement", "Shows a contradiction", "Shows all cases", "Shows the hypothesis is false"], 0, "Constructive means you find the actual example.")
  ] } });
-L.push({ id: 7, title: "Class 7: المجموعات (Sets)", video: "", note: NOTE,
+L.push({ id: 7, title: "Class 7: المجموعات (Sets)", video: "assets/videos/disc-l7.mp4", note: NOTE,
  summary: [
   H("المجموعة وتعريفها (Set)"),
   S(["Many discrete structures are built using sets. Sets = collection of objects. Examples of discrete structures built with the help of sets: Combinations, Relations, Graphs.", "Definition: A set is a (unordered) collection of objects. These objects are sometimes called elements or members of the set. (Cantor's naive definition)", "Examples: Vowels in the English alphabet V = { a, e, i, o, u }", "First seven prime numbers. X = { 2, 3, 5, 7, 11, 13, 17 }"],
