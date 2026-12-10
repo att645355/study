@@ -278,6 +278,9 @@ body.nohead header{display:none}
 body.nohead main{padding-top:14px}
 .lt{unicode-bidi:isolate}
 .ythint{font-size:11px;color:#999;margin-top:6px}
+.pcard.txt{padding:14px 16px;margin:0 0 10px}
+.pcard.txt .ptt{margin:0}
+.tpcard{margin:0 0 14px}
 #mt{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
 .mcard{background:#fff;border:1px solid #eee;border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .mcomp{font-size:11px;color:#888;margin-bottom:8px;text-align:center}
@@ -298,7 +301,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=144"></script>
+<script src="data.js?v=145"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -704,32 +707,32 @@ function ytvBlock(id,s,e,note){
 }
 function ytBlock(id,label){return id?('<div class="ytx"><div class="ytl">'+label+'</div><div class="vid ytv"><iframe src="'+ytSrc(id)+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe><div class="ytcover" onclick="this.parentNode.classList.add(\'live\')"><b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></b></div></div></div>'):''}
 function discParts(l){
-  var out=[],cur="";
+  var out=[],cur="",seen="";
   (l.summary||[]).forEach(function(b){
     if(b.t==="h"){cur=b.x;return}
     if(b.t!=="ytv")return;
-    var id=b.v, st=parseInt(b.s,10)||0, en=parseInt(b.e,10)||0, note=b.n||"";
-    var bv=(window.YTV_LEC&&/^assets\/.*\.mp4$/.test(window.YTV_LEC))?window.YTV_LEC:"";
-    var yt=id?("https://www.youtube.com/watch?v="+id+(st?"&t="+st+"s":"")):"";
-    var rng=(st&&en)?("من "+fmtT(st)+" لـ "+fmtT(en)):(st?("من "+fmtT(st)):"");
-    var html='<div class="pcard"><h3 class="ptt">'+T(cur)+'</h3>';
-    if(id){
-      if(bv)html+='<button class="psw" type="button">شغّل نسخة يوتيوب</button>';
-      var emb=ytSrc(id,st);
-      html+='<div class="vid pf" data-cur="'+(bv?'b':'n')+'" data-bv="'+bv+'" data-yt="'+emb+'">'
-        +(bv?'<video controls playsinline preload="metadata" poster="'+bv.replace(/\.mp4$/,".jpg")+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+bv+'"></video>'
-            :(inApp()
-              ?'<a class="pfplay" href="'+yt+'" target="_blank" rel="noopener"><span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ytt">شغّل على يوتيوب</span></a>'
-              :'<button class="pfplay" type="button"><span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ytt">شغّل فيديو يوتيوب</span></button>'))
-        +'</div>';
-      if(rng||note)html+='<div class="pmeta">'+rng+(rng?' <a href="'+yt+'" target="_blank" rel="noopener">افتحه على يوتيوب</a>':'')+(note?'<div class="ytnote">'+esc(note)+'</div>':'')+'<div class="ythint">لو يوتيوب طلب تسجيل دخول أو تأكيد إنك مش روبوت، دوس «افتحه على يوتيوب».</div></div>';
-    } else {
-      html+='<div class="ytno">'+(note||'مفيش فيديو بيشرح الجزء ده.')+'</div>';
-    }
-    html+='</div>';
-    out.push(html);
+    if(cur===seen)return; seen=cur;
+    out.push('<div class="pcard txt"><h3 class="ptt">'+T(cur)+'</h3></div>');
   });
   return out;
+}
+function topPlayer(l){
+  var bv=(l.video&&/^assets\/.*\.mp4$/.test(l.video))?l.video:"";
+  var ytv=(l.summary||[]).filter(function(b){return b.t==="ytv"&&b.v})[0];
+  var yid=ytv?ytv.v:"";
+  if(!bv&&!yid)return"";
+  var yt=yid?("https://www.youtube.com/watch?v="+yid):"";
+  var h='<div class="card tpcard">';
+  if(bv&&yid)h+='<button class="psw" type="button">شغّل نسخة يوتيوب</button>';
+  h+='<div class="vid pf" data-cur="'+(bv?'b':'n')+'" data-bv="'+bv+'" data-yt="'+(yid?ytSrc(yid,0):"")+'">'
+   +(bv?'<video controls playsinline preload="metadata" poster="'+bv.replace(/\.mp4$/,".jpg")+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+bv+'"></video>'
+      :(inApp()
+        ?'<a class="pfplay" href="'+yt+'" target="_blank" rel="noopener"><span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ytt">شغّل على يوتيوب</span></a>'
+        :'<button class="pfplay" type="button"><span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ytt">شغّل فيديو يوتيوب</span></button>'))
+   +'</div>';
+  if(yid)h+='<div class="pmeta"><a href="'+yt+'" target="_blank" rel="noopener">افتحه على يوتيوب</a><div class="ythint">لو يوتيوب طلب تسجيل دخول أو تأكيد إنك مش روبوت، دوس «افتحه على يوتيوب».</div></div>';
+  h+='</div>';
+  return h;
 }
 function bt(x){var s=T(x);return s.replace(/[^\u0600-\u06FF«»…]+/g,function(m){return (/[A-Za-z0-9¬∧∨⊕→↔≡∀∃∈⊆⊂∪∩≠≤≥]/.test(m)&&m.trim().length>1)?'<span class="lt" dir="ltr">'+m+'</span>':m})}
 function fourHtml(l){
@@ -772,13 +775,13 @@ function lecture(sid,lid){
    +'<button class="lbtn lplay" data-lec="1">'+IC.play+'<span>\u0634\u063a\u0651\u0644 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button></div></div>';
   if(s.id==="discrete"){
     var _p=discParts(l);
-    h=(_p.length?_p[0]:"")+fourHtml(l)+_p.slice(1).join("")+bankCard(l,s.id)+'<div id="qz"></div>';
+    h=topPlayer(l)+fourHtml(l)+_p.join("")+bankCard(l,s.id)+'<div id="qz"></div>';
     app.innerHTML=h;
     katex(app);
     if(!app.__dl2){app.__dl2=1;app.addEventListener("click",function(ev){
       var t3=ev.target;
       var sw=t3.closest?t3.closest(".psw"):null;
-      if(sw){var card=sw.closest(".pcard"),f=card?card.querySelector(".pf"):null;
+      if(sw){var card=sw.closest(".card"),f=card?card.querySelector(".pf"):null;
         if(f){var cur=f.getAttribute("data-cur"),bv=f.getAttribute("data-bv"),yt=f.getAttribute("data-yt");
           if(cur==="b"&&yt){f.innerHTML='<iframe src="'+yt+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>';f.setAttribute("data-cur","y");sw.textContent="شغّل فيديو المعيد";}
           else if(bv){f.innerHTML='<video controls playsinline preload="metadata" poster="'+bv.replace(/\.mp4$/,".jpg")+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+bv+'"></video>';f.setAttribute("data-cur","b");sw.textContent="شغّل نسخة يوتيوب";}
