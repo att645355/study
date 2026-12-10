@@ -1,4 +1,4 @@
-window.STUDY_VER="109";
+window.STUDY_VER="110";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -2047,7 +2047,79 @@ window.STUDY = {
           {q:"Which is a SMART objective?", o:["Explore ways to reduce waste","Understand how the app works","Measure the app response time with 100 simultaneous users","Study the traffic problem"], a:2, why:"It names an action verb, an object and a measure. The others name a topic with no action and no outcome."},
           {q:"What does the roadmap paragraph do?", o:["It lists the references in order","It names each section and its content, in order","It repeats the abstract","It states the assumptions and constraints"], a:1, why:"The roadmap previews the structure, and it must match the final report, not the early draft."}
         ] }},
-      { id: 6, title: "المحاضرة 6: المنهجية والإجراءات الفنية", video: "", soon: true, soonMsg: "هتتضاف قريب" },
+      { id: 6, title: "المحاضرة 6: المنهجية والإجراءات الفنية", video: "assets/videos/report-l6.mp4",
+        note: "المحاضرة دي مبنية على كتاب المادة (الفصل السادس، صفحات ٤١ إلى ٤٦). الفيديو بيعرض صفحات الكتاب نفسها، والسطر اللي بيتشرح بيتعلم عليه بلون، والتعليق العربي ماشي وراه بالترتيب. والملخص ده نفس النقط بعربي بسيط.",
+        summary: [
+          {t:"h", x:"المنهجية ليها شغلتين"},
+          {t:"p", x:"الأولى إنها تخلي شخص كفء تاني يعيد شغلك، ودي القابلية للتكرار. والتانية إنها تخلي القارئ يحكم على صحة نتايجك، لأن النتيجة مش أقوى من الطريقة اللي طلعت منها."},
+          {t:"tb", h:["غامض","قابل للتكرار"], rows:[
+            ["We tested the batteries in a hot room and measured how they changed.","Twenty-four new 36 V packs, three groups of eight, stored at 25, 40 and 55 °C (±1 °C), charged weekly at 2 A and discharged at 5 A for 12 weeks."]]},
+          {t:"p", x:"الغامض سايب كل حاجة مهمة: كام بطارية، ونوعها، وحرارة قد إيه، وكل قد إيه، وإزاي قاس التغير. والمفصل بيدّي كميات ومدى وسماحيات وأجهزة وتكرار القياس، وكل جملة زيادة فيه بترد على سؤال كان القارئ هيسأله."},
+          {t:"p", x:"بس متشرحش ليه اخترت كل حاجة. التبرير جملة أو اتنين، ومكانه لما القارئ ممكن يشك في الاختيار."},
+          {t:"h", x:"مكونات المنهجية"},
+          {t:"ul", x:["نظرة عامة في جملة أو اتنين، عشان القارئ يشوف الصورة قبل التفاصيل.","المواد والأجهزة والبرمجيات بمواصفاتها.","إعداد التجربة أو التصميم، وغالباً برسم.","المتغيرات: المستقل اللي غيرته، والتابع اللي قسته، والمضبوطة اللي ثبتتها.","الإجراء: الخطوات بترتيب تنفيذها.","القياسات وتحليل البيانات: القراءات والحسابات والاختبارات الإحصائية والبرنامج.","عدم اليقين وضبط الجودة: المعايرة والتكرار والدقة وإزاي الأخطاء اتقللت."]},
+          {t:"p", x:"ولو القسم طويل، حط عناوين فرعية بالترتيب اللي القارئ محتاجه."},
+          {t:"h", x:"الأسلوب: الزمن والصيغة والتفاصيل"},
+          {t:"tb", h:["الحاجة","القاعدة"], rows:[
+            ["الزمن","الماضي للشغل اللي خلص، والمضارع للحقايق العامة وللرسم"],
+            ["الصيغة","المجهول شائع لأن الفعل أهم من الفاعل، والمعلوم مع ضمير الجمع مقبول كمان، ومتخلطهم من غير سبب"],
+            ["الترتيب","زمني غالباً، وجمّع الحاجات المرتبة، ومفيش نتايج هنا"],
+            ["التفاصيل","كل اللي محتاجه عشان يعيد الشغل، ومش أكتر"]]},
+          {t:"p", x:"ولو الطريقة قياسية ومنشورة، اذكر المعيار واكتب بس اللي انت غيرته. مثال الكتاب: بدل ما تشرح خطوات قياس مقاومة الشد، اكتب إنها اتقاست حسب المعيار بسرعة سحب اتنين مللي في الدقيقة."},
+          {t:"p", x:"ولو خرجت عن المعيار، قول ده بصراحة. ونفس القاعدة في البرمجيات: اكتب المحاكاة اتعملت بنسخة محددة من البرنامج، بدل ما تشرح البرنامج بيشتغل إزاي."},
+          {t:"h", x:"المواد والأجهزة والظروف"},
+          {t:"tb", h:["البند","تكتب فيه إيه"], rows:[
+            ["المواد","التركيب والدرجة والمورد والدفعة"],
+            ["الأجهزة","الشركة والموديل والمدى والدقة وأصغر قراءة وحالة المعايرة"],
+            ["البرمجيات","الاسم والإصدار"],
+            ["الظروف","الحرارة والضغط والرطوبة والسرعة والمدة، بسماحياتها"]]},
+          {t:"p", x:"ولو الحاجات كتير، الجدول أنضف من الفقرة. والمهم إن كل بند يكتب فيه الخاصية اللي بتأثر على جودة النتيجة، زي السماحية والدقة، مش اسم المنتج وخلاص."},
+          {t:"h", x:"السرد والتعليمات"},
+          {t:"p", x:"نوعين كتابة بيوصفوا أفعال وميتلخبطوش. سرد المنهجية بيقول اللي اتعمل، بزمن الماضي وجمل عادية. والتعليمات بتقول للقارئ يعمل إيه، بفعل أمر وخطوات مرقمة."},
+          {t:"ul", x:["فعل واحد في كل خطوة، بترتيب التنفيذ.","كل خطوة تبدأ بفعل أمر: وصّل، اضغط، سجّل.","قيم ووحدات محددة.","النتيجة المتوقعة لو التأكد بيساعد.","الشروط قبل الفعل.","توازي في كل الخطوات."]},
+          {t:"p", x:"والفرق واضح في مثال الكتاب. الضعيف بيحط كذا فعل في جملة، وبيخلط معلوم ومجهول، وكلامه غامض ومفيهوش قيم. والكويس خمس خطوات، كل واحدة فعل واحد وقيمة وعلامة تأكد."},
+          {t:"p", x:"ولو عايز نفس الإجراء في التقرير، بتحوله لزمن الماضي في نص عادي."},
+          {t:"h", x:"السلامة والأخلاقيات"},
+          {t:"tb", h:["الكلمة","معناها"], rows:[
+            ["DANGER","خطر فوري بيسبب إصابة خطيرة أو وفاة"],
+            ["WARNING","خطر ممكن يسبب إصابة خطيرة أو وفاة"],
+            ["CAUTION","خطر ممكن يسبب إصابة بسيطة أو تلف في الجهاز"]]},
+          {t:"p", x:"والتحذير لازم ييجي قبل الخطوة اللي بتعمل الخطر، مش بعدها. والكويس بيبدأ بكلمة التحذير، ويقول النتيجة، ويحدد الحد برقم، وبعدها الفعل. والتحذير اللي بيشرح النتيجة أقرب إنه يتنفذ من المنع الجاف."},
+          {t:"p", x:"والأخلاقيات: لو الشغل فيه ناس أو حيوانات أو بيانات حساسة، اكتب إن الموافقة اتاخدت وإن المشاركين وافقوا وإزاي الخصوصية اتحمت. ولو خطتك اتغيرت، قول ده بصراحة."},
+          {t:"h", x:"الطرق اللي مش تجريبية"},
+          {t:"ul", x:["الاستبيانات والمقابلات: المجتمع، وطريقة اختيار العينة وحجمها، والأسئلة، وإزاي اتجربت، وإزاي الردود اتحللت.","المحاكاة: النموذج ومعادلاته وافتراضاته، وقيم المتغيرات، والبرنامج وإصداره، وإعدادات الشبكة أو الخطوة الزمنية، وشروط الحدود، والتحقق.","مشاريع التصميم: المتطلبات، والخيارات، ومعايير الاختيار وأوزانها، وإزاي التصميم اتقيّم.","تطوير البرمجيات: المتطلبات، والبنية، والأدوات، وطريقة الاختبار."]},
+          {t:"p", x:"وفي المحاكاة، آخر حاجتين بيفرقوا بين نموذج موثوق وصورة ملونة: دليل تقارب الشبكة، والتحقق من نتيجة معروفة. محاكاة من غيرهم طريقة ضعيفة، مهما كانت شكلها متقدم."},
+          {t:"h", x:"أخطاء شائعة"},
+          {t:"ul", x:["تفاصيل ناقصة تمنع الإعادة: كميات وموديلات وسماحيات.","تفاصيل زيادة: شرح خطوات قياسية كان ممكن تستشهد بيها.","خلط النتايج في المنهجية أو العكس.","خلط التعليمات بالسرد.","كذا فعل في الخطوة الواحدة.","تحذير بعد الخطر أو مدفون في فقرة.","تغيير في الخطة مش مذكور."]},
+          {t:"h", x:"مصطلحات المحاضرة"},
+          {t:"gl", rows:[
+            ["methodology","المنهجية","ميثودولوجي"],
+            ["reproducibility","القابلية للتكرار","ريبْروديوسِبِلِتي"],
+            ["validity","صحة النتيجة","فاليديتي"],
+            ["independent variable","المتغير المستقل","إندبندنت فاريابل"],
+            ["dependent variable","المتغير التابع","ديبندنت فاريابل"],
+            ["controlled variable","المتغير المضبوط","كنترولّد فاريابل"],
+            ["tolerance","سماحية","تولرنس"],
+            ["calibration","معايرة","كاليبريشن"],
+            ["imperative","صيغة الأمر","إمبيراتيف"],
+            ["standard","معيار قياسي","ستاندرد"],
+            ["boundary conditions","شروط الحدود","باونْدري كونديشنز"],
+            ["validation","تحقق من النموذج","فاليديشن"],
+            ["simulation","محاكاة","سيميوليشن"],
+            ["mesh","شبكة العناصر","ميش"]]},
+          {t:"kh", x:[
+            {t:"p", x:"المنهجية بتخلي القارئ يعيد الشغل ويحكم على صحته، فالنتیجه مش أقوى من الطريقة."},
+            {t:"p", x:"مكوناتها: نظرة عامة، ومواد وأجهزة، وإعداد، ومتغيرات، وإجراء، وتحليل، وعدم يقين."},
+            {t:"p", x:"الماضي لللي اتعمل، وترتيب زمني، وتفاصيل على قد الإعادة، واستشهاد بالطرق القياسية."},
+            {t:"p", x:"الأجهزة تتوصف بالخصائص اللي تهم، والجداول للقوايم الطويلة."},
+            {t:"p", x:"التعليمات خطوات مرقمة بفعل أمر، فعل واحد في الخطوة، بقيم وعلامات تأكد، والتحذير قبل الخطر."}]}],
+        quiz: { pass:70, questions: [
+          {q:"What are the two jobs of a methodology section?", o:["To impress the reader and fill space","To let another person repeat the work and to let the reader judge validity","To present results and discuss them","To list references and appendices"], a:1, why:"The book gives two: reproducibility and validity. Results belong in the results section."},
+          {q:"Which detail is missing from \"We tested the batteries in a hot room\"?", o:["The number and type of batteries, the temperature and the measurement","The name of the university","The software used for writing","The date of the report"], a:0, why:"Without quantities, temperatures and how change was measured, no one can repeat it."},
+          {q:"A method is a published standard. What should the report do?", o:["Repeat every step of the standard","Cite the standard and state only the parameter you chose","Omit the method entirely","Describe the standard in an appendix only"], a:1, why:"The book's Example 6.2: name the standard, then give the one parameter the standard leaves to the user."},
+          {q:"Where does a safety warning belong?", o:["After the step, in the discussion","Before the step that creates the hazard","In the appendix","In the abstract"], a:1, why:"Safety information must come before the hazard, with the signal word first and the consequence stated."},
+          {q:"Which two items separate a trustworthy simulation from a colorful picture?", o:["The software version and the file size","Mesh-convergence evidence and validation against a known result","The number of figures and the abstract","The processor speed and the operating system"], a:1, why:"Without convergence evidence and validation, the model cannot be trusted however advanced it looks."}
+        ] }},
       { id: 7, title: "المحاضرة 7: وصف الأنظمة والبرمجيات والخوارزميات", video: "", soon: true, soonMsg: "هتتضاف قريب" },
       { id: 8, title: "المحاضرة 8: الجداول والأشكال والرسوم والبيانات", video: "", soon: true, soonMsg: "هتتضاف قريب" },
       { id: 9, title: "المحاضرة 9: النتايج والمناقشة والتحليل", video: "", soon: true, soonMsg: "هتتضاف قريب" },
