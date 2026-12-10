@@ -403,7 +403,7 @@ L.push({ id: 7, title: "Class 7: المجموعات (Sets)", video: "assets/vide
   Q(r`$A=\{1,2,3\}$ and $B=\{3,4\}$. What is $A\cap B$?`, ["{1,2}", "{3}", "{1,2,3,4}", "{}"], 1, "The intersection contains elements in both sets."),
   Q(r`$A=\{1,2,3\}$ and $B=\{3,4\}$. What is $A-B$?`, ["{1,2}", "{3}", "{4}", "{1,2,4}"], 0, "The difference keeps elements of A that are not in B.")
  ] } });
-L.push({ id: 8, title: "Class 8: متممات المجموعات والدوال (Sets and Functions)", video: "", note: NOTE,
+L.push({ id: 8, title: "Class 8: متممات المجموعات والدوال (Sets and Functions)", video: "assets/videos/disc-l8.mp4", note: NOTE,
  summary: [
   H("المتمم (Complement of a Set)"),
   S(["Definition: Let U be the universal set: the set of all objects under the consideration.", "Definition: The complement of the set A, denoted by Ā, is the complement of A with respect to U. Alternate: Ā = { x | x ∉ A }", "Example: U={1,2,3,4,5,6,7,8} A ={1,3,5,7} → Ā = {2,4,6,8}", "Set difference: A = {1,2,3,6} B = { 2,4,6,9} → A - B = { 1, 3} ; B – A = {4, 9}"],
