@@ -343,7 +343,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=151"></script>
+<script src="data.js?v=153"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -589,12 +589,12 @@ function loadMatches(){
 /* ===== المساعد الصوتي ===== */
 var ORB={rec:null,state:"idle",greeted:false};
 var SKW=[
- {id:"discrete",w:["ديسكريت","ديسكرت","منفصله","منطق","discrete","discreet"]},
- {id:"math1",w:["رياضه 1","ماث 1","كالكولس","كالك","calculus"]},
- {id:"math0",w:["رياضه 0","ماث 0","بري كالكولس","precalc","زيرو"]},
- {id:"report",w:["تقارير","كتابه التقارير","report","رايتنج","writing"]},
- {id:"physics",w:["فيزياء","physics"]},
- {id:"creative",w:["ابداعي","creative","تفكير ابداعي"]}
+ {id:"discrete",w:["ديسكريت","ديسكرت","دسكريت","ديسكريب","منفصله","منطق","logic","discrete","discreet"]},
+ {id:"math1",w:["رياضه 1","ماث 1","كالكولس","كالك","calculus","تفاضل","مشتقه","مشتقات","derivative"]},
+ {id:"math0",w:["رياضه 0","ماث 0","بري كالكولس","precalc","زيرو","جبر","algebra"]},
+ {id:"report",w:["تقارير","كتابه التقارير","report","رايتنج","writing","ريبرت","انجلش"]},
+ {id:"physics",w:["فيزياء","فيزيا","physics"]},
+ {id:"creative",w:["ابداعي","ابداع","creative","تفكير ابداعي"]}
 ];
 var AMBIG=[{id:"math0",t:"رياضة 0"},{id:"math1",t:"رياضة 1 (كالكولس)"}];
 var PRAYW=[["الفجر","فجر"],["الظهر","ظهر"],["العصر","عصر"],["المغرب","مغرب"],["العشاء","عشا"]];
@@ -612,6 +612,22 @@ function orbSet(st){
   if(w)w.setAttribute("data-s",st);
 }
 function orbBubble(t){var b=document.getElementById("orbsay");if(b){b.textContent=t}}
+var ORBCTX={sid:"",lid:""};
+function orbPickVoice(){
+  var vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}
+  var fem=/(hoda|salma|laila|layla|zeina|zariyah|amany|amani|sana|aisha|mariam|maryam|fatima|nora|noura|hala|rana|dalia|female|woman)/i;
+  var mal=/(maged|tarik|tarek|naayf|hamed|omar|ali|bassel|shakir|hamza|anas|khalid|zayd|youssef|male|\bman\b)/i;
+  var best=null,bs=-99;
+  vs.forEach(function(v){
+    var l=String(v.lang||"").toLowerCase(),nm=String(v.name||""),sc=0;
+    if(/^ar/.test(l)){sc+=6;if(/^ar[-_]eg/.test(l))sc+=6;else if(/^ar[-_]sa/.test(l))sc+=2}
+    else sc-=6;
+    if(fem.test(nm))sc+=9;
+    if(mal.test(nm))sc-=14;
+    if(/^ar/.test(l)&&sc>bs){bs=sc;best=v}
+  });
+  return best;
+}
 function orbSpeak(t,cb){
   orbBubble(t);
   var done=false;
@@ -619,10 +635,10 @@ function orbSpeak(t,cb){
   if(!window.speechSynthesis){fin();return}
   try{speechSynthesis.cancel()}catch(e){}
   var u=new SpeechSynthesisUtterance(t);
-  u.lang="ar-EG";u.rate=1;u.pitch=1.03;
-  var vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}
-  var v=vs.filter(function(x){return /^ar/i.test(x.lang)})[0]||null;
-  if(v)u.voice=v;
+  u.lang="ar-EG";u.rate=0.95;u.pitch=1.14;
+  var v=orbPickVoice();
+  if(!v){fin();return}
+  u.voice=v;
   orbSet("speaking");
   u.onend=fin;u.onerror=fin;
   setTimeout(function(){if(!done){try{speechSynthesis.cancel()}catch(e){}fin()}},1100+t.length*95);
@@ -661,6 +677,7 @@ function lastSub(){return lsGet("lastSub","")}
 function setLastSub(id){lsSet("lastSub",id)}
 function orbGo(sid,lid,after){
   setLastSub(sid);
+  ORBCTX.sid=sid;ORBCTX.lid=lid||"";
   location.hash=lid?("#/s/"+sid+"/"+lid):("#/s/"+sid);
   if(after)setTimeout(after,700);
   return true;
@@ -746,14 +763,32 @@ function orbHandle(raw){
   if(orbMacros(txt))return;
   var n=orbNorm(txt);
   var sid=orbSubject(txt),num=orbLectNum(txt);
-  var wantsExam=/(امتحان|اختبار|كويز|quiz)/.test(n);
-  var wantsPlay=/(شغل|فيديو|فديو|اشرح|play)/.test(n);
+  var wantsExam=/(امتحان|اختبار|كويز|quiz|exam|تست)/.test(n);
+  var wantsPlay=/(شغل|فيديو|فديو|اشرح|شرح|سمعني|play)/.test(n);
+  var follow=/(وكمان|كمان|اللي بعدها|اللي بعده|اللي بعديه|بعدها|بعده|بعد كده|التالي|التاليه|كمّل|كمل|next)/.test(n);
+  if(follow&&!num&&!sid){
+    var cs=subById(ORBCTX.sid||lastSub()||"");
+    if(cs&&cs.lectures.length){
+      var idx=-1;
+      for(var q=0;q<cs.lectures.length;q++){if(cs.lectures[q].id===ORBCTX.lid){idx=q;break}}
+      var nx=cs.lectures[idx+1];
+      if(nx){orbSpeak("اللي بعدها: "+nx.title);setTimeout(function(){orbGo(cs.id,nx.id)},900);return}
+      orbSpeak("مفيش بعد كده في "+cs.ar+". دي آخر محاضرة.");
+      return;
+    }
+  }
   if(!sid&&orbIsMathWord(txt)&&!num&&!wantsExam&&!wantsPlay){
     orbSpeak("ماث ٠ ولا ماث ١؟ اختار من تحت.");
     orbChoice(AMBIG,"اختار الماده");
     return;
   }
-  if(!sid){sid=lastSub()||"discrete"}
+  if(!sid&&!num&&!wantsExam&&!wantsPlay){
+    var opts=D.subjects.filter(function(x){return x.active}).slice(0,6).map(function(x){return {id:x.id,t:x.ar.replace(/\s*\(.*\)/,"")}});
+    orbSpeak("مش متأكد إنت قصد إيه. تحب أفتحلك أنهي مادة؟");
+    orbChoice(opts,"اختار من تحت، أو اكتب اسم المحاضرة.");
+    return;
+  }
+  if(!sid){sid=ORBCTX.sid||lastSub()||"discrete"}
   var s=subById(sid);
   if(!s){orbSpeak("الماده دي مش موجوده عندي.");return}
   if(!s.lectures.length){orbSpeak("الماده دي لسه فاضيه.");return}
@@ -805,13 +840,28 @@ function orbListen(){
   ORB.rec=r;
   try{r.start()}catch(e){orbBubble("دوس على الدايرة تاني.")}
 }
+function orbGreet(){
+  ORB.greeted=1;
+  orbSpeak("hello baby، عايز نبدأ فين؟",function(){
+    if(ORB.gesture){orbListen();return}
+    var nn=document.getElementById("orbnote");
+    if(nn)nn.textContent="دوس في أي حتة في الصفحة وأنا هسمعك.";
+  });
+}
+function orbTap(){
+  var now=Date.now();
+  if(now-(ORB.lastTap||0)<800)return;
+  ORB.lastTap=now;
+  if(orbState()==="speaking"){try{speechSynthesis.cancel()}catch(e){}orbSet("idle");return}
+  ORB.gesture=1;
+  if(!ORB.greeted){orbGreet();return}
+  orbListen();
+}
 function orbInit(){
   var o=document.getElementById("orb");if(!o)return;
-  o.onclick=function(){
-    if(orbState()==="speaking"){try{speechSynthesis.cancel()}catch(e){}orbSet("idle");return}
-    if(!ORB.greeted){ORB.greeted=1;orbSpeak("hello baby، عايز نبدأ فين؟",function(){orbListen()});return}
-    orbListen();
-  };
+  o.onclick=function(e){if(e&&e.stopPropagation)e.stopPropagation();orbTap()};
+  document.addEventListener("pointerdown",orbTap,{once:true});
+  setTimeout(function(){if(!ORB.greeted)orbGreet()},450);
   var f=document.getElementById("orbfrm");
   if(f)f.onsubmit=function(e){
     e.preventDefault();
