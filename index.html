@@ -138,6 +138,8 @@ h2.pt{font-size:20px;margin:4px 4px 12px}
 .kh p{margin:6px 0;font-size:15.5px}
 .kh p:last-child{margin-bottom:0}
 .katex{direction:ltr;unicode-bidi:isolate}
+.katex-display{direction:ltr;unicode-bidi:isolate}
+.katex{direction:ltr;unicode-bidi:isolate}
 .lt{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
 .ltrb{display:block;text-align:left;unicode-bidi:isolate}
 .tw{overflow-x:auto;margin:8px 0}
@@ -199,7 +201,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=90"></script>
+<script src="data.js?v=91"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -441,7 +443,7 @@ function katex(el){
     var c=document.createElement("link");c.rel="stylesheet";c.href="assets/katex/katex.min.css";document.head.appendChild(c);
     var a=document.createElement("script");a.src="assets/katex/katex.min.js";a.onload=function(){
       var b=document.createElement("script");b.src="assets/katex/auto-render.min.js";b.onload=res;b.onerror=rej;document.head.appendChild(b)};a.onerror=rej;document.head.appendChild(a)});
-  katexP.then(function(){window.renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}).catch(function(){});
+  katexP.then(function(){window.renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});el.querySelectorAll(".katex").forEach(function(k){if(!k.closest(".katex-display")){k.setAttribute("dir","ltr");k.style.unicodeBidi="isolate"}})}).catch(function(){});
 }
 
 function ytBlock(id,label){return id?('<div class="ytx"><div class="ytl">'+label+'</div><div class="vid ytv"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe><div class="ytcover" onclick="this.parentNode.classList.add(\'live\')"><b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></b></div></div></div>'):''}
