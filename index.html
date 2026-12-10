@@ -226,6 +226,27 @@ table.tb td.l{direction:ltr;text-align:left}
 .ytno{margin:10px 0 14px;padding:10px 12px;border:1px dashed #3a3a3a;border-radius:12px;font-size:13px;color:#9a9a9a}
 .ytagain{margin:8px 0 12px;font-size:13px}
 .ytagain a{color:#7fb2ff;text-decoration:none}
+
+.pcard{margin:0 0 16px;padding:10px 10px 6px;border:1px solid #ececec;border-radius:16px;background:#fff}
+.ptt{margin:0 0 8px;font-size:16px;color:#1f7a1f}
+.psw{display:block;margin:0 0 8px;padding:7px 12px;border:1px solid #cfe3cf;border-radius:999px;background:#f3faf3;color:#1f7a1f;font:inherit;font-size:12px;cursor:pointer}
+.pf{margin:0}
+.pmeta{margin-top:8px;font-size:12px;color:#666}
+.pmeta a{color:#2f6fd0;text-decoration:none;margin-inline-start:6px}
+.exs{margin-top:12px;padding:12px;border-radius:14px;background:#f7f9f4;border:1px solid #e6eee0}
+.exs .lb{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:999px;background:#e3efdc;color:#1f7a1f;font-size:12px}
+.exs .steps{margin:8px 0;padding-inline-start:20px;line-height:1.9}
+.exs .exa{margin-top:6px;font-weight:600;color:#1f7a1f}
+.ulpts{margin:0;padding-inline-start:20px;line-height:1.9}
+.onesent{font-size:17px;line-height:1.9;font-weight:600;margin:0}
+.qshow{margin-top:10px;padding:8px 14px;border:1px solid #cfe3cf;border-radius:999px;background:#f3faf3;color:#1f7a1f;font:inherit;font-size:13px;cursor:pointer}
+.qans{display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:#f7f9f4;border:1px solid #e6eee0}
+.qans[data-open="1"]{display:block}
+
+.pfplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;border:0;background:#121212;color:#e8e8e8;font:inherit;cursor:pointer}
+.pfplay .ytp{width:34px;height:34px;border-radius:50%;background:#c4302b;display:inline-flex;align-items:center;justify-content:center}
+.pfplay .ytp svg{width:18px;height:18px;fill:#fff}
+.pfplay .ytt{font-size:12px}
 </style>
 </head>
 <body>
@@ -234,8 +255,9 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=128"></script>
+<script src="data.js?v=129"></script>
 <script src="discrete.js?v=1"></script>
+<script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
 (function(){
@@ -503,6 +525,41 @@ function ytvBlock(id,s,e,note){
   return '<div class="vrow2 two">'+left+'<div class="vcell">'+right+(note?'<div class="ytnote">'+esc(note)+'</div>':'')+'</div></div>';
 }
 function ytBlock(id,label){return id?('<div class="ytx"><div class="ytl">'+label+'</div><div class="vid ytv"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe><div class="ytcover" onclick="this.parentNode.classList.add(\'live\')"><b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></b></div></div></div>'):''}
+function discParts(l){
+  var out=[],cur="";
+  (l.summary||[]).forEach(function(b){
+    if(b.t==="h"){cur=b.x;return}
+    if(b.t!=="ytv")return;
+    var id=b.v, st=parseInt(b.s,10)||0, en=parseInt(b.e,10)||0, note=b.n||"";
+    var bv=(window.YTV_LEC&&/^assets\/.*\.mp4$/.test(window.YTV_LEC))?window.YTV_LEC:"";
+    var yt=id?("https://www.youtube.com/watch?v="+id+(st?"&t="+st+"s":"")):"";
+    var rng=(st&&en)?("من "+fmtT(st)+" لـ "+fmtT(en)):(st?("من "+fmtT(st)):"");
+    var html='<div class="pcard"><h3 class="ptt">'+T(cur)+'</h3>';
+    if(id){
+      if(bv)html+='<button class="psw" type="button">شغّل نسخة يوتيوب</button>';
+      var emb='https://www.youtube-nocookie.com/embed/'+id+'?start='+st+'&rel=0';
+      html+='<div class="vid pf" data-cur="'+(bv?'b':'n')+'" data-bv="'+bv+'" data-yt="'+emb+'">'
+        +(bv?'<video controls playsinline preload="metadata" poster="'+bv.replace(/\.mp4$/,".jpg")+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+bv+'"></video>'
+            :'<button class="pfplay" type="button"><span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ytt">شغّل فيديو يوتيوب</span></button>')
+        +'</div>';
+      if(rng||note)html+='<div class="pmeta">'+rng+(rng?' <a href="'+yt+'" target="_blank" rel="noopener">افتحه على يوتيوب</a>':'')+(note?'<div class="ytnote">'+esc(note)+'</div>':'')+'</div>';
+    } else {
+      html+='<div class="ytno">'+(note||'مفيش فيديو بيشرح الجزء ده.')+'</div>';
+    }
+    html+='</div>';
+    out.push(html);
+  });
+  return out.join("");
+}
+function fourHtml(l){
+  var f=(window.D4||{})[l.id]; if(!f)return"";
+  var h='<div class="card"><h2>'+IC.book+'خلاصة الحكاية</h2><div class="sm">'+f.kh.map(function(x){return "<p>"+T(x)+"</p>"}).join("")+'</div>'
+    +'<div class="exs"><div class="lb">مثال محلول</div><p>'+T(f.ex.q)+'</p><ol class="steps">'+f.ex.steps.map(function(x){return "<li>"+T(x)+"</li>"}).join("")+'</ol><div class="exa">'+T(f.ex.a)+'</div></div></div>'
+    +'<div class="card"><h2>'+IC.check+'أهم النقاط</h2><ul class="sm ulpts">'+f.pts.map(function(x){return "<li>"+T(x)+"</li>"}).join("")+'</ul></div>'
+    +'<div class="card"><h2>'+IC.book+'الحكاية كلها في جملة واحدة</h2><p class="onesent">'+T(f.one)+'</p></div>'
+    +'<div class="card"><h2>'+IC.quiz+'سؤال من عندك</h2><p class="qtxt">'+T(f.q)+'</p><button class="qshow" type="button">اعرض الحل</button><div class="qans" data-open="0">'+T(f.a)+'</div></div>';
+  return h;
+}
 function lecture(sid,lid){
   var s=D.subjects.filter(function(x){return x.id===sid})[0];
   if(!s){location.hash="#/";return}
@@ -532,6 +589,28 @@ function lecture(sid,lid){
   var lh='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>'
    +'<div class="lechead"><button class="lbtn ldone'+(lecDone(s.id,l.id)?' on':'')+'" data-lec="1">'+IC.check+'<span>\u062e\u0644\u0635\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button>'
    +'<button class="lbtn lplay" data-lec="1">'+IC.play+'<span>\u0634\u063a\u0651\u0644 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button></div></div>';
+  if(s.id==="discrete"){
+    h='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2></div>'
+      +discParts(l)+fourHtml(l)+bankCard(l,s.id)+'<div id="qz"></div>';
+    app.innerHTML=h;
+    katex(app);
+    if(!app.__dl2){app.__dl2=1;app.addEventListener("click",function(ev){
+      var t3=ev.target;
+      var sw=t3.closest?t3.closest(".psw"):null;
+      if(sw){var card=sw.closest(".pcard"),f=card?card.querySelector(".pf"):null;
+        if(f){var cur=f.getAttribute("data-cur"),bv=f.getAttribute("data-bv"),yt=f.getAttribute("data-yt");
+          if(cur==="b"&&yt){f.innerHTML='<iframe src="'+yt+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>';f.setAttribute("data-cur","y");sw.textContent="شغّل فيديو المعيد";}
+          else if(bv){f.innerHTML='<video controls playsinline preload="metadata" poster="'+bv.replace(/\.mp4$/,".jpg")+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+bv+'"></video>';f.setAttribute("data-cur","b");sw.textContent="شغّل نسخة يوتيوب";}
+        }
+        return;}
+      var pp=t3.closest?t3.closest(".pfplay"):null;
+      if(pp){var pf=pp.closest(".pf");if(pf){var e2=pf.getAttribute("data-yt");pf.innerHTML='<iframe src="'+e2+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>';pf.setAttribute("data-cur","y");}return;}
+      var qs=t3.closest?t3.closest(".qshow"):null;
+      if(qs){var box=qs.parentNode.querySelector(".qans");if(box){var op=box.getAttribute("data-open")==="1";box.setAttribute("data-open",op?"0":"1");qs.textContent=op?"اعرض الحل":"اخفي الحل"}return;}
+    });}
+    quiz(s,i);
+    return;
+  }
   var simple=(s.id==='math0'||s.id==='report');
   var h;
   if(simple){
