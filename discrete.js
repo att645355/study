@@ -243,7 +243,7 @@ L.push({ id: 4, title: "Class 4: الترجمة بالمكممات والمكم�
   Q("When does the order of two quantifiers matter?", ["Never", "When they are the same type", "When they are different types", "Always"], 2, "Order matters only when the quantifiers are different types."),
   Q(r`"No S is P" is written as:`, [r`$\forall x\,(S(x)\rightarrow P(x))$`, r`$\forall x\,(S(x)\rightarrow\neg P(x))$`, r`$\exists x\,(S(x)\wedge\neg P(x))$`, r`$\neg\forall x\,P(x)$`], 1, "No S is P means every S is not P.")
  ] } });
-L.push({ id: 5, title: "Class 5: نفي المكممات وطرق الإثبات", video: "", note: NOTE,
+L.push({ id: 5, title: "Class 5: نفي المكممات وطرق الإثبات", video: "assets/videos/disc-l5.mp4", note: NOTE,
  summary: [
   H("نفي المكممات (Negation of Quantifiers)"),
   S(["English statement: Nothing is perfect. Translation: ¬ ∃x Perfect(x)", "Another way to express the same meaning: Everything is imperfect. Translation: ∀x ¬ Perfect(x)", "Conclusion: ¬ ∃x P (x) is equivalent to ∀x ¬ P(x)", "It is not the case that all dogs are fleabags. Translation: ¬ ∀x Dog(x) → Fleabag(x)", "There is a dog that is not a fleabag. Translation: ∃x Dog(x) ∧ ¬ Fleabag(x)", "Conclusion: ¬ ∀x P (x) is equivalent to ∃x ¬ P(x)"],
