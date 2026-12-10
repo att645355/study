@@ -276,6 +276,7 @@ table.tb td.l{direction:ltr;text-align:left}
 .wrow{display:flex;justify-content:space-between;padding:7px 10px;border-radius:10px;background:#fafafa;border:1px solid #f0f0f0;font-size:13px}
 body.nohead header{display:none}
 body.nohead main{padding-top:14px}
+.lt{unicode-bidi:isolate}
 #mt{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
 .mcard{background:#fff;border:1px solid #eee;border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .mcomp{font-size:11px;color:#888;margin-bottom:8px;text-align:center}
@@ -296,7 +297,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=139"></script>
+<script src="data.js?v=140"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -725,13 +726,14 @@ function discParts(l){
   });
   return out;
 }
+function bt(x){var s=T(x);return s.replace(/[^\u0600-\u06FF«»…]+/g,function(m){return (/[A-Za-z0-9¬∧∨⊕→↔≡∀∃∈⊆⊂∪∩≠≤≥]/.test(m)&&m.trim().length>1)?'<span class="lt" dir="ltr">'+m+'</span>':m})}
 function fourHtml(l){
   var f=(window.D4||{})[l.id]; if(!f)return"";
   var h='<div class="card"><h2>'+IC.book+'خلاصة الحكاية</h2><div class="sm">'+f.kh.map(function(x){return "<p>"+T(x)+"</p>"}).join("")+'</div>'
-    +'<div class="exs"><div class="lb">مثال محلول</div><p>'+T(f.ex.q)+'</p><ol class="steps">'+f.ex.steps.map(function(x){return "<li>"+T(x)+"</li>"}).join("")+'</ol><div class="exa">'+T(f.ex.a)+'</div></div></div>'
+    +'<div class="exs"><div class="lb">مثال محلول</div><p>'+bt(f.ex.q)+'</p><ol class="steps">'+f.ex.steps.map(function(x){return "<li>"+T(x)+"</li>"}).join("")+'</ol><div class="exa">'+bt(f.ex.a)+'</div></div></div>'
     +'<div class="card"><h2>'+IC.check+'أهم النقاط</h2><ul class="sm ulpts">'+f.pts.map(function(x){return "<li>"+T(x)+"</li>"}).join("")+'</ul></div>'
-    +'<div class="card"><h2>'+IC.book+'الحكاية كلها في جملة واحدة</h2><p class="onesent">'+T(f.one)+'</p></div>'
-    +'<div class="card"><h2>'+IC.quiz+'سؤال من عندك</h2><p class="qtxt">'+T(f.q)+'</p><button class="qshow" type="button">اعرض الحل</button><div class="qans" data-open="0">'+T(f.a)+'</div></div>';
+    +'<div class="card"><h2>'+IC.book+'الحكاية كلها في جملة واحدة</h2><p class="onesent">'+bt(f.one)+'</p></div>'
+    +'<div class="card"><h2>'+IC.quiz+'سؤال من عندك</h2><p class="qtxt">'+bt(f.q)+'</p><button class="qshow" type="button">اعرض الحل</button><div class="qans" data-open="0">'+bt(f.a)+'</div></div>';
   return h;
 }
 function lecture(sid,lid){
