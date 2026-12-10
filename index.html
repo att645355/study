@@ -336,6 +336,29 @@ body.nohead main{padding-top:14px}
 .mvs .mlive{color:#c62828}
 .mvs small{font-size:10px;color:#999;margin-top:2px}
 
+
+/* السوق - لوحة المؤشرات */
+.mkt{background:#fff;border:1px solid #eee;border-radius:16px;padding:12px 12px 8px;margin:0 0 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.mkt h2{display:flex;align-items:center;gap:6px;font-size:14px;margin:0 0 10px;color:#1b1f16}
+.mkt h2 .mktlive{font-size:10px;font-weight:600;color:#9aa09a;margin-inline-start:auto}
+.mkt-tabs{display:flex;gap:6px;margin:0 0 8px}
+.mkt-tabs button{flex:1;border:1px solid #ececef;background:#fafafa;color:#666;border-radius:10px;padding:7px 0;font:inherit;font-size:12px;font-weight:600}
+.mkt-tabs button.on{background:var(--m);border-color:var(--m);color:#fff}
+.mkt-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #f4f4f6}
+.mkt-row.first{border-top:0}
+.mkt-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mkt-nm b{font-size:12.5px;font-weight:600;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkt-nm small{font-size:10px;color:#9aa09a;font-weight:500}
+.mkt-sp{flex:0 0 74px;height:24px;display:block}
+.mkt-vl{flex:0 0 auto;display:flex;align-items:center;gap:3px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.mkt-vl i{font-size:9px;font-style:normal;line-height:1}
+.mkt-mus{margin:10px 0 2px;border-top:1px solid #f4f4f6;padding-top:9px}
+.mkt-mus .mh{font-size:11px;color:#9aa09a;font-weight:600;margin:0 0 7px}
+.mkt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mkt-chip{border:1px solid #f0f0f2;background:#fbfbfc;border-radius:10px;padding:6px 4px;text-align:center}
+.mkt-chip span{display:block;font-size:11px;font-weight:600;color:#3a3f36}
+.mkt-chip em{display:block;font-size:9.5px;color:#b3b8b0;font-style:normal;margin-top:2px}
+.mkt-chip svg{display:block;width:100%;height:12px;margin-top:3px}
 </style>
 </head>
 <body>
@@ -344,7 +367,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=164"></script>
+<script src="data.js?v=165"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -996,12 +1019,107 @@ function orbHTML(){
    +'</div>';
 }
 
+/* ===== السوق: لوحة مؤشرات ===== */
+var MKT_GROUPS=["صدر","ظهر","ذراع","أكتاف","رجل","بطن"];
+var MKT_COL={math0:"#7c5cff",math1:"#0ea5e9",report:"#14b8a6",discrete:"#6366f1",physics:"#f472b6",creative:"#fb923c",kcal:"#f59e0b",p:"#ec4899",c:"#8b5cf6"};
+function mktDay(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function mktHist(){return lsGet("mktHist",{})}
+function mktStudy(){
+  var out=[];
+  D.subjects.forEach(function(s){
+    if(!s.active||!s.lectures.length)return;
+    var n=s.lectures.filter(function(l){return passed(s.id,l.id)}).length;
+    out.push({key:"st_"+s.id,name:s.ar.replace(/\s*\(.*\)/,""),v:n,tot:s.lectures.length});
+  });
+  return out;
+}
+function mktFit(){
+  var t=fitTargets(),st=fitState();
+  return [{key:"kcal",name:"سعرات",v:st.eaten.kcal||0,tot:t.kcal||0},
+          {key:"p",name:"بروتين",v:st.eaten.p||0,tot:t.p||0},
+          {key:"c",name:"كارب",v:st.eaten.c||0,tot:t.c||0}];
+}
+function mktSnap(){
+  var h=mktHist(),d=mktDay(),o=h[d]||{};
+  mktStudy().forEach(function(m){o[m.key]=m.v});
+  mktFit().forEach(function(m){o[m.key]=m.v});
+  h[d]=o;
+  var ks=Object.keys(h).sort().slice(-30),n={};
+  ks.forEach(function(k){n[k]=h[k]});
+  lsSet("mktHist",n);
+}
+function mktSeries(key){
+  var h=mktHist(),days=Object.keys(h).sort().slice(-14),out=[];
+  days.forEach(function(d){var o=h[d];if(o&&typeof o[key]==="number")out.push(o[key])});
+  return out;
+}
+function mktStCol(p){return p>=.8?"#c9a227":p>=.5?"#16a34a":p>=.2?"#f59e0b":"#dc2626"}
+function mktFitCol(v,tot){if(!tot)return"#9aa09a";if(v>tot)return"#dc2626";var p=v/tot;return p>=.9?"#c9a227":p>=.5?"#16a34a":"#f59e0b"}
+function mktSpark(s,col){
+  var W=74,H=24,pad=2;
+  if(!s||s.length<2){
+    return '<svg class="mkt-sp" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><path d="M'+pad+' '+(H/2)+'H'+(W-pad)+'" fill="none" stroke="#dcdedb" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  }
+  var mn=Math.min.apply(null,s),mx=Math.max.apply(null,s),rng=(mx-mn)||1,n=s.length,pts=[];
+  for(var i=0;i<n;i++){
+    var x=pad+(W-2*pad)*(1-i/(n-1));
+    var y=H-pad-((s[i]-mn)/rng)*(H-2*pad);
+    pts.push([x,y]);
+  }
+  var d=pts.map(function(q,i){return (i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}).join("");
+  var lp=pts[pts.length-1];
+  return '<svg class="mkt-sp" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+lp[0].toFixed(1)+'" cy="'+lp[1].toFixed(1)+'" r="2.1" fill="'+col+'"/></svg>';
+}
+function mktArrow(s){
+  if(s.length<2)return "";
+  var a=s[s.length-2],b=s[s.length-1];
+  if(b>a)return '<i style="color:#16a34a">▲</i>';
+  if(b<a)return '<i style="color:#dc2626">▼</i>';
+  return '<i style="color:#9aa09a">—</i>';
+}
+function mktRow(cat,name,key,valTxt,stateCol,first){
+  var s=mktSeries(key),has=s.length>=2,col=MKT_COL[key.replace(/^st_/,"")]||"#8b8f88";
+  var sub=has?"":'<small>لسه مفيش بيانات</small>';
+  var val='<span class="mkt-vl" style="color:'+stateCol+'">'+valTxt+(has?mktArrow(s):'')+'</span>';
+  return '<div class="mkt-row'+(first?" first":"")+'" data-cat="'+cat+'"><span class="mkt-nm"><b>'+esc(name)+'</b>'+sub+'</span>'+mktSpark(s,col)+val+'</div>';
+}
+function mktHTML(){
+  var rows=[],first=true;
+  mktStudy().forEach(function(m){
+    var p=m.tot?m.v/m.tot:0;
+    rows.push(mktRow("study",m.name,m.key,ar(m.v)+" من "+ar(m.tot),mktStCol(p),first));first=false;
+  });
+  mktFit().forEach(function(m){
+    rows.push(mktRow("train",m.name,m.key,ar(m.v)+" من "+ar(m.tot),mktFitCol(m.v,m.tot),first));first=false;
+  });
+  var chips=MKT_GROUPS.map(function(g){
+    return '<div class="mkt-chip"><span>'+esc(g)+'</span>'+mktSpark([],"#dcdedb")+'<em>لسه مفيش بيانات</em></div>';
+  }).join("");
+  return '<div class="mkt" id="mkt"><h2>السوق<span class="mktlive">آخر تحديث: النهارده</span></h2>'
+   +'<div class="mkt-tabs"><button class="on" data-t="all">الكل</button><button data-t="study">دراسة</button><button data-t="train">تمرين</button></div>'
+   +rows.join("")
+   +'<div class="mkt-mus" data-cat="train"><div class="mh">المجموعات العضوية</div><div class="mkt-grid">'+chips+'</div></div>'
+   +'</div>';
+}
+function mktWire(){
+  var box=document.getElementById("mkt");if(!box)return;
+  var btns=box.querySelectorAll(".mkt-tabs button");
+  btns.forEach(function(b){
+    b.onclick=function(){
+      var t=b.getAttribute("data-t");
+      btns.forEach(function(x){x.className=(x===b?"on":"")});
+      box.querySelectorAll("[data-cat]").forEach(function(r){
+        r.style.display=(t==="all"||r.getAttribute("data-cat")===t)?"":"none";
+      });
+    };
+  });
+}
 function home(){
-  setBack(null);document.title="دراسة";document.body.classList.add("nohead");
+  setBack(null);mktSnap();document.title="دراسة";document.body.classList.add("nohead");
   var pr=prayState(), done=PRAYERS.filter(function(x){return pr[x]}).length;
   var h=orbHTML()+'<div class="bigbtns"><a class="bigbtn study" href="#/study"><span class="bic">'+IC.book+'</span><b>دراسة</b><small>المواد والمحاضرات</small></a>'
    +'<a class="bigbtn train" href="#/train"><span class="bic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h2v6H4zM7 7h2v10H7zM17 7h2v10h-2zM20 9h2v6h-2zM10 11h4v2h-4z"/></svg></span><b>تمرين</b><small>السعرات والتمارين</small></a></div>'
-   +'<div id="mt"></div>';
+   +mktHTML()+'<div id="mt"></div>';
   h+='<div class="card"><h2>'+IC.check+'الصلوات <span class="h2sub"><span dir="ltr">'+ar(done)+' / '+ar(PRAYERS.length)+'</span></span></h2><div class="prays">';
   PRAYERS.forEach(function(x){
     h+='<button class="pray'+(pr[x]?' on':'')+'" data-pray="'+x+'"><span class="pk">'+IC.check+'</span><span>'+x+'</span></button>';
@@ -1009,6 +1127,7 @@ function home(){
   h+='</div></div>';
   app.innerHTML=h;
   orbInit();
+  mktWire();
   loadMatches();
   app.querySelectorAll(".pray").forEach(function(b){
     b.onclick=function(){
