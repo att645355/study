@@ -195,7 +195,7 @@ table.tb td.l{direction:ltr;text-align:left}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>مذاكرة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=88"></script>
+<script src="data.js?v=89"></script>
 <script src="discrete.js?v=1"></script>
 <script src="intro.js?v=1"></script>
 <script>
@@ -525,12 +525,12 @@ function quiz(s,i){
   var next=s.lectures[i+1];
   function nextBtn(){return next?'<button class="btn" onclick="location.hash=\'#/s/'+s.id+'/'+next.id+'\'">المحاضرة الجاية</button>':'<button class="btn" onclick="location.hash=\'#/s/'+s.id+'\'">رجوع للمحاضرات</button>'}
   if(!lectureReady(l)){el.innerHTML=box('<div class="ph">الامتحان هيتضاف مع محتوى المحاضرة. المحاضرة الجاية بتفتح بعد ما تنجح فيه.</div>');return}
-  var Q=l.quiz.questions,pass=l.quiz.pass||70;
+  var Q=l.quiz.questions,pass=l.quiz.pass||70,free=s.id==='math0';
   if(passed(s.id,l.id)){el.innerHTML=box('<div class="res p"><b>نجحت</b>خلصت امتحان المحاضرة دي</div>'+nextBtn()+'<button class="btn sec2" id="rt">اعمل الامتحان تاني</button>');document.getElementById("rt").onclick=function(){start()};return}
   start();
   function start(){
     var order=shuffle(Q.map(function(_,k){return k})),ans={};
-    var h='<p style="margin:0 0 4px;color:var(--mut);font-size:13.5px">لازم تجيب '+ar(pass)+'% عشان المحاضرة الجاية تفتح</p>';
+    var h='<p style="margin:0 0 4px;color:var(--mut);font-size:13.5px">'+(free?'امتحان تدريبي. مش لازم تنجحه عشان تكمّل':'لازم تجيب '+ar(pass)+'% عشان المحاضرة الجاية تفتح')+'</p>';
     order.forEach(function(qi,n){
       var q=Q[qi],opts=shuffle(q.o.map(function(_,k){return k}));
       h+='<div class="qq" data-q="'+qi+'"><p>'+(n+1)+'. '+T(q.q)+'</p>'+opts.map(function(oi){return'<label class="op" data-o="'+oi+'"><input type="radio" name="q'+qi+'" value="'+oi+'"><span>'+T(q.o[oi])+'</span></label>'}).join("")+'</div>';
@@ -550,7 +550,7 @@ function quiz(s,i){
       });
       var pct=Math.round(right/Q.length*100),ok=pct>=pass;
       var r=document.createElement("div");r.className="res "+(ok?"p":"f");
-      r.innerHTML='<b>'+ar(right)+' / '+ar(Q.length)+'</b>'+(ok?"نجحت. المحاضرة الجاية اتفتحت":"لسه مجبتش النسبة المطلوبة. راجع الملخص وحاول تاني");
+      r.innerHTML='<b>'+ar(right)+' / '+ar(Q.length)+'</b>'+(ok?(free?"نجحت":"نجحت. المحاضرة الجاية اتفتحت"):"لسه مجبتش النسبة المطلوبة. راجع الملخص وحاول تاني");
       var sub=document.getElementById("sub");sub.replaceWith(r);
       if(ok){P[s.id]=P[s.id]||{};P[s.id][l.id]=Date.now();save();el.insertAdjacentHTML("beforeend",nextBtn())}
       else{el.insertAdjacentHTML("beforeend",'<button class="btn" id="again">حاول تاني</button>');document.getElementById("again").onclick=start}
