@@ -479,14 +479,28 @@ const LESSONS = [
   {n:7,t:"المعاملات والأمان",d:"ACID · النسخ الاحتياطي · الصلاحيات",dur:"8:05",ready:true,v:"media/db/l7.mp4",poster:"media/db/l7-poster.jpg",cc:"media/db/l7.vtt",thumb:"media/db/th7.jpg"},
   {n:8,t:"عملي: نبني قاعدة بيانات زتونة من الصفر",d:"SQLite · إنشاء · بيانات · استعلامات · قيود",dur:"6:36",ready:true,v:"media/db/l8.mp4",poster:"media/db/l8-poster.jpg",cc:"media/db/l8.vtt",thumb:"media/db/th7.jpg"}
 ];
-const CHAPTERS = {1: [{"t": 47.4, "time": "0:47", "title": "المشكلة"}, {"t": 142.3, "time": "2:22", "title": "يعني إيه قاعدة بيانات؟"}, {"t": 200.3, "time": "3:20", "title": "بيانات ومعلومة"}, {"t": 242.3, "time": "4:02", "title": "الجدول: صفوف وأعمدة"}, {"t": 311.6, "time": "5:11", "title": "المفتاح الأساسي"}, {"t": 385.9, "time": "6:25", "title": "جدولين بيرتبطوا"}, {"t": 471.9, "time": "7:51", "title": "قاعدة البيانات ≠ البرنامج"}, {"t": 511.1, "time": "8:31", "title": "SQL ولا NoSQL؟"}, {"t": 566.8, "time": "9:26", "title": "خريطة الكورس"}, {"t": 597.5, "time": "9:57", "title": "الخلاصة"}], 2: [{"t": 54.0, "time": "0:54", "title": "الكيان"}, {"t": 110.1, "time": "1:50", "title": "غلطة الخانة"}, {"t": 150.6, "time": "2:30", "title": "أنواع العلاقات"}, {"t": 205.1, "time": "3:25", "title": "واحد لكثير"}, {"t": 276.7, "time": "4:36", "title": "جدول الربط"}, {"t": 327.5, "time": "5:27", "title": "إزاي تقرا المخطط"}, {"t": 369.8, "time": "6:09", "title": "القيود"}, {"t": 484.7, "time": "8:04", "title": "مخطط الدوري"}, {"t": 543.0, "time": "9:02", "title": "الخلاصة"}], 3: [{"t": 28.5, "time": "0:28", "title": "يعني إيه SQL؟"}, {"t": 79.4, "time": "1:19", "title": "هيكل الاستعلام"}, {"t": 127.2, "time": "2:07", "title": "SELECT والأعمدة"}, {"t": 167.4, "time": "2:47", "title": "WHERE"}, {"t": 285.1, "time": "4:45", "title": "ORDER BY"}, {"t": 312.3, "time": "5:12", "title": "دوال التجميع"}, {"t": 344.9, "time": "5:44", "title": "GROUP BY و HAVING"}, {"t": 374.0, "time": "6:13", "title": "الجوين"}, {"t": 426.8, "time": "7:06", "title": "INSERT · UPDATE · DELETE"}, {"t": 470.9, "time": "7:50", "title": "ترتيب التنفيذ"}, {"t": 507.4, "time": "8:27", "title": "الخلاصة"}]};
+const CHAPTERS = {1: [{"t": 47.4, "time": "0:47", "title": "المشكلة"}, {"t": 142.3, "time": "2:22", "title": "يعني إيه قاعدة بيانات؟"}, {"t": 200.3, "time": "3:20", "title": "بيانات ومعلومة"}, {"t": 242.3, "time": "4:02", "title": "الجدول: صفوف وأعمدة"}, {"t": 311.6, "time": "5:11", "title": "المفتاح الأساسي"}, {"t": 385.9, "time": "6:25", "title": "جدولين بيرتبطوا"}, {"t": 471.9, "time": "7:51", "title": "قاعدة البيانات ≠ البرنامج"}, {"t": 511.1, "time": "8:31", "title": "SQL ولا NoSQL؟"}, {"t": 566.8, "time": "9:26", "title": "خريطة الكورس"}, {"t": 597.5, "time": "9:57", "title": "الخلاصة"}], 2: [{"t": 54.0, "time": "0:54", "title": "الكيان"}, {"t": 110.1, "time": "1:50", "title": "غلطة الخانة"}, {"t": 150.6, "time": "2:30", "title": "أنواع العلاقات"}, {"t": 205.1, "time": "3:25", "title": "واحد لكثير"}, {"t": 276.7, "time": "4:36", "title": "جدول الربط"}, {"t": 327.5, "time": "5:27", "title": "إزاي تقرا المخطط"}, {"t": 369.8, "time": "6:09", "title": "القيود"}, {"t": 484.7, "time": "8:04", "title": "مخطط الدوري"}, {"t": 543.0, "time": "9:02", "title": "الخلاصة"}], 3: [{"t": 28.5, "time": "0:28", "title": "يعني إيه SQL؟"}, {"t": 79.4, "time": "1:19", "title": "هيكل الاستعلام"}, {"t": 127.2, "time": "2:07", "title": "SELECT والأعمدة"}, {"t": 167.4, "time": "2:47", "title": "WHERE"}, {"t": 285.1, "time": "4:45", "title": "ORDER BY"}, {"t": 312.3, "time": "5:12", "title": "دوال التجميع"}, {"t": 344.9, "time": "5:44", "title": "GROUP BY و HAVING"}, {"t": 374.0, "time": "6:13", "title": "الجوين"}, {"t": 426.8, "time": "7:06", "title": "INSERT · UPDATE · DELETE"}, {"t": 470.9, "time": "7:50", "title": "ترتيب التنفيذ"}, {"t": 507.4, "time": "8:27", "title": "الخلاصة"}], 4: [{"t": 30.2, "time": "0:30", "title": "التصميم قبل الكود"}, {"t": 72.3, "time": "1:12", "title": "الكيان"}, {"t": 145.9, "time": "2:25", "title": "واحد لكثير"}, {"t": 160.4, "time": "2:40", "title": "كثير لكثير"}, {"t": 173.7, "time": "2:53", "title": "المفتاح المركّب"}, {"t": 198.8, "time": "3:18", "title": "1NF"}, {"t": 231.3, "time": "3:51", "title": "2NF"}, {"t": 245.6, "time": "4:05", "title": "3NF"}, {"t": 362.7, "time": "6:02", "title": "مخطط الدوري"}, {"t": 435.1, "time": "7:15", "title": "أخطاء التصميم"}, {"t": 499.0, "time": "8:18", "title": "الخلاصة"}], 5: [{"t": 65.6, "time": "1:05", "title": "مراجعة الجوين"}, {"t": 80.7, "time": "1:20", "title": "جوين تلات جداول"}, {"t": 108.8, "time": "1:48", "title": "مين مسجلش؟"}, {"t": 165.0, "time": "2:44", "title": "ON ولا WHERE"}, {"t": 190.0, "time": "3:09", "title": "هافينج"}, {"t": 220.9, "time": "3:40", "title": "ساب كويري"}, {"t": 266.0, "time": "4:26", "title": "إكزستس"}, {"t": 296.8, "time": "4:56", "title": "WITH"}, {"t": 352.2, "time": "5:52", "title": "رو نمبر"}, {"t": 394.0, "time": "6:33", "title": "أفضل ٣ في كل فريق"}, {"t": 475.2, "time": "7:55", "title": "ترتيب الدوري"}, {"t": 493.8, "time": "8:13", "title": "الخلاصة"}], 8: [{"t": 31.6, "time": "0:31", "title": "جدول العملاء"}, {"t": 95.5, "time": "1:35", "title": "أصناف الأوردر"}, {"t": 156.2, "time": "2:36", "title": "نتأكد من البيانات"}, {"t": 180.4, "time": "3:00", "title": "إجمالي كل أوردر"}, {"t": 216.0, "time": "3:36", "title": "جوين أربع جداول"}, {"t": 262.6, "time": "4:22", "title": "القيد بيرفض"}, {"t": 290.2, "time": "4:50", "title": "غلطة متعمدة"}, {"t": 340.1, "time": "5:40", "title": "الحل: جوين"}, {"t": 375.5, "time": "6:15", "title": "الخلاصة"}], 6: [{"t": 47.1, "time": "0:47", "title": "طريقتين للقراءة"}, {"t": 67.6, "time": "1:07", "title": "EXPLAIN"}, {"t": 99.0, "time": "1:39", "title": "CREATE INDEX"}, {"t": 133.0, "time": "2:13", "title": "فهرس مركّب"}, {"t": 204.9, "time": "3:24", "title": "فهرسة المفاتيح الأجنبية"}, {"t": 234.0, "time": "3:53", "title": "اللي بيلغي الفهرس"}, {"t": 298.6, "time": "4:58", "title": "OFFSET الكبير"}, {"t": 328.9, "time": "5:28", "title": "مشكلة N+1"}, {"t": 422.5, "time": "7:02", "title": "خطة التحسين"}, {"t": 455.1, "time": "7:35", "title": "الخلاصة"}], 7: [{"t": 32.6, "time": "0:32", "title": "تحويل فلوس"}, {"t": 79.4, "time": "1:19", "title": "ACID"}, {"t": 138.2, "time": "2:18", "title": "ROLLBACK"}, {"t": 180.1, "time": "3:00", "title": "مستويات العزل"}, {"t": 241.2, "time": "4:01", "title": "Deadlock"}, {"t": 301.9, "time": "5:01", "title": "النسخ الاحتياطي"}, {"t": 345.9, "time": "5:45", "title": "أقل صلاحية"}, {"t": 379.7, "time": "6:19", "title": "SQL Injection"}, {"t": 451.6, "time": "7:31", "title": "خلاصة الكورس"}]};
 const VIEWS = "١٢٠ مشاهدة";   /* placeholder — عدّلها لو حبيت */
 
 /* ================= courses registry (قابل لإضافة كورسات تانية) ================= */
 const COURSES = {
   db: {id:"db", title:COURSE.title, desc:COURSE.desc, cover:COURSE.cover, logo:COURSE.logo,
        views:VIEWS, terms:TERMS, summary:SUMMARY, lessons:LESSONS,
-       quiz:QUIZZES, chapters:CHAPTERS, text:LESSON_TEXT, ready:true}, 4: [{"t": 30.2, "time": "0:30", "title": "التصميم قبل الكود"}, {"t": 72.3, "time": "1:12", "title": "الكيان"}, {"t": 145.9, "time": "2:25", "title": "واحد لكثير"}, {"t": 160.4, "time": "2:40", "title": "كثير لكثير"}, {"t": 173.7, "time": "2:53", "title": "المفتاح المركّب"}, {"t": 198.8, "time": "3:18", "title": "1NF"}, {"t": 231.3, "time": "3:51", "title": "2NF"}, {"t": 245.6, "time": "4:05", "title": "3NF"}, {"t": 362.7, "time": "6:02", "title": "مخطط الدوري"}, {"t": 435.1, "time": "7:15", "title": "أخطاء التصميم"}, {"t": 499.0, "time": "8:18", "title": "الخلاصة"}], 5: [{"t": 65.6, "time": "1:05", "title": "مراجعة الجوين"}, {"t": 80.7, "time": "1:20", "title": "جوين تلات جداول"}, {"t": 108.8, "time": "1:48", "title": "مين مسجلش؟"}, {"t": 165.0, "time": "2:44", "title": "ON ولا WHERE"}, {"t": 190.0, "time": "3:09", "title": "هافينج"}, {"t": 220.9, "time": "3:40", "title": "ساب كويري"}, {"t": 266.0, "time": "4:26", "title": "إكزستس"}, {"t": 296.8, "time": "4:56", "title": "WITH"}, {"t": 352.2, "time": "5:52", "title": "رو نمبر"}, {"t": 394.0, "time": "6:33", "title": "أفضل ٣ في كل فريق"}, {"t": 475.2, "time": "7:55", "title": "ترتيب الدوري"}, {"t": 493.8, "time": "8:13", "title": "الخلاصة"}], 8: [{"t": 31.6, "time": "0:31", "title": "جدول العملاء"}, {"t": 95.5, "time": "1:35", "title": "أصناف الأوردر"}, {"t": 156.2, "time": "2:36", "title": "نتأكد من البيانات"}, {"t": 180.4, "time": "3:00", "title": "إجمالي كل أوردر"}, {"t": 216.0, "time": "3:36", "title": "جوين أربع جداول"}, {"t": 262.6, "time": "4:22", "title": "القيد بيرفض"}, {"t": 290.2, "time": "4:50", "title": "غلطة متعمدة"}, {"t": 340.1, "time": "5:40", "title": "الحل: جوين"}, {"t": 375.5, "time": "6:15", "title": "الخلاصة"}], 6: [{"t": 47.1, "time": "0:47", "title": "طريقتين للقراءة"}, {"t": 67.6, "time": "1:07", "title": "EXPLAIN"}, {"t": 99.0, "time": "1:39", "title": "CREATE INDEX"}, {"t": 133.0, "time": "2:13", "title": "فهرس مركّب"}, {"t": 204.9, "time": "3:24", "title": "فهرسة المفاتيح الأجنبية"}, {"t": 234.0, "time": "3:53", "title": "اللي بيلغي الفهرس"}, {"t": 298.6, "time": "4:58", "title": "OFFSET الكبير"}, {"t": 328.9, "time": "5:28", "title": "مشكلة N+1"}, {"t": 422.5, "time": "7:02", "title": "خطة التحسين"}, {"t": 455.1, "time": "7:35", "title": "الخلاصة"}], 7: [{"t": 32.6, "time": "0:32", "title": "تحويل فلوس"}, {"t": 79.4, "time": "1:19", "title": "ACID"}, {"t": 138.2, "time": "2:18", "title": "ROLLBACK"}, {"t": 180.1, "time": "3:00", "title": "مستويات العزل"}, {"t": 241.2, "time": "4:01", "title": "Deadlock"}, {"t": 301.9, "time": "5:01", "title": "النسخ الاحتياطي"}, {"t": 345.9, "time": "5:45", "title": "أقل صلاحية"}, {"t": 379.7, "time": "6:19", "title": "SQL Injection"}, {"t": 451.6, "time": "7:31", "title": "خلاصة الكورس"}]
+       quiz:QUIZZES, chapters:CHAPTERS, text:LESSON_TEXT, ready:true},
+  en: {id:"en", title:"الإنجليزي · مستوى ١", desc:"مفردات بالعافية + نطق واستماع + جمل حقيقية، والشرح كله بالمصري.",
+       cover:"media/en/cover.jpg", logo:"media/en/logo.png", views:"—",
+       terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
+  cy2: {id:"cy2", title:"السايبر · الشبكات والأنظمة", desc:"مستوى 2 من خطة السايبر.", cover:"media/cy/cover.jpg",
+       logo:"media/cy/logo.png", views:"—", terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false, lessons_count:9},
+  cy3: {id:"cy3", title:"السايبر · أمن الويب والتطبيقات", desc:"مستوى 3 من خطة السايبر.", cover:"media/cy/cover.jpg",
+       logo:"media/cy/logo.png", views:"—", terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false, lessons_count:9},
+  cy4: {id:"cy4", title:"السايبر · مكافحة الاختراق والدفاع", desc:"مستوى 4 من خطة السايبر.", cover:"media/cy/cover.jpg",
+       logo:"media/cy/logo.png", views:"—", terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false, lessons_count:9},
+  cy5: {id:"cy5", title:"السايبر · البرمجة الأمنية ببايثون", desc:"مستوى 5 من خطة السايبر.", cover:"media/cy/cover.jpg",
+       logo:"media/cy/logo.png", views:"—", terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false, lessons_count:6},
+  cy: {id:"cy", title:"السايبر سيكيورتي · مستوى ١", desc:"من أول مبدأ في الأمن لحد أول تحليل حقيقي، بأمثلة من مواقع بتستخدمها كل يوم.",
+       cover:"media/cy/cover.jpg", logo:"media/cy/logo.png", views:"—",
+       terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false}
 };
 let CUR = COURSES.db;
 
@@ -542,39 +556,67 @@ function render(){
 
 /* ================= hub ================= */
 function hub(){
-  const p=prog();
+  const cards = Object.values(COURSES).map(c=>{
+    const ls=c.lessons||[], rd=ls.filter(l=>l.ready);
+    const st=cstate(c.id), done=ls.filter(l=>(st.lessons[l.n]||{}).passed).length;
+    const pct=ls.length?Math.round(done/ls.length*100):0;
+    const first=rd.find(l=>!(st.lessons[l.n]||{}).passed)||rd[0];
+    const img=c.cover?`<img src="${c.cover}" alt="" onerror="this.style.display='none'">`
+      :`<div style="text-align:center;color:#fff"><div style="font-size:44px">${c.emoji||"📘"}</div>
+         <div style="color:#b6e23a;font-weight:800">${c.short||""}</div></div>`;
+    const tag=rd.length?`<span class="soon">${ar(rd.length)} فيديو</span>`:`<span class="soon">قريباً</span>`;
+    const cta=rd.length
+      ? `<a class="btn wide" href="#/${c.id}/${first.n}">${done?'كمّل الكورس':'ابدأ الدرس الأول'}</a>`
+      : `<button class="btn ghost wide" disabled>لسه مش جاهز</button>`;
+    const meta=rd.length?`${ar(rd.length)} فيديو · ${rd[0].dur} · مستوى مبتدئ`:(c.lessons_count?`${ar(c.lessons_count)} دروس · قريباً`:'المحتوى بيتجهّز');
+    return `<div class="cc">
+      <div class="cimg" style="display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#1d2a0c,#0b0b0b 70%)">${img}${tag}</div>
+      <div class="cbody"><h3>${c.title}</h3><p>${meta}</p>
+        <div class="cbar"><i style="width:${pct}%"></i></div>
+        <div style="font-size:11.5px;color:#7b8172">${ar(done)} من ${ar(ls.length||0)} دروس مكتملة</div>
+        <div class="cfoot">${cta}</div></div></div>`;
+  }).join("");
   app.innerHTML=`<div class="hub">
   <div class="sec-t" style="font-size:12.5px;color:#7b8172;margin:6px 4px 10px;font-weight:700">قوائم التشغيل</div>
-  <div class="chub">
-    <div class="cc">
-      <div class="cimg"><img src="${COURSE.cover}" alt=""><span class="soon">متاح الآن</span></div>
-      <div class="cbody">
-        <h3>${COURSE.title}</h3>
-        <p>${LESSONS.filter(l=>l.ready).length} فيديو · ${LESSONS[0].dur} · مستوى مبتدئ</p>
-        <div class="cbar"><i style="width:${p.pct}%"></i></div>
-        <div style="font-size:11.5px;color:#7b8172">${ar(p.done)} من ${ar(p.tot)} دروس مكتملة</div>
-        <div class="cfoot"><a class="btn wide" href="#/db/${(LESSONS.find(l=>l.ready&&!(cstate('db').lessons[l.n]||{}).passed)||LESSONS[0]).n}">${p.done?'كمّل الكورس':'ابدأ الدرس الأول'}</a></div>
-      </div>
-    </div>
-    <div class="cc">
-      <div class="cimg" style="display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#1d2a0c,#0b0b0b 70%)">
-        <div style="text-align:center;color:#fff"><div style="font-size:44px">🇬🇧</div>
-        <div style="color:#b6e23a;font-weight:800">English</div></div>
-        <span class="soon">قريباً</span>
-      </div>
-      <div class="cbody">
-        <h3>كورس الإنجليزي</h3>
-        <p>مفردات بالعافية + نطق واستماع + مواقف حقيقية زي مقابلة شغل.</p>
-        <div class="cfoot"><button class="btn ghost wide" disabled>لسه مش جاهز</button></div>
-      </div>
-    </div>
-  </div>
+  <div class="chub">${cards}</div>
   <div class="mini-note">القسم جديد — أي حاجة عايزها مختلفة (الترتيب، الصوت، الشكل) قول وأنا أعدّلها.</div>
   </div>`;
 }
 
+/* محتوى الكورسات بيتحمّل من courses/content/*.json ويتركّب على نفس القالب */
+function applyCourseData(id, j){
+  const c=COURSES[id]; if(!c||!j) return;
+  if(j.course){ Object.assign(c,{title:j.course.title||c.title, desc:j.course.desc||c.desc,
+    cover:j.course.cover||c.cover, logo:j.course.logo||c.logo, views:j.course.views||c.views}); }
+  (j.lessons||[]).forEach(l=>{
+    c.lessons.push({n:l.n, t:l.t, d:l.d||"", dur:l.dur||"—", ready:!!l.ready,
+      v:l.v||"", poster:l.poster||"", cc:l.cc||"", thumb:l.thumb||""});
+    if(l.bullets) c.text[l.n]={bullets:l.bullets, sum:l.sum||[]};
+    if(l.quiz) c.quiz[l.n]=l.quiz;
+    if(l.chapters) c.chapters[l.n]=l.chapters;
+    if(l.terms) c.terms=c.terms.concat(l.terms);
+  });
+  c.lessons.sort((a,b)=>a.n-b.n);
+  c.ready=c.lessons.some(l=>l.ready);
+  const h=location.hash||'#/';
+  if(h.startsWith('#/'+id) || h==='#/' || h==='') render();
+}
+['en','cy'].forEach(id=>{
+  fetch('content/'+(id==='en'?'english':'cyber')+'-l1.json')
+    .then(r=>r.ok?r.json():null).then(j=>{ if(j) applyCourseData(id,j); }).catch(()=>{});
+});
+
 /* ================= course ================= */
 function course(sel){
+  const LS0=(CUR.lessons||[]);
+  if(!LS0.length){
+    app.innerHTML = `<div class="hub"><div class="card" style="text-align:center;margin-top:40px">
+      <div style="font-size:44px">📘</div>
+      <h2 style="justify-content:center">${CUR.title}</h2>
+      <p style="font-size:13.5px;color:#7b8172;margin:0 0 12px">المحتوى بيتجهّز. أول ما الدروس تنزل هتلاقيها هنا.</p>
+      <a class="btn" href="#/">رجوع للكورسات</a></div></div>`;
+    return;
+  }
   const cid=(location.hash.split('/')[1]||'db');
   CUR=COURSES[cid]||COURSES.db;
   const LS=CUR.lessons;

@@ -1,0 +1,1005 @@
+{
+ "course": {
+  "title": "السايبر سيكيورتي · مستوى ١",
+  "desc": "من أول مبدأ في الأمن لحد أول تحليل حقيقي — ٧ دروس بأمثلة من حياتك اليومية.",
+  "cover": "media/cy/cover.jpg",
+  "logo": "media/cy/logo.png",
+  "views": "—"
+ },
+ "lessons": [
+  {
+   "n": 1,
+   "t": "الأمن السيبراني إيه",
+   "d": "مثلث CIA · سرية · سلامة · إتاحة · المجالات · المهن",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/cy/th1.jpg",
+   "bullets": [
+    "الأمن ممارسة، مش برنامج.",
+    "مثلث CIA: سرية، سلامة، إتاحة — أي هجوم بيضرب واحد منهم.",
+    "المجالات: شبكات، ويب، أنظمة، حوكمة.",
+    "المهن: SOC، اختبار اختراق، مهندس أمن، GRC."
+   ],
+   "sum": [
+    "الأمن ممارسة، مش برنامج.",
+    "مثلث CIA: سرية، سلامة، إتاحة — أي هجوم بيضرب واحد منهم.",
+    "المجالات: شبكات، ويب، أنظمة، حوكمة.",
+    "المهن: SOC، اختبار اختراق، مهندس أمن، GRC."
+   ],
+   "terms": [
+    [
+     "cybersecurity",
+     "الأمن السيبراني",
+     "سايبر سيكيورِتي",
+     ""
+    ],
+    [
+     "confidentiality",
+     "سرية",
+     "كونفِدِنشيالِتي",
+     ""
+    ],
+    [
+     "integrity",
+     "سلامة",
+     "إنتِجرِتي",
+     ""
+    ],
+    [
+     "availability",
+     "إتاحة",
+     "أڤيلَبِلِتي",
+     ""
+    ],
+    [
+     "attack",
+     "هجوم",
+     "أتاك",
+     ""
+    ],
+    [
+     "data",
+     "بيانات",
+     "داتا",
+     ""
+    ],
+    [
+     "network",
+     "شبكة",
+     "نِتويرك",
+     ""
+    ],
+    [
+     "access",
+     "وصول",
+     "أكسِس",
+     ""
+    ],
+    [
+     "permission",
+     "إذن/صلاحية",
+     "بِرمِشِن",
+     ""
+    ],
+    [
+     "vulnerability",
+     "ثغرة",
+     "ڤَلنَرَبِلِتي",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does the C in the CIA triad mean?",
+     "o": [
+      "Confidentiality",
+      "Computer",
+      "Control",
+      "Copy"
+     ],
+     "a": 0,
+     "e": "C = Confidentiality = السرية."
+    },
+    {
+     "q": "A website is down for 3 hours. Which part is affected?",
+     "o": [
+      "Availability",
+      "Confidentiality",
+      "Integrity",
+      "None"
+     ],
+     "a": 0,
+     "e": "الموقع واقع = الإتاحة اتأثرت."
+    },
+    {
+     "q": "Someone changes a price without permission. This is a problem with ...",
+     "o": [
+      "Integrity",
+      "Availability",
+      "Speed",
+      "Design"
+     ],
+     "a": 0,
+     "e": "تغيير بيانات من غير إذن = مشكلة في السلامة (integrity)."
+    },
+    {
+     "q": "Cybersecurity is ...",
+     "o": [
+      "a practice, not only a product",
+      "only antivirus software",
+      "only for big companies",
+      "a type of password"
+     ],
+     "a": 0,
+     "e": "الأمن ممارسة يومية، مش منتج بتشتريه."
+    },
+    {
+     "q": "Which job reads alerts and logs all day?",
+     "o": [
+      "SOC analyst",
+      "Web designer",
+      "Accountant",
+      "Driver"
+     ],
+     "a": 0,
+     "e": "محلل SOC شغله التنبيهات واللوجات."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "t": "تهديد وثغرة وخطر",
+   "d": "threat · vulnerability · risk · impact · likelihood · إدارة المخاطر",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/cy/th2.jpg",
+   "bullets": [
+    "ثغرة = عيب · تهديد = اللي يستغله · خطر = احتمال × أثر.",
+    "مش كل ثغرة خطيرة، فالترتيب أهم من السرعة.",
+    "٤ طرق: تتجنب، تقلل، تنقل، تقبل.",
+    "أول شغل: خريطة مخاطر مرتّبة."
+   ],
+   "sum": [
+    "ثغرة = عيب · تهديد = اللي يستغله · خطر = احتمال × أثر.",
+    "مش كل ثغرة خطيرة، فالترتيب أهم من السرعة.",
+    "٤ طرق: تتجنب، تقلل، تنقل، تقبل.",
+    "أول شغل: خريطة مخاطر مرتّبة."
+   ],
+   "terms": [
+    [
+     "threat",
+     "تهديد",
+     "ثريت",
+     ""
+    ],
+    [
+     "vulnerability",
+     "ثغرة",
+     "ڤَلنَرَبِلِتي",
+     ""
+    ],
+    [
+     "risk",
+     "خطر",
+     "ريسك",
+     ""
+    ],
+    [
+     "impact",
+     "أثر",
+     "إمباكت",
+     ""
+    ],
+    [
+     "likelihood",
+     "احتمال",
+     "لايكليهُود",
+     ""
+    ],
+    [
+     "exploit",
+     "يستغل",
+     "إكسبلويت",
+     ""
+    ],
+    [
+     "patch",
+     "تحديث إصلاح",
+     "باتش",
+     ""
+    ],
+    [
+     "mitigation",
+     "تخفيف",
+     "مِتيجيشِن",
+     ""
+    ],
+    [
+     "weakness",
+     "نقطة ضعف",
+     "ويكنِس",
+     ""
+    ],
+    [
+     "priority",
+     "أولوية",
+     "برايورِتي",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A weakness in a system is called a ...",
+     "o": [
+      "vulnerability",
+      "threat",
+      "patch",
+      "backup"
+     ],
+     "a": 0,
+     "e": "vulnerability = ثغرة = نقطة ضعف."
+    },
+    {
+     "q": "A hacker who may attack you is a ...",
+     "o": [
+      "threat",
+      "patch",
+      "log",
+      "firewall"
+     ],
+     "a": 0,
+     "e": "threat = تهديد = اللي ممكن يستغل الثغرة."
+    },
+    {
+     "q": "Risk is ...",
+     "o": [
+      "chance and impact",
+      "only a virus",
+      "only money",
+      "a password"
+     ],
+     "a": 0,
+     "e": "الخطر = احتمال × أثر."
+    },
+    {
+     "q": "You remove a risky feature completely. This is ...",
+     "o": [
+      "avoid",
+      "accept",
+      "transfer",
+      "ignore"
+     ],
+     "a": 0,
+     "e": "شيل الحاجة الخطرة = avoid."
+    },
+    {
+     "q": "Why do we fix the biggest risk first?",
+     "o": [
+      "Because time is limited",
+      "Because it is easy",
+      "Because it is fun",
+      "Because it is new"
+     ],
+     "a": 0,
+     "e": "الوقت محدود، فبنبدأ بالأخطر."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "t": "المهاجمون وأنواع الهجمات",
+   "d": "black/white hat · insider · APT · DoS · MITM · brute force · social engineering",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/cy/th3.jpg",
+   "bullets": [
+    "أبيض بإذن، أسود من غير إذن، رمادي بينهم.",
+    "insider و script kiddie و APT أنواع مختلفة من المهاجمين.",
+    "الهجمات: تصيّد، برمجيات خبيثة، DoS، MITM، تخمين، هندسة اجتماعية.",
+    "٤ مراحل: استطلاع، وصول، توسّع، تثبيت."
+   ],
+   "sum": [
+    "أبيض بإذن، أسود من غير إذن، رمادي بينهم.",
+    "insider و script kiddie و APT أنواع مختلفة من المهاجمين.",
+    "الهجمات: تصيّد، برمجيات خبيثة، DoS، MITM، تخمين، هندسة اجتماعية.",
+    "٤ مراحل: استطلاع، وصول، توسّع، تثبيت."
+   ],
+   "terms": [
+    [
+     "white hat",
+     "هاكر أخلاقي",
+     "وايت هات",
+     ""
+    ],
+    [
+     "black hat",
+     "هاكر مخترق",
+     "بلاك هات",
+     ""
+    ],
+    [
+     "insider",
+     "من داخل المؤسسة",
+     "إنسايدَر",
+     ""
+    ],
+    [
+     "APT",
+     "هجوم مستمر متقدم",
+     "إيه بي تي",
+     ""
+    ],
+    [
+     "phishing",
+     "تصيّد",
+     "فيشِنج",
+     ""
+    ],
+    [
+     "malware",
+     "برمجيات خبيثة",
+     "مالوير",
+     ""
+    ],
+    [
+     "denial of service",
+     "حجب الخدمة",
+     "دِنَايَل أوف سيرڤِس",
+     ""
+    ],
+    [
+     "brute force",
+     "قوة غاشمة",
+     "بروت فورس",
+     ""
+    ],
+    [
+     "social engineering",
+     "هندسة اجتماعية",
+     "سوشَل إنجِنيرِنج",
+     ""
+    ],
+    [
+     "reconnaissance",
+     "استطلاع",
+     "ريكُونِسَنس",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A white hat hacker works ...",
+     "o": [
+      "with permission",
+      "without permission",
+      "only at night",
+      "only on social media"
+     ],
+     "a": 0,
+     "e": "الهاكر الأبيض بيختبر بإذن، وده اللي بيخليه قانوني."
+    },
+    {
+     "q": "An attack that tries many passwords is called ...",
+     "o": [
+      "brute force",
+      "phishing",
+      "backup",
+      "patching"
+     ],
+     "a": 0,
+     "e": "brute force = تجريب كلمات سر كتير."
+    },
+    {
+     "q": "An insider is ...",
+     "o": [
+      "someone who already has access",
+      "a new virus",
+      "a firewall",
+      "a password manager"
+     ],
+     "a": 0,
+     "e": "insider = حد من جوه عنده وصول أصلاً."
+    },
+    {
+     "q": "Which stage comes first in an attack?",
+     "o": [
+      "Reconnaissance",
+      "Escalation",
+      "Persistence",
+      "Cover"
+     ],
+     "a": 0,
+     "e": "الاستطلاع (recon) بيجي الأول."
+    },
+    {
+     "q": "A DoS attack tries to ...",
+     "o": [
+      "make a service unavailable",
+      "steal a password only",
+      "install a printer",
+      "update software"
+     ],
+     "a": 0,
+     "e": "DoS = حجب الخدمة، بيوقعها."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "t": "البرمجيات الخبيثة",
+   "d": "virus · worm · trojan · ransomware · spyware · rootkit · keylogger",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/cy/th4.jpg",
+   "bullets": [
+    "فيروس بيلزق في ملف · دودة بتنتشر لوحدها · تروجان بيبان برنامج عادي.",
+    "فدية بتشفّر · تجسس بيراقب · rootkit بيتخبى · keylogger بيسجل.",
+    "الدخول: مرفقات، برامج مكركة، ثغرات قديمة.",
+    "الوقاية: مصدر رسمي + تحديثات + نسخة احتياطية."
+   ],
+   "sum": [
+    "فيروس بيلزق في ملف · دودة بتنتشر لوحدها · تروجان بيبان برنامج عادي.",
+    "فدية بتشفّر · تجسس بيراقب · rootkit بيتخبى · keylogger بيسجل.",
+    "الدخول: مرفقات، برامج مكركة، ثغرات قديمة.",
+    "الوقاية: مصدر رسمي + تحديثات + نسخة احتياطية."
+   ],
+   "terms": [
+    [
+     "virus",
+     "فيروس",
+     "ڤايرَس",
+     ""
+    ],
+    [
+     "worm",
+     "دودة",
+     "وورم",
+     ""
+    ],
+    [
+     "trojan",
+     "حصان طروادة",
+     "تروجان",
+     ""
+    ],
+    [
+     "ransomware",
+     "برنامج فدية",
+     "رانسوموير",
+     ""
+    ],
+    [
+     "spyware",
+     "برنامج تجسس",
+     "سبايوير",
+     ""
+    ],
+    [
+     "rootkit",
+     "برنامج متخفي",
+     "روتكِت",
+     ""
+    ],
+    [
+     "keylogger",
+     "مسجل مفاتيح",
+     "كيلوجَر",
+     ""
+    ],
+    [
+     "encrypt",
+     "يشفّر",
+     "إنكريبت",
+     ""
+    ],
+    [
+     "attachment",
+     "مرفق",
+     "أتاتشمِنت",
+     ""
+    ],
+    [
+     "malicious",
+     "خبيث",
+     "مَليشَس",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which malware encrypts your files and asks for money?",
+     "o": [
+      "Ransomware",
+      "Worm",
+      "Trojan",
+      "Rootkit"
+     ],
+     "a": 0,
+     "e": "ransomware = برنامج فدية، بيشفّر ويطلب فلوس."
+    },
+    {
+     "q": "A worm spreads ...",
+     "o": [
+      "by itself",
+      "only by email attachments",
+      "only by USB",
+      "never"
+     ],
+     "a": 0,
+     "e": "الدودة بتنتشر لوحدها في الشبكة."
+    },
+    {
+     "q": "A trojan looks like ...",
+     "o": [
+      "a normal useful program",
+      "a firewall",
+      "a password",
+      "a printer"
+     ],
+     "a": 0,
+     "e": "التروجان بيبان برنامج عادي أو مفيد."
+    },
+    {
+     "q": "The best protection against ransomware is ...",
+     "o": [
+      "a good backup",
+      "a faster computer",
+      "a new mouse",
+      "a bigger screen"
+     ],
+     "a": 0,
+     "e": "النسخة الاحتياطية بتخليك ترجّع ملفاتك من غير دفع."
+    },
+    {
+     "q": "Which one records what you type?",
+     "o": [
+      "Keylogger",
+      "Firewall",
+      "Router",
+      "Browser"
+     ],
+     "a": 0,
+     "e": "keylogger = مسجل مفاتيح."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "t": "الهندسة الاجتماعية والتصيّد",
+   "d": "phishing · spear phishing · smishing · vishing · العلامات · التحقق",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/cy/th5.jpg",
+   "bullets": [
+    "الهندسة الاجتماعية بتخدع الإنسان، مش الجهاز.",
+    "الأنواع: تصيّد، موجّه، رسايل، مكالمات، قصّة مزيفة.",
+    "العلامات: استعجال، طلب كود، لينك غريب، مرسل قريب من الحقيقي، مرفق غريب.",
+    "القاعدة: متديش كود، وروح للموقع بنفسك."
+   ],
+   "sum": [
+    "الهندسة الاجتماعية بتخدع الإنسان، مش الجهاز.",
+    "الأنواع: تصيّد، موجّه، رسايل، مكالمات، قصّة مزيفة.",
+    "العلامات: استعجال، طلب كود، لينك غريب، مرسل قريب من الحقيقي، مرفق غريب.",
+    "القاعدة: متديش كود، وروح للموقع بنفسك."
+   ],
+   "terms": [
+    [
+     "social engineering",
+     "هندسة اجتماعية",
+     "سوشَل إنجِنيرِنج",
+     ""
+    ],
+    [
+     "phishing",
+     "تصيّد",
+     "فيشِنج",
+     ""
+    ],
+    [
+     "spear phishing",
+     "تصيّد موجّه",
+     "سبير فيشِنج",
+     ""
+    ],
+    [
+     "smishing",
+     "تصيّد بالرسايل",
+     "سميشِنج",
+     ""
+    ],
+    [
+     "vishing",
+     "تصيّد بالمكالمات",
+     "ڤيشِنج",
+     ""
+    ],
+    [
+     "pretexting",
+     "قصّة مزيفة",
+     "بريتيكستِنج",
+     ""
+    ],
+    [
+     "sender",
+     "المرسل",
+     "سيندَر",
+     ""
+    ],
+    [
+     "link",
+     "رابط",
+     "لينك",
+     ""
+    ],
+    [
+     "verify",
+     "يتحقق",
+     "ڤيريفاي",
+     ""
+    ],
+    [
+     "report",
+     "يبلّغ",
+     "ريبورت",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Social engineering attacks ...",
+     "o": [
+      "people",
+      "only servers",
+      "only routers",
+      "only printers"
+     ],
+     "a": 0,
+     "e": "بتهاجم الناس، وده اللي بيخليها سهلة."
+    },
+    {
+     "q": "A message asks for your verification code. You should ...",
+     "o": [
+      "never send it",
+      "send it quickly",
+      "send half of it",
+      "post it online"
+     ],
+     "a": 0,
+     "e": "مفيش جهة محترمة بتطلب كود التحقق."
+    },
+    {
+     "q": "Spear phishing is ...",
+     "o": [
+      "a targeted message for one person",
+      "a type of firewall",
+      "a strong password",
+      "a backup"
+     ],
+     "a": 0,
+     "e": "spear = موجّه لشخص معين، فيه تفاصيل عنه."
+    },
+    {
+     "q": "Which sign is suspicious?",
+     "o": [
+      "They say your account will close in 24 hours",
+      "They use your correct name",
+      "They write in full sentences",
+      "They do not ask for money"
+     ],
+     "a": 0,
+     "e": "الاستعجال والتهديد علامة تصيّد."
+    },
+    {
+     "q": "The safest way to check a link is ...",
+     "o": [
+      "open the website yourself and log in there",
+      "click it fast",
+      "send it to a friend",
+      "copy it to a note"
+     ],
+     "a": 0,
+     "e": "روح للموقع بنفسك من المتصفح بدل ما تضغط."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "t": "المصادقة وكلمات السر",
+   "d": "password · passphrase · 2FA · MFA · OTP · مدير كلمات سر",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/cy/th6.jpg",
+   "bullets": [
+    "مصادقة = مين انت · تصريح = مسموح لك بإيه.",
+    "الطول أهم من الرموز: عبارة سرية ١٦+ حرف.",
+    "2FA = حاجة تعرفها + حاجة معاك. تطبيق أحسن من SMS.",
+    "مدير كلمات سر بيحل مشكلة التكرار والحفظ."
+   ],
+   "sum": [
+    "مصادقة = مين انت · تصريح = مسموح لك بإيه.",
+    "الطول أهم من الرموز: عبارة سرية ١٦+ حرف.",
+    "2FA = حاجة تعرفها + حاجة معاك. تطبيق أحسن من SMS.",
+    "مدير كلمات سر بيحل مشكلة التكرار والحفظ."
+   ],
+   "terms": [
+    [
+     "authentication",
+     "مصادقة",
+     "أوثِنتيكيشِن",
+     ""
+    ],
+    [
+     "authorization",
+     "تصريح/صلاحية",
+     "أوثَرايزيشِن",
+     ""
+    ],
+    [
+     "password",
+     "كلمة سر",
+     "باسورد",
+     ""
+    ],
+    [
+     "passphrase",
+     "عبارة سرية",
+     "باسفريز",
+     ""
+    ],
+    [
+     "two-factor",
+     "تحقق بخطوتين",
+     "تو فاكتَر",
+     ""
+    ],
+    [
+     "one-time code",
+     "كود لمرة واحدة",
+     "وان تايم كود",
+     ""
+    ],
+    [
+     "password manager",
+     "مدير كلمات سر",
+     "باسورد مانَجَر",
+     ""
+    ],
+    [
+     "breach",
+     "تسريب",
+     "بريتش",
+     ""
+    ],
+    [
+     "session",
+     "جلسة",
+     "سِشِن",
+     ""
+    ],
+    [
+     "lockout",
+     "إقفال الحساب",
+     "لوك آوت",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Authentication asks ...",
+     "o": [
+      "who you are",
+      "what you can do",
+      "how fast you are",
+      "where you live"
+     ],
+     "a": 0,
+     "e": "المصادقة = مين انت. الصلاحيات سؤال تاني."
+    },
+    {
+     "q": "Which password is the strongest?",
+     "o": [
+      "Shams-7-Bahr-Qahwa-2026",
+      "Ahmed123",
+      "password1",
+      "12345678"
+     ],
+     "a": 0,
+     "e": "الطول + كلمات مش متوقعة أقوى من كلمة قصيرة فيها أرقام."
+    },
+    {
+     "q": "Two-factor authentication needs ...",
+     "o": [
+      "two different things",
+      "two passwords that are the same",
+      "two computers",
+      "two emails"
+     ],
+     "a": 0,
+     "e": "حاجة تعرفها وحاجة معاك، لازم يكونوا مختلفين."
+    },
+    {
+     "q": "Reusing the same password is dangerous because ...",
+     "o": [
+      "one breach can open all your accounts",
+      "it is hard to type",
+      "it is too long",
+      "it looks bad"
+     ],
+     "a": 0,
+     "e": "تسريب موقع واحد بيسقط باقي الحسابات."
+    },
+    {
+     "q": "A password manager helps you ...",
+     "o": [
+      "keep a different strong password for each site",
+      "share passwords with friends",
+      "write passwords in a note",
+      "use one password everywhere"
+     ],
+     "a": 0,
+     "e": "مدير كلمات السر بيحفظ ويولّد كلمة مختلفة لكل موقع."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "t": "التشفير الأساسي",
+   "d": "تشفير متماثل وغير متماثل · الهاش · TLS · HTTPS · التوقيع الرقمي",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/cy/th7.jpg",
+   "bullets": [
+    "متماثل = مفتاح واحد وسريع · غير متماثل = مفتاحين وبطيء.",
+    "الهاش اتجاه واحد وبصمة للبيانات، وبيتغير لو حرف اتغير.",
+    "TLS بيشفّر الاتصال ويتأكد من هوية الموقع.",
+    "القفل ≠ أمان الموقع، القفل = أمان الطريق."
+   ],
+   "sum": [
+    "متماثل = مفتاح واحد وسريع · غير متماثل = مفتاحين وبطيء.",
+    "الهاش اتجاه واحد وبصمة للبيانات، وبيتغير لو حرف اتغير.",
+    "TLS بيشفّر الاتصال ويتأكد من هوية الموقع.",
+    "القفل ≠ أمان الموقع، القفل = أمان الطريق."
+   ],
+   "terms": [
+    [
+     "encryption",
+     "تشفير",
+     "إنكريبتشِن",
+     ""
+    ],
+    [
+     "decryption",
+     "فك التشفير",
+     "ديكريبتشِن",
+     ""
+    ],
+    [
+     "symmetric",
+     "متماثل",
+     "سيمتريك",
+     ""
+    ],
+    [
+     "asymmetric",
+     "غير متماثل",
+     "إسيمتريك",
+     ""
+    ],
+    [
+     "key",
+     "مفتاح",
+     "كي",
+     ""
+    ],
+    [
+     "hash",
+     "بصمة رقمية",
+     "هاش",
+     ""
+    ],
+    [
+     "certificate",
+     "شهادة",
+     "سيرتِفِكِت",
+     ""
+    ],
+    [
+     "digital signature",
+     "توقيع رقمي",
+     "ديجيتَل سِجنَتشَر",
+     ""
+    ],
+    [
+     "plaintext",
+     "نص واضح",
+     "بلين تيكست",
+     ""
+    ],
+    [
+     "ciphertext",
+     "نص مشفّر",
+     "سايفَر تيكست",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Symmetric encryption uses ...",
+     "o": [
+      "one key",
+      "two keys",
+      "no key",
+      "a hash"
+     ],
+     "a": 0,
+     "e": "المتماثل مفتاح واحد للتشفير والفك."
+    },
+    {
+     "q": "In asymmetric encryption, the public key is used to ...",
+     "o": [
+      "encrypt",
+      "decrypt only",
+      "delete files",
+      "make backups"
+     ],
+     "a": 0,
+     "e": "العام بيشفّر، والخاص بيفك."
+    },
+    {
+     "q": "A hash is ...",
+     "o": [
+      "one-way",
+      "reversible",
+      "a password",
+      "a firewall"
+     ],
+     "a": 0,
+     "e": "الهاش اتجاه واحد، مينفعش ترجع منه."
+    },
+    {
+     "q": "HTTPS protects ...",
+     "o": [
+      "the connection",
+      "the website owner",
+      "your password only",
+      "your files on disk"
+     ],
+     "a": 0,
+     "e": "HTTPS/TLS بيحمي الاتصال."
+    },
+    {
+     "q": "A padlock in the browser means ...",
+     "o": [
+      "the connection is encrypted",
+      "the site is honest",
+      "the site has no bugs",
+      "the site is fast"
+     ],
+     "a": 0,
+     "e": "القفل معناه الاتصال مشفّر، مش إن الموقع أمين."
+    }
+   ]
+  }
+ ]
+}
