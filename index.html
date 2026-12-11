@@ -494,7 +494,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=250"></script>
+<script src="data.js?v=251"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=13"></script>
@@ -2217,7 +2217,7 @@ function m0Page(sel){
     +'<button class="iconbtn" id="m0share">مشاركة</button><button class="iconbtn" id="m0fav">مفضلة</button></div>'
     +'<div class="m0chips">'+chips+'</div></div>';
   h+='<div class="m0cols"><div>';
-  if(l.yt)h+='<div class="vid"><iframe src="https://www.youtube.com/embed/'+l.yt+'?rel=0&playsinline=1&modestbranding=1" title="'+esc(l.title)+'" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+  if(l.yt)h+='<div class="vid"><iframe src="'+ytSrc(l.yt,0)+'" title="'+esc(l.title)+'" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
   else h+='<div class="vid"><div class="vph">مفيش فيديو للسكشن ده لحد دلوقتي</div></div>';
   h+='<div class="m0ex"><b>مثال محلول خطوة بخطوة</b>'+m0Example(n)+'</div>';
   h+='<div class="m0q"><b>سؤالين على السكشن</b>'+m0Quiz(l,n,2,'quick')+'</div>';
@@ -2230,7 +2230,7 @@ function m0Page(sel){
   h+='<div class="m0card"><h3><span class="dot"></span>الحكاية كلها</h3><div class="m0full">'+m0Blocks(l.summary,'full')+'</div></div>';
   h+='</div></div></div>';
   app.innerHTML=h;
-  if(window.katex&&katex.renderMathInElement)try{katex.renderMathInElement(app,{delimiters:[{left:'$',right:'$',display:false}]})}catch(e){}
+  try{if(typeof katex==='function')katex(app);else if(window.katex&&katex.renderMathInElement)katex.renderMathInElement(app,{delimiters:[{left:'$',right:'$',display:false}]})}catch(e){}
   var sh=document.getElementById('m0share'),fv=document.getElementById('m0fav');
   if(sh)sh.onclick=function(){try{navigator.clipboard.writeText(location.href);sh.textContent='اتنسخ ✓'}catch(e){}};
   if(fv)fv.onclick=function(){try{localStorage.setItem('m0fav:'+n,'1');fv.textContent='في المفضلة ✓'}catch(e){}};
