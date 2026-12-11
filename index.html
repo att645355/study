@@ -403,7 +403,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=185"></script>
+<script src="data.js?v=186"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1769,16 +1769,33 @@ var ALTCH={
     "9":[["S7jh1BH_UU8","الدوال — جزء ٢"]]
   }
 };
-function altCard(l){
-  var v=ALTCH.vids[String(l.id)];if(!v||!v.length)return"";
+/* ===== مشغل تاني لماث ١: كالكولاس د. أحمد حجاج ===== */
+var ALTCH2={
+  name:"د. أحمد حجاج",
+  url:"https://www.youtube.com/playlist?list=PLxIvc-MGOs6gkSl_PPAVJpebKDLo-ijEC",
+  vids:{
+    "3":[["EJkxkfgZ_yY","مقدمة + الدوال"],
+         ["09wg9Pgpa6c","المجال والمدى"],
+         ["_a2_RqTI0vs","دوال كثيرات الحدود"],
+         ["y8BYQmVM-zo","الدوال المثلثية وغيرها"]]
+  }
+};
+function altCard(l,CH){
+  CH=CH||ALTCH;
+  var v=CH.vids[String(l.id)];if(!v||!v.length)return"";
   var body=v.map(function(x){
     return '<div class="altblk"><button class="altplay" type="button" data-yt="'+ytSrc(x[0],0)+'" data-w="https://www.youtube.com/watch?v='+x[0]+'">'
      +'<span class="altplayi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>'
      +'<span class="altplayt">'+esc(x[1])+'</span></button><div class="altbox"></div></div>';
   }).join("");
   return '<div class="card altcard"><h2>'+IC.play+'مشغل تاني — شرح عربي</h2>'
-   +'<div class="nt" style="margin:0 0 12px;font-size:12.5px">نفس موضوع المحاضرة بشرح عربي من قناة '+esc(ALTCH.name)+' على يوتيوب. <a href="'+ALTCH.url+'" target="_blank" rel="noopener">قائمة التشغيل كاملة</a></div>'
+   +'<div class="nt" style="margin:0 0 12px;font-size:12.5px">نفس موضوع المحاضرة بشرح عربي من قناة '+esc(CH.name)+' على يوتيوب. <a href="'+CH.url+'" target="_blank" rel="noopener">قائمة التشغيل كاملة</a></div>'
    +body+'</div>';
+}
+function m1Alt(l){
+  var c=altCard(l,ALTCH2);
+  if(c)return c;
+  return '<div class="card altcard"><h2>'+IC.play+'شرح عربي</h2><div class="nt" style="margin:0;font-size:12.5px">مفيش شرح عربي للمحاضرة دي على يوتيوب لحد دلوقتي — بدور عليه.</div></div>';
 }
 function ytRecIn(el){
   for(var k in YTP){var r=YTP[k];if(r&&r.fr&&el.contains(r.fr))return r}
@@ -1882,7 +1899,7 @@ function lecture(sid,lid){
     h='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2></div>'+sv+sc+bankCard(l,s.id)+'<div id="qz"></div>';
   }
   else if(clx){h=lh+'<div class="lec one"><div>'+sm+'</div></div>'+bankCard(l,s.id)+'<div id="qz"></div>';}
-  else{h=lh+'<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+bankCard(l,s.id)+'<div id="qz"></div>';}
+  else{h=lh+'<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+(s.id==='math1'?m1Alt(l):'')+bankCard(l,s.id)+'<div id="qz"></div>';}
   app.innerHTML=h;
   katex(app);
   if(!app.__dl){app.__dl=1;app.addEventListener('click',function(ev){
