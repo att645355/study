@@ -1,4 +1,4 @@
-window.STUDY_VER="v209";
+window.STUDY_VER="v210";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -950,7 +950,7 @@ window.STUDY = {
     {q:"Which function is even?", o:["$y=x^3$","$y=x^5+x$","$y=1-x^4$","$y=2x-x^2$"], a:2, why:"Even means $f(-x)=f(x)$, and $1-(-x)^4=1-x^4$."},
     {q:"On which interval is $y=x^2$ decreasing?", o:["$[0,\\infty)$","$(-\\infty,0]$","$(-\\infty,\\infty)$","it is never decreasing"], a:1, why:"For negative x, a bigger x gives a smaller square, so the graph falls on the left side."}
   ] } },
-        { id: 4, title: "النهايات (Limits)", video: "", yt: "TUl_SKLfm5g", note: "الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي مكتوبة هنا بأرقام صفحات الفصل التاني (من ١ لـ ٥) وبأرقام الـ PDF بين قوسين. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
+        { id: 4, title: "النهايات (Limits)", video: "", yt: "TUl_SKLfm5g", yt2: "PZQyOhSkhSw", note: "الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي مكتوبة هنا بأرقام صفحات الفصل التاني (من ١ لـ ٥) وبأرقام الـ PDF بين قوسين. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
   parts: [
           {title:"النهايات ومثال 1 ومثال 2 ومثال 3 ومثال 4 ومثال 5 (2.1)", pages:"صفحات ١-٥", video:"assets/videos/math1-l4-p1.mp4"},
           {title:"قوانين النهايات والصور غير المعيّنة ومبرهنة الساندوتش (2.1.1-2.1.3)", pages:"صفحات ٦-٩", video:"assets/videos/math1-l4-p2.mp4", yt:"HQq4TFzYfek"},
@@ -1392,7 +1392,7 @@ window.STUDY = {
     {q:"What value of $a$ makes $f(x)=x^2-1$ for $x<3$ and $f(x)=2ax$ for $x\\ge 3$ continuous at $x=3$?", o:["3/4","8","4/3","6"], a:2, why:"The left limit is 9-1 = 8, and f(3) = 6a. Set 8 = 6a, so a = 8/6 = 4/3."},
     {q:"Why is $f(x)=1-\\sqrt{1-x^2}$ continuous on $[-1,1]$?", o:["because it is a polynomial","because at each endpoint the one-sided limit equals the function value","because f(-1) is not defined","because the denominator is not zero"], a:1, why:"Inside the interval the root is defined and the function is a combination of continuous ones. At -1 and 1 we only have one side, and that one-sided limit equals f there."}
   ] }},
-        { id: 6, title: "المشتقة ومعدلات التغير", video: "", yt: "RZYAZu5P-S8", note: "المحاضرة دي هي بداية الفصل التالت من الكتاب (Chapter 3: Differentiation)، وصفحاتها من ١ لـ ٥ من الفصل التالت، واللي بتقابل صفحات ١٠٧ لـ ١١١ في ملف الـ PDF. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
+        { id: 6, title: "المشتقة ومعدلات التغير", video: "", yt: "RZYAZu5P-S8", yt2: "EnRISZHE5Fg", note: "المحاضرة دي هي بداية الفصل التالت من الكتاب (Chapter 3: Differentiation)، وصفحاتها من ١ لـ ٥ من الفصل التالت، واللي بتقابل صفحات ١٠٧ لـ ١١١ في ملف الـ PDF. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
   parts: [
           {title:"3.1 المماس والمشتقة عند نقطة، ومثال 1 كامل (أ، ب، ج)", pages:"صفحات ١-٢", video:"assets/videos/math1-l6-p1.mp4"},
           {title:"3.2 معدلات التغير و3.4 المشتقة كدالة، ومثال 2 بالخطوات", pages:"صفحات ٣-٥", video:"assets/videos/math1-l6-p2.mp4"}
