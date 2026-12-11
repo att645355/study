@@ -332,7 +332,7 @@ L.push({ id: 5, title: "المحاضرة 5: الشبكات والاتصالات"
   Q("What does TCP do with a long message?", ["Sends it as one block", "Breaks it into small packets", "Deletes it", "Compresses it"], 1, "TCP breaks the message into packets with addresses and sequence numbers.")
  ] } });
 
-L.push({ id: 6, title: "المحاضرة 6: حل المشكلات والخوارزميات", video: "none", note: NOTE,
+L.push({ id: 6, title: "المحاضرة 6: حل المشكلات والخوارزميات", video: "none", mine: "assets/intro/l6.mp4", mineVtt: "assets/intro/l6.vtt", minePoster: "assets/intro/l6.jpg", note: NOTE,
  summary: [
   H("حل المشكلات إيه؟ (What Is Problem Solving?)"),
   S(["Problem solving is the process of finding a solution to a problem using logical thinking and organized steps.", "Understand what the problem asks. Identify the available information. Plan a sequence of steps. Apply the solution and check the result."],
