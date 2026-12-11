@@ -409,7 +409,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=210"></script>
+<script src="data.js?v=211"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1456,8 +1456,6 @@ function player3(l){
 function psw3(btn){
   var bar=btn.closest(".pswbar"),card=btn.closest(".card"),f=card?card.querySelector(".pf"):null;
   if(!f)return;
-  var to0=btn.getAttribute("data-psw");
-  if(to0==="mine"||to0==="menox"||to0==="book"){psw3(btn);return}
   var to=btn.getAttribute("data-psw"),cur=f.getAttribute("data-cur");
   if(to===cur)return;
   var t=0,vEl=f.querySelector("video");
@@ -1758,6 +1756,8 @@ function ytRecIn(el){
 function pswSwitch(btn){
   var bar=btn.closest(".pswbar"),card=btn.closest(".card"),f=card?card.querySelector(".pf"):null;
   if(!f)return;
+  var to0=btn.getAttribute("data-psw");
+  if(to0==="mine"||to0==="menox"||to0==="book"){psw3(btn);return}
   var to=btn.getAttribute("data-psw"),cur=f.getAttribute("data-cur");
   if(to===cur)return;
   var lecf=f.getAttribute("data-lecfile")||"",lecy=f.getAttribute("data-lecyt")||"",alty=f.getAttribute("data-alt")||"";
