@@ -409,7 +409,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=211"></script>
+<script src="data.js?v=212"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1449,7 +1449,7 @@ function player3(l){
     +p3inner(cur,d)+'</div>';
   h+='<div class="pfcap" data-cap><b>المصدر:</b> '+esc(p3src(cur,l))+'</div>';
   if(altv)h+='<div class="pmeta"><a href="https://www.youtube.com/watch?v='+altv+'" target="_blank" rel="noopener">شرح عربي تاني'+(a.who?' — '+esc(a.who):'')+' ↗</a></div>';
-  if(cur==="book"&&bookYt)h+='<div class="pmeta"><a href="https://www.youtube.com/watch?v='+bookYt+'" target="_blank" rel="noopener">افتح المحاضرة على يوتيوب</a><div class="ythint">لو يوتيوب طلب تسجيل دخول أو تأكيد إنك مش روبوت، دوس «افتح المحاضرة على يوتيوب».</div></div>';
+  if(bookYt)h+='<div class="pmeta pbook"'+(cur==="book"?"":' style="display:none"')+'><a href="https://www.youtube.com/watch?v='+bookYt+'" target="_blank" rel="noopener">افتح المحاضرة على يوتيوب</a><div class="ythint">لو يوتيوب طلب تسجيل دخول أو تأكيد إنك مش روبوت، دوس «افتح المحاضرة على يوتيوب».</div></div>';
   h+='</div>';
   return h;
 }
@@ -1468,6 +1468,7 @@ function psw3(btn){
   f.setAttribute("data-cur",to);
   var cap=card.querySelector("[data-cap]");
   if(cap){var sc=f.getAttribute("data-src"+to)||"";cap.innerHTML=sc?'<b>المصدر:</b> '+esc(sc):''}
+  var bk=card.querySelector(".pbook");if(bk)bk.style.display=(to==="book")?"":"none";
   if(bar){var bs=bar.querySelectorAll(".pswb");for(var i=0;i<bs.length;i++)bs[i].className="pswb"+(bs[i]===btn?" on":"")}
 }
 function m1Body(s,l){
