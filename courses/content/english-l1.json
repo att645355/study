@@ -1,0 +1,1652 @@
+{
+ "course": {
+  "title": "الإنجليزي · مستوى ١",
+  "desc": "سلايداتك وحياتك — ٩ دروس: مصطلحات المحاضرات، إنجليزي الرياضة، تعرّف بنفسك، أرقام، ومحادثات حقيقية.",
+  "cover": "media/en/cover.jpg",
+  "logo": "media/en/logo.png",
+  "views": "—"
+ },
+ "lessons": [
+  {
+   "n": 1,
+   "t": "خريطة السلايد",
+   "d": "عنوان · نقط · تعريف · مثال · شكل · رقم معادلة · الفكرة في ٣ ثواني",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/en/th1.jpg",
+   "bullets": [
+    "السلايد ٦ عناصر: عنوان، نقط، تعريف، مثال، شكل، رقم معادلة.",
+    "العنوان + أول نقطة = أغلب المعنى.",
+    "أول كلمة في النقطة بتقولك نوعها: Definition أو Example أو Note.",
+    "الشكل وتعليقه أسرع من النص لو النقط صعبة."
+   ],
+   "sum": [
+    "السلايد ٦ عناصر: عنوان، نقط، تعريف، مثال، شكل، رقم معادلة.",
+    "العنوان + أول نقطة = أغلب المعنى.",
+    "أول كلمة في النقطة بتقولك نوعها: Definition أو Example أو Note.",
+    "الشكل وتعليقه أسرع من النص لو النقط صعبة."
+   ],
+   "terms": [
+    [
+     "title",
+     "عنوان",
+     "تايتِل",
+     ""
+    ],
+    [
+     "slide",
+     "شريحة/سلايد",
+     "سلايد",
+     ""
+    ],
+    [
+     "bullet point",
+     "نقطة",
+     "بُولِت بوينت",
+     ""
+    ],
+    [
+     "definition",
+     "تعريف",
+     "دِفِنِيشِن",
+     ""
+    ],
+    [
+     "example",
+     "مثال",
+     "إجزمبل",
+     ""
+    ],
+    [
+     "figure",
+     "شكل/رسمة",
+     "فِيجَر",
+     ""
+    ],
+    [
+     "equation",
+     "معادلة",
+     "إكويشِن",
+     ""
+    ],
+    [
+     "note",
+     "ملاحظة",
+     "نوت",
+     ""
+    ],
+    [
+     "topic",
+     "موضوع",
+     "توبِك",
+     ""
+    ],
+    [
+     "summary",
+     "ملخص",
+     "سَمَري",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does the title of a slide tell you?",
+     "o": [
+      "The topic of the slide",
+      "The name of the doctor",
+      "The page number",
+      "The date"
+     ],
+     "a": 0,
+     "e": "العنوان بيقول موضوع السلايد كله في كام كلمة."
+    },
+    {
+     "q": "Which word tells you that a slide gives the meaning of something?",
+     "o": [
+      "Example",
+      "Definition",
+      "Figure",
+      "Summary"
+     ],
+     "a": 1,
+     "e": "Definition = تعريف، يعني بيقول معنى الكلمة."
+    },
+    {
+     "q": "In the sentence Note that x > 0, what does Note that mean?",
+     "o": [
+      "Be careful, this is important",
+      "For example",
+      "This is wrong",
+      "After that"
+     ],
+     "a": 0,
+     "e": "Note that = خد بالك إن، وبعدها غالبًا حاجة مهمة للامتحان."
+    },
+    {
+     "q": "A figure on a slide is usually ...",
+     "o": [
+      "a picture or a drawing",
+      "a question",
+      "a password",
+      "a date"
+     ],
+     "a": 0,
+     "e": "figure = شكل أو رسمة، وبيوضح النقط."
+    },
+    {
+     "q": "You have 10 seconds for a slide. What do you read first?",
+     "o": [
+      "The title and the first bullet",
+      "Every word",
+      "The last line only",
+      "The page number"
+     ],
+     "a": 0,
+     "e": "العنوان وأول نقطة بيدوك أغلب المعنى بسرعة."
+    }
+   ],
+   "drills": [
+    {
+     "q": "قريت سلايد عنوانها: Definition: A function is a rule that assigns one output to each input. إيه نوع السلايد؟",
+     "a": "تعريف (definition). بيقول معنى الدالة، مش مثال ومش تمرين."
+    },
+    {
+     "q": "سلايد عنوانها Example: f(x) = x². المطلوب منك إيه؟",
+     "a": "تفهم المثال، مش تحله. المثال بيوضح التعريف اللي قبله."
+    },
+    {
+     "q": "لقيت (3.2) جانب معادلة. تعمل إيه؟",
+     "a": "تعلّم عليها. الرقم معناه إنها هتترجع في المحاضرة أو في الامتحان."
+    },
+    {
+     "q": "سلايد فيها ٤ نقط وشكل. تبدأ بإيه؟",
+     "a": "بالعنوان، وبعدها الشكل وتعليقه، لأن الشكل غالبًا ملخص النقط."
+    }
+   ],
+   "sentences": [
+    {
+     "en": "The title tells you what the slide is about.",
+     "ar": "العنوان بيقولك السلايد عن إيه.",
+     "x": "title = عنوان · tells you = بيقولك · what ... is about = عن إيه. الجملة دي هتشوفها بصيغ مختلفة في كل محاضرة."
+    },
+    {
+     "en": "This is an example of a quadratic equation.",
+     "ar": "ده مثال على معادلة من الدرجة التانية.",
+     "x": "an example of = مثال على. خد بالك: example مش exercise. المثال بيوريك الفكرة، والتمرين انت اللي بتحله."
+    },
+    {
+     "en": "Note that the domain is all real numbers.",
+     "ar": "خد بالك إن المجال هو كل الأعداد الحقيقية.",
+     "x": "Note that = خد بالك إن. أهم كلمة في السلايد، لأن اللي بعدها غالبًا بييجي في الامتحان."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "t": "كلمات التحكم في السلايد",
+   "d": "definition · theorem · lemma · proof · example · note · hence · suppose",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/en/th2.jpg",
+   "bullets": [
+    "Definition = معنى · Theorem = نتيجة كبيرة · Lemma = نتيجة مساعدة · Corollary = نتيجة مباشرة.",
+    "Proof = خطوات الإثبات.",
+    "Suppose و Let = بداية · Hence و Thus = النتيجة.",
+    "Note و Remark = مهم بس مش أساسي."
+   ],
+   "sum": [
+    "Definition = معنى · Theorem = نتيجة كبيرة · Lemma = نتيجة مساعدة · Corollary = نتيجة مباشرة.",
+    "Proof = خطوات الإثبات.",
+    "Suppose و Let = بداية · Hence و Thus = النتيجة.",
+    "Note و Remark = مهم بس مش أساسي."
+   ],
+   "terms": [
+    [
+     "definition",
+     "تعريف",
+     "دِفِنِيشِن",
+     ""
+    ],
+    [
+     "theorem",
+     "نظرية",
+     "ثِيَرم",
+     ""
+    ],
+    [
+     "lemma",
+     "قضية مساعدة",
+     "لِيمَا",
+     ""
+    ],
+    [
+     "proof",
+     "برهان",
+     "بروف",
+     ""
+    ],
+    [
+     "corollary",
+     "نتيجة مباشرة",
+     "كُورُولاري",
+     ""
+    ],
+    [
+     "hence",
+     "إذن",
+     "هِنس",
+     ""
+    ],
+    [
+     "thus",
+     "إذن",
+     "ذَس",
+     ""
+    ],
+    [
+     "suppose",
+     "افترض",
+     "سَبوز",
+     ""
+    ],
+    [
+     "assume",
+     "افترض",
+     "أسّيوم",
+     ""
+    ],
+    [
+     "remark",
+     "ملاحظة",
+     "رِيمارك",
+     ""
+    ],
+    [
+     "continuous",
+     "متصلة",
+     "كِنتينيوَس",
+     ""
+    ],
+    [
+     "divisible",
+     "يقبل القسمة",
+     "دِفيزيبِل",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "A slide says Lemma 1. This part is ...",
+     "o": [
+      "a small result used inside a bigger proof",
+      "the main topic of the lecture",
+      "a question for students",
+      "the name of the doctor"
+     ],
+     "a": 0,
+     "e": "lemma = قضية مساعدة صغيرة بنستخدمها في إثبات أكبر."
+    },
+    {
+     "q": "Which word means the steps that show something is true?",
+     "o": [
+      "Proof",
+      "Example",
+      "Remark",
+      "Title"
+     ],
+     "a": 0,
+     "e": "proof = برهان، الخطوات اللي بتثبت الكلام."
+    },
+    {
+     "q": "Suppose x is odd. What usually comes next?",
+     "o": [
+      "Then or Hence with a result",
+      "The end of the lecture",
+      "A new title",
+      "A password"
+     ],
+     "a": 0,
+     "e": "Suppose بتفتح الإثبات، والنتيجة بتيجي بـThen أو Hence."
+    },
+    {
+     "q": "Which word is closest in meaning to hence?",
+     "o": [
+      "Therefore",
+      "However",
+      "Before",
+      "Maybe"
+     ],
+     "a": 0,
+     "e": "hence = therefore = إذن."
+    },
+    {
+     "q": "A corollary is ...",
+     "o": [
+      "a result that follows directly from a theorem",
+      "a wrong statement",
+      "a type of figure",
+      "a definition"
+     ],
+     "a": 0,
+     "e": "corollary = نتيجة مباشرة من نظرية."
+    }
+   ],
+   "drills": [
+    {
+     "q": "السلايد مكتوب فيها: Lemma 2.1 ... Proof: ... تذاكر إيه الأول؟",
+     "a": "الـlemma نفسها (النتيجة)، لأن البرهان مجرد إثبات ليها."
+    },
+    {
+     "q": "لقيت جملة Suppose n is odd. إيه اللي جاي بعدها؟",
+     "a": "استنتاج بيبدأ بـThen أو Hence، ومعظم الوقت هو المطلوب في الامتحان."
+    },
+    {
+     "q": "Remark: this also holds for matrices. دي في الامتحان؟",
+     "a": "مش أساسية، بس بتوسّع فهمك. اقراها بسرعة وسجّلها كملاحظة."
+    },
+    {
+     "q": "الفرق بين corollary و theorem؟",
+     "a": "corollary نتيجة صغيرة بتطلع من نظرية كبيرة، وtheorem نتيجة أساسية بنفسها."
+    }
+   ],
+   "sentences": [
+    {
+     "en": "By definition, an even number is divisible by 2.",
+     "ar": "بالتعريف، العدد الزوجي بيقبل القسمة على ٢.",
+     "x": "By definition = بالتعريف. معناها: مش محتاج برهان، ده معناه الحرفي."
+    },
+    {
+     "en": "Suppose x is a real number. Then x squared is greater than or equal to zero.",
+     "ar": "افترض إن x عدد حقيقي. إذن x تربيع أكبر من أو يساوي صفر.",
+     "x": "Suppose = افترض · Then = إذن. القالب ده هو أغلب أسئلة الإثبات."
+    },
+    {
+     "en": "Hence, the function is continuous at every point.",
+     "ar": "إذن، الدالة متصلة عند كل نقطة.",
+     "x": "Hence = إذن/لهذا السبب. زي therefore و thus، الفرق في الشكل مش في المعنى."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "t": "الاختصارات اللي بتوقفك",
+   "d": "e.g. · i.e. · etc. · iff · s.t. · w.r.t. · vs. · approx. · Fig. · Eq.",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/en/th3.jpg",
+   "bullets": [
+    "e.g. = مثلًا · i.e. = يعني · etc. = وغيرها.",
+    "iff = لو وفقط لو · s.t. = بحيث · w.r.t. = بالنسبة لـ.",
+    "Fig./Eq./Ch./p. = شكل/معادلة/فصل/صفحة.",
+    "لو الاختصار غيّر معنى السطر، اقرا السطر تاني بعد ما تفكّه."
+   ],
+   "sum": [
+    "e.g. = مثلًا · i.e. = يعني · etc. = وغيرها.",
+    "iff = لو وفقط لو · s.t. = بحيث · w.r.t. = بالنسبة لـ.",
+    "Fig./Eq./Ch./p. = شكل/معادلة/فصل/صفحة.",
+    "لو الاختصار غيّر معنى السطر، اقرا السطر تاني بعد ما تفكّه."
+   ],
+   "terms": [
+    [
+     "for example (e.g.)",
+     "مثلًا",
+     "فور إجزمبل",
+     ""
+    ],
+    [
+     "that is (i.e.)",
+     "يعني",
+     "ذات إز",
+     ""
+    ],
+    [
+     "if and only if (iff)",
+     "لو وفقط لو",
+     "إف أند أونلي إف",
+     ""
+    ],
+    [
+     "such that (s.t.)",
+     "بحيث",
+     "سَتش ذَت",
+     ""
+    ],
+    [
+     "with respect to (w.r.t.)",
+     "بالنسبة لـ",
+     "ويذ رِسبكت تو",
+     ""
+    ],
+    [
+     "approximately",
+     "تقريبًا",
+     "أبروكسِمِتلي",
+     ""
+    ],
+    [
+     "figure",
+     "شكل",
+     "فِيجَر",
+     ""
+    ],
+    [
+     "equation",
+     "معادلة",
+     "إكويشِن",
+     ""
+    ],
+    [
+     "chapter",
+     "فصل",
+     "تشابتَر",
+     ""
+    ],
+    [
+     "versus",
+     "ضد/مقابل",
+     "فيرسَس",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does e.g. mean?",
+     "o": [
+      "For example",
+      "That is",
+      "And so on",
+      "Approximately"
+     ],
+     "a": 0,
+     "e": "e.g. = for example = مثلًا، بتضرب مثال."
+    },
+    {
+     "q": "What does i.e. mean?",
+     "o": [
+      "That is",
+      "For example",
+      "Versus",
+      "Chapter"
+     ],
+     "a": 0,
+     "e": "i.e. = that is = يعني، بتفسّر."
+    },
+    {
+     "q": "iff means ...",
+     "o": [
+      "if and only if",
+      "if and for",
+      "in fact",
+      "after"
+     ],
+     "a": 0,
+     "e": "iff = if and only if = لو وفقط لو."
+    },
+    {
+     "q": "In Fig. 2 you look at ...",
+     "o": [
+      "a figure",
+      "a formula",
+      "a chapter",
+      "a page"
+     ],
+     "a": 0,
+     "e": "Fig. = figure = شكل."
+    },
+    {
+     "q": "s.t. in a math sentence means ...",
+     "o": [
+      "such that",
+      "so true",
+      "same time",
+      "small text"
+     ],
+     "a": 0,
+     "e": "s.t. = such that = بحيث."
+    }
+   ],
+   "drills": [
+    {
+     "q": "فك السطر: Let A be a set, s.t. every element is even, i.e. divisible by 2.",
+     "a": "A مجموعة بحيث كل عنصر فيها زوجي، يعني بيقبل القسمة على ٢. s.t. = بحيث، i.e. = يعني."
+    },
+    {
+     "q": "الفرق بين e.g. و i.e. في سطر واحد؟",
+     "a": "e.g. بتضرب مثال (واحد من كتير) · i.e. بتفسّر نفس الحاجة بكلام تاني."
+    },
+    {
+     "q": "اقرا: f is continuous w.r.t. x. معناها إيه؟",
+     "a": "الدالة f متصلة بالنسبة للمتغير x."
+    },
+    {
+     "q": "لقيت iff في سؤال امتحان. بتفرق إيه عن if؟",
+     "a": "iff = لو وفقط لو: الشرط لازم ولازم يكون الوحيد. if لوحدها ممكن تكون كفاية من ناحية واحدة بس."
+    }
+   ],
+   "sentences": [
+    {
+     "en": "The set of real numbers, i.e. all numbers on the line, is denoted by R.",
+     "ar": "مجموعة الأعداد الحقيقية، يعني كل الأعداد على الخط، بيترمز لها بـ R.",
+     "x": "i.e. = that is = يعني. بتفسّر اللي قبلها بكلام تاني."
+    },
+    {
+     "en": "Use the formula in Eq. (3), e.g. with x = 2.",
+     "ar": "استخدم المعادلة رقم ٣، مثلًا بـ x = 2.",
+     "x": "Eq. = equation (معادلة). e.g. = for example (مثلًا)."
+    },
+    {
+     "en": "Two vectors are parallel iff one is a scalar multiple of the other.",
+     "ar": "متجهين متوازيين لو وفقط لو واحد منهم مضاعف للآخر.",
+     "x": "iff = if and only if = لو وفقط لو. أقوى من if، لأن الاتجاهين صح."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "t": "إنجليزي الرياضة ١",
+   "d": "integer · real · rational · prime · even/odd · fraction · power · root · absolute value",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/en/th4.jpg",
+   "bullets": [
+    "integer = صحيح · real = حقيقي · rational = نسبي · prime = أولي.",
+    "even/odd = زوجي/فردي · numerator/denominator = بسط/مقام.",
+    "power = أس · root = جذر · absolute value = قيمة مطلقة.",
+    "اقرا الرموز بصوت عالي كل مرة، مش في سرك."
+   ],
+   "sum": [
+    "integer = صحيح · real = حقيقي · rational = نسبي · prime = أولي.",
+    "even/odd = زوجي/فردي · numerator/denominator = بسط/مقام.",
+    "power = أس · root = جذر · absolute value = قيمة مطلقة.",
+    "اقرا الرموز بصوت عالي كل مرة، مش في سرك."
+   ],
+   "terms": [
+    [
+     "integer",
+     "عدد صحيح",
+     "إنتِجَر",
+     ""
+    ],
+    [
+     "real number",
+     "عدد حقيقي",
+     "ريَل نَمبَر",
+     ""
+    ],
+    [
+     "rational",
+     "نسبي",
+     "راشِنَل",
+     ""
+    ],
+    [
+     "irrational",
+     "غير نسبي",
+     "إيراشِنَل",
+     ""
+    ],
+    [
+     "prime",
+     "أولي",
+     "برايم",
+     ""
+    ],
+    [
+     "even / odd",
+     "زوجي / فردي",
+     "إيفِن / أود",
+     ""
+    ],
+    [
+     "fraction",
+     "كسر",
+     "فراكشِن",
+     ""
+    ],
+    [
+     "numerator",
+     "بسط",
+     "نيومِريتِر",
+     ""
+    ],
+    [
+     "denominator",
+     "مقام",
+     "دِينومِنيْتِر",
+     ""
+    ],
+    [
+     "power",
+     "أس",
+     "باوَر",
+     ""
+    ],
+    [
+     "root",
+     "جذر",
+     "روت",
+     ""
+    ],
+    [
+     "absolute value",
+     "قيمة مطلقة",
+     "أبسولوت فاليو",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which number is an integer?",
+     "o": [
+      "-4",
+      "1/2",
+      "0.75",
+      "√2"
+     ],
+     "a": 0,
+     "e": "integer = عدد صحيح من غير كسر، و -4 صحيح."
+    },
+    {
+     "q": "The number 1/2 is a ...",
+     "o": [
+      "rational number",
+      "prime number",
+      "integer",
+      "irrational number"
+     ],
+     "a": 0,
+     "e": "أي عدد بيتكتب ككسر a/b يبقى نسبي (rational)."
+    },
+    {
+     "q": "In 3/5, the numerator is ...",
+     "o": [
+      "3",
+      "5",
+      "8",
+      "15"
+     ],
+     "a": 0,
+     "e": "numerator = البسط = الرقم اللي فوق."
+    },
+    {
+     "q": "The square root of 9 is ...",
+     "o": [
+      "3",
+      "9",
+      "81",
+      "1.5"
+     ],
+     "a": 0,
+     "e": "square root = الجذر التربيعي، وجذر ٩ = ٣."
+    },
+    {
+     "q": "The absolute value of -7 is ...",
+     "o": [
+      "7",
+      "-7",
+      "0",
+      "1/7"
+     ],
+     "a": 0,
+     "e": "القيمة المطلقة بترمي الإشارة، فبتساوي ٧."
+    }
+   ],
+   "drills": [
+    {
+     "q": "اقرا بصوت عالي: 3/4 ، x² ، √9 ، |-7|",
+     "a": "three quarters · x squared · the square root of nine · the absolute value of minus seven."
+    },
+    {
+     "q": "كلمة «denominator» بتشير لأنها حاجة؟",
+     "a": "المقام: الرقم اللي تحت في الكسر."
+    },
+    {
+     "q": "هل 0.5 عدد نسبي؟ ليه؟",
+     "a": "أيوه، لأنه = ١/٢، وأي عدد بيتكتب ككسر يبقى نسبي."
+    },
+    {
+     "q": "تقول «سالب سبعة» بالإنجليزي إزاي؟",
+     "a": "minus seven (أو negative seven)."
+    }
+   ],
+   "sentences": [
+    {
+     "en": "Every integer is a rational number, but not every rational number is an integer.",
+     "ar": "كل عدد صحيح هو عدد نسبي، بس مش كل عدد نسبي عدد صحيح.",
+     "x": "integer = عدد صحيح (…-2, -1, 0, 1, 2) · rational = نسبي (بيتكتب ككسر)."
+    },
+    {
+     "en": "A prime number has exactly two positive divisors.",
+     "ar": "العدد الأولي ليه قاسمان موجبان بالظبط.",
+     "x": "prime = أولي (٢، ٣، ٥، ٧…) · divisor = قاسم."
+    },
+    {
+     "en": "The absolute value of minus five is five.",
+     "ar": "القيمة المطلقة لسالب خمسة هي خمسة.",
+     "x": "absolute value = القيمة المطلقة: البُعد عن الصفر من غير إشارة."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "t": "إنجليزي الرياضة ٢",
+   "d": "variable · constant · coefficient · equation · inequality · interval · function · domain · range · slope",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/en/th5.jpg",
+   "bullets": [
+    "variable = متغير · constant = ثابت · coefficient = معامل.",
+    "equation فيها = · inequality فيها < أو >.",
+    "function = دالة · domain = المدخلات · range = المخرجات.",
+    "slope = ميل · graph = رسم · axis = محور."
+   ],
+   "sum": [
+    "variable = متغير · constant = ثابت · coefficient = معامل.",
+    "equation فيها = · inequality فيها < أو >.",
+    "function = دالة · domain = المدخلات · range = المخرجات.",
+    "slope = ميل · graph = رسم · axis = محور."
+   ],
+   "terms": [
+    [
+     "variable",
+     "متغير",
+     "فيريَبِل",
+     ""
+    ],
+    [
+     "constant",
+     "ثابت",
+     "كونستَنت",
+     ""
+    ],
+    [
+     "coefficient",
+     "معامل",
+     "كويِفيشِنت",
+     ""
+    ],
+    [
+     "equation",
+     "معادلة",
+     "إكويشِن",
+     ""
+    ],
+    [
+     "inequality",
+     "متباينة",
+     "إينِكوَلِتي",
+     ""
+    ],
+    [
+     "interval",
+     "فترة",
+     "إنتَرڤَل",
+     ""
+    ],
+    [
+     "function",
+     "دالة",
+     "فَنكشِن",
+     ""
+    ],
+    [
+     "domain",
+     "مجال",
+     "دومين",
+     ""
+    ],
+    [
+     "range",
+     "مدى",
+     "رينج",
+     ""
+    ],
+    [
+     "slope",
+     "ميل",
+     "سلوب",
+     ""
+    ],
+    [
+     "graph",
+     "رسم/منحنى",
+     "جراف",
+     ""
+    ],
+    [
+     "axis",
+     "محور",
+     "أكسِس",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "In 4x + 7, the coefficient is ...",
+     "o": [
+      "4",
+      "7",
+      "x",
+      "11"
+     ],
+     "a": 0,
+     "e": "coefficient = الرقم اللي قبل المتغير، وهو ٤."
+    },
+    {
+     "q": "The set of all inputs of a function is called the ...",
+     "o": [
+      "domain",
+      "range",
+      "slope",
+      "axis"
+     ],
+     "a": 0,
+     "e": "domain = المجال = المدخلات."
+    },
+    {
+     "q": "Which one is an inequality?",
+     "o": [
+      "x < 5",
+      "x = 5",
+      "f(x) = 2x",
+      "y = 3"
+     ],
+     "a": 0,
+     "e": "inequality فيها < أو >، مش =."
+    },
+    {
+     "q": "The graph of a linear function is ...",
+     "o": [
+      "a straight line",
+      "a circle",
+      "a square",
+      "a point"
+     ],
+     "a": 0,
+     "e": "الدالة الخطية رسمها خط مستقيم."
+    },
+    {
+     "q": "As x increases, y decreases means ...",
+     "o": [
+      "كل ما x يزيد، y يقل",
+      "كل ما x يزيد، y يزيد",
+      "x و y متساويين",
+      "y ثابت"
+     ],
+     "a": 0,
+     "e": "increases = يزيد · decreases = يقل."
+    }
+   ],
+   "drills": [
+    {
+     "q": "في 5x + 3، إيه المعامل وإيه الثابت؟",
+     "a": "المعامل ٥ (coefficient)، والثابت ٣ (constant)."
+    },
+    {
+     "q": "Find the domain of f(x) = 1/(x-2).",
+     "a": "x ≠ 2، لأن المقام مينفعش يساوي صفر."
+    },
+    {
+     "q": "اقرا: the slope is negative",
+     "a": "الميل سالب، يعني الخط نازل من الشمال لليمين."
+    },
+    {
+     "q": "الفرق بين domain و range في سطر؟",
+     "a": "domain = المدخلات (x) · range = المخرجات (y)."
+    }
+   ],
+   "sentences": [
+    {
+     "en": "The domain of the function is the set of all possible inputs.",
+     "ar": "مجال الدالة هو مجموعة كل المدخلات الممكنة.",
+     "x": "domain = المجال (المدخلات) · range = المدى (المخرجات)."
+    },
+    {
+     "en": "The graph of a linear function is a straight line.",
+     "ar": "رسم الدالة الخطية خط مستقيم.",
+     "x": "graph = رسم/منحنى · straight line = خط مستقيم."
+    },
+    {
+     "en": "As x increases, y decreases.",
+     "ar": "كل ما x يزيد، y يقل.",
+     "x": "as = كل ما · increases = يزيد · decreases = يقل."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "t": "عرّف نفسك في ٦ جمل",
+   "d": "اسم · سن · كلية · مدينة · هواية · هدف · الأخطاء الشائعة",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/en/th6.jpg",
+   "bullets": [
+    "٦ جمل تكفي: اسم، سن، كلية، مدينة، هواية، هدف.",
+    "I am … years old، مش I have.",
+    "I like + ing · I am interested in + ing.",
+    "سجّل صوتك واسمع، ده أسرع تمرين."
+   ],
+   "sum": [
+    "٦ جمل تكفي: اسم، سن، كلية، مدينة، هواية، هدف.",
+    "I am … years old، مش I have.",
+    "I like + ing · I am interested in + ing.",
+    "سجّل صوتك واسمع، ده أسرع تمرين."
+   ],
+   "terms": [
+    [
+     "name",
+     "اسم",
+     "نيم",
+     ""
+    ],
+    [
+     "age",
+     "سن",
+     "إيج",
+     ""
+    ],
+    [
+     "study",
+     "يدرس",
+     "ستَدي",
+     ""
+    ],
+    [
+     "faculty",
+     "كلية",
+     "فاكَلتي",
+     ""
+    ],
+    [
+     "university",
+     "جامعة",
+     "يونِڤيرسِتي",
+     ""
+    ],
+    [
+     "city",
+     "مدينة",
+     "سِتي",
+     ""
+    ],
+    [
+     "hobby",
+     "هواية",
+     "هوبي",
+     ""
+    ],
+    [
+     "free time",
+     "وقت فراغ",
+     "فري تايم",
+     ""
+    ],
+    [
+     "goal",
+     "هدف",
+     "جول",
+     ""
+    ],
+    [
+     "interested in",
+     "مهتم بـ",
+     "إنتريستِد إن",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which sentence is correct?",
+     "o": [
+      "I am 18 years old.",
+      "I have 18 years.",
+      "I am have 18 years.",
+      "My age is 18 years have."
+     ],
+     "a": 0,
+     "e": "السن بيتقال بـ I am … years old."
+    },
+    {
+     "q": "I study ___ the Faculty of Computers.",
+     "o": [
+      "at",
+      "on",
+      "in to",
+      "for"
+     ],
+     "a": 0,
+     "e": "بنقول I study at the Faculty / at university."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "o": [
+      "I like building websites.",
+      "I like build websites.",
+      "I am like building websites.",
+      "I like to building websites."
+     ],
+     "a": 0,
+     "e": "like + الفعل بـ ing."
+    },
+    {
+     "q": "What do you do? means ...",
+     "o": [
+      "بتشتغل أو بتدرس إيه؟",
+      "اسمك إيه؟",
+      "ساكن فين؟",
+      "عندك كام سنة؟"
+     ],
+     "a": 0,
+     "e": "What do you do = بتعمل إيه في حياتك (شغل/دراسة)."
+    },
+    {
+     "q": "My name ___ Ahmed.",
+     "o": [
+      "is",
+      "am",
+      "are",
+      "be"
+     ],
+     "a": 0,
+     "e": "My name is — الفعل بيتبع الاسم المفرد."
+    }
+   ],
+   "drills": [
+    {
+     "q": "اكتب الست جمل عن نفسك بالإنجليزي.",
+     "a": "مثال: My name is Ahmed. I am 18 years old. I study at the Faculty of Computers and Information. I live in Zagazig. In my free time, I like building websites. I want to be a software engineer."
+    },
+    {
+     "q": "صحّح: I have 19 years.",
+     "a": "I am 19 years old."
+    },
+    {
+     "q": "إزاي تقول «أنا مهتم بالبرمجة»؟",
+     "a": "I am interested in programming."
+    },
+    {
+     "q": "حد سألك What do you do? ترد إيه؟",
+     "a": "I am a student. / I study computer science."
+    }
+   ],
+   "sentences": [
+    {
+     "en": "My name is Ahmed and I am eighteen years old.",
+     "ar": "اسمي أحمد وعندي ١٨ سنة.",
+     "x": "My name is = اسمي · I am ... years old = عندي ... سنة. الغلطة الشائعة: I have 18 years — دي غلط، استخدم I am."
+    },
+    {
+     "en": "I study at the Faculty of Computers and Information.",
+     "ar": "أنا بدرس في كلية الحاسبات والمعلومات.",
+     "x": "I study at = بدرس في · Faculty = كلية · university = جامعة."
+    },
+    {
+     "en": "In my free time, I like building websites.",
+     "ar": "في وقت فراغي، بحب أبني مواقع.",
+     "x": "In my free time = في وقت فراغي · I like + ing = بحب أعمل."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "t": "الأرقام في الحياة",
+   "d": "السعر · الوقت · التاريخ · العمر · in/on/at",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/en/th7.jpg",
+   "bullets": [
+    "How much is it? = بكام · It costs … = سعره.",
+    "at + الساعة · on + اليوم/التاريخ · in + الشهر/السنة.",
+    "quarter past / half past / quarter to = وربع / ونص / إلا ربع.",
+    "أرقام التواريخ بترتيب: first, second, third."
+   ],
+   "sum": [
+    "How much is it? = بكام · It costs … = سعره.",
+    "at + الساعة · on + اليوم/التاريخ · in + الشهر/السنة.",
+    "quarter past / half past / quarter to = وربع / ونص / إلا ربع.",
+    "أرقام التواريخ بترتيب: first, second, third."
+   ],
+   "terms": [
+    [
+     "price",
+     "سعر",
+     "برايس",
+     ""
+    ],
+    [
+     "cost",
+     "تكلفة/يكلف",
+     "كوست",
+     ""
+    ],
+    [
+     "change",
+     "الباقي/فكة",
+     "تشينج",
+     ""
+    ],
+    [
+     "time",
+     "وقت",
+     "تايم",
+     ""
+    ],
+    [
+     "half",
+     "نص",
+     "هاف",
+     ""
+    ],
+    [
+     "quarter",
+     "ربع",
+     "كوَارتَر",
+     ""
+    ],
+    [
+     "date",
+     "تاريخ",
+     "ديت",
+     ""
+    ],
+    [
+     "month",
+     "شهر",
+     "مَنث",
+     ""
+    ],
+    [
+     "year",
+     "سنة",
+     "يير",
+     ""
+    ],
+    [
+     "morning",
+     "صباح",
+     "مورنِنج",
+     ""
+    ],
+    [
+     "evening",
+     "مساء",
+     "إيڤنِنج",
+     ""
+    ],
+    [
+     "expensive",
+     "غالي",
+     "إكسبِنسِڤ",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "How much is it? asks about ...",
+     "o": [
+      "the price",
+      "the time",
+      "the date",
+      "the name"
+     ],
+     "a": 0,
+     "e": "How much = بكام، سؤال عن السعر."
+    },
+    {
+     "q": "The lecture is ___ nine o'clock.",
+     "o": [
+      "at",
+      "on",
+      "in",
+      "for"
+     ],
+     "a": 0,
+     "e": "at + الساعة."
+    },
+    {
+     "q": "My birthday is ___ January.",
+     "o": [
+      "in",
+      "on",
+      "at",
+      "to"
+     ],
+     "a": 0,
+     "e": "in + الشهر."
+    },
+    {
+     "q": "9:30 is ...",
+     "o": [
+      "half past nine",
+      "quarter past nine",
+      "quarter to nine",
+      "nine thirty past"
+     ],
+     "a": 0,
+     "e": "half past nine = ٩ ونص."
+    },
+    {
+     "q": "Keep the change means ...",
+     "o": [
+      "خلي الباقي",
+      "هات الفكة",
+      "غيّر الطلب",
+      "الحساب غلط"
+     ],
+     "a": 0,
+     "e": "Keep the change = سيب الباقي لنفسك."
+    }
+   ],
+   "drills": [
+    {
+     "q": "إزاي تسأل عن سعر حاجة بـ٣ طرق؟",
+     "a": "How much is it? / How much does it cost? / What is the price?"
+    },
+    {
+     "q": "قول الساعة ٧:٤٥ و١٠:٣٠ بالإنجليزي.",
+     "a": "quarter to eight · half past ten."
+    },
+    {
+     "q": "صحّح: I will meet you in Monday at 5.",
+     "a": "I will meet you on Monday at 5. (on لليوم، at للساعة)"
+    },
+    {
+     "q": "اكتب تاريخ ميلادك بالإنجليزي.",
+     "a": "مثال: My birthday is on the first of January, 2008."
+    }
+   ],
+   "sentences": [
+    {
+     "en": "How much is it? It is fifty pounds.",
+     "ar": "بكام؟ بخمسين جنيه.",
+     "x": "How much = بكام · It is = هو بـ · pound = جنيه."
+    },
+    {
+     "en": "What time is the lecture? At nine in the morning.",
+     "ar": "المحاضرة الساعة كام؟ الساعة ٩ الصبح.",
+     "x": "What time = الساعة كام · at + الساعة · in the morning = الصبح."
+    },
+    {
+     "en": "My birthday is on the first of January.",
+     "ar": "عيد ميلادي في أول يناير.",
+     "x": "on + يوم أو تاريخ · in + شهر أو سنة · at + ساعة."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "t": "محادثة ١: كافيه ومطعم ومحل",
+   "d": "تطلب · تسأل عن السعر · تدفع · لو حاجة غلط",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/en/th8.jpg",
+   "bullets": [
+    "Can I have … please؟ أسهل طريقة تطلب.",
+    "How much is that؟ للسعر · Here you are للدفع.",
+    "Keep the change = خلي الباقي · takeaway = تيك أواي.",
+    "لو الطلب غلط: this is not what I ordered."
+   ],
+   "sum": [
+    "Can I have … please؟ أسهل طريقة تطلب.",
+    "How much is that؟ للسعر · Here you are للدفع.",
+    "Keep the change = خلي الباقي · takeaway = تيك أواي.",
+    "لو الطلب غلط: this is not what I ordered."
+   ],
+   "terms": [
+    [
+     "order",
+     "يطلب/طلب",
+     "أودَر",
+     ""
+    ],
+    [
+     "menu",
+     "قائمة",
+     "مِنيو",
+     ""
+    ],
+    [
+     "bill",
+     "الحساب",
+     "بيل",
+     ""
+    ],
+    [
+     "change",
+     "الباقي",
+     "تشينج",
+     ""
+    ],
+    [
+     "takeaway",
+     "تيك أواي",
+     "تيكَواي",
+     ""
+    ],
+    [
+     "size",
+     "حجم",
+     "سايز",
+     ""
+    ],
+    [
+     "water",
+     "مياه",
+     "ووتَر",
+     ""
+    ],
+    [
+     "please",
+     "لو سمحت",
+     "بليز",
+     ""
+    ],
+    [
+     "excuse me",
+     "لو سمحت/معلش",
+     "إكسكيوز مي",
+     ""
+    ],
+    [
+     "card",
+     "كارت",
+     "كارد",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which sentence is the most polite way to order?",
+     "o": [
+      "Can I have a tea, please?",
+      "Give me tea.",
+      "I want tea now.",
+      "Tea!"
+     ],
+     "a": 0,
+     "e": "Can I have … please هي الأدب والسهولة."
+    },
+    {
+     "q": "Could I have the bill, please? means ...",
+     "o": [
+      "الحساب لو سمحت",
+      "عايز منيو",
+      "الأكل بارد",
+      "فين الحمام"
+     ],
+     "a": 0,
+     "e": "bill = الحساب."
+    },
+    {
+     "q": "You want to pay with your card. You say ...",
+     "o": [
+      "Can I pay by card?",
+      "Can I pay by cash?",
+      "Where is the card?",
+      "I have no card."
+     ],
+     "a": 0,
+     "e": "pay by card = أدفع بالكارت."
+    },
+    {
+     "q": "Keep the change means ...",
+     "o": [
+      "خلي الباقي لنفسك",
+      "رجّع الباقي",
+      "الحساب غلط",
+      "عايز فكة"
+     ],
+     "a": 0,
+     "e": "Keep the change = سيب الباقي."
+    },
+    {
+     "q": "The food is wrong. You say ...",
+     "o": [
+      "This is not what I ordered.",
+      "Thank you very much.",
+      "How much is it?",
+      "Keep the change."
+     ],
+     "a": 0,
+     "e": "not what I ordered = مش اللي طلبته."
+    }
+   ],
+   "drills": [
+    {
+     "q": "اطلب قهوة وواحد ساندويتش وسأل عن السعر.",
+     "a": "Excuse me. Can I have a coffee and a sandwich, please? How much is that?"
+    },
+    {
+     "q": "عايز تدفع بالكارت، تقول إيه؟",
+     "a": "Can I pay by card, please?"
+    },
+    {
+     "q": "الأكل جه غلط، تعمل إيه؟",
+     "a": "Sorry, this is not what I ordered. Can you change it, please?"
+    },
+    {
+     "q": "اطلب الحساب بأدب.",
+     "a": "Could I have the bill, please?"
+    }
+   ],
+   "sentences": [
+    {
+     "en": "Can I have a cup of tea, please?",
+     "ar": "ممكن كوباية شاي، لو سمحت؟",
+     "x": "Can I have = ممكن آخد · please = لو سمحت. أسهل وأدب من I want."
+    },
+    {
+     "en": "How much is that?",
+     "ar": "ده بكام؟",
+     "x": "How much is that = ده بكام · that = ده/داك."
+    },
+    {
+     "en": "Sorry, this is not what I ordered.",
+     "ar": "معلش، ده مش اللي طلبته.",
+     "x": "not what I ordered = مش اللي طلبته · ordered = طلبت."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "t": "محادثة ٢: جمل النجاة",
+   "d": "مفهمتش · أعيد · معناها إيه · قولها إزاي · ببطء",
+   "dur": "—",
+   "ready": false,
+   "v": "",
+   "poster": "",
+   "cc": "",
+   "thumb": "media/en/th9.jpg",
+   "bullets": [
+    "Sorry, can you repeat that؟ أسهل جملة للنجاة.",
+    "What does … mean؟ للسؤال عن المعنى.",
+    "How do you spell it / write it down؟ للكتابة.",
+    "قول I am still learning English من غير كسوف."
+   ],
+   "sum": [
+    "Sorry, can you repeat that؟ أسهل جملة للنجاة.",
+    "What does … mean؟ للسؤال عن المعنى.",
+    "How do you spell it / write it down؟ للكتابة.",
+    "قول I am still learning English من غير كسوف."
+   ],
+   "terms": [
+    [
+     "repeat",
+     "يعيد",
+     "رِبيت",
+     ""
+    ],
+    [
+     "slowly",
+     "ببطء",
+     "سلولي",
+     ""
+    ],
+    [
+     "mean",
+     "معنى/يعني",
+     "مين",
+     ""
+    ],
+    [
+     "spell",
+     "يتهجى",
+     "سبيل",
+     ""
+    ],
+    [
+     "write down",
+     "يكتب",
+     "رايت داون",
+     ""
+    ],
+    [
+     "understand",
+     "يفهم",
+     "أندَرستاند",
+     ""
+    ],
+    [
+     "example",
+     "مثال",
+     "إجزمبل",
+     ""
+    ],
+    [
+     "correct",
+     "صح",
+     "كورِكت",
+     ""
+    ],
+    [
+     "still",
+     "لسه",
+     "ستِل",
+     ""
+    ],
+    [
+     "learning",
+     "بيتعلم",
+     "لِرنِنج",
+     ""
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You did not understand. What do you say?",
+     "o": [
+      "Sorry, can you repeat that?",
+      "Give me your phone.",
+      "I am not here.",
+      "Where is the bill?"
+     ],
+     "a": 0,
+     "e": "Can you repeat that = ممكن تعيد، ودي أسهل جملة للنجاة."
+    },
+    {
+     "q": "What does this word mean? asks about ...",
+     "o": [
+      "the meaning",
+      "the price",
+      "the time",
+      "the name"
+     ],
+     "a": 0,
+     "e": "mean = معنى، فالسؤال عن المعنى."
+    },
+    {
+     "q": "How do you spell it? means ...",
+     "o": [
+      "بتتهجى إزاي؟",
+      "بتنطقها إزاي بسرعة؟",
+      "بتكتبها فين؟",
+      "بتقراها إمتى؟"
+     ],
+     "a": 0,
+     "e": "spell = يتهجى الحروف."
+    },
+    {
+     "q": "More slowly, please means ...",
+     "o": [
+      "ببطء أكتر لو سمحت",
+      "بسرعة لو سمحت",
+      "بصوت أعلى",
+      "تاني من الأول"
+     ],
+     "a": 0,
+     "e": "slowly = ببطء."
+    },
+    {
+     "q": "Which sentence shows you are learning?",
+     "o": [
+      "I am still learning English.",
+      "I know everything.",
+      "I do not speak.",
+      "I am a teacher."
+     ],
+     "a": 0,
+     "e": "I am still learning English = لسه بتعلم، وده بيخلي الناس تساعدك."
+    }
+   ],
+   "drills": [
+    {
+     "q": "حد قالك كلمة مش فاهمها. اكتب الجملتين اللي هتقولهم.",
+     "a": "Sorry, what does that mean? / Can you say it more slowly, please?"
+    },
+    {
+     "q": "عايز حد يكتب الكلمة. تقول إيه؟",
+     "a": "Can you write it down, please?"
+    },
+    {
+     "q": "إزاي تتأكد إنك فهمت؟",
+     "a": "So, you mean … ? Is that correct?"
+    },
+    {
+     "q": "تقول «أنا لسه بتعلم إنجليزي» إزاي؟",
+     "a": "I am still learning English."
+    }
+   ],
+   "sentences": [
+    {
+     "en": "Sorry, can you repeat that more slowly?",
+     "ar": "معلش، ممكن تعيد تاني ببطء أكتر؟",
+     "x": "repeat = يعيد · slowly = ببطء · more slowly = ببطء أكتر."
+    },
+    {
+     "en": "What does this word mean?",
+     "ar": "الكلمة دي معناها إيه؟",
+     "x": "What does … mean = معناها إيه. أسهل بكتير من what is the meaning of."
+    },
+    {
+     "en": "How do you say this in English?",
+     "ar": "بتقول دي بالإنجليزي إزاي؟",
+     "x": "How do you say = بتقول إزاي · in English = بالإنجليزي."
+    }
+   ]
+  }
+ ]
+}
