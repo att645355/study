@@ -402,7 +402,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=208"></script>
+<script src="data.js?v=209"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1356,6 +1356,14 @@ function discParts(l){
   });
   return out;
 }
+var SRCMAP={
+  "math1:1":"MENOX — حاسبات ومعلومات المنوفية",
+  "math1:2":"د. أماني سعد — كلية التربية جامعة حلوان",
+  "math1:3":"منصة ألفا التعليمية — محمد الجنايني",
+  "math1:4":"EduScope (اللوتس)",
+  "math1:5":"منصة ألفا التعليمية",
+  "math1:6":"د. أحمد حجاج — تفاضل الدوال"
+};
 function ytFrame(src,title){return '<iframe src="'+src+'" title="'+(title||"شرح على يوتيوب")+'" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>'}
 function topPlayer(l,alt){
   var bv=(l.video&&/^assets\/.*\.mp4$/.test(l.video))?l.video:"";
@@ -1377,13 +1385,15 @@ function topPlayer(l,alt){
   if(bv){
     h+='<video controls playsinline preload="metadata" poster="'+bv.replace(/\.mp4$/,".jpg")+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+bv+'"></video>';
   }else if(lecYt){
-    h+=(inApp()
+    h+=inApp()
       ?'<a class="pfplay" href="'+lecUrl+'" target="_blank" rel="noopener"><span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ytt">شغّل على يوتيوب</span></a>'
-      :'<button class="pfplay" type="button"><span class="ytp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ytt">شغّل فيديو يوتيوب</span></button>');
+      :ytFrame(ytSrc(lecYt,0),"فيديو المحاضرة");
   }else{
     h+=ytFrame(ytSrc(altv,0),"شرح عربي");
   }
   h+='</div>';
+  var srcName=SRCMAP[l.__k||""]||"";
+  if(srcName)h+='<div class="pfcap" style="margin-top:9px"><b>المصدر:</b> '+esc(srcName)+'</div>';
   if(lecUrl){h+='<div class="pmeta"><a href="'+lecUrl+'" target="_blank" rel="noopener">افتح المحاضرة على يوتيوب</a><div class="ythint">لو يوتيوب طلب تسجيل دخول أو تأكيد إنك مش روبوت، دوس «افتح المحاضرة على يوتيوب».</div></div>'}
   h+='</div>';
   return h;
