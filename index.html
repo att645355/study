@@ -287,6 +287,9 @@ body.nohead main{padding-top:14px}
 .m1btn span{flex:1;min-width:0;font-size:13px;line-height:1.4}
 .m1btn.off{opacity:.55}
 .prays.one{grid-template-columns:1fr}
+.nbtns{display:flex;gap:8px}
+.nbtns .rembtn{flex:1}
+.rembtn.quiet{background:#f2f2f2;color:#666;border-color:#e6e6e6}
 .prays.one .pray{align-items:flex-start}
 .pray .ptxt{flex:1;min-width:0;font-size:13px;line-height:1.4;text-align:start}
 .pray .ptxt b{display:inline-block;min-width:20px;color:#999;font-weight:600}
@@ -353,7 +356,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=196"></script>
+<script src="data.js?v=197"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -818,7 +821,7 @@ function gymDay(){
   if(ov&&typeof ov.workout==="boolean")return ov.workout;
   return !!SPLIT[new Date().getDay()];
 }
-function mealRow(m){return '<div class="mrow"><span class="mt">'+esc(m.t)+'</span><span class="mn">'+esc(m.name)+'</span></div>'}
+function mealRow(m){return '<div class="mrow"><span class="mt" dir="ltr">'+esc(m.t)+'</span><span class="mn">'+esc(m.name)+'</span></div>'}
 function mealsCard(){
   var g=gymDay(),list=(MEALS||[]).filter(function(m){return !m.gym||g});
   var h='<div class="card" id="mealscard"><h2>'+IC.check+'وجبات اليوم<span class="h2sub">'+(g?"يوم تمرين":"يوم من غير تمرين")+'</span></h2>';
@@ -858,9 +861,9 @@ function progCard(){
   D.subjects.forEach(function(s){
     if(!s.lectures||!s.lectures.length)return;
     var n=s.lectures.filter(function(l){return progW(s.id,l.id)}).length;
-    rows+='<div class="mrow"><span class="mn">'+esc(arShort(s))+'</span><span class="mt">'+ar(n)+' / '+ar(s.lectures.length)+'</span></div>';
+    rows+='<div class="mrow"><span class="mn">'+esc(arShort(s))+'</span><span class="mt" dir="ltr">'+ar(n)+' / '+ar(s.lectures.length)+'</span></div>';
   });
-  var h='<div class="card" id="progcard"><h2>'+IC.check+'التقدم<span class="h2sub">'+ar(t.ok)+' من '+ar(t.tot)+'</span></h2>';
+  var h='<div class="card" id="progcard"><h2>'+IC.check+'التقدم<span class="h2sub" dir="ltr">'+ar(t.ok)+' / '+ar(t.tot)+'</span></h2>';
   h+=rows?('<div class="mgrid">'+rows+'</div>'):'<div class="nt" style="margin:0;font-size:13px">لسه مفيش تقدم مسجّل.</div>';
   h+='<button class="rembtn" onclick="location.hash=\'#/progress\'">كل المحاضرات</button></div>';
   return h;
@@ -868,7 +871,7 @@ function progCard(){
 function progPage(){
   setBack("#/");document.title="التقدم";
   var t=progTotals();
-  var h='<h2 class="pt">التقدم</h2><div class="card"><h2>'+IC.check+'الملخص<span class="h2sub" id="progsum">'+ar(t.ok)+' من '+ar(t.tot)+'</span></h2>'
+  var h='<h2 class="pt">التقدم</h2><div class="card"><h2>'+IC.check+'الملخص<span class="h2sub" id="progsum" dir="ltr">'+ar(t.ok)+' / '+ar(t.tot)+'</span></h2>'
     +'<div class="nt" style="margin:0;font-size:12.5px">دوس على أي محاضرة خلصتها، والعلامة بتتحفظ على جهازك.</div></div>';
   D.subjects.forEach(function(s){
     if(!s.lectures||!s.lectures.length)return;
@@ -881,6 +884,82 @@ function progPage(){
   });
   app.innerHTML=h;
 }
+/* ===== إشعارات المتصفح ===== */
+var NOTIF_ON="study.notif.on",NOTIF_SEEN="study.notif.seen";
+function notifSupported(){return ("Notification" in window)}
+function notifGranted(){return notifSupported()&&Notification.permission==="granted"}
+function notifWanted(){return lsGet(NOTIF_ON,false)===true}
+function notifState(){
+  if(!notifSupported())return "unsupported";
+  if(Notification.permission==="denied")return "denied";
+  return (notifWanted()&&notifGranted())?"on":"off";
+}
+function notifShow(title,body,tag,url){
+  if(!notifGranted()||!notifWanted())return;
+  var o={body:body,tag:tag,icon:"icon.svg",badge:"icon.svg",dir:"rtl",lang:"ar",data:{url:url||"./"}};
+  if(navigator.serviceWorker&&navigator.serviceWorker.ready){
+    navigator.serviceWorker.ready.then(function(r){r.showNotification(title,o)}).catch(function(){try{new Notification(title,o)}catch(e){}});
+  }else{try{new Notification(title,o)}catch(e){}}
+}
+function notifAsk(){
+  if(!notifSupported())return;
+  try{
+    Notification.requestPermission().then(function(p){
+      if(p==="granted"){lsSet(NOTIF_ON,true);notifRender();notifShow("الإشعارات اتفعّلت","هوصلّك إشعار قبل المحاضرة ووقت كل وجبة وفي يوم التمرين.","hello","#/");notifTick()}
+      else notifRender();
+    }).catch(function(){notifRender()});
+  }catch(e){notifRender()}
+}
+function notifOff(){lsSet(NOTIF_ON,false);notifRender()}
+function notifTest(){notifShow("إشعار تجربة","كده الإشعارات شغالة. هبعتلك قبل كل محاضرة وكل وجبة وفي يوم التمرين.","test","#/")}
+function notifEvents(){
+  var out=[],wd=new Date().getDay(),wk=WEEK[wd]||[],ov=dayOverride(remDayKey())||{},ids=[],times={};
+  wk.forEach(function(x){if(!times[x.s])times[x.s]=x.t});
+  if(ov.subjects&&ov.subjects.length)ids=ov.subjects.slice();
+  else wk.forEach(function(x){if(ids.indexOf(x.s)<0)ids.push(x.s)});
+  ids.forEach(function(id){
+    var sj=subjOf(id);if(!sj)return;
+    out.push({t:(ov.times&&ov.times[id])||times[id]||"09:00",title:arShort(sj)+" النهارده",body:"مادة النهارده في الخطة. دوس تفتح محاضراتها.",tag:"sub-"+id,url:"#/s/"+id});
+  });
+  (MEALS||[]).filter(function(m){return !m.gym||gymDay()}).forEach(function(m){
+    out.push({t:m.t,title:"وقت الأكل",body:m.name,tag:"meal-"+m.id,url:"#/meals"});
+  });
+  if(gymDay())out.push({t:"21:00",title:"التمرين","body":"النهارده تمرين الساعة ٩.","tag":"gym",url:"#/train"});
+  return out;
+}
+function notifTick(){
+  if(notifState()!=="on")return;
+  var now=new Date(),cur=now.getHours()*60+now.getMinutes(),day=remDayKey();
+  var seen=lsGet(NOTIF_SEEN,{}),fired=seen[day]||{},any=0;
+  notifEvents().forEach(function(e){
+    var p=String(e.t).split(":"),m=(parseInt(p[0],10)||0)*60+(parseInt(p[1],10)||0);
+    if(!(m<=cur&&cur-m<=3))return;
+    if(fired[e.tag])return;
+    fired[e.tag]=1;any=1;notifShow(e.title,e.body,e.tag,e.url);
+  });
+  if(any){seen[day]=fired;lsSet(NOTIF_SEEN,seen)}
+}
+function notifRender(){
+  var el=document.getElementById("notifcard");if(el)el.outerHTML=notifCard();
+}
+function notifCard(){
+  var st=notifState();
+  var h='<div class="card" id="notifcard"><h2>'+IC.check+'الإشعارات';
+  if(st==="on")h+='<span class="h2sub">مفعّلة</span>';
+  h+='</h2>';
+  if(st==="unsupported")return h+'<div class="nt" style="margin:0;font-size:12.5px">المتصفح ده مش بيدعم الإشعارات.</div></div>';
+  if(st==="denied")return h+'<div class="nt" style="margin:0;font-size:12.5px">الإشعارات مرفوضة من المتصفح. ترجّعها من إعدادات الموقع في المتصفح.</div></div>';
+  if(st==="on"){
+    h+='<div class="nt" style="margin:0 0 10px;font-size:12.5px">هوصلّك إشعار قبل المحاضرة، ووقت كل وجبة، وفي يوم التمرين — والموقع مفتوح.</div>'
+      +'<div class="nbtns"><button class="rembtn" onclick="notifTest()">جرّب إشعار</button><button class="rembtn quiet" onclick="notifOff()">اقفلها</button></div>';
+  }else{
+    h+='<div class="nt" style="margin:0 0 10px;font-size:12.5px">فعّلها، والموقع يبعتلك إشعارات المحاضرات والوجبات والتمرين لوحده.</div>'
+      +'<button class="rembtn" onclick="notifAsk()">فعّل الإشعارات</button>';
+  }
+  h+='<div class="nt" style="margin:8px 0 0;font-size:11.5px;color:#8a8a8a">الإشعارات بتوصل والموقع مفتوح أو مثبّت على الشاشة. لو الموقع مقفول خالص مفيش إشعار — ده محتاج سيرفر، وجيت هاب ستاتيك مش بيوفره.</div></div>';
+  return h;
+}
+window.notifAsk=notifAsk;window.notifTest=notifTest;window.notifOff=notifOff;
 function home(){
   setBack(null);document.title="دراسة";document.body.classList.add("nohead");
   var pr=prayState(), done=PRAYERS.filter(function(x){return pr[x]}).length;
@@ -891,7 +970,7 @@ function home(){
     h+='<button class="pray'+(pr[x]?' on':'')+'" data-pray="'+x+'"><span class="pk">'+IC.check+'</span><span>'+x+'</span></button>';
   });
   h+='</div></div>';
-  h+=dayCards()+mealsCard()+progCard();
+  h+=dayCards()+mealsCard()+progCard()+notifCard();
   h+=remHomeCard()+'<div id="mt"></div>';
   app.innerHTML=h;
   remBind();
@@ -1316,7 +1395,7 @@ document.addEventListener("click",function(ev){
     var k=pb.getAttribute("data-prog"),i=k.indexOf(":"),w=progToggle(k.slice(0,i),k.slice(i+1));
     pb.classList.toggle("on",w);
     var sm=document.getElementById("progsum");
-    if(sm){var tt=progTotals();sm.innerHTML=ar(tt.ok)+" من "+ar(tt.tot)}
+    if(sm){var tt=progTotals();sm.innerHTML=ar(tt.ok)+" / "+ar(tt.tot)}
     var pc=document.getElementById("progcard");if(pc)pc.outerHTML=progCard();
     return;
   }
@@ -1507,6 +1586,7 @@ Promise.all([remLoad(),planLoad(),mealsLoad(),progLoad()]).then(function(){
     var _pc=document.getElementById("progcard");if(_pc)_pc.outerHTML=progCard();
     remBind();remSchedule()
   }
+  notifRender();notifTick();setInterval(notifTick,60000);
 });
 })();
 </script>
@@ -1521,6 +1601,9 @@ Promise.all([remLoad(),planLoad(),mealsLoad(),progLoad()]).then(function(){
     location.replace(location.pathname+'?v='+m[1]+location.hash);
   }).catch(function(){});
 }catch(e){}})();
+</script>
+<script>
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
 </script>
 </body>
 </html>

@@ -1,4 +1,14 @@
-var V='v196';
+var V='v197';
+self.addEventListener('notificationclick',function(e){
+  e.notification.close();
+  var u=(e.notification.data&&e.notification.data.url)||'./';
+  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(function(list){
+    for(var i=0;i<list.length;i++){var c=list[i];
+      if(c.url.indexOf(self.location.origin)===0){c.focus();if(c.navigate)return c.navigate(u);return}
+    }
+    if(clients.openWindow)return clients.openWindow(u);
+  }));
+});
 self.addEventListener('install',function(e){self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});
 self.addEventListener('fetch',function(e){
