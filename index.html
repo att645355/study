@@ -451,6 +451,41 @@ body.nohead main{padding-top:14px}
 .xmodel{display:none;margin-top:12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px;font-size:13px;line-height:1.8}
 .xmodel.show{display:block}
 .xmodel b{display:block;color:#166534;margin-bottom:6px;font-size:12px}
+
+/* ---------- Math 0: الشكل الجديد (كورس) ---------- */
+.m0wrap{max-width:1180px;margin:0 auto;padding:0 12px}
+.m0hero{background:linear-gradient(135deg,#14170f,#2b3a1f);border-radius:18px;padding:16px;color:#fff;margin:8px 0 14px}
+.m0hero h1{margin:0 0 4px;font-size:22px}
+.m0hero .m0sub{font-size:13px;color:#c9d3b8}
+.m0acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.m0acts .btn{flex:1;min-width:120px}
+.m0acts .iconbtn{background:#ffffff1a;border:0;color:#fff;border-radius:12px;padding:0 12px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.m0chips{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 4px;-webkit-overflow-scrolling:touch}
+.m0chip{flex:none;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none}
+.m0chip.on{background:var(--grn);border-color:var(--grn);color:#fff}
+.m0cols{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){.m0cols{grid-template-columns:1.75fr 1fr;align-items:start}}
+.m0side{display:flex;flex-direction:column;gap:10px}
+.m0card{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:12px}
+.m0card h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:6px}
+.m0card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--grn)}
+.m0card .k{font-size:13px;line-height:1.8;margin:0 0 8px}
+.m0card ul{margin:0;padding-inline-start:18px;font-size:13px;line-height:1.8}
+.m0full{max-height:320px;overflow:auto}
+.m0list{display:flex;flex-direction:column;gap:4px}
+.m0row{display:flex;gap:8px;align-items:center;padding:8px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:13px}
+.m0row.on{background:#f4f8ea}
+.m0row .n{flex:none;width:22px;height:22px;border-radius:50%;background:#eef1e7;color:var(--mut);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.m0row.on .n{background:var(--grn);color:#fff}
+.m0ex{background:#fffdf5;border:1px solid #f0e6c8;border-radius:14px;padding:12px;margin-top:12px}
+.m0ex ol{margin:8px 0 0;padding-inline-start:20px;font-size:13px;line-height:1.9}
+.m0q{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:12px;margin-top:12px}
+.m0q .qq{font-size:13.5px;font-weight:700;margin-bottom:8px;line-height:1.6}
+.m0q .qo{display:block;width:100%;text-align:right;border:1px solid #e4e7dd;background:#fff;border-radius:10px;padding:9px 10px;margin:6px 0;font-family:inherit;font-size:13px;cursor:pointer}
+.m0q .qo.right{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.m0q .qo.wrong{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.m0q .qw{display:none;font-size:12.5px;color:#4b5563;background:#f7f8f3;border-radius:10px;padding:8px;margin-top:6px}
+.m0q .qw.show{display:block}
 </style>
 </head>
 <body>
@@ -459,7 +494,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=248"></script>
+<script src="data.js?v=249"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=13"></script>
@@ -2144,6 +2179,104 @@ function examPage(year){
   render();
 }
 
+
+/* ================= Math 0 — الشكل الجديد ================= */
+function m0Sub(){return D.subjects.filter(function(x){return x.id==='math0'})[0]}
+function m0Blocks(bs,kind){
+  var out='';
+  bs.forEach(function(b){
+    if(kind==='sum'&&b.t==='h')out+='<div class="k" style="font-weight:800;margin-top:6px">'+esc(b.x)+'</div>';
+    else if(kind==='sum'&&b.t==='p')out+='<div class="k">'+b.x+'</div>';
+    else if(kind==='pts'&&b.t==='n')out+='<ul><li>'+esc(b.x)+'</li></ul>';
+    else if(kind==='pts'&&b.t==='ul')out+='<ul>'+b.x.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+    else if(kind==='full'){
+      if(b.t==='h')out+='<div class="k" style="font-weight:800;margin-top:8px">'+esc(b.x)+'</div>';
+      else if(b.t==='p')out+='<div class="k">'+b.x+'</div>';
+      else if(b.t==='f')out+='<div class="k" style="text-align:center">$'+b.x+'$</div>';
+      else if(b.t==='n')out+='<div class="k" style="color:#7a5c00">• '+esc(b.x)+'</div>';
+      else if(b.t==='ul')out+='<ul>'+b.x.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+    }
+  });
+  return out;
+}
+function m0Page(sel){
+  var s=m0Sub(); if(!s){app.innerHTML='<div class="nt">مش موجود.</div>';return}
+  var n=Math.min(Math.max(+sel||1,1),s.lectures.length);
+  var l=s.lectures[n-1];
+  setBack("#/study");document.title="Math 0 · "+l.title;
+  var chips=s.lectures.map(function(x,i){
+    return '<a class="m0chip'+(x.id===n?' on':'')+'" href="#/m0/'+x.id+'">'+ar(x.id)+'</a>';
+  }).join('');
+  var side=s.lectures.map(function(x,i){
+    return '<a class="m0row'+(x.id===n?' on':'')+'" href="#/m0/'+x.id+'"><span class="n">'+ar(x.id)+'</span><span>'+esc(x.title.replace(/^السكشن\s*\d+\s*:?\s*/,''))+'</span></a>';
+  }).join('');
+  var h='<div class="m0wrap">';
+  h+='<div class="m0hero"><h1>Math 0 · رياضة ٠</h1><div class="m0sub">'+ar(s.lectures.length)+' سكشن · '+esc(l.title)+'</div>'
+    +'<div class="m0acts"><a class="btn" href="#/m0/1">▶ تشغيل الكل</a>'
+    +'<button class="iconbtn" id="m0share">مشاركة</button><button class="iconbtn" id="m0fav">مفضلة</button></div>'
+    +'<div class="m0chips">'+chips+'</div></div>';
+  h+='<div class="m0cols"><div>';
+  if(l.yt)h+='<div class="vid"><iframe src="https://www.youtube.com/embed/'+l.yt+'?rel=0&playsinline=1&modestbranding=1" title="'+esc(l.title)+'" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+  else h+='<div class="vid"><div class="vph">مفيش فيديو للسكشن ده لحد دلوقتي</div></div>';
+  h+='<div class="m0ex"><b>مثال محلول خطوة بخطوة</b>'+m0Example(n)+'</div>';
+  h+='<div class="m0q"><b>سؤالين على السكشن</b>'+m0Quiz(l,n,2,'quick')+'</div>';
+  h+='<div class="m0q"><b>امتحان السكشن</b>'+m0Quiz(l,n,5,'exam')+'</div>';
+  h+='</div>';
+  h+='<div class="m0side">';
+  h+='<div class="m0card"><h3><span class="dot"></span>السكاشن</h3><div class="m0list">'+side+'</div></div>';
+  h+='<div class="m0card"><h3><span class="dot"></span>خلاصة الحكاية</h3>'+m0Blocks(l.summary,'sum')+'</div>';
+  h+='<div class="m0card"><h3><span class="dot"></span>أهم النقاط</h3>'+m0Blocks(l.summary,'pts')+'</div>';
+  h+='<div class="m0card"><h3><span class="dot"></span>الحكاية كلها</h3><div class="m0full">'+m0Blocks(l.summary,'full')+'</div></div>';
+  h+='</div></div></div>';
+  app.innerHTML=h;
+  if(window.katex&&katex.renderMathInElement)try{katex.renderMathInElement(app,{delimiters:[{left:'$',right:'$',display:false}]})}catch(e){}
+  var sh=document.getElementById('m0share'),fv=document.getElementById('m0fav');
+  if(sh)sh.onclick=function(){try{navigator.clipboard.writeText(location.href);sh.textContent='اتنسخ ✓'}catch(e){}};
+  if(fv)fv.onclick=function(){try{localStorage.setItem('m0fav:'+n,'1');fv.textContent='في المفضلة ✓'}catch(e){}};
+  app.querySelectorAll('.m0q').forEach(function(card){
+    card.querySelectorAll('.qo').forEach(function(b){
+      b.addEventListener('click',function(){
+        var q=card.querySelectorAll('.m0q'); // noop
+        var qi=+b.getAttribute('data-qi'), oi=+b.getAttribute('data-oi');
+        var QS=JSON.parse(card.getAttribute('data-qs'));
+        if(localStorage.getItem('m0ans:'+n+':'+card.getAttribute('data-kind')+':'+qi))return;
+        localStorage.setItem('m0ans:'+n+':'+card.getAttribute('data-kind')+':'+qi,String(oi));
+        card.querySelectorAll('.qo[data-qi="'+qi+'"]').forEach(function(x){
+          var o=+x.getAttribute('data-oi');
+          if(o===QS[qi].a)x.classList.add('right'); else if(o===oi)x.classList.add('wrong');
+        });
+        var w=card.querySelector('.qw[data-qi="'+qi+'"]');if(w)w.classList.add('show');
+      });
+    });
+  });
+}
+function m0Example(n){
+  if(n!==1)return '<div class="k" style="margin-top:8px">مثال السكشن ده هيتكتب مع تعميم الشكل على باقي السكاشن.</div>';
+  return '<div class="k" style="margin-top:8px">عندك ٥ كتب مختلفة وعايز ترتبهم على رف.</div>'
+   +'<ol><li>الخطوة ١: أول مكان في الرف قدامك ٥ اختيارات.</li>'
+   +'<li>الخطوة ٢: بعد ما تحط كتاب، المكان التاني قدامه ٤ اختيارات.</li>'
+   +'<li>الخطوة ٣: وبعدين ٣، وبعدين ٢، وبعدين ١.</li>'
+   +'<li>الخطوة ٤: مبدأ العد = ضرب الاختيارات: ٥×٤×٣×٢×١ = ١٢٠.</li>'
+   +'<li>الخطوة ٥: ده بالظبط $5!$ = ١٢٠ طريقة.</li>'
+   +'<li>لو عايز تختار ٣ كتب من الـ٥ وترتبهم: $P(5,3)=\\frac{5!}{(5-3)!}=5\\times4\\times3=60$.</li>'
+   +'<li>ولو الترتيب مش مهم: $C(5,3)=\\frac{5!}{3!\\,2!}=10$ مجموعات.</li></ol>';
+}
+function m0Quiz(l,n,count,kind){
+  var QS=(l.quiz&&l.quiz.questions||[]).slice(0,count);
+  var h='<div data-kind="'+kind+'" data-qs=\''+JSON.stringify(QS).replace(/'/g,"&#39;")+'\'>';
+  QS.forEach(function(q,qi){
+    h+='<div style="margin-top:10px"><div class="qq">'+ar(qi+1)+'. '+q.q+'</div>';
+    q.o.forEach(function(o,oi){
+      var saved=localStorage.getItem('m0ans:'+n+':'+kind+':'+qi);
+      var cls='qo';
+      if(saved!==null){if(oi===q.a)cls+=' right';else if(oi===+saved)cls+=' wrong';}
+      h+='<button class="'+cls+'" type="button" data-qi="'+qi+'" data-oi="'+oi+'">'+esc(o)+'</button>';
+    });
+    h+='<div class="qw'+(localStorage.getItem('m0ans:'+n+':'+kind+':'+qi)!==null?' show':'')+'" data-qi="'+qi+'">'+esc(q.why||'')+'</div></div>';
+  });
+  return h+'</div>';
+}
+
 function route(){
   document.body.classList.remove("nohead");
   var p=(location.hash||"#/").replace(/^#\/?/,"").split("/");
@@ -2152,6 +2285,7 @@ function route(){
   if(p[0]==="s"&&p[1]&&p[2])lecture(p[1],p[2]);
   else if(p[0]==="s"&&p[1])subject(p[1]);
   else if(p[0]==="study")studyHome();
+  else if(p[0]==="m0")m0Page(p[1]);
   else if(p[0]==="exam")examPage(p[1]);
   else if(p[0]==="bank"&&typeof bankPage==="function")bankPage();
   else if(p[0]==="train")trainPage();
