@@ -400,7 +400,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=172"></script>
+<script src="data.js?v=174"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -877,17 +877,26 @@ function orbMacros(t){
   return true;
 }
 function orbBrief(){
-  var d=new Date(), day=d.getDay();
+  var d=new Date(), day=d.getDay(), ov=dayOverride(remDayKey());
   var wd=["الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"][day];
   var split={0:"صدر وظهر",1:"ذراع وأكتاف",3:"رجل وبطن وكارديو",4:"صدر وظهر"};
-  var workout=split[day]?("تمرينك النهارده "+split[day]):"النهارده راحه من الجيم";
-  var nexts=[];
+  var workout="";
+  if(ov){ if(ov.workout===true)workout="تمرينك النهارده "+(split[day]||"في الجيم"); }
+  else workout=split[day]?("تمرينك النهارده "+split[day]):"النهارده راحه من الجيم";
+  var nexts=[],ovSubs=(ov&&ov.subjects&&ov.subjects.length)?ov.subjects:null;
   D.subjects.forEach(function(sb){
     if(!sb.active)return;
+    if(ovSubs&&ovSubs.indexOf(sb.id)<0)return;
     var n=nextLec(sb);
-    if(n&&n.title)nexts.push(sb.ar.replace(/\s*\(.*\)/,"")+": "+n.title);
+    if(n&&n.title)nexts.push(ovSubs?n.title:(sb.ar.replace(/\s*\(.*\)/,"")+": "+n.title));
   });
-  var study=nexts.length?("المذاكرة: "+nexts.slice(0,2).join("، ")):"المذاكرة خلصت كلها";
+  var study;
+  if(ovSubs){
+    var names=ovSubs.map(subName).join(" و");
+    study=nexts.length?(names+" بس: "+nexts.join("، ")):("النهارده "+names+" بس، وكل محاضراتها خلصت");
+  }else{
+    study=nexts.length?("المذاكرة: "+nexts.slice(0,2).join("، ")):"المذاكرة خلصت كلها";
+  }
   var st=fitState(),t=fitTargets();
   var leftK=Math.max(0,(t.kcal||0)-(st.eaten.kcal||0));
   var leftP=Math.max(0,(t.p||0)-(st.eaten.p||0));
@@ -895,8 +904,10 @@ function orbBrief(){
   var pr=prayState(),pd=PRAYERS.filter(function(x){return pr[x]}).length;
   var prayLeft=PRAYERS.filter(function(x){return !pr[x]});
   var pray=prayLeft.length?("فاضل صلوات: "+prayLeft.join(" و")):"صلوات النهارده كلها تمت";
-  var txt="النهارده "+wd+". "+workout+". "+study+". "+food+". "+pray+".";
-  return txt;
+  var parts=["النهارده "+wd];
+  if(workout)parts.push(workout);
+  parts.push(study);parts.push(food);parts.push(pray);
+  return parts.join(". ")+".";
 }
 
 function orbHandle(raw){
@@ -1159,6 +1170,15 @@ var WEEK={
   4:[],5:[],6:[{s:"math0",t:"09:00",k:"محاضرة"}]
 };
 var SPLIT={0:"صدر وظهر",1:"ذراع وأكتاف",3:"رجل وبطن وكارديو",4:"صدر وظهر"};
+var DAYP={};
+function planLoad(){
+  return fetch("plan.json?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){return r.json()})
+    .then(function(j){DAYP=(j&&j.days)||{};return DAYP})
+    .catch(function(){DAYP={};return DAYP});
+}
+function dayOverride(k){return DAYP[k]||null}
+function subName(id){var s=D.subjects.filter(function(x){return x.id===id})[0];return s?s.ar.replace(/\s*\(.*\)/,""):id}
 function remDayKey(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function remDoneStore(){return lsGet("remDone",{})}
 function remIsDone(id){var st=remDoneStore(),k=remDayKey();return !!(st[k]&&st[k][id])}
@@ -1185,13 +1205,22 @@ function remLoad(){
     .catch(function(){REM_EXTRA=[];return REM_EXTRA});
 }
 function remItems(){
-  var out=[],day=new Date().getDay();
-  (WEEK[day]||[]).forEach(function(c,i){
+  var out=[],day=new Date().getDay(),ov=dayOverride(remDayKey()),cls=[];
+  if(ov&&ov.subjects&&ov.subjects.length){
+    ov.subjects.forEach(function(sid){
+      var w=(WEEK[day]||[]).filter(function(c){return c.s===sid})[0];
+      cls.push({s:sid,k:"مذاكرة",t:w?w.t:null});
+    });
+  }else{
+    cls=(WEEK[day]||[]).slice();
+  }
+  cls.forEach(function(c,i){
     var id="cls"+day+"-"+i;
     out.push({id:id,type:"study",title:remSubName(c.s)+" — "+c.k,note:"",due:null,hhmm:c.t,done:remIsDone(id),tap:true});
   });
-  if(SPLIT[day]){
-    out.push({id:"wrk",type:"workout",title:"تمرين "+SPLIT[day],note:"",due:null,hhmm:null,done:remIsDone("wrk"),tap:true});
+  var wantW=ov?(ov.workout===true):!!SPLIT[day];
+  if(wantW){
+    out.push({id:"wrk",type:"workout",title:"تمرين "+(SPLIT[day]||""),note:"",due:null,hhmm:null,done:remIsDone("wrk"),tap:true});
   }
   var pr=prayState();
   PRAYERS.forEach(function(x){
@@ -1332,6 +1361,7 @@ function home(){
   mktWire();
   remBind();
   remLoad().then(function(){remRefresh();remSchedule()});
+  planLoad().then(function(){remRefresh()});
   loadMatches();
   app.querySelectorAll(".pray").forEach(function(b){
     b.onclick=function(){
