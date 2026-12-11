@@ -415,7 +415,7 @@ video::-webkit-media-text-track-display-backdrop{background:transparent !importa
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=216"></script>
+<script src="data.js?v=217"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1412,6 +1412,24 @@ function topPlayer(l,alt){
   return h;
 }
 /* ===== تلات مشغلات لماث ١: ١ شرح أحمودي · ٢ MENOX · ٣ محاضرة الكتاب ===== */
+/* كابشن الفيديو: نخلي الـcue نفسه تحت خالص وبعرض ٩٠٪ ومتوسّط */
+function cueSetup(v){
+  if(!v||!v.textTracks||!v.textTracks.length)return;
+  var tr=v.textTracks[0];
+  function cfg(){
+    if(!tr.cues)return;
+    for(var i=0;i<tr.cues.length;i++){
+      var c=tr.cues[i];
+      try{c.snapToLines=false;c.line="94%";c.lineAlign="end";c.position="50%";c.size="90%";c.align="center"}catch(e){}
+    }
+  }
+  cfg();setTimeout(cfg,400);setTimeout(cfg,1500);
+  if(!tr.__cfg){tr.__cfg=1;tr.addEventListener("cuechange",cfg)}
+}
+document.addEventListener("loadedmetadata",function(ev){
+  var v=ev.target;
+  if(v&&v.tagName==="VIDEO")cueSetup(v);
+},true);
 function p3inner(w,d){
   if(w==="mine"){
     if(d.mineF){
