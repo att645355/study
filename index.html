@@ -403,7 +403,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=182"></script>
+<script src="data.js?v=183"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -797,13 +797,18 @@ function orbPickVoice(){
 var TTS={q:[],i:0,el:null,cb:null,unlocked:false,waiting:false,wd:0,cur:"",dead:0};
 function ttsChunks(t){
   var s=String(t||"").replace(/\s+/g," ").trim(),out=[];
-  while(s.length>180){
-    var cut=s.lastIndexOf(" ",180);
-    if(cut<60)cut=180;
-    out.push(s.slice(0,cut));
-    s=s.slice(cut).trim();
-  }
-  if(s)out.push(s);
+  var s2=s.replace(/(\d)\.(\d)/g,"$1\u0001$2");
+  var parts=(s2.match(/[^.!؟\n]+[.!؟]*/g)||[s2]).map(function(x){return x.replace(/\u0001/g,".")});
+  parts.forEach(function(seg){
+    seg=seg.trim();if(!seg)return;
+    while(seg.length>170){
+      var cut=seg.lastIndexOf(" ",170);
+      if(cut<60)cut=170;
+      out.push(seg.slice(0,cut));seg=seg.slice(cut).trim();
+    }
+    if(seg)out.push(seg);
+  });
+  if(!out.length&&s)out.push(s);
   return out;
 }
 function ttsUrl(t){return "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q="+encodeURIComponent(t)}
@@ -821,7 +826,8 @@ function ttsNext(){
   var a=TTS.el||(TTS.el=new Audio());
   a.preload="auto";
   a.src=ttsUrl(TTS.q[TTS.i++]);
-  a.onended=function(){ttsNext()};
+  try{a.playbackRate=0.88;a.preservesPitch=true}catch(e){}
+  a.onended=function(){setTimeout(ttsNext,220)};
   a.onerror=function(){ttsFail("error")};
   clearTimeout(TTS.wd);
   TTS.wd=setTimeout(function(){try{if(a.currentTime<0.05)ttsFail("stall")}catch(e){ttsFail("stall")}},6000);
