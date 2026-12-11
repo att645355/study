@@ -346,9 +346,7 @@ function course(sel){
       <div>
         <div class="player">
           <div class="vidbox">
-            <video id="v" controls playsinline preload="metadata" poster="${L.poster}" src="${L.v||''}">
-              ${L.cc?`<track kind="subtitles" srclang="ar" label="عربي" src="${L.cc}" default>`:''}
-            </video>
+            <video id="v" controls playsinline preload="metadata" poster="${L.poster}" src="${L.v||''}"></video>
           </div>
         </div>
         <div class="tabs">
