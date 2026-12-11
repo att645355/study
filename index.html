@@ -494,7 +494,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=249"></script>
+<script src="data.js?v=250"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=13"></script>
@@ -1407,7 +1407,7 @@ function subject(sid){
     var ok=unlocked(s,i)&&!l.soon,pd=passed(s.id,l.id);
     var sub=pd?"خلصت":(l.soon?(l.soonMsg||"الفيديو هيتضاف قريب"):(ok?(lectureReady(l)?"جاهزة":"المحتوى لسه هيتضاف"):"اخلص امتحان المحاضرة اللي قبلها"));
     var lsub=subsOf(s.id,l.id);if(lsub&&s.id!=='math0')sub=sub+' · '+ar(subsDone(s.id,l.id))+'/'+ar(lsub.length);
-h+='<div class="row'+(ok?'':' off')+'"'+(ok?' onclick="location.hash=\'#/s/'+s.id+'/'+l.id+'\'"':'')+'><div class="av '+(pd?'done':(ok?'':'lock'))+'">'+(pd?IC.check:((ok||l.soon)?ar(i+1):IC.lock))+'</div><div class="rt"><b>'+esc(l.title)+'</b><small>'+sub+'</small></div>'+(ok?IC.chev:'')+'</div>';
+h+='<div class="row'+(ok?'':' off')+'"'+(ok?' onclick="location.hash=\''+((s.id==='math0')?'#/m0/':'#/s/'+s.id+'/')+l.id+'\'"':'')+'><div class="av '+(pd?'done':(ok?'':'lock'))+'">'+(pd?IC.check:((ok||l.soon)?ar(i+1):IC.lock))+'</div><div class="rt"><b>'+esc(l.title)+'</b><small>'+sub+'</small></div>'+(ok?IC.chev:'')+'</div>';
   });
   h+='</div>';
 
@@ -1945,6 +1945,7 @@ document.addEventListener("click",function(ev){
   }
 },false);
 function lecture(sid,lid){
+  if(sid==='math0'){location.hash='#/m0/'+lid;return}
   var s=D.subjects.filter(function(x){return x.id===sid})[0];
   if(!s){location.hash="#/";return}
   var i=-1;s.lectures.forEach(function(l,k){if(String(l.id)===String(lid))i=k});
