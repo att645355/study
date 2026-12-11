@@ -287,6 +287,11 @@ body.bare header{background:transparent;border:0;box-shadow:none;padding:10px 10
 body.bare header h1{display:none}
 body.bare .hb{background:#eef3e4;color:#2f5200;border:1px solid #dfe5d2}
 body.bare main{padding-top:4px}
+.syncrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.syncbtn{border:1px solid #cfe3ab;background:#f4f9ea;color:#2f5200;border-radius:999px;padding:9px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.syncbtn.ghost{background:#fff;border-color:#e2e6da;color:#5c6357}
+.syncst{font-size:12.5px;color:#6b7260}
+.syncst b{color:#2f5200}
 .q2{padding:12px 0;border-top:1px solid #eef0ea}
 .q2:first-of-type{border-top:0;padding-top:2px}
 .q2q{margin:0 0 8px;font-size:15px;font-weight:600;line-height:1.8}
@@ -397,7 +402,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=206"></script>
+<script src="data.js?v=207"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -896,8 +901,101 @@ var PROG_LS="study.prog.done.v1";
 function progLocal(){try{return JSON.parse(localStorage.getItem(PROG_LS))||{}}catch(e){return{}}}
 function progSetLocal(o){try{localStorage.setItem(PROG_LS,JSON.stringify(o))}catch(e){}}
 function progW(sid,lid){var k=sid+":"+lid,m=progLocal();if(m[k]!==undefined)return !!m[k];return !!PROG[k]}
-function progMark(sid,lid){var m=progLocal();m[sid+":"+lid]=1;progSetLocal(m);try{P[sid]=P[sid]||{};P[sid][lid]=1;save()}catch(e){}}
-function progToggle(sid,lid){var m=progLocal(),k=sid+":"+lid,cur=progW(sid,lid);m[k]=cur?0:1;progSetLocal(m);return !!m[k]}
+/* ===== مزامنة التقدم بين الأجهزة (Firebase) ===== */
+var FB_CFG={apiKey:"AIzaSyBkpgT86Cf7wI6AUd-7hRSgE8p58tKk6bo",authDomain:"study-a7moudi.firebaseapp.com",projectId:"study-a7moudi",storageBucket:"study-a7moudi.firebasestorage.app",messagingSenderId:"182262019765",appId:"1:182262019765:web:0420f9598b5dd05e45b0fc"};
+var FB={ready:false,user:null,db:null,auth:null,err:"",busy:false};
+function fbLoad(cb){
+  if(window.firebase&&window.firebase.firestore&&window.firebase.auth){cb();return}
+  var v="10.12.2",urls=["https://www.gstatic.com/firebasejs/"+v+"/firebase-app-compat.js","https://www.gstatic.com/firebasejs/"+v+"/firebase-auth-compat.js","https://www.gstatic.com/firebasejs/"+v+"/firebase-firestore-compat.js"];
+  var n=0;
+  urls.forEach(function(u){
+    var sc=document.createElement("script");sc.src=u;
+    sc.onload=function(){if(++n===urls.length)cb()};
+    sc.onerror=function(){FB.err="sdk"};
+    document.head.appendChild(sc);
+  });
+}
+function fbInit(){
+  if(FB.ready)return true;
+  try{
+    if(!window.firebase)return false;
+    if(!firebase.apps.length)firebase.initializeApp(FB_CFG);
+    FB.auth=firebase.auth();FB.db=firebase.firestore();FB.ready=true;
+    FB.auth.onAuthStateChanged(function(u){
+      FB.user=u||null;
+      if(u)fbPull();
+      if((location.hash||"").indexOf("#/progress")===0)progPage();
+    });
+    return true;
+  }catch(e){FB.err="init";return false}
+}
+function doneMap(){
+  var m=progLocal(),out={},k;
+  for(k in m)if(m[k])out[k]=1;
+  for(var s in P)if(P[s])for(var l in P[s])if(P[s][l])out[s+":"+l]=1;
+  return out;
+}
+function applyDone(obj){
+  var m=progLocal(),ch=false,k;
+  for(k in obj){if(obj[k]&&!m[k]){m[k]=1;ch=true}}
+  if(ch)progSetLocal(m);
+  for(k in obj){
+    if(!obj[k])continue;
+    var i=k.indexOf(":");if(i<0)continue;
+    var s=k.slice(0,i),l=k.slice(i+1);
+    if(!(P[s]&&P[s][l])){P[s]=P[s]||{};P[s][l]=1;save()}
+  }
+}
+var syncTimer=null;
+function fbPush(){
+  if(!FB.ready||!FB.user||!FB.db)return;
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(function(){
+    try{
+      FB.db.collection("study_progress").doc(FB.user.uid).set({done:doneMap(),updated:Date.now()},{merge:true}).then(function(){FB.err=""}).catch(function(e){FB.err=(e&&e.code)||"write"});
+    }catch(e){FB.err="write"}
+  },600);
+}
+function fbPull(cb){
+  if(!FB.ready||!FB.user||!FB.db){if(cb)cb(false);return}
+  FB.db.collection("study_progress").doc(FB.user.uid).get().then(function(d){
+    var remote=(d.exists&&d.data()&&d.data().done)||{};
+    var merged=doneMap(),k;
+    for(k in remote)if(remote[k])merged[k]=1;
+    applyDone(merged);
+    return FB.db.collection("study_progress").doc(FB.user.uid).set({done:merged,updated:Date.now()},{merge:true});
+  }).then(function(){FB.err="";if(cb)cb(true)}).catch(function(e){FB.err=(e&&e.code)||"pull";if(cb)cb(false)});
+}
+function fbSignIn(){
+  FB.busy=true;
+  fbLoad(function(){
+    if(!fbInit()){FB.busy=false;progPage();return}
+    try{localStorage.setItem('study.fb.on','1')}catch(e){}
+    var p=new firebase.auth.GoogleAuthProvider();
+    FB.auth.signInWithPopup(p).catch(function(e){
+      var c=(e&&e.code)||"";
+      if(/popup|cancelled|blocked/.test(c)){FB.auth.signInWithRedirect(p).catch(function(){FB.err=c;FB.busy=false})}
+      else{FB.err=c;FB.busy=false}
+    });
+  });
+}
+function fbSignOut(){ if(FB.auth)FB.auth.signOut(); }
+function syncCard(){
+  var h='<div class="card"><h2>'+IC.check+'المزامنة بين الأجهزة</h2>';
+  if(FB.err&&FB.err!=="sdk")h+='<div class="nt" style="margin:0 0 10px;font-size:12.5px">حصلت مشكلة في المزامنة ('+esc(FB.err)+'). جرّب تحديث الصفحة.</div>';
+  if(FB.user){
+    h+='<div class="syncst">متزامن مع <b dir="ltr">'+esc(FB.user.email||FB.user.uid)+'</b> — علاماتك بتتحدّث على كل أجهزتك.</div>'
+     +'<div class="syncrow"><button class="syncbtn ghost" type="button" onclick="fbSignOut()">فصل الجهاز</button></div>';
+  }else{
+    h+='<div class="syncst">التقدم محفوظ على الجهاز ده لوحده. سجّل دخول بحساب جوجل بتاعك مرة واحدة على كل جهاز، وهتلاقي نفس علاماتك على التابلت والفون.</div>'
+     +'<div class="syncrow"><button class="syncbtn" type="button" onclick="fbSignIn()">اربط جهازك بحساب جوجل</button></div>'
+     +'<div class="ythint">لو الزرار مفتحش نافذة، افتح الموقع في كروم أو سفاري بدل المتصفح الداخلي.</div>';
+  }
+  return h+'</div>';
+}
+window.fbSignIn=fbSignIn;window.fbSignOut=fbSignOut;
+function progMark(sid,lid){var m=progLocal();m[sid+":"+lid]=1;progSetLocal(m);try{P[sid]=P[sid]||{};P[sid][lid]=1;save()}catch(e){}fbPush()}
+function progToggle(sid,lid){var m=progLocal(),k=sid+":"+lid,cur=progW(sid,lid);m[k]=cur?0:1;progSetLocal(m);fbPush();return !!m[k]}
 function progTotals(){
   var ok=0,tot=0;
   D.subjects.forEach(function(s){(s.lectures||[]).forEach(function(l){tot++;if(progW(s.id,l.id))ok++})});
@@ -919,7 +1017,7 @@ function progPage(){
   setBack("#/");document.title="التقدم";
   var t=progTotals();
   var h='<h2 class="pt">التقدم</h2><div class="card"><h2>'+IC.check+'الملخص<span class="h2sub" id="progsum" dir="ltr">'+ar(t.ok)+' / '+ar(t.tot)+'</span></h2>'
-    +'<div class="nt" style="margin:0;font-size:12.5px">دوس على أي محاضرة خلصتها، والعلامة بتتحفظ على جهازك.</div></div>';
+    +'<div class="nt" style="margin:0;font-size:12.5px">دوس على أي محاضرة خلصتها، والعلامة بتتحفظ على جهازك.</div></div>'+syncCard();
   D.subjects.forEach(function(s){
     if(!s.lectures||!s.lectures.length)return;
     h+='<div class="sec">'+esc(arShort(s))+'</div><div class="prays one">';
@@ -1813,6 +1911,7 @@ function route(){
   else home();
 }
 window.addEventListener("hashchange",route);route();
+try{if(localStorage.getItem('study.fb.on')==='1')fbLoad(function(){fbInit()})}catch(e){}
 Promise.all([remLoad(),planLoad(),mealsLoad(),progLoad(),epiLoad()]).then(function(){
   var hs=location.hash||"";
   if(hs.indexOf("#/rem")===0)remPage();
