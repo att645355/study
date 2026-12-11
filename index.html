@@ -285,6 +285,15 @@ body.nohead main{padding-top:14px}
 .m1btn{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;background:#fafafa;border:1px solid #f0f0f0;border-radius:12px;padding:9px 11px}
 .m1btn b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--m);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center}
 .m1btn span{flex:1;min-width:0;font-size:13px;line-height:1.4}
+.m1btn.off{opacity:.55}
+.prays.one{grid-template-columns:1fr}
+.prays.one .pray{align-items:flex-start}
+.pray .ptxt{flex:1;min-width:0;font-size:13px;line-height:1.4;text-align:start}
+.pray .ptxt b{display:inline-block;min-width:20px;color:#999;font-weight:600}
+.mgrid{display:flex;flex-direction:column;gap:6px}
+.mrow{display:flex;align-items:center;gap:10px;background:#fafafa;border:1px solid #f0f0f0;border-radius:12px;padding:9px 11px}
+.mrow .mt{flex:0 0 auto;font-size:12px;color:#555;background:#fff;border:1px solid #eee;border-radius:8px;padding:2px 7px}
+.mrow .mn{flex:1;min-width:0;font-size:13px;line-height:1.4}
 .lt{unicode-bidi:isolate}
 .ythint{font-size:11px;color:#999;margin-top:6px}
 .pcard.txt{padding:14px 16px;margin:0 0 10px}
@@ -344,7 +353,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=195"></script>
+<script src="data.js?v=196"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -774,6 +783,104 @@ function remSchedule(){
     }
   });
 }
+/* ===== مادة اليوم + الوجبات + التقدم ===== */
+function subjOf(id){return D.subjects.filter(function(x){return x.id===id})[0]}
+function arShort(s){return String(s.ar||s.title||'').replace(/\s*\(.*\)\s*/,' ').trim()}
+function todaySubs(){
+  var ov=dayOverride(remDayKey()), ids=[];
+  if(ov&&ov.subjects&&ov.subjects.length){ids=ov.subjects.slice()}
+  else{var w=WEEK[new Date().getDay()]||[];w.forEach(function(x){if(ids.indexOf(x.s)<0)ids.push(x.s)})}
+  return ids;
+}
+function dayCards(){
+  var ids=todaySubs(),h="";
+  if(!ids.length)h+='<div class="card"><h2>'+IC.book+'النهارده</h2><div class="nt" style="margin:0;font-size:13px">مفيش محاضرات النهارده في الخطة.</div></div>';
+  ids.forEach(function(id){
+    var s=subjOf(id);if(!s)return;
+    if(!s.lectures||!s.lectures.length){
+      h+='<div class="card"><h2>'+IC.book+esc(arShort(s))+'</h2><div class="nt" style="margin:0;font-size:13px">لسه مفيش محاضرات مكتوبة في المادة دي.</div></div>';
+      return;
+    }
+    h+='<div class="card"><h2>'+IC.book+esc(arShort(s))+' — المحاضرات</h2><div class="m1grid">';
+    s.lectures.forEach(function(l,i){
+      var ok=unlocked(s,i)&&!l.soon;
+      var href=ok?('#/s/'+s.id+'/'+l.id):('#/s/'+s.id);
+      h+='<a class="m1btn'+(ok?'':' off')+'" href="'+href+'"><b>'+ar(l.id)+'</b><span>'+esc(l.title)+'</span></a>';
+    });
+    h+='</div></div>';
+  });
+  return '<div id="daycards">'+h+'</div>';
+}
+var MEALS=null;
+function mealsLoad(){return fetch("meals.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){MEALS=(j&&j.items)||[];return MEALS}).catch(function(){MEALS=[];return MEALS})}
+function gymDay(){
+  var ov=dayOverride(remDayKey());
+  if(ov&&typeof ov.workout==="boolean")return ov.workout;
+  return !!SPLIT[new Date().getDay()];
+}
+function mealRow(m){return '<div class="mrow"><span class="mt">'+esc(m.t)+'</span><span class="mn">'+esc(m.name)+'</span></div>'}
+function mealsCard(){
+  var g=gymDay(),list=(MEALS||[]).filter(function(m){return !m.gym||g});
+  var h='<div class="card" id="mealscard"><h2>'+IC.check+'وجبات اليوم<span class="h2sub">'+(g?"يوم تمرين":"يوم من غير تمرين")+'</span></h2>';
+  h+=list.length?('<div class="mgrid">'+list.map(mealRow).join("")+'</div>'):'<div class="nt" style="margin:0;font-size:13px">لسه مفيش وجبات مكتوبة.</div>';
+  h+='<button class="rembtn" onclick="location.hash=\'#/meals\'">كل الوجبات والتفاصيل</button></div>';
+  return h;
+}
+function mealsPage(){
+  setBack("#/");document.title="الوجبات";
+  var g=gymDay(),all=MEALS||[];
+  var h='<h2 class="pt">وجبات اليوم</h2>';
+  h+='<div class="card"><h2>'+IC.check+(g?"وجبات يوم تمرين":"وجبات يوم من غير تمرين")+'</h2>'
+    +'<div class="nt" style="margin:0 0 10px;font-size:12.5px">'+(g?"النهارده تمرين، فالوجبات اللي قبل وبعد التمرين داخلة معاك.":"النهارده من غير تمرين، فوجبات التمرين مش داخلة.")+'</div>'
+    +'<div class="mgrid">'+all.filter(function(m){return !m.gym||g}).map(mealRow).join("")+'</div></div>';
+  if(g){
+    h+='<div class="card"><h2>'+IC.book+'ترتيب اليوم</h2><div class="nt" style="margin:0;font-size:12.5px">قبل التمرين بساعة وربع تقريبًا، وبعد التمرين على طول. التمرين ٩ بالليل.</div></div>';
+  }else{
+    var gonly=all.filter(function(m){return m.gym});
+    if(gonly.length)h+='<div class="card"><h2>'+IC.book+'وجبات أيام التمرين</h2><div class="nt" style="margin:0 0 10px;font-size:12.5px">دي بتظهر بس في أيام التمرين.</div><div class="mgrid">'+gonly.map(mealRow).join("")+'</div></div>';
+  }
+  app.innerHTML=h;
+}
+var PROG={};
+function progLoad(){return fetch("progress.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){PROG=(j&&j.lectures)||{};return PROG}).catch(function(){PROG={};return PROG})}
+var PROG_LS="study.prog.done.v1";
+function progLocal(){try{return JSON.parse(localStorage.getItem(PROG_LS))||{}}catch(e){return{}}}
+function progSetLocal(o){try{localStorage.setItem(PROG_LS,JSON.stringify(o))}catch(e){}}
+function progW(sid,lid){var k=sid+":"+lid,m=progLocal();if(m[k]!==undefined)return !!m[k];return !!PROG[k]}
+function progToggle(sid,lid){var m=progLocal(),k=sid+":"+lid,cur=progW(sid,lid);m[k]=cur?0:1;progSetLocal(m);return !!m[k]}
+function progTotals(){
+  var ok=0,tot=0;
+  D.subjects.forEach(function(s){(s.lectures||[]).forEach(function(l){tot++;if(progW(s.id,l.id))ok++})});
+  return {ok:ok,tot:tot};
+}
+function progCard(){
+  var t=progTotals(),rows="";
+  D.subjects.forEach(function(s){
+    if(!s.lectures||!s.lectures.length)return;
+    var n=s.lectures.filter(function(l){return progW(s.id,l.id)}).length;
+    rows+='<div class="mrow"><span class="mn">'+esc(arShort(s))+'</span><span class="mt">'+ar(n)+' / '+ar(s.lectures.length)+'</span></div>';
+  });
+  var h='<div class="card" id="progcard"><h2>'+IC.check+'التقدم<span class="h2sub">'+ar(t.ok)+' من '+ar(t.tot)+'</span></h2>';
+  h+=rows?('<div class="mgrid">'+rows+'</div>'):'<div class="nt" style="margin:0;font-size:13px">لسه مفيش تقدم مسجّل.</div>';
+  h+='<button class="rembtn" onclick="location.hash=\'#/progress\'">كل المحاضرات</button></div>';
+  return h;
+}
+function progPage(){
+  setBack("#/");document.title="التقدم";
+  var t=progTotals();
+  var h='<h2 class="pt">التقدم</h2><div class="card"><h2>'+IC.check+'الملخص<span class="h2sub" id="progsum">'+ar(t.ok)+' من '+ar(t.tot)+'</span></h2>'
+    +'<div class="nt" style="margin:0;font-size:12.5px">دوس على أي محاضرة خلصتها، والعلامة بتتحفظ على جهازك.</div></div>';
+  D.subjects.forEach(function(s){
+    if(!s.lectures||!s.lectures.length)return;
+    h+='<div class="sec">'+esc(arShort(s))+'</div><div class="prays one">';
+    s.lectures.forEach(function(l){
+      var w=progW(s.id,l.id);
+      h+='<button class="pray progbtn'+(w?' on':'')+'" data-prog="'+s.id+':'+l.id+'"><span class="pk">'+IC.check+'</span><span class="ptxt"><b>'+ar(l.id)+'</b> '+esc(l.title)+'</span></button>';
+    });
+    h+='</div>';
+  });
+  app.innerHTML=h;
+}
 function home(){
   setBack(null);document.title="دراسة";document.body.classList.add("nohead");
   var pr=prayState(), done=PRAYERS.filter(function(x){return pr[x]}).length;
@@ -784,14 +891,7 @@ function home(){
     h+='<button class="pray'+(pr[x]?' on':'')+'" data-pray="'+x+'"><span class="pk">'+IC.check+'</span><span>'+x+'</span></button>';
   });
   h+='</div></div>';
-  var m1=D.subjects.filter(function(x){return x.id==="math1"})[0];
-  if(m1&&m1.lectures&&m1.lectures.length){
-    h+='<div class="card"><h2>'+IC.book+'ماث ١ — المحاضرات</h2><div class="m1grid">';
-    m1.lectures.forEach(function(l){
-      h+='<a class="m1btn" href="#/s/math1/'+l.id+'"><b>'+ar(l.id)+'</b><span>'+esc(l.title)+'</span></a>';
-    });
-    h+='</div></div>';
-  }
+  h+=dayCards()+mealsCard()+progCard();
   h+=remHomeCard()+'<div id="mt"></div>';
   app.innerHTML=h;
   remBind();
@@ -804,7 +904,7 @@ function home(){
       lsSet(prayKey(),st);
       b.className="pray"+(st[k]?" on":"");
       var d=PRAYERS.filter(function(x){return st[x]}).length;
-      var sub=app.querySelector(".h2sub");if(sub)sub.innerHTML='<span dir="ltr">'+ar(d)+" / "+ar(PRAYERS.length)+"</span>";
+      var pcard=b.closest(".card"),sub=pcard?pcard.querySelector(".h2sub"):null;if(sub)sub.innerHTML='<span dir="ltr">'+ar(d)+" / "+ar(PRAYERS.length)+'</span>';
     };
   });
 }
@@ -960,7 +1060,7 @@ function discParts(l){
 function topPlayer(l){
   var bv=(l.video&&/^assets\/.*\.mp4$/.test(l.video))?l.video:"";
   var ytv=(l.summary||[]).filter(function(b){return b.t==="ytv"&&b.v})[0];
-  var yid=ytv?ytv.v:"";
+  var yid=ytv?ytv.v:(ytId(l.video||"")||ytId(l.yt||"")||"");
   if(!bv&&!yid)return"";
   var yt=yid?("https://www.youtube.com/watch?v="+yid):"";
   var h='<div class="card tpcard">';
@@ -1209,7 +1309,17 @@ function altOpen(chip){
 document.addEventListener("click",function(ev){
   var t=ev.target;
   var c=t.closest?t.closest(".altplay"):null;
-  if(c){ev.preventDefault();altOpen(c)}
+  if(c){ev.preventDefault();altOpen(c);return}
+  var pb=t.closest?t.closest("[data-prog]"):null;
+  if(pb){
+    ev.preventDefault();
+    var k=pb.getAttribute("data-prog"),i=k.indexOf(":"),w=progToggle(k.slice(0,i),k.slice(i+1));
+    pb.classList.toggle("on",w);
+    var sm=document.getElementById("progsum");
+    if(sm){var tt=progTotals();sm.innerHTML=ar(tt.ok)+" من "+ar(tt.tot)}
+    var pc=document.getElementById("progcard");if(pc)pc.outerHTML=progCard();
+    return;
+  }
 },false);
 function lecture(sid,lid){
   var s=D.subjects.filter(function(x){return x.id===sid})[0];
@@ -1237,12 +1347,11 @@ function lecture(sid,lid){
   l.__k=s.id+':'+l.id;
   CUR.s=s.id;CUR.l=l;
   var sm=blockCard(s,l)+'<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(sumOf(s,l))+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
-  var lh='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2>'
-   +'<div class="lechead"><button class="lbtn ldone'+(lecDone(s.id,l.id)?' on':'')+'" data-lec="1">'+IC.check+'<span>\u062e\u0644\u0635\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button>'
-   +'<button class="lbtn lplay" data-lec="1">'+IC.play+'<span>\u0634\u063a\u0651\u0644 \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button></div></div>';
+  var lh='<div class="lhead"><div class="crumb">'+esc(arShort(s))+' / '+T(l.title)+'</div><h2 class="pt">'+T(l.title)+'</h2>'
+   +'<div class="lechead"><button class="lbtn ldone'+(progW(s.id,l.id)?' on':'')+'" data-prog="'+s.id+':'+l.id+'">'+IC.check+'<span>\u062e\u0644\u0635\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button></div></div>';
   if(s.id==="discrete"){
     var _p=discParts(l);
-    h=topPlayer(l)+altCard(l)+fourHtml(l)+_p.join("")+bankCard(l,s.id)+'<div id="qz"></div>';
+    h=lh+topPlayer(l)+altCard(l)+fourHtml(l)+_p.join("")+bankCard(l,s.id)+'<div id="qz"></div>';
     app.innerHTML=h;
     katex(app);
     if(!app.__dl2){app.__dl2=1;app.addEventListener("click",function(ev){
@@ -1257,23 +1366,12 @@ function lecture(sid,lid){
     quiz(s,i);
     return;
   }
-  var simple=(s.id==='math0'||s.id==='report');
-  var h;
-  if(simple){
-    var sy=ytId(l.video)||l.yt||(clx&&clx[0]&&clx[0].yt)||'';
-    var smp4=/^assets\/.*\.mp4$/.test(l.video||'');
-    var sv=smp4?('<div class="card"><div class="vid"><video controls playsinline preload="metadata" poster="'+l.video.replace(/\.mp4$/,'.jpg')+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+l.video+'"></video></div></div>'):(sy?('<div class="card"><div class="vid"><iframe src="'+ytSrc(sy)+'" title="فيديو المحاضرة" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div></div>'):'');
-    var sc='<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(sumOf(s,l)?'<div class="sm" id="sm">'+summaryHtml(sumOf(s,l))+'</div>':'<div class="ph">الملخص هيتكتب بعد ما تبعتها</div>')+'</div>';
-    h='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2></div>'+sv+sc+bankCard(l,s.id)+'<div id="qz"></div>';
-  }
-  else if(clx){
-    if(s.id==='math1'){
-      h=topPlayer(l)+m1Alt(l)+(l.parts&&l.parts.length?v:'')+sm+bankCard(l,s.id)+'<div id="qz"></div>';
-    }else{
-      h=lh+'<div class="lec one"><div>'+sm+'</div></div>'+bankCard(l,s.id)+'<div id="qz"></div>';
-    }
-  }
-  else{h=lh+'<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+(s.id==='math1'?m1Alt(l):'')+bankCard(l,s.id)+'<div id="qz"></div>';}
+  /* كل المواد بنفس الهيكل: العنوان، المشغل فوق، كارت الشرح العربي، الخلاصة، المحتوى، الامتحان */
+  var partsBlk=(l.parts&&l.parts.length)?v:'';
+  var arabic=(s.id==='math1')?m1Alt(l):(s.id==='discrete'?altCard(l):'');
+  var four=(s.id==='discrete')?fourHtml(l):'';
+  var tp=(l.parts&&l.parts.length)?'':topPlayer(l);
+  var h=lh+tp+arabic+four+partsBlk+sm+bankCard(l,s.id)+'<div id="qz"></div>';
   app.innerHTML=h;
   katex(app);
   if(!app.__dl){app.__dl=1;app.addEventListener('click',function(ev){
@@ -1284,7 +1382,7 @@ function lecture(sid,lid){
     if(t2.closest&&t2.closest('.bkshow')){var sol=t2.closest('.bkq').querySelector('.bksol');if(sol){var op=sol.getAttribute('data-open')==='1';sol.setAttribute('data-open',op?'0':'1');t2.closest('.bkshow').textContent=op?'اعرض الحل':'اخفي الحل'}return}
     var yg=t2.closest?t2.closest('.ytgo'):null;
     if(yg){var box=yg.parentNode.querySelector('.ytin');if(box&&!box.firstChild){var f=document.createElement('iframe');f.src=yg.getAttribute('data-src');f.setAttribute('allow','accelerometer;encrypted-media;picture-in-picture;fullscreen');f.setAttribute('allowfullscreen','');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');f.title='شرح على يوتيوب';box.appendChild(f)}yg.style.display='none';return}
-    if(t2.closest&&t2.closest('.ldone')){var on=lecToggle(CUR.s,CUR.l.id);var b=t2.closest('.ldone');b.className='lbtn ldone'+(on?' on':'');return}
+    if(t2.closest&&t2.closest('.ldone')){var on=progToggle(CUR.s,CUR.l.id);var b=t2.closest('.ldone');b.className='lbtn ldone'+(on?' on':'');return}
     if(t2.closest&&t2.closest('.lplay')){var fp=document.querySelector('.subfoot .subplay');if(fp){fp.scrollIntoView({block:'center'});fp.click()}return}
     var chip=t2.closest?t2.closest('.subplay'):null;
     if(chip){if(chip.getAttribute('data-full'))openFull(chip);else openClip(chip);return}
@@ -1392,12 +1490,23 @@ function route(){
   else if(p[0]==="study")studyHome();
   else if(p[0]==="train")trainPage();
   else if(p[0]==="rem")remPage();
+  else if(p[0]==="meals")mealsPage();
+  else if(p[0]==="progress")progPage();
   else home();
 }
 window.addEventListener("hashchange",route);route();
-Promise.all([remLoad(),planLoad()]).then(function(){
-  if((location.hash||"").indexOf("#/rem")===0)remPage();
-  else{var _rc=document.getElementById("remcard");if(_rc)_rc.outerHTML=remHomeCard();remBind();remSchedule()}
+Promise.all([remLoad(),planLoad(),mealsLoad(),progLoad()]).then(function(){
+  var hs=location.hash||"";
+  if(hs.indexOf("#/rem")===0)remPage();
+  else if(hs.indexOf("#/meals")===0)mealsPage();
+  else if(hs.indexOf("#/progress")===0)progPage();
+  else{
+    var _rc=document.getElementById("remcard");if(_rc)_rc.outerHTML=remHomeCard();
+    var _dc=document.getElementById("daycards");if(_dc)_dc.outerHTML=dayCards();
+    var _mc=document.getElementById("mealscard");if(_mc)_mc.outerHTML=mealsCard();
+    var _pc=document.getElementById("progcard");if(_pc)_pc.outerHTML=progCard();
+    remBind();remSchedule()
+  }
 });
 })();
 </script>
