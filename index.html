@@ -372,7 +372,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=202"></script>
+<script src="data.js?v=203"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1246,7 +1246,7 @@ function topPlayer(l,alt){
   var cur=(bv||lecYt)?"lec":"alt";
   var h='<div class="card tpcard">';
   if((bv||lecYt)&&altv){
-    h+='<div class="pswbar"><button class="pswb on" type="button" data-psw="lec">المحاضرة</button><button class="pswb" type="button" data-psw="alt">مشغل يوتيوب</button></div>';
+    h+='<div class="pswbar"><button class="pswb on" type="button" data-psw="lec">مشغل</button><button class="pswb" type="button" data-psw="alt">مشغل يوتيوب</button></div>';
   }
   h+='<div class="vid pf" data-cur="'+cur+'" data-lecfile="'+bv+'" data-lecyt="'+(lecYt?ytSrc(lecYt,0):"")+'" data-alt="'+(altv?ytSrc(altv,0):"")+'">';
   if(bv){
@@ -1259,15 +1259,6 @@ function topPlayer(l,alt){
     h+=ytFrame(ytSrc(altv,0),"شرح عربي");
   }
   h+='</div>';
-  var cap='';
-  if(altv&&(bv||lecYt)){
-    cap='<div class="pfcap"><b>المحاضرة:</b> تسجيل المحاضرة زي ما هو. &nbsp;•&nbsp; <b>مشغل يوتيوب:</b> '+(alt.who?esc(alt.who):"شرح تاني للموضوع")+' على يوتيوب.</div>';
-  }else if(altv){
-    cap='<div class="pfcap"><b>مشغل يوتيوب:</b> '+(alt.who?esc(alt.who):"شرح عربي")+' على يوتيوب. مفيش تسجيل للمحاضرة دي، فالشرح العربي هو الأساسي هنا.</div>';
-  }else if(bv||lecYt){
-    cap='<div class="pfcap"><b>المحاضرة:</b> تسجيل المحاضرة. مفيش شرح عربي للمحاضرة دي لحد دلوقتي.</div>';
-  }
-  if(cap)h+=cap;
   if(lecUrl){h+='<div class="pmeta"><a href="'+lecUrl+'" target="_blank" rel="noopener">افتح المحاضرة على يوتيوب</a><div class="ythint">لو يوتيوب طلب تسجيل دخول أو تأكيد إنك مش روبوت، دوس «افتح المحاضرة على يوتيوب».</div></div>'}
   h+='</div>';
   return h;
@@ -1568,10 +1559,10 @@ function lecture(sid,lid){
   CUR.s=s.id;CUR.l=l;
   var sm=blockCard(s,l)+'<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(sumOf(s,l))+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
   var lh='<div class="lhead"><div class="crumb">'+esc(arShort(s))+' / '+T(l.title)+'</div><h2 class="pt">'+T(l.title)+'</h2>'
-   +'<div class="lechead"><button class="lbtn ldone'+(progW(s.id,l.id)?' on':'')+'" data-prog="'+s.id+':'+l.id+'">'+IC.check+'<span>\u062e\u0644\u0635\u062a \u0627\u0644\u0645\u062d\u0627\u0636\u0631\u0629</span></button></div></div>';
+   +'</div>';
   if(s.id==="discrete"){
     var _p=discParts(l);
-    h=lh+topPlayer(l,altFor('discrete',l))+altCard(l)+fourHtml(l)+_p.join("")+bankCard(l,s.id)+'<div id="qz"></div>';
+    h=lh+topPlayer(l,altFor('discrete',l))+fourHtml(l)+_p.join("")+bankCard(l,s.id)+'<div id="qz"></div>';
     app.innerHTML=h;
     katex(app);
     if(!app.__dl2){app.__dl2=1;app.addEventListener("click",function(ev){
@@ -1588,11 +1579,9 @@ function lecture(sid,lid){
   }
   /* كل المواد بنفس الهيكل: العنوان، المشغل فوق، كارت الشرح العربي، الخلاصة، المحتوى، الامتحان */
   var partsBlk=(l.parts&&l.parts.length)?v:'';
-  var arabic=(s.id==='math1')?m1Alt(l):(s.id==='discrete'?altCard(l):'');
   var four=(s.id==='discrete')?fourHtml(l):'';
   var tp=(l.parts&&l.parts.length)?'':topPlayer(l,altFor(s.id,l));
-  var partsCap=(l.parts&&l.parts.length)?('<div class="pfcap" style="margin:0 0 12px"><b>فيديو المحاضرة:</b> مقسّم أجزاء تحت. <b>الشرح العربي:</b> في الكارت اللي بعده'+(altFor(s.id,l)?'':' — مفيش شرح عربي للمحاضرة دي لحد دلوقتي')+'.</div>'):'';
-  var h=lh+tp+partsCap+partsBlk+arabic+four+sm+bankCard(l,s.id)+'<div id="qz"></div>';
+  var h=lh+tp+partsBlk+four+sm+bankCard(l,s.id)+'<div id="qz"></div>';
   app.innerHTML=h;
   katex(app);
   if(!app.__dl){app.__dl=1;app.addEventListener('click',function(ev){
