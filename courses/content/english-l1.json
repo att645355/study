@@ -481,11 +481,11 @@
    "n": 3,
    "t": "الاختصارات اللي بتوقفك",
    "d": "e.g. · i.e. · etc. · iff · s.t. · w.r.t. · vs. · approx. · Fig. · Eq.",
-   "dur": "—",
-   "ready": false,
-   "v": "",
-   "poster": "",
-   "cc": "",
+   "dur": "5:25",
+   "ready": true,
+   "v": "media/en/l3.mp4",
+   "poster": "media/en/l3-poster.jpg",
+   "cc": "media/en/l3.vtt",
    "thumb": "media/en/th3.jpg",
    "bullets": [
     "e.g. = مثلًا · i.e. = يعني · etc. = وغيرها.",
@@ -652,17 +652,69 @@
      "ar": "متجهين متوازيين لو وفقط لو واحد منهم مضاعف للآخر.",
      "x": "iff = if and only if = لو وفقط لو. أقوى من if، لأن الاتجاهين صح."
     }
+   ],
+   "chapters": [
+    {
+     "t": 0,
+     "time": "0:00",
+     "title": "مقدمة"
+    },
+    {
+     "t": 29.0,
+     "time": "0:29",
+     "title": "ليه الاختصارات بتوقفك"
+    },
+    {
+     "t": 43.5,
+     "time": "0:43",
+     "title": "e.g. · i.e."
+    },
+    {
+     "t": 54.2,
+     "time": "0:54",
+     "title": "الفرق بين e.g. و i.e."
+    },
+    {
+     "t": 87.4,
+     "time": "1:27",
+     "title": "الجملة الأولى"
+    },
+    {
+     "t": 122.5,
+     "time": "2:02",
+     "title": "iff = لو وفقط لو"
+    },
+    {
+     "t": 157.0,
+     "time": "2:37",
+     "title": "اختصارات تانية"
+    },
+    {
+     "t": 178.7,
+     "time": "2:58",
+     "title": "مصطلحات الدرس"
+    },
+    {
+     "t": 195.0,
+     "time": "3:15",
+     "title": "الخلاصة"
+    },
+    {
+     "t": 215.1,
+     "time": "3:35",
+     "title": "سطر كامل"
+    }
    ]
   },
   {
    "n": 4,
    "t": "إنجليزي الرياضة ١",
    "d": "integer · real · rational · prime · even/odd · fraction · power · root · absolute value",
-   "dur": "—",
-   "ready": false,
-   "v": "",
-   "poster": "",
-   "cc": "",
+   "dur": "5:26",
+   "ready": true,
+   "v": "media/en/l4.mp4",
+   "poster": "media/en/l4-poster.jpg",
+   "cc": "media/en/l4.vtt",
    "thumb": "media/en/th4.jpg",
    "bullets": [
     "integer = صحيح · real = حقيقي · rational = نسبي · prime = أولي.",
@@ -840,6 +892,53 @@
      "en": "The absolute value of minus five is five.",
      "ar": "القيمة المطلقة لسالب خمسة هي خمسة.",
      "x": "absolute value = القيمة المطلقة: البُعد عن الصفر من غير إشارة."
+    }
+   ],
+   "chapters": [
+    {
+     "t": 0,
+     "time": "0:00",
+     "title": "مقدمة"
+    },
+    {
+     "t": 28.4,
+     "time": "0:28",
+     "title": "الأعداد بأنواعها"
+    },
+    {
+     "t": 48.0,
+     "time": "0:48",
+     "title": "الجملة الأولى"
+    },
+    {
+     "t": 86.0,
+     "time": "1:26",
+     "title": "الجملة التانية"
+    },
+    {
+     "t": 122.4,
+     "time": "2:02",
+     "title": "الكسور: مين فوق ومين تحت"
+    },
+    {
+     "t": 137.0,
+     "time": "2:17",
+     "title": "القوى والجذور"
+    },
+    {
+     "t": 192.7,
+     "time": "3:12",
+     "title": "مصطلحات الدرس"
+    },
+    {
+     "t": 216.6,
+     "time": "3:36",
+     "title": "الخلاصة"
+    },
+    {
+     "t": 238.5,
+     "time": "3:58",
+     "title": "اقرا معايا"
     }
    ]
   },
