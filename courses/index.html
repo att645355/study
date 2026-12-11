@@ -311,6 +311,18 @@ const QUIZZES = {1: [
    e:"اسم الفريق ومدينته بيعتمدوا على team_id مش على المفتاح الأساسي للاعب، وده اعتماد غير مباشر = 3NF."},
   {q:"ليه بنحسب ترتيب الدوري باستعلام بدل ما نخزنه في عمود؟",o:["لأن SQL أسرع","لأن التخزين بيحتاج تحديث كل ماتش وأول نسيان يبقى الرقم غلط","لأن الأعمدة محدودة","لأن الترتيب مش مهم"],a:1,
    e:"البيانات المحسوبة مصدرها الحقيقة الواحدة: الماتشات والأهداف. تخزينها معناه نسخة تانية لازم تتزامن."}
+],
+5: [
+  {q:"إيه الفرق بين شرط في ON وشرط في WHERE مع LEFT JOIN؟",o:["مفيش فرق","شرط في WHERE بيحوّل الـ LEFT JOIN لـ INNER ويشيل الصفوف الفاضية","ON أسرع دايماً","WHERE بيشتغل مع الأرقام بس"],a:1,
+   e:"ON بيحدد إزاي تتم المطابقة، وWHERE بيتفلتر بعدها. لو حطيت شرط على جدول اليمين في WHERE، الصفوف اللي ملهاش تطابق بتختفي."},
+  {q:"عايز تجيب أفضل ٣ لاعيبة في كل فريق. إيه الأصح؟",o:["GROUP BY team_id LIMIT 3","ROW_NUMBER() OVER (PARTITION BY team_id ORDER BY goals DESC) في طبقة برة","ORDER BY goals DESC LIMIT 3","DISTINCT team_id"],a:1,
+   e:"LIMIT بيحدد صفوف النتيجة كلها مش كل مجموعة. الويندو بيرتّب جوه كل فريق، وبعدها بتفلتر rn <= 3."},
+  {q:"إمتى تستخدم HAVING مش WHERE؟",o:["لما تفلتر على نتيجة تجميع زي SUM أو COUNT","لما تفلتر على نص","لما تربط جدولين","لما ترتب"],a:0,
+   e:"WHERE بيتنفّذ قبل GROUP BY على الصفوف. HAVING بعده على المجموعات، زي HAVING SUM(goals) > 20."},
+  {q:"إيه فايدة EXISTS عن IN في استعلام كبير؟",o:["مفيش فرق","EXISTS بتقف أول ما تلاقي صف، فبتوفر شغل","IN أسرع دايماً","EXISTS بتشتغل مع الأرقام بس"],a:1,
+   e:"EXISTS بتسأل «فيه صف؟» وبترجع بمجرد ما تلاقيه، بدل ما تجيب قايمة كاملة وتقارن بيها."},
+  {q:"عايز مجموع أهداف تراكمي مع كل ماتش. تستخدم إيه؟",o:["GROUP BY match_id","SUM(goals) OVER (ORDER BY match_id)","COUNT(*)","HAVING"],a:1,
+   e:"الويندو بيجمع على ترتيب معين من غير ما يدمج الصفوف، فبيطلع المجموع التراكمي مع كل صف."}
 ]
 };
 
@@ -362,7 +374,21 @@ const LESSON_TEXT = {
    "<b>1NF</b> قيمة واحدة في الخانة، <b>2NF</b> اعتماد على المفتاح كله، <b>3NF</b> مفيش اعتماد غير مباشر.",
    "<b>البيانات المحسوبة</b> زي ترتيب الدوري تتجاب باستعلام، مش تتخزن.",
    "<b>القيود</b> بتحمي: NOT NULL · UNIQUE · CHECK · FOREIGN KEY مع ON DELETE.",
-   "قبل التسليم: كل جدول له مفتاح، كل علاقة ليها FK، ومفيش قيمة مكررة."]}
+   "قبل التسليم: كل جدول له مفتاح، كل علاقة ليها FK، ومفيش قيمة مكررة."]},
+ 5: {bullets: [
+   "الجوين بأكتر من جدول، وإزاي تمشي على المفاتيح الأجنبية.",
+   "لفت جوين للسؤال بالنفي، وسيلف جوين، وفرق شرط ON عن WHERE.",
+   "التجميع بشروط: GROUP BY و HAVING و COUNT DISTINCT.",
+   "استعلامات جوه استعلام: Subquery · IN · EXISTS · CTE.",
+   "الدوال النافذة: ROW_NUMBER · RANK · PARTITION BY.",
+   "إزاي تبني استعلام معقد خطوة خطوة."],
+  sum: [
+   "<b>JOIN</b> بيربط جداول، والجدول اللي في النص هو اللي بيمشي في السكة.",
+   "<b>WHERE</b> قبل التجميع، <b>HAVING</b> بعده. وشرط في ON مش زي شرط في WHERE مع الـ LEFT JOIN.",
+   "<b>Subquery</b> بتسأل سؤال جوه سؤال، و<b>WITH</b> بتقسّم الاستعلام لمراحل بأسماء.",
+   "<b>Window functions</b> بتحسب ترتيب ومجموع تراكمي من غير ما تخسر الصفوف.",
+   "أفضل ٣ في كل فريق = ROW_NUMBER + PARTITION BY جوه طبقة برة.",
+   "ابنِ الاستعلام خطوة خطوة واختبر بعد كل خطوة."]}
 };
 const LESSONS = [
   {n:1,t:"يعني إيه قاعدة بيانات؟",d:"المشكلة · البيانات والمعلومة · الجداول · المفاتيح · SQL وNoSQL",
@@ -370,7 +396,7 @@ const LESSONS = [
   {n:2,t:"الجداول والعلاقات بالتفصيل",d:"الكيان · أنواع العلاقات · جدول الربط · أول مخطط",dur:"10:13",ready:true,v:"media/db/l2.mp4",poster:"media/db/l2-poster.jpg",cc:"media/db/l2.vtt",thumb:"media/db/th2.jpg"},
   {n:3,t:"لغة SQL من الصفر",d:"SELECT · INSERT · UPDATE · DELETE",dur:"8:50",ready:true,v:"media/db/l3.mp4",poster:"media/db/l3-poster.jpg",cc:"media/db/l3.vtt",thumb:"media/db/th3.jpg"},
   {n:4,t:"تصميم قاعدة بيانات والتطبيع",d:"1NF · 2NF · 3NF · أخطاء شائعة",dur:"8:59",ready:true,v:"media/db/l4.mp4",poster:"media/db/l4-poster.jpg",cc:"media/db/l4.vtt",thumb:"media/db/th4.jpg"},
-  {n:5,t:"استعلامات أقوى",d:"JOIN · GROUP BY · دوال التجميع",dur:"—",ready:false,thumb:"media/db/th5.jpg"},
+  {n:5,t:"استعلامات أقوى",d:"JOIN · GROUP BY · دوال التجميع",dur:"9:00",ready:true,v:"media/db/l5.mp4",poster:"media/db/l5-poster.jpg",cc:"media/db/l5.vtt",thumb:"media/db/th5.jpg"},
   {n:6,t:"الأداء والفهارس",d:"الفهرسة · خطة التنفيذ · تحسين السرعة",dur:"—",ready:false,thumb:"media/db/th6.jpg"},
   {n:7,t:"المعاملات والأمان",d:"ACID · النسخ الاحتياطي · الصلاحيات",dur:"—",ready:false,thumb:"media/db/th7.jpg"}
 ];
@@ -381,7 +407,7 @@ const VIEWS = "١٢٠ مشاهدة";   /* placeholder — عدّلها لو حب
 const COURSES = {
   db: {id:"db", title:COURSE.title, desc:COURSE.desc, cover:COURSE.cover, logo:COURSE.logo,
        views:VIEWS, terms:TERMS, summary:SUMMARY, lessons:LESSONS,
-       quiz:QUIZZES, chapters:CHAPTERS, text:LESSON_TEXT, ready:true}, 4: [{"t": 30.2, "time": "0:30", "title": "التصميم قبل الكود"}, {"t": 72.3, "time": "1:12", "title": "الكيان"}, {"t": 145.9, "time": "2:25", "title": "واحد لكثير"}, {"t": 160.4, "time": "2:40", "title": "كثير لكثير"}, {"t": 173.7, "time": "2:53", "title": "المفتاح المركّب"}, {"t": 198.8, "time": "3:18", "title": "1NF"}, {"t": 231.3, "time": "3:51", "title": "2NF"}, {"t": 245.6, "time": "4:05", "title": "3NF"}, {"t": 362.7, "time": "6:02", "title": "مخطط الدوري"}, {"t": 435.1, "time": "7:15", "title": "أخطاء التصميم"}, {"t": 499.0, "time": "8:18", "title": "الخلاصة"}]
+       quiz:QUIZZES, chapters:CHAPTERS, text:LESSON_TEXT, ready:true}, 4: [{"t": 30.2, "time": "0:30", "title": "التصميم قبل الكود"}, {"t": 72.3, "time": "1:12", "title": "الكيان"}, {"t": 145.9, "time": "2:25", "title": "واحد لكثير"}, {"t": 160.4, "time": "2:40", "title": "كثير لكثير"}, {"t": 173.7, "time": "2:53", "title": "المفتاح المركّب"}, {"t": 198.8, "time": "3:18", "title": "1NF"}, {"t": 231.3, "time": "3:51", "title": "2NF"}, {"t": 245.6, "time": "4:05", "title": "3NF"}, {"t": 362.7, "time": "6:02", "title": "مخطط الدوري"}, {"t": 435.1, "time": "7:15", "title": "أخطاء التصميم"}, {"t": 499.0, "time": "8:18", "title": "الخلاصة"}], 5: [{"t": 65.6, "time": "1:05", "title": "مراجعة الجوين"}, {"t": 80.7, "time": "1:20", "title": "جوين تلات جداول"}, {"t": 108.8, "time": "1:48", "title": "مين مسجلش؟"}, {"t": 165.0, "time": "2:44", "title": "ON ولا WHERE"}, {"t": 190.0, "time": "3:09", "title": "هافينج"}, {"t": 220.9, "time": "3:40", "title": "ساب كويري"}, {"t": 266.0, "time": "4:26", "title": "إكزستس"}, {"t": 296.8, "time": "4:56", "title": "WITH"}, {"t": 352.2, "time": "5:52", "title": "رو نمبر"}, {"t": 394.0, "time": "6:33", "title": "أفضل ٣ في كل فريق"}, {"t": 475.2, "time": "7:55", "title": "ترتيب الدوري"}, {"t": 493.8, "time": "8:13", "title": "الخلاصة"}]
 };
 let CUR = COURSES.db;
 
