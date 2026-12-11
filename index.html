@@ -414,7 +414,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=221"></script>
+<script src="data.js?v=222"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1428,9 +1428,7 @@ function ccArm(v,n){
   var tr=v.textTracks&&v.textTracks.length?v.textTracks[0]:null;
   if(tr){
     try{tr.mode="hidden"}catch(e){}
-    if(!tr.__cc){tr.__cc=1;tr.addEventListener("cuechange",function(){ccDraw(v)})}
-    v.addEventListener("timeupdate",function(){ccDraw(v)});
-    ccDraw(v);
+    if(!tr.__cc){tr.__cc=1;v.addEventListener("loadeddata",function(){try{tr.mode="hidden"}catch(e){}})}
     return;
   }
   if((n||0)<8)setTimeout(function(){ccArm(v,(n||0)+1)},350);
@@ -1444,7 +1442,7 @@ function p3inner(w,d){
       return '<video controls playsinline preload="metadata" poster="'+mp+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+d.mineF+'">'
         +(d.mineVtt?'<track kind="captions" src="'+d.mineVtt+'" srclang="ar" label="العربي" default>':'')
         +'</video>'
-        +(d.mineVtt?'<div class="ccbox"><span class="cctxt"></span></div>':'');
+        ;
     }
     if(d.mineY)return ytFrame(d.mineY,"شرح أحمودي");
     return '<div class="psoon"><b>قريب</b><span>فيديو الشرح بتاعي لسه بيتسجل — هيتحط هنا أول ما يخلص.</span></div>';
