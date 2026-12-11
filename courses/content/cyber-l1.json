@@ -409,11 +409,11 @@
    "n": 3,
    "t": "المهاجمون وأنواع الهجمات",
    "d": "black/white hat · insider · APT · DoS · MITM · brute force · social engineering",
-   "dur": "—",
-   "ready": false,
-   "v": "",
-   "poster": "",
-   "cc": "",
+   "dur": "7:13",
+   "ready": true,
+   "v": "media/cy/l3.mp4",
+   "poster": "media/cy/l3-poster.jpg",
+   "cc": "media/cy/l3.vtt",
    "thumb": "media/cy/th3.jpg",
    "bullets": [
     "أبيض بإذن، أسود من غير إذن، رمادي بينهم.",
@@ -544,6 +544,68 @@
      ],
      "a": 0,
      "e": "DoS = حجب الخدمة، بيوقعها."
+    }
+   ],
+   "chapters": [
+    {
+     "t": 0,
+     "time": "0:00",
+     "title": "مقدمة"
+    },
+    {
+     "t": 34.8,
+     "time": "0:34",
+     "title": "أنواع المهاجمين"
+    },
+    {
+     "t": 50.1,
+     "time": "0:50",
+     "title": "الإذن هو الفرق"
+    },
+    {
+     "t": 105.4,
+     "time": "1:45",
+     "title": "Insider"
+    },
+    {
+     "t": 121.8,
+     "time": "2:01",
+     "title": "Script kiddie · APT"
+    },
+    {
+     "t": 169.8,
+     "time": "2:49",
+     "title": "أنواع الهجمات"
+    },
+    {
+     "t": 185.0,
+     "time": "3:05",
+     "title": "DoS · MITM"
+    },
+    {
+     "t": 214.9,
+     "time": "3:34",
+     "title": "٤ مراحل الهجوم"
+    },
+    {
+     "t": 285.7,
+     "time": "4:45",
+     "title": "مصطلحات الدرس"
+    },
+    {
+     "t": 309.1,
+     "time": "5:09",
+     "title": "الخلاصة"
+    },
+    {
+     "t": 348.8,
+     "time": "5:48",
+     "title": "سيناريو كامل"
+    },
+    {
+     "t": 415.3,
+     "time": "6:55",
+     "title": "الجمل التلاتة"
     }
    ]
   },
