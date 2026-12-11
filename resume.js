@@ -18,6 +18,58 @@
   function write(v,t){var k=key(v);if(!k)return;try{localStorage.setItem(k,String(Math.floor(t)));}catch(e){}}
   function clear(v){var k=key(v);if(!k)return;try{localStorage.removeItem(k);}catch(e){}}
 
+  var SPKEY='resume:speed', SPEEDS=[0.5,0.75,1,1.25,1.5,2];
+  function savedSpeed(){
+    var r=parseFloat(localStorage.getItem(SPKEY)||'1');
+    for(var i=0;i<SPEEDS.length;i++) if(Math.abs(SPEEDS[i]-r)<0.001) return r;
+    return 1;
+  }
+  function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]});}
+  function speedLabel(r){return arNum(String(r).replace('.',','))+'×';}
+  function applySpeed(v,r){try{v.playbackRate=r;}catch(e){}}
+  function setSpeed(v,r){
+    try{localStorage.setItem(SPKEY,String(r));}catch(e){}
+    var vs=document.querySelectorAll('video');
+    for(var i=0;i<vs.length;i++) applySpeed(vs[i],r);
+    document.querySelectorAll('.speed-pill').forEach(function(b){b.textContent=speedLabel(r);});
+  }
+  function speedFor(v){
+    var st=seen.get(v);
+    if(st&&st.spd) return st.spd;
+    return null;
+  }
+  function showSpeed(v){
+    var host=v.parentElement;
+    if(!host) return;
+    if(getComputedStyle(host).position==='static') host.style.position='relative';
+    var st=seen.get(v)||{};seen.set(v,st);
+    if(st.spd&&st.spd.isConnected){st.spd.textContent=speedLabel(savedSpeed());return;}
+    var wrap=document.createElement('div');
+    wrap.className='speed-wrap';
+    wrap.setAttribute('dir','rtl');
+    wrap.style.cssText='position:absolute;top:8px;right:8px;z-index:9;display:flex;flex-direction:column;align-items:flex-end;gap:6px';
+    var menu=document.createElement('div');
+    menu.style.cssText='display:none;background:rgba(17,20,15,.92);border-radius:12px;padding:4px;box-shadow:0 6px 18px #0005;flex-direction:column;gap:2px';
+    SPEEDS.forEach(function(r){
+      var b=document.createElement('button');
+      b.type='button';b.textContent=speedLabel(r);
+      b.style.cssText='border:0;background:transparent;color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:6px 14px;border-radius:8px;cursor:pointer;text-align:center';
+      if(Math.abs(r-savedSpeed())<0.001) b.style.background='#5aa02c';
+      b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();setSpeed(v,r);menu.style.display='none';});
+      menu.appendChild(b);
+    });
+    var pill=document.createElement('button');
+    pill.type='button';pill.className='speed-pill';pill.textContent=speedLabel(savedSpeed());
+    pill.style.cssText='border:0;background:rgba(17,20,15,.86);color:#fff;font-family:inherit;font-size:12px;font-weight:800;'
+      +'border-radius:999px;padding:5px 11px;cursor:pointer;box-shadow:0 4px 14px #0004';
+    pill.addEventListener('click',function(ev){
+      ev.preventDefault();ev.stopPropagation();
+      menu.style.display=(menu.style.display==='flex')?'none':'flex';
+    });
+    wrap.appendChild(menu);wrap.appendChild(pill);
+    host.appendChild(wrap);
+    st.spd=pill;
+  }
   function barFor(v){
     var box=seen.get(v);
     if(box&&box.bar&&box.bar.isConnected) return box.bar;
@@ -81,6 +133,7 @@
     if(st&&st.bound) return;
     st=st||{};st.bound=true;seen.set(v,st);
     v.addEventListener('loadedmetadata',function(){restore(v);});
+    applySpeed(v,savedSpeed());showSpeed(v);
     if(v.readyState>=1) restore(v);
     v.addEventListener('timeupdate',function(){tick(v);});
     v.addEventListener('playing',function(){hideBar(v);});
@@ -108,7 +161,7 @@
   window.addEventListener('pagehide',saveAll);
   window.addEventListener('beforeunload',saveAll);
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')saveAll();});
-  document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='VIDEO'){attach(e.target);hideBar(e.target);}},true);
+  document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='VIDEO'){attach(e.target);applySpeed(e.target,savedSpeed());hideBar(e.target);}},true);
   try{new MutationObserver(function(){scan();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
   setInterval(scan,2000);
   if(document.readyState!=='loading')scan();
