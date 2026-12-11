@@ -295,6 +295,9 @@ body.nohead main{padding-top:14px}
 .orb .core{position:absolute;inset:0;border-radius:50%;background:none;box-shadow:none;display:flex;align-items:center;justify-content:center;transition:transform .35s}
 .orb .core svg{width:30px;height:30px;fill:#0f3d2a;opacity:.9;filter:drop-shadow(0 1px 6px rgba(255,255,255,.85))}
 .orbwrap[data-s="listening"] .orb{animation-duration:2.2s}
+.orb{animation:none}
+.orbcv{position:absolute;left:50%;top:50%;width:168px;height:168px;margin:-84px 0 0 -84px;border-radius:50%;display:block;pointer-events:none;z-index:0}
+.orb{z-index:1}
 .orbwrap[data-s="listening"] .g1{animation-duration:1.5s;filter:blur(9px)}
 .orbwrap[data-s="listening"] .halo{background:radial-gradient(circle,rgba(94,242,183,.45),rgba(58,160,255,.18) 45%,transparent 70%)}
 .orbwrap[data-s="listening"] .core{transform:scale(1.06)}
@@ -400,7 +403,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=176"></script>
+<script src="data.js?v=182"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -663,8 +666,95 @@ function orbNorm(s){
 }
 function orbStatus(){}
 function orbState(){return ORB.state}
+var ORBVIZ=(function(){
+  var cv=null,ctx=null,W=0,H=0,raf=0,start=0,amp=0,spk=false,spkStart=0,spkDur=0,env=null;
+  function fit(){
+    if(!cv)return;
+    var r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.round(r.width*d),h=Math.round(r.height*d);
+    if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h;W=w;H=h}
+  }
+  function envFrom(text){
+    var n=64,a=[],str=String(text||""),L=str.length||1;
+    for(var i=0;i<n;i++){
+      var st=Math.floor(i*L/n),en=Math.max(st+1,Math.floor((i+1)*L/n)),sum=0,c=0;
+      for(var j=st;j<en&&j<L;j++){var ch=str.charCodeAt(j);sum+=0.45+((ch*7)%13)/13*0.55;c++}
+      a.push(c?Math.min(1,sum/c):0.4);
+    }
+    return a;
+  }
+  function draw(t){
+    var cx=W/2,cy=H/2,R=Math.min(W,H)/2;
+    ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation="lighter";
+    var hues=[152,200,282];
+    for(var i=0;i<3;i++){
+      var ph=t*(0.42+i*0.16)+i*2.2;
+      var ox=Math.cos(ph)*R*0.085,oy=Math.sin(ph*1.25+i)*R*0.085;
+      var rr=R*(0.60+0.06*Math.sin(ph*0.8+i)+amp*0.22);
+      var hue=(hues[i]+t*7)%360;
+      var g=ctx.createRadialGradient(cx+ox,cy+oy,0,cx+ox,cy+oy,rr);
+      g.addColorStop(0,"hsla("+hue+",94%,"+(64+amp*8)+"%,"+(0.55+amp*0.28)+")");
+      g.addColorStop(0.55,"hsla("+((hue+30)%360)+",90%,58%,0.26)");
+      g.addColorStop(1,"hsla("+hue+",85%,60%,0)");
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx+ox,cy+oy,rr,0,6.2832);ctx.fill();
+    }
+    var hg=ctx.createRadialGradient(cx-R*0.20,cy-R*0.24,0,cx-R*0.20,cy-R*0.24,R*0.34);
+    hg.addColorStop(0,"rgba(255,255,255,"+(0.10+amp*0.20)+")");
+    hg.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.fillStyle=hg;ctx.beginPath();ctx.arc(cx,cy,R,0,6.2832);ctx.fill();
+    ctx.globalCompositeOperation="destination-in";
+    var mg=ctx.createRadialGradient(cx,cy,R*0.55,cx,cy,R*0.99);
+    mg.addColorStop(0,"rgba(0,0,0,1)");mg.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.fillStyle=mg;ctx.beginPath();ctx.arc(cx,cy,R,0,6.2832);ctx.fill();
+    ctx.globalCompositeOperation="source-over";
+  }
+  function tick(ts){
+    raf=requestAnimationFrame(tick);
+    if(!ctx)return;
+    if(!W||!H){fit();if(!W||!H)return}
+    if(!start)start=ts;
+    var t=(ts-start)/1000,target;
+    if(spk){
+      var prog=spkDur>0?Math.min(1,(ts-spkStart)/spkDur):0;
+      var e=1;
+      if(env&&env.length){e=env[Math.min(env.length-1,Math.floor(prog*env.length))]}
+      var syll=0.55+0.45*Math.abs(Math.sin(t*Math.PI*4.6));
+      target=0.18+0.82*e*syll;
+      if(prog>=1)spk=false;
+    }else{
+      target=0.10+0.05*Math.sin(t*0.9);
+    }
+    amp+=(target-amp)*0.12;
+    draw(t);
+  }
+  return {
+    init:function(el){
+      cv=el;if(!cv||!cv.getContext)return;
+      ctx=cv.getContext("2d");fit();
+      window.addEventListener("resize",fit);
+      document.addEventListener("visibilitychange",function(){
+        if(document.hidden){cancelAnimationFrame(raf);raf=0}
+        else if(!raf){raf=requestAnimationFrame(tick)}
+      });
+      if(!W||!H){setTimeout(function(){fit();if(W&&H)draw(0)},150)}
+      if(W&&H)draw(0);
+      if(!raf)raf=requestAnimationFrame(tick);
+    },
+    speak:function(text,dur){
+      spk=true;spkStart=performance.now();
+      spkDur=dur||Math.max(1600,String(text||"").length*95);
+      env=envFrom(text);
+      if(ctx&&W)draw((performance.now()-(start||performance.now()))/1000);
+    },
+    stop:function(){spk=false},
+    frame:function(t,a){if(!W||!H)fit();if(!W)return;if(a!=null)amp=a;draw(t||0)}
+  };
+})();
+window.ORBVIZ=ORBVIZ;
 function orbSet(st){
   ORB.state=st;
+  if(window.ORBVIZ&&st!=="speaking")ORBVIZ.stop();
   var o=document.getElementById("orb"),w=document.getElementById("orbwrap");
   if(o)o.setAttribute("data-s",st);
   if(w)w.setAttribute("data-s",st);
@@ -764,6 +854,7 @@ function orbSpeak(t,cb){
   TTS.cur=t;
   ttsStop();
   TTS.q=ttsChunks(t);TTS.i=0;TTS.cb=function(){orbSet("idle");if(cb)cb()};
+  if(window.ORBVIZ)ORBVIZ.speak(t);
   ttsNext();
 }
 function orbSpeakSynth(t,cb,retry){
@@ -784,6 +875,7 @@ function orbSpeakSynth(t,cb,retry){
   orbStatus(null);
   u.voice=v;
   orbSet("speaking");
+  if(window.ORBVIZ)ORBVIZ.speak(t,1100+t.length*95);
   u.onend=fin;u.onerror=fin;
   setTimeout(function(){if(!done){try{speechSynthesis.cancel()}catch(e){}fin()}},1100+t.length*95);
   try{speechSynthesis.speak(u)}catch(e){fin()}
@@ -1014,6 +1106,7 @@ function orbTap(){
 }
 function orbInit(){
   var o=document.getElementById("orb");if(!o)return;
+  if(window.ORBVIZ)ORBVIZ.init(document.getElementById("orbcv"));
   orbResolveVoice();
   o.onclick=function(e){if(e&&e.stopPropagation)e.stopPropagation();orbTap()};
   document.addEventListener("pointerdown",orbTap,{once:true});
@@ -1052,9 +1145,8 @@ function orbHTML(){
   var sr=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
   return '<div class="orbwrap" id="orbwrap" data-s="idle">'
    +'<div class="orbstage">'
+   +'<canvas class="orbcv" id="orbcv" aria-hidden="true"></canvas>'
    +'<button class="orb" id="orb" type="button" aria-label="مساعد">'
-   +'<i class="halo"></i><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="arc"></i><i class="arc a2"></i><i class="ring"></i><i class="ring r2"></i>'
-   +'</button></div>'
    +'<div class="wave">'+[0,1,2,3,4,5,6,7].map(function(i){return '<span style="animation-delay:'+(i*0.07)+'s"></span>'}).join("")+'</div>'
    +'<div class="orbsay" id="orbsay">hello baby — عايز نبدأ فين؟</div>'
    +'<form class="orbform" id="orbfrm" autocomplete="off"><input id="orbin" type="text" placeholder="اكتب هنا: ديسكريت، محاضرة ٣، صليت الفجر، أكلت ٥٠٠ سعرة"><button type="submit">يلا</button></form>'
