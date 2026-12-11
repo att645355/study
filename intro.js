@@ -214,7 +214,7 @@ L.push({ id: 3, title: "المحاضرة 3: مقدمة في جافا وأنوا�
   Q("Which error does the compiler find?", ["Runtime error", "Logic error", "Syntax error", "None of them"], 2, "Syntax errors are detected by the compiler.")
  ] } });
 
-L.push({ id: 4, title: "المحاضرة 4: جمل التحكم (if و switch والحلقات)", video: "none", note: NOTE,
+L.push({ id: 4, title: "المحاضرة 4: جمل التحكم (if و switch والحلقات)", video: "none", mine: "assets/intro/l4.mp4", mineVtt: "assets/intro/l4.vtt", minePoster: "assets/intro/l4.jpg", note: NOTE,
  summary: [
   H("جمل الاختيار (Selection Statements)"),
   S(["Selection statements: if Statements, switch Statements, Conditional Operators.", "if (booleanExpression) { statement(s); }", "if (booleanExpression) { statement(s)-for-the-true-case; } else { statement(s)-for-the-false-case; }", "The else clause matches the most recent if clause in the same block."],
