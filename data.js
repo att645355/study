@@ -1,4 +1,4 @@
-window.STUDY_VER="v222";
+window.STUDY_VER="v223";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -1123,7 +1123,7 @@ window.STUDY = {
     {q:"What happens to $\\lim_{x\\to 0}\\dfrac{1}{x^2}$ ?", o:["it equals 0","it equals 1","it does not exist; the values grow without bound","it equals -1"], a:2, why:"1/x^2 gets larger and larger as x nears 0, so no real number is approached."},
     {q:"Why does $\\lim_{x\\to 0}\\sin(\\pi/x)$ not exist?", o:["it equals 0","the values oscillate between 1 and -1","the function is a constant","it equals 1"], a:1, why:"The sine values keep swinging between 1 and -1, so they never settle near one number."}
   ] }},
-        { id: 5, title: "الاتصال (Continuity)", video: "", yt: "czVVbhO9AX8", note: "المحاضرة دي هي Section 2.2 من الفصل التاني. الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي هي صفحات ١٨ لـ ٢٥ من الفصل التاني، واللي بتقابل صفحات ٩٩ لـ ١٠٦ في ملف الـ PDF. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
+        { id: 5, title: "الاتصال (Continuity)", video: "", yt: "czVVbhO9AX8", mine: "assets/math1/l5.mp4", mineVtt: "assets/math1/l5.vtt", minePoster: "assets/math1/l5.jpg", note: "المحاضرة دي هي Section 2.2 من الفصل التاني. الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي هي صفحات ١٨ لـ ٢٥ من الفصل التاني، واللي بتقابل صفحات ٩٩ لـ ١٠٦ في ملف الـ PDF. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
   parts: [
           {title:"2.2 الاتصال: التعريف والشروط الثلاثة ومثال 18", pages:"صفحات ١٨-١٩", video:"assets/videos/math1-l5-p1.mp4"},
           {title:"مثال 19 ومثال 20 ومثال 21 (فحص الاتصال عند النقط)", pages:"صفحات ٢٠-٢٢", video:"assets/videos/math1-l5-p2.mp4"},
