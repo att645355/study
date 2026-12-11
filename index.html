@@ -51,6 +51,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 h2.pt{font-size:20px;margin:4px 4px 12px}
 .lec{display:block}
 .vid{position:relative;border-radius:14px;overflow:hidden;background:#eef1f3;aspect-ratio:16/9;margin-bottom:12px}
+.partlbl{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#fff;background:var(--grn);border-radius:999px;padding:4px 10px;margin:0 0 8px}
+.tpcard+.tpcard{margin-top:12px}
 .vid:before{content:"";display:block;padding-top:56.25%}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ytrow{display:block}
@@ -413,7 +415,7 @@ body.nohead main{padding-top:14px}
 <script src="data.js?v=233"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
-<script src="intro.js?v=8"></script>
+<script src="intro.js?v=9"></script>
 <script src="math1x.js?v=1"></script>
 <script>
 (function(){
@@ -1431,6 +1433,12 @@ function p3src(w,l,sid){
   if(w==="menox")return (sid==="math1")?"MENOX — حاسبات ومعلومات المنوفية":"يوتيوب";
   return SRCMAP[l.__k||""]||"";
 }
+function partPlayer(l){
+  var src=l.mine2, post=l.minePoster2||src.replace(/\.mp4$/,".jpg");
+  return '<div class="card tpcard"><div class="partlbl">الجزء التاني</div>'
+    +'<div class="vid"><video controls playsinline preload="metadata" poster="'+post+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+src+'"></video></div>'
+    +'<div class="pfcap"><b>الجزء:</b> التاني من المحاضرة</div></div>';
+}
 function player3(s,l){
   var sid=s?s.id:"math1";
   var bv=(l.video&&/^assets\/.*\.mp4$/.test(l.video))?l.video:"";
@@ -1445,6 +1453,7 @@ function player3(s,l){
   var a=(sid==="math1")?altFor("math1",l):null,altv=(a&&a.v)?a.v:"";
   if(altv&&(altv===mx||altv===bookYt))altv="";
   var h='<div class="card tpcard">';
+  if(l.mine2)h+='<div class="partlbl">الجزء الأول</div>';
   h+='<div class="pswbar psw3">'
     +'<button class="pswb'+(cur==="mine"?" on":"")+'" type="button" data-psw="mine"><b>مشغل ١</b><span>شرح أحمودي</span></button>'
     +'<button class="pswb'+(cur==="menox"?" on":"")+'" type="button" data-psw="menox"><b>مشغل ٢</b><span>'+(sid==="math1"?"MENOX":"يوتيوب")+'</span></button>'
@@ -1868,7 +1877,8 @@ function lecture(sid,lid){
   var four=(s.id==='discrete')?fourHtml(l):'';
   var onlyPlayer=(s.id==='math1');
   var tp=onlyPlayer?((s.id==='math1'&&l.id>=2&&l.id<=6)?player3(s,l):topPlayer(l,altFor(s.id,l))):((s.id==='intro'&&l.id<=6)?player3(s,l):((l.parts&&l.parts.length)?'':topPlayer(l,altFor(s.id,l))));
-  var h=onlyPlayer?(lh+tp+glossaryCard(l)+m1Body(s,l)):(lh+tp+partsBlk+four+sm+bankCard(l,s.id)+'<div id="qz"></div>');
+  var tp2=(s.id==='intro'&&l.mine2&&/^assets\/.*\.mp4$/.test(l.mine2))?partPlayer(l):'';
+  var h=onlyPlayer?(lh+tp+glossaryCard(l)+m1Body(s,l)):(lh+tp+tp2+partsBlk+four+sm+bankCard(l,s.id)+'<div id="qz"></div>');
   app.innerHTML=h;
   katex(app);
   if(!app.__dl){app.__dl=1;app.addEventListener('click',function(ev){
