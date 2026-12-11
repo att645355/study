@@ -8,20 +8,20 @@
 <link rel="icon" type="image/svg+xml" href="media/db/logo.svg">
 <style>
 :root{
-  --ink:#0b0b0b; --lime:#b6e23a; --grn:#5f9f00; --bg:#f4f4f7; --mut:#7b8172;
-  --card:#fff; --line:#e6e9df; --ok:#16a34a; --bad:#dc2626; --gold:#f5b301;
-  --r:18px; --sh:0 1px 3px #0000000f, 0 8px 24px #00000008;
+  --ink:#0b0b0b;--ink2:#14170f;--lime:#b6e23a;--grn:#5f9f00;--bg:#f4f4f7;--mut:#7b8172;
+  --card:#fff;--line:#e6e9df;--ok:#16a34a;--bad:#dc2626;--r:18px;
+  --sh:0 1px 3px #0000000f,0 8px 24px #00000008;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:#14170f;line-height:1.75;
   font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 14px 90px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 0 90px}
 
-/* ---------- header ---------- */
-header{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;
-  border-bottom:2px solid #7fc400;padding:10px 14px;display:flex;align-items:center;gap:10px}
+/* ---------- top bar ---------- */
+header{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;
+  border-bottom:2px solid #7fc400;padding:9px 14px;display:flex;align-items:center;gap:10px}
 header .back{width:38px;height:38px;border-radius:50%;background:#ffffff1a;display:flex;
   align-items:center;justify-content:center;flex:none}
 header .back svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
@@ -30,113 +30,115 @@ header .tt b{display:block;font-size:17px;color:var(--lime);line-height:1.3}
 header .tt span{display:block;font-size:11.5px;color:#c9cdbf}
 header .lg{width:36px;height:36px;flex:none}
 
-/* ---------- hero ---------- */
-.hero{position:relative;margin:14px 0 0;border-radius:22px;overflow:hidden;color:#fff;
-  background:radial-gradient(circle at 84% 6%,#22320b 0,#0b0b0b 62%);box-shadow:var(--sh)}
-.hero .deco{position:absolute;inset-inline-start:-34px;bottom:-34px;width:230px;opacity:.14}
-.hero .ov{position:relative;padding:18px 16px 16px}
-.hero .kicker{font-size:11.5px;color:var(--lime);letter-spacing:.4px;font-weight:700}
-.hero h1{margin:2px 0 4px;font-size:23px;line-height:1.35}
-.hero p{margin:0;font-size:12.5px;color:#d7dbcc}
-.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.meta span{background:#ffffff1c;border:1px solid #ffffff26;border-radius:20px;
-  padding:3px 10px;font-size:11.5px;color:#eef2e3}
-.pbar{height:7px;background:#ffffff26;border-radius:99px;overflow:hidden;margin-top:12px}
-.pbar i{display:block;height:100%;background:linear-gradient(90deg,#5f9f00,#b6e23a);border-radius:99px;
-  transition:width .4s ease}
+/* ---------- playlist hero (youtube style) ---------- */
+.phero{padding:12px 14px 4px}
+.pcover{position:relative;border-radius:18px;overflow:hidden;background:#0b0b0b;box-shadow:0 10px 30px #0000002e}
+.pcover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pcover .veil{position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#000000b3 100%)}
+.pcover .mini{position:absolute;inset-inline-start:12px;bottom:12px;width:96px;height:96px;border-radius:14px;
+  background:#0b0b0bcc;border:2px solid #ffffff2e;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.pcover .mini img{width:74px;height:74px;aspect-ratio:1}
+.pcover .cnt{position:absolute;inset-inline-end:12px;bottom:14px;background:#0b0b0bcc;color:#fff;
+  border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700;border:1px solid #ffffff24}
+.pcover .cnt svg{width:13px;height:13px;vertical-align:-2px;fill:#fff;margin-inline-end:3px}
 
-/* ---------- buttons ---------- */
+h1.pt{font-size:22px;line-height:1.35;margin:14px 14px 6px;font-weight:800}
+.pmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 14px;font-size:12.5px;color:#5b6152}
+.pmeta .src{font-weight:700;color:#14170f}
+.pmeta .dot{color:#b3b8a8}
+.pmeta .vrf{width:14px;height:14px;fill:#5f9f00;vertical-align:-2px}
+.pdesc{margin:10px 14px 0;font-size:13px;color:#4d5346}
+.pdesc .more{color:var(--grn);font-weight:700;cursor:pointer}
+.pactions{display:flex;align-items:center;gap:8px;margin:14px 14px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
-  border-radius:14px;padding:13px 22px;font-size:15px;font-weight:700;font-family:inherit;
+  border-radius:12px;padding:12px 20px;font-size:14.5px;font-weight:800;font-family:inherit;
   background:linear-gradient(180deg,#b6e23a,#8fc322);color:#16210a;box-shadow:0 6px 16px #8fc32240}
-.btn.ghost{background:#fff;color:#14170f;border:1.5px solid var(--line);box-shadow:none}
+.btn.wide{flex:1}
 .btn.dark{background:#14170f;color:var(--lime);box-shadow:none}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#14170f;border:1.5px solid var(--line);box-shadow:none}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
 .btn svg{width:18px;height:18px}
+.iconbtn{width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.iconbtn svg{width:20px;height:20px;stroke:#14170f;fill:none;stroke-width:1.8}
+.pprog{margin:14px 14px 0;display:flex;align-items:center;gap:10px}
+.pprog .bar{flex:1;height:6px;background:#e6e9df;border-radius:99px;overflow:hidden}
+.pprog .bar i{display:block;height:100%;background:linear-gradient(90deg,#5f9f00,#b6e23a)}
+.pprog small{font-size:11.5px;color:var(--mut);white-space:nowrap}
 
-/* ---------- cards ---------- */
+/* ---------- playlist rows ---------- */
+.plist{margin-top:16px;padding:0 14px}
+.prow{display:flex;gap:12px;padding:10px 0;cursor:pointer;align-items:flex-start}
+.prow:active{background:#ecefe6}
+.thumb{position:relative;width:154px;flex:none;border-radius:12px;overflow:hidden;background:#0b0b0b;
+  aspect-ratio:16/9}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .dur{position:absolute;inset-inline-end:5px;bottom:5px;background:#000000cc;color:#fff;
+  font-size:10.5px;border-radius:4px;padding:1px 5px;font-weight:700;direction:ltr}
+.thumb .idx{position:absolute;inset-inline-start:5px;top:5px;background:#000000b3;color:#b6e23a;
+  font-size:11px;border-radius:6px;padding:1px 7px;font-weight:800}
+.prow .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.prow .tx b{font-size:14px;line-height:1.4;font-weight:700}
+.prow .tx small{font-size:11.5px;color:var(--mut);display:block}
+.prow .st{font-size:10.5px;border-radius:20px;padding:1px 8px;align-self:flex-start;font-weight:700}
+.st.done{background:#dcfce7;color:#166534}
+.st.now{background:#eaf3dc;color:#4a6b16}
+.st.lock{background:#eceee8;color:#8a917f}
+.prow.locked .thumb img{filter:grayscale(1) brightness(.55)}
+.prow.locked .tx b{color:#9aa08f}
+.prow.cur{background:#f4f8ea;border-radius:14px;margin:0 -6px;padding:10px 6px}
+
+/* ---------- player ---------- */
+.player{margin:14px 14px 0}
+.vidbox{position:relative;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--sh)}
+.vidbox video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.tabs{display:flex;gap:6px;background:#eceee8;border-radius:14px;padding:4px;margin:14px 14px 0}
+.tabs button{flex:1;border:0;background:transparent;border-radius:11px;padding:9px 6px;font-size:13px;
+  font-family:inherit;font-weight:800;color:#6b7260;cursor:pointer}
+.tabs button.on{background:#fff;color:#14170f;box-shadow:0 1px 4px #0001}
+.pane{display:none;padding:0 14px}
+.pane.on{display:block}
 .card{background:var(--card);border-radius:var(--r);padding:16px;margin:14px 0;box-shadow:var(--sh)}
 .card h2{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
 .card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--grn);flex:none}
-.sec-t{font-size:12.5px;color:var(--mut);margin:18px 4px 8px;font-weight:700}
-
-/* ---------- playlist ---------- */
-.pl{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
-.li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #f0f2ea;cursor:pointer}
-.li:last-child{border-bottom:0}
-.li:active{background:#f7f9f1}
-.li .num{width:42px;height:42px;border-radius:13px;background:#eef3e4;color:#4a6b16;
-  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
-.li.done .num{background:var(--ok);color:#fff}
-.li.locked .num{background:#eceee8;color:#9aa08f}
-.li.cur{background:#f7fbee}
-.li.cur .num{background:#14170f;color:var(--lime)}
-.li .tx{flex:1;min-width:0}
-.li .tx b{display:block;font-size:14.5px;line-height:1.4}
-.li .tx small{display:block;font-size:11.5px;color:var(--mut)}
-.li .tag{font-size:10.5px;border-radius:20px;padding:2px 9px;background:#eceee8;color:#6b7260;white-space:nowrap}
-.li .tag.ok{background:#dcfce7;color:#166534}
-.li .tag.now{background:#eaf3dc;color:#4a6b16}
-.li.locked .tx b{color:#9aa08f}
-
-/* ---------- player ---------- */
-.vidbox{position:relative;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--sh)}
-.vidbox video{display:block;width:100%;aspect-ratio:16/9;background:#000}
-.vidbox .poster{position:absolute;inset:0;background-size:cover;background-position:center;
-  display:flex;align-items:center;justify-content:center;cursor:pointer}
-.vidbox .poster .pb{width:74px;height:74px;border-radius:50%;background:#0b0b0bcc;border:2px solid var(--lime);
-  display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
-.vidbox .poster .pb svg{width:30px;height:30px;fill:var(--lime);margin-inline-start:3px}
-.vidbox .poster.hide{display:none}
-
-/* ---------- tabs ---------- */
-.tabs{display:flex;gap:6px;background:#eceee8;border-radius:14px;padding:4px;margin:14px 0 0}
-.tabs button{flex:1;border:0;background:transparent;border-radius:11px;padding:9px 6px;font-size:13px;
-  font-family:inherit;font-weight:700;color:#6b7260;cursor:pointer}
-.tabs button.on{background:#fff;color:#14170f;box-shadow:0 1px 4px #0001}
-.pane{display:none}
-.pane.on{display:block}
-
-/* ---------- terms ---------- */
-table.terms{width:100%;border-collapse:collapse;font-size:13.5px}
-table.terms th{background:#eef3e4;color:#3f4a2a;font-size:11.5px;padding:9px 10px;text-align:right}
-table.terms td{padding:10px;border-bottom:1px solid #f0f2ea;vertical-align:top}
-table.terms td.en{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;
-  color:#14170f;font-weight:700;white-space:nowrap}
-table.terms td.pr{color:var(--mut);font-size:12px;direction:ltr;text-align:left}
-
-/* ---------- summary ---------- */
-ul.sum{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+ul.sum{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px;font-size:14px}
 ul.sum b{color:var(--grn)}
+table.terms{width:100%;border-collapse:collapse;font-size:13px}
+table.terms th{background:#eef3e4;color:#3f4a2a;font-size:11px;padding:9px 10px;text-align:right}
+table.terms td{padding:9px 10px;border-bottom:1px solid #f0f2ea;vertical-align:top}
+table.terms td.en{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-weight:700;white-space:nowrap}
+table.terms td.pr{color:var(--mut);font-size:11.5px;direction:ltr;text-align:left}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:7px 14px;
+  font-size:12.5px;font-family:inherit;font-weight:700;cursor:pointer}
+.chips button b{font-family:monospace;color:var(--grn);direction:ltr;display:inline-block;margin-inline-end:6px}
 
 /* ---------- quiz ---------- */
 .q{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#fff}
-.q .qh{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:700;margin-bottom:10px}
+.q .qh{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:800;margin-bottom:10px}
 .q .qh i{font-style:normal;width:26px;height:26px;border-radius:8px;background:#eef3e4;color:#4a6b16;
-  display:flex;align-items:center;justify-content:center;font-size:12.5px;flex:none;font-weight:800}
+  display:flex;align-items:center;justify-content:center;font-size:12px;flex:none;font-weight:800}
 .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;
-  padding:10px 12px;margin-bottom:8px;font-size:14px;cursor:pointer;background:#fff;transition:.15s}
-.opt:hover{border-color:#c9d5a8}
+  padding:10px 12px;margin-bottom:8px;font-size:13.5px;cursor:pointer;background:#fff}
 .opt .k{width:22px;height:22px;border-radius:50%;border:1.5px solid #cfd4c6;color:#6b7260;
-  display:flex;align-items:center;justify-content:center;font-size:11.5px;flex:none;font-weight:700}
+  display:flex;align-items:center;justify-content:center;font-size:11px;flex:none;font-weight:800}
 .opt.pick{border-color:var(--grn);background:#f7fbee}
 .opt.pick .k{background:var(--grn);border-color:var(--grn);color:#fff}
 .opt.right{border-color:var(--ok);background:#f0fdf4}
 .opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
 .opt.wrong{border-color:var(--bad);background:#fef2f2}
 .opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
-.exp{margin-top:6px;font-size:13px;color:#3f4a2a;background:#f7fbee;border-radius:12px;padding:10px 12px;
+.exp{margin-top:6px;font-size:12.5px;color:#3f4a2a;background:#f7fbee;border-radius:12px;padding:10px 12px;
   border:1px dashed #c9d5a8;display:none}
 .exp.show{display:block}
-.exp b{color:var(--grn)}
-.qres{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.qres{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
 .score{font-size:15px;font-weight:800}
-.score.good{color:var(--ok)}
-.score.bad{color:var(--bad)}
+.score.good{color:var(--ok)}.score.bad{color:var(--bad)}
 .badge-lock{display:flex;gap:10px;align-items:center;background:#fff7ed;border:1px solid #fed7aa;
-  color:#9a3412;border-radius:14px;padding:12px 14px;font-size:13.5px;margin-top:10px}
+  color:#9a3412;border-radius:14px;padding:12px 14px;font-size:13px;margin-top:10px}
 
 /* ---------- hub ---------- */
+.hub{padding:14px}
 .chub{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:720px){.chub{grid-template-columns:1fr 1fr}}
 .cc{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
@@ -147,29 +149,34 @@ ul.sum b{color:var(--grn)}
 .cc .cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cc h3{margin:0;font-size:17px}
 .cc p{margin:0;font-size:12.5px;color:var(--mut)}
-.cc .cmeta{display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;color:#5b6152}
-.cc .cmeta span{background:#f2f5ea;border-radius:20px;padding:2px 9px}
 .cc .cbar{height:6px;background:#eef0e8;border-radius:99px;overflow:hidden}
 .cc .cbar i{display:block;height:100%;background:linear-gradient(90deg,#5f9f00,#b6e23a)}
 .cc .cfoot{display:flex;gap:8px;margin-top:auto;padding-top:6px}
-.mini-note{font-size:12px;color:var(--mut);text-align:center;margin:18px 0}
-
+.mini-note{font-size:12px;color:var(--mut);text-align:center;margin:18px 14px}
 @media(min-width:900px){
-  .course-grid{display:grid;grid-template-columns:1.55fr .95fr;gap:16px;align-items:start}
-  .course-grid .side{position:sticky;top:70px}
+  .cols{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start;padding:0 14px}
+  .cols .pane,.cols .player,.cols .tabs{margin-inline:0}
+  .plist.side{margin-top:0;padding:0}
+  .phero{padding:16px 0 0}
+  h1.pt,.pmeta,.pdesc,.pactions,.pprog{margin-inline:0}
 }
 </style>
 </head>
 <body>
 <header>
   <a class="back" href="../" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
-  <div class="tt"><b>كورسات</b><span>شرح من الصفر · صوت · أمثلة · اختبارات</span></div>
+  <div class="tt"><b>كورسات</b><span>قوائم تشغيل · شرح من الصفر</span></div>
   <img class="lg" src="media/db/logo.svg" alt="">
 </header>
 <div class="wrap" id="app"></div>
 
 <script>
 /* ================= data ================= */
+const COURSE = {
+  id:"db", title:"قواعد البيانات من الصفر",
+  desc:"كورس كامل بالعربي: يعني إيه قاعدة بيانات، الجداول والعلاقات، لغة SQL، التصميم والتطبيع، الأداء، والمعاملات — بأمثلة من تطبيقات حقيقية (زتونة، العربية، Firestore) واختبار بعد كل درس.",
+  cover:"media/db/cover.jpg", logo:"media/db/logo.svg"
+};
 const TERMS = [
   ["Database","قاعدة بيانات","داتا بيس","مكان منظم لتخزين البيانات والوصول لها بسرعة"],
   ["Data","بيانات","داتا","أرقام أو حقائق خام من غير معنى كامل"],
@@ -184,7 +191,6 @@ const TERMS = [
   ["NoSQL","قواعد غير علائقية","نو إس كيو إل","مستندات مرنة بدل جداول ثابتة"],
   ["Query","استعلام","كويري","سؤال بتسأله للقاعدة وترجعلك إجابة"]
 ];
-
 const SUMMARY = [
   "<b>قاعدة البيانات</b> = مكان منظم لتخزين البيانات، بسرعة وأمان، وناس كتير تشتغل عليه في نفس الوقت.",
   "<b>البيانات</b> مادة خام، و<b>المعلومة</b> هي اللي ليها معنى بعد ما نضيف لها سياق.",
@@ -194,11 +200,10 @@ const SUMMARY = [
   "<b>DBMS</b> هو البرنامج اللي بيدير القاعدة (MySQL، PostgreSQL، SQLite، Firestore) — والقاعدة هي الداتا نفسها.",
   "<b>SQL</b> للداتا المنظمة والعلاقات الكتير، و<b>NoSQL</b> للمستندات المرنة والبداية السريعة."
 ];
-
 const QUIZ = [
   {q:"يعني إيه قاعدة بيانات؟",o:["ملف إكسل كبير على اللابتوب","مكان منظم لتخزين البيانات والوصول لها بسرعة وأمان","برنامج بيعرض صفحات الويب","نسخة احتياطية من الملفات"],a:1,
    e:"التعريف فيه ٣ كلمات أساسية: مكان + منظم + سريع. لو أي واحدة مش موجودة، مش قاعدة بيانات."},
-  {q:"إيه الفرق بين البيانات والمعلومة؟",o:["مفيش فرق، نفس الحاجة","البيانات خام من غير معنى، والمعلومة بيانات ليها سياق ومعنى","المعلومة أصغر من البيانات","البيانات هي اللي ليها معنى"],a:1,
+  {q:"إيه الفرق بين البيانات والمعلومة؟",o:["مفيش فرق، نفس الحاجة","البيانات خام من غير معنى، والمعلومة بيانات ليها سياق","المعلومة أصغر من البيانات","البيانات هي اللي ليها معنى"],a:1,
    e:"«250» لوحدها بيانات. «250 جنيه» بقت معلومة، لأننا ضفنا سياق."},
   {q:"الصف (Row / Record) في الجدول بيمثّل إيه؟",o:["نوع واحد من المعلومة في كل الصفوف","حاجة واحدة كاملة، زي أوردر واحد","اسم الجدول","المفتاح الأساسي بس"],a:1,
    e:"الصف = سجل كامل. العمود = خاصية واحدة في كل السجلات."},
@@ -217,38 +222,45 @@ const QUIZ = [
   {q:"إمتى تختار SQL؟",o:["لما الداتا شكلها بيتغير كل يوم","لما الداتا منظمة وفيها علاقات كتير ومحتاج أسئلة معقدة","لما مش عارف تختار","لما تحب تخزن صور بس"],a:1,
    e:"SQL قوي في العلاقات والتقارير المعقدة. NoSQL مريح لما الشكل بيتغير أو عايز تبدأ بسرعة."}
 ];
-
 const LESSONS = [
-  {n:1,t:"يعني إيه قاعدة بيانات؟",d:"من الصفر · البيانات والمعلومة · الجداول · المفاتيح · SQL وNoSQL",dur:"15:32",ready:true,
-   v:"media/db/l1.mp4",poster:"media/db/l1-poster.jpg",cc:"media/db/l1.vtt"},
-  {n:2,t:"الجداول والعلاقات بالتفصيل",d:"أنواع العلاقات · الكيانات · تصميم أول مخطط",dur:"قريباً",ready:false},
-  {n:3,t:"لغة SQL من الصفر",d:"SELECT · INSERT · UPDATE · DELETE",dur:"قريباً",ready:false},
-  {n:4,t:"تصميم قاعدة بيانات والتطبيع",d:"1NF · 2NF · 3NF · أخطاء شائعة",dur:"قريباً",ready:false},
-  {n:5,t:"استعلامات أقوى",d:"JOIN · GROUP BY · دوال التجميع",dur:"قريباً",ready:false},
-  {n:6,t:"الأداء والفهارس",d:"الفهرسة · خطة التنفيذ · تحسين السرعة",dur:"قريباً",ready:false},
-  {n:7,t:"المعاملات والأمان",d:"ACID · النسخ الاحتياطي · الصلاحيات",dur:"قريباً",ready:false}
+  {n:1,t:"يعني إيه قاعدة بيانات؟",d:"المشكلة · البيانات والمعلومة · الجداول · المفاتيح · SQL وNoSQL",
+   dur:"14:24",ready:true,v:"media/db/l1.mp4",poster:"media/db/l1-poster.jpg",cc:"media/db/l1.vtt",thumb:"media/db/th1.jpg"},
+  {n:2,t:"الجداول والعلاقات بالتفصيل",d:"أنواع العلاقات · الكيانات · أول مخطط",dur:"—",ready:false,thumb:"media/db/th2.jpg"},
+  {n:3,t:"لغة SQL من الصفر",d:"SELECT · INSERT · UPDATE · DELETE",dur:"—",ready:false,thumb:"media/db/th3.jpg"},
+  {n:4,t:"تصميم قاعدة بيانات والتطبيع",d:"1NF · 2NF · 3NF · أخطاء شائعة",dur:"—",ready:false,thumb:"media/db/th4.jpg"},
+  {n:5,t:"استعلامات أقوى",d:"JOIN · GROUP BY · دوال التجميع",dur:"—",ready:false,thumb:"media/db/th5.jpg"},
+  {n:6,t:"الأداء والفهارس",d:"الفهرسة · خطة التنفيذ · تحسين السرعة",dur:"—",ready:false,thumb:"media/db/th6.jpg"},
+  {n:7,t:"المعاملات والأمان",d:"ACID · النسخ الاحتياطي · الصلاحيات",dur:"—",ready:false,thumb:"media/db/th7.jpg"}
 ];
+const CHAPTERS = [{"t": 68.6, "time": "1:08", "title": "المشكلة"}, {"t": 201.4, "time": "3:21", "title": "يعني إيه قاعدة بيانات؟"}, {"t": 278.9, "time": "4:38", "title": "بيانات ومعلومة"}, {"t": 334.6, "time": "5:34", "title": "الجدول: صفوف وأعمدة"}, {"t": 414.7, "time": "6:54", "title": "المفتاح الأساسي"}, {"t": 501.8, "time": "8:21", "title": "جدولين بيرتبطوا"}, {"t": 604.8, "time": "10:04", "title": "قاعدة البيانات ≠ البرنامج"}, {"t": 659.1, "time": "10:59", "title": "SQL ولا NoSQL؟"}, {"t": 736.0, "time": "12:15", "title": "خريطة الكورس"}, {"t": 776.3, "time": "12:56", "title": "الخلاصة"}];
+const VIEWS = "١٢٠ مشاهدة";   /* placeholder — عدّلها لو حبيت */
 
 /* ================= state ================= */
 const KEY='study_courses_v1';
-let S = JSON.parse(localStorage.getItem(KEY)||'{}');
+let S=JSON.parse(localStorage.getItem(KEY)||'{}');
 if(!S.db) S.db={lessons:{}};
-function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
 function lstate(n){
   const L=S.db.lessons[n]||{};
   if(L.passed) return 'done';
-  if(n===1 || (S.db.lessons[n-1]&&S.db.lessons[n-1].passed)) return 'open';
+  if(n===1||(S.db.lessons[n-1]&&S.db.lessons[n-1].passed)) return 'open';
   return 'locked';
 }
-function courseProgress(){
-  const total=LESSONS.filter(l=>l.ready).length||1;
+function prog(){
+  const tot=LESSONS.filter(l=>l.ready).length||1;
   const done=LESSONS.filter(l=>l.ready&&(S.db.lessons[l.n]||{}).passed).length;
-  return {done,total,pct:Math.round(done/total*100)};
+  return {done,tot,pct:Math.round(done/tot*100)};
 }
+const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const ic={
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  list:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h11v2H4zM4 11h11v2H4zM4 16h7v2H4zM17 9l4 3-4 3z"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M12 16V3M8 7l4-4 4 4"/></svg>',
+  save:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'
+};
 
 /* ================= router ================= */
 const app=document.getElementById('app');
-function go(h){location.hash=h}
 window.addEventListener('hashchange',render);
 function render(){
   const h=location.hash||'#/';
@@ -259,247 +271,199 @@ function render(){
 
 /* ================= hub ================= */
 function hub(){
-  const p=courseProgress();
-  app.innerHTML=`
-  <div class="sec-t">البلاي ليست</div>
+  const p=prog();
+  app.innerHTML=`<div class="hub">
+  <div class="sec-t" style="font-size:12.5px;color:#7b8172;margin:6px 4px 10px;font-weight:700">قوائم التشغيل</div>
   <div class="chub">
     <div class="cc">
-      <div class="cimg"><img src="media/db/cover.jpg" alt="كورس قواعد البيانات"><span class="soon">متاح الآن</span></div>
+      <div class="cimg"><img src="${COURSE.cover}" alt=""><span class="soon">متاح الآن</span></div>
       <div class="cbody">
-        <h3>قواعد البيانات</h3>
-        <p>من الصفر لحد ما تعمل قاعدة بيانات بإيدك — شرح بصوت وأمثلة من تطبيقاتك واختبار في آخر كل درس.</p>
-        <div class="cmeta"><span>٧ دروس</span><span>مستوى: مبتدئ</span><span>عربي</span></div>
+        <h3>${COURSE.title}</h3>
+        <p>${LESSONS.filter(l=>l.ready).length} فيديو · ${LESSONS[0].dur} · مستوى مبتدئ</p>
         <div class="cbar"><i style="width:${p.pct}%"></i></div>
-        <div style="font-size:11.5px;color:#7b8172">${p.done} من ${p.total} دروس مكتملة</div>
-        <div class="cfoot"><a class="btn" href="#/db/1">${p.done?'كمّل الكورس':'ابدأ الدرس الأول'}</a></div>
+        <div style="font-size:11.5px;color:#7b8172">${ar(p.done)} من ${ar(p.tot)} دروس مكتملة</div>
+        <div class="cfoot"><a class="btn wide" href="#/db/1">${p.done?'كمّل الكورس':'ابدأ الدرس الأول'}</a></div>
       </div>
     </div>
     <div class="cc">
       <div class="cimg" style="display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#1d2a0c,#0b0b0b 70%)">
-        <div style="text-align:center;color:#fff;padding:18px">
-          <div style="font-size:44px;line-height:1">🇬🇧</div>
-          <div style="color:#b6e23a;font-weight:800;margin-top:6px">English</div>
-        </div>
+        <div style="text-align:center;color:#fff"><div style="font-size:44px">🇬🇧</div>
+        <div style="color:#b6e23a;font-weight:800">English</div></div>
         <span class="soon">قريباً</span>
       </div>
       <div class="cbody">
         <h3>كورس الإنجليزي</h3>
-        <p>مفردات بالعافية (تكرار متباعد) + نطق واستماع + مواقف حقيقية زي مقابلة شغل.</p>
-        <div class="cmeta"><span>المرحلة التانية</span></div>
-        <div class="cfoot"><button class="btn ghost" disabled>لسه مش جاهز</button></div>
+        <p>مفردات بالعافية + نطق واستماع + مواقف حقيقية زي مقابلة شغل.</p>
+        <div class="cfoot"><button class="btn ghost wide" disabled>لسه مش جاهز</button></div>
       </div>
     </div>
   </div>
-  <div class="mini-note">القسم ده جديد — لو فيه حاجة عايزها مختلفة (سرعة الشرح، الصوت، شكل الصفحة) قول وأنا أعدّلها.</div>`;
+  <div class="mini-note">القسم جديد — أي حاجة عايزها مختلفة (الترتيب، الصوت، الشكل) قول وأنا أعدّلها.</div>
+  </div>`;
 }
 
-/* ================= course page ================= */
+/* ================= course ================= */
 function course(sel){
-  sel = Math.min(Math.max(sel||1,1),LESSONS.length);
-  const L=LESSONS.find(x=>x.n===sel);
-  const st=lstate(L.n);
-  const p=courseProgress();
+  sel=Math.min(Math.max(sel||1,1),LESSONS.length);
+  const L=LESSONS.find(x=>x.n===sel), st=lstate(L.n), p=prog();
   const rows=LESSONS.map(l=>{
     const s=lstate(l.n);
-    const cls = s==='done'?'done':(s==='locked'?'locked':(l.n===sel?'cur':''));
-    const tag = s==='done'?'<span class="tag ok">تم ✓</span>':(s==='locked'?'<span class="tag">مقفول</span>':(l.n===sel?'<span class="tag now">بتشوفه</span>':''));
-    return `<div class="li ${cls}" data-l="${l.n}">
-      <div class="num">${s==='done'?'✓':l.n}</div>
-      <div class="tx"><b>${l.t}</b><small>${l.d}</small></div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
-        ${tag}<small style="font-size:11px;color:#9aa08f">${l.dur}</small>
-      </div></div>`;
-  }).join('');
-
-  const locked = st==='locked';
-  const body = locked ? `
-    <div class="card" style="text-align:center">
-      <div style="font-size:40px">🔒</div>
-      <h2 style="justify-content:center">الدرس ده مقفول</h2>
-      <p style="font-size:13.5px;color:#7b8172;margin:0 0 12px">عدّي اختبار الدرس ${L.n-1} الأول، وبعدها يفتح لوحده.</p>
-      <a class="btn" href="#/db/${L.n-1}">ارجع للدرس ${L.n-1}</a>
-    </div>` : `
-    <div class="vidbox">
-      <video id="v" controls playsinline preload="metadata" poster="${L.poster||''}" src="${L.v||''}">
-        ${L.cc?`<track kind="subtitles" srclang="ar" label="عربي" src="${L.cc}" default>`:''}
-      </video>
-      <div class="poster" id="poster" style="background-image:url('${L.poster||''}')">
-        <div class="pb"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-      </div>
-    </div>
-    <div class="tabs">
-      <button class="on" data-tab="vid">الشرح</button>
-      <button data-tab="terms">المصطلحات</button>
-      <button data-tab="sum">الخلاصة</button>
-      <button data-tab="quiz">الاختبار</button>
-    </div>
-    <div class="pane on" id="p-vid">
-      <div class="card">
-        <h2><span class="dot"></span>إيه اللي هتفهمه في الدرس ده</h2>
-        <ul class="sum">
-          <li>ليه ملف إكسل مش كفاية لتطبيق شغال.</li>
-          <li>الفرق بين البيانات والمعلومة.</li>
-          <li>الجدول: الصف والعمود — والمفتاح الأساسي.</li>
-          <li>إزاي جدولين بيرتبطوا ببعض (واحد لكثير).</li>
-          <li>SQL ولا NoSQL… وإمتى تختار إيه.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h2><span class="dot"></span>محطات الفيديو</h2>
-        <div id="chapters" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-      </div>
-      <div class="card">
-        <h2><span class="dot"></span>المصطلحات اللي هتسمعها</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          ${TERMS.slice(0,6).map(t=>`<span style="background:#f2f5ea;border-radius:20px;padding:5px 12px;font-size:12.5px">${t[0]}</span>`).join('')}
-        </div>
-        <div style="margin-top:10px;font-size:12.5px;color:#7b8172">كلها مترجمة ومكتوب نطقها في تبويب «المصطلحات».</div>
-      </div>
-    </div>
-    <div class="pane" id="p-terms">
-      <div class="card">
-        <h2><span class="dot"></span>جدول المصطلحات</h2>
-        <div style="overflow-x:auto">
-        <table class="terms">
-          <tr><th>English</th><th>عربي</th><th>النطق</th><th>معناها ببساطة</th></tr>
-          ${TERMS.map(t=>`<tr><td class="en">${t[0]}</td><td>${t[1]}</td><td class="pr">${t[2]}</td><td>${t[3]}</td></tr>`).join('')}
-        </table></div>
-      </div>
-    </div>
-    <div class="pane" id="p-sum">
-      <div class="card">
-        <h2><span class="dot"></span>خلاصة الدرس</h2>
-        <ul class="sum">${SUMMARY.map(s=>`<li>${s}</li>`).join('')}</ul>
-      </div>
-    </div>
-    <div class="pane" id="p-quiz">
-      <div class="card">
-        <h2><span class="dot"></span>اختبار الدرس</h2>
-        <div style="font-size:13px;color:#7b8172;margin-bottom:12px">١٠ أسئلة · محتاج ٧ صح (٧٠٪) عشان الدرس اللي بعده يفتح. كل سؤال فيه شرح للإجابة.</div>
-        <div id="quiz"></div>
-        <div class="qres">
-          <button class="btn" id="check">صحّح الإجابات</button>
-          <button class="btn ghost" id="reset">إعادة</button>
-          <div class="score" id="score"></div>
-        </div>
-        <div id="lockmsg"></div>
-      </div>
+    const tag=s==='done'?'<span class="st done">اتفرجت ✓</span>':(s==='locked'?'<span class="st lock">مقفول</span>':(l.n===sel?'<span class="st now">بتشوفه</span>':''));
+    return `<div class="prow ${s==='locked'?'locked':''} ${l.n===sel?'cur':''}" data-l="${l.n}">
+      <div class="thumb"><img src="${l.thumb}" alt=""><span class="idx">${ar(l.n)}</span><span class="dur">${l.dur}</span></div>
+      <div class="tx"><b>${l.t}</b><small>${l.d}</small>${tag}</div>
     </div>`;
+  }).join("");
 
-  app.innerHTML=`
-  <div class="hero">
-    <img class="deco" src="media/db/logo.svg" alt="">
-    <div class="ov">
-      <div class="kicker">بلاي ليست · قواعد البيانات</div>
-      <h1>${L.n}. ${L.t}</h1>
-      <p>${L.d}</p>
-      <div class="meta"><span>${LESSONS.length} دروس</span><span>الدرس ${L.n} من ${LESSONS.length}</span>
-        <span>مكتمل <bdi dir="ltr">${p.done}/${p.total}</bdi></span></div>
-      <div class="pbar"><i style="width:${p.pct}%"></i></div>
+  const head=`
+  <div class="phero">
+    <div class="pcover">
+      <img src="${COURSE.cover}" alt="">
+      <div class="veil"></div>
+      <div class="mini"><img src="${COURSE.logo}" alt=""></div>
+      <span class="cnt">${ic.list}${LESSONS.length} فيديو</span>
     </div>
-  </div>
-  <div class="course-grid">
-    <div>${body}</div>
-    <div class="side">
-      <div class="sec-t">الدروس</div>
-      <div class="pl" id="pl">${rows}</div>
-      <div class="card" style="margin-top:14px">
-        <h2><span class="dot"></span>القاعدة الذهبية</h2>
-        <div style="font-size:13.5px">إحنا بنفهم… مش بنحفظ. لو حاجة مش واضحة، رجّع الفيديو ٣٠ ثانية لورا وسمعها تاني.</div>
-      </div>
+    <h1 class="pt">${COURSE.title}</h1>
+    <div class="pmeta">
+      <span class="src">دراسة</span>
+      <svg class="vrf" viewBox="0 0 24 24"><path d="M12 2l2.4 2.1 3.1-.4 1 3 2.9 1.2-1 3 1 3-2.9 1.2-1 3-3.1-.4L12 20l-2.4-2.1-3.1.4-1-3L2.6 14l1-3-1-3 2.9-1.2 1-3 3.1.4z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+      <span class="dot">·</span><span>قائمة تشغيل</span>
+      <span class="dot">·</span><span>${ar(LESSONS.length)} فيديو</span>
+      <span class="dot">·</span><span>${VIEWS}</span>
     </div>
+    <div class="pdesc" id="pdesc">${COURSE.desc} <span class="more" id="more">المزيد…</span></div>
+    <div class="pactions">
+      <a class="btn wide" href="#/db/1">${ic.play} تشغيل الكل</a>
+      <button class="iconbtn" title="مشاركة">${ic.share}</button>
+      <button class="iconbtn" title="حفظ">${ic.save}</button>
+    </div>
+    <div class="pprog"><div class="bar"><i style="width:${p.pct}%"></i></div><small>${ar(p.done)}/${ar(p.tot)} مكتمل</small></div>
   </div>`;
 
-  // playlist nav
-  app.querySelectorAll('.li').forEach(el=>el.addEventListener('click',()=>go('#/db/'+el.dataset.l)));
-  // poster / play
-  const v=document.getElementById('v'), po=document.getElementById('poster');
-  if(po&&v){
-    po.addEventListener('click',()=>{po.classList.add('hide');v.play()});
-    v.addEventListener('play',()=>po.classList.add('hide'));
-    v.addEventListener('timeupdate',()=>{
-      if(v.duration&&v.currentTime/v.duration>0.92){ markWatched(L.n); }
-    });
+  if(sel===1 || lstate(sel)!=='locked'){
+    app.innerHTML = head + `
+    <div class="cols">
+      <div>
+        <div class="player">
+          <div class="vidbox">
+            <video id="v" controls playsinline preload="metadata" poster="${L.poster}" src="${L.v||''}">
+              ${L.cc?`<track kind="subtitles" srclang="ar" label="عربي" src="${L.cc}" default>`:''}
+            </video>
+          </div>
+        </div>
+        <div class="tabs">
+          <button class="on" data-tab="vid">الشرح</button>
+          <button data-tab="terms">المصطلحات</button>
+          <button data-tab="sum">الخلاصة</button>
+          <button data-tab="quiz">الاختبار</button>
+        </div>
+        <div class="pane on" id="p-vid">
+          <div class="card"><h2><span class="dot"></span>إيه اللي هتفهمه في الدرس ده</h2>
+            <ul class="sum">
+              <li>ليه ملف إكسل مش كفاية لتطبيق شغال.</li>
+              <li>الفرق بين البيانات والمعلومة.</li>
+              <li>الجدول: الصف والعمود — والمفتاح الأساسي.</li>
+              <li>إزاي جدولين بيرتبطوا ببعض (واحد لكثير).</li>
+              <li>SQL ولا NoSQL… وإمتى تختار إيه.</li>
+            </ul>
+          </div>
+          <div class="card"><h2><span class="dot"></span>محطات الفيديو</h2>
+            <div class="chips" id="chapters"></div></div>
+          <div class="card"><h2><span class="dot"></span>المصطلحات اللي هتسمعها</h2>
+            <div class="chips">${TERMS.slice(0,6).map(t=>`<button onclick="document.querySelector('[data-tab=terms]').click()">${t[0]}</button>`).join('')}</div>
+            <div style="margin-top:10px;font-size:12.5px;color:#7b8172">كلها مترجمة ومكتوب نطقها في تبويب «المصطلحات».</div>
+          </div>
+        </div>
+        <div class="pane" id="p-terms"><div class="card"><h2><span class="dot"></span>جدول المصطلحات</h2>
+          <div style="overflow-x:auto"><table class="terms">
+            <tr><th>English</th><th>عربي</th><th>النطق</th><th>معناها ببساطة</th></tr>
+            ${TERMS.map(t=>`<tr><td class="en">${t[0]}</td><td>${t[1]}</td><td class="pr">${t[2]}</td><td>${t[3]}</td></tr>`).join('')}
+          </table></div></div></div>
+        <div class="pane" id="p-sum"><div class="card"><h2><span class="dot"></span>خلاصة الدرس</h2>
+          <ul class="sum">${SUMMARY.map(s=>`<li>${s}</li>`).join('')}</ul></div></div>
+        <div class="pane" id="p-quiz"><div class="card"><h2><span class="dot"></span>اختبار الدرس</h2>
+          <div style="font-size:13px;color:#7b8172;margin-bottom:12px">١٠ أسئلة · محتاج ٧ صح (٧٠٪) عشان الدرس اللي بعده يفتح. كل سؤال فيه شرح للإجابة.</div>
+          <div id="quiz"></div>
+          <div class="qres"><button class="btn" id="check">صحّح الإجابات</button>
+            <button class="btn ghost" id="reset">إعادة</button><div class="score" id="score"></div></div>
+          <div id="lockmsg"></div></div></div>
+      </div>
+      <div class="plist side">${rows}</div>
+    </div>`;
+  } else {
+    app.innerHTML = head + `<div class="player"><div class="card" style="text-align:center">
+      <div style="font-size:40px">🔒</div><h2 style="justify-content:center">الدرس ده مقفول</h2>
+      <p style="font-size:13.5px;color:#7b8172;margin:0 0 12px">عدّي اختبار الدرس ${ar(L.n-1)} الأول، وبعدها يفتح لوحده.</p>
+      <a class="btn" href="#/db/${L.n-1}">ارجع للدرس ${ar(L.n-1)}</a></div></div>
+      <div class="plist">${rows}</div>`;
   }
-  // tabs
+
+  app.querySelectorAll('.prow').forEach(el=>el.addEventListener('click',()=>go('#/db/'+el.dataset.l)));
+  const more=document.getElementById('more');
+  if(more) more.onclick=()=>{document.getElementById('pdesc').innerHTML=COURSE.desc;};
+  const v=document.getElementById('v');
+  if(v){
+    v.addEventListener('timeupdate',()=>{ if(v.duration&&v.currentTime/v.duration>.92) markWatched(L.n); });
+  }
   app.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
     app.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
     app.querySelectorAll('.pane').forEach(x=>x.classList.remove('on'));
-    b.classList.add('on');
-    document.getElementById('p-'+b.dataset.tab).classList.add('on');
+    b.classList.add('on'); document.getElementById('p-'+b.dataset.tab).classList.add('on');
   }));
-  if(!locked) buildQuiz(L.n);
+  if(document.getElementById('quiz')) buildQuiz(L.n);
+  renderChapters();
 }
-
+function go(h){location.hash=h}
 function markWatched(n){
   const L=S.db.lessons[n]||{};
-  if(L.watched) return;
-  L.watched=true; S.db.lessons[n]=L; save();
-  const el=document.querySelector('.li.cur .tag.now');
-  if(el) el.textContent='اتفرجت ✓';
+  if(L.watched) return; L.watched=true; S.db.lessons[n]=L; save();
+}
+function renderChapters(){
+  const box=document.getElementById('chapters'); if(!box) return;
+  box.innerHTML=CHAPTERS.map(c=>`<button onclick="(function(){var v=document.getElementById('v');v.currentTime=${c.t};v.play()})()"><b>${c.time}</b>${c.title}</button>`).join('');
 }
 
 /* ================= quiz ================= */
 function buildQuiz(n){
   const box=document.getElementById('quiz'); if(!box) return;
-  box.innerHTML=QUIZ.map((q,qi)=>`
-    <div class="q" data-q="${qi}">
-      <div class="qh"><i>${qi+1}</i><span>${q.q}</span></div>
-      ${q.o.map((o,oi)=>`<div class="opt" data-o="${oi}"><span class="k">${'أبجد'.charAt(0)}${['أ','ب','ج','د'][oi]}</span><span>${o}</span></div>`).join('')}
-      <div class="exp"><b>ليه؟ </b>${q.e}</div>
-    </div>`).join('');
+  box.innerHTML=QUIZ.map((q,qi)=>`<div class="q" data-q="${qi}">
+    <div class="qh"><i>${ar(qi+1)}</i><span>${q.q}</span></div>
+    ${q.o.map((o,oi)=>`<div class="opt" data-o="${oi}"><span class="k">${['أ','ب','ج','د'][oi]}</span><span>${o}</span></div>`).join('')}
+    <div class="exp"><b>ليه؟ </b>${q.e}</div></div>`).join('');
   box.querySelectorAll('.opt').forEach(op=>op.addEventListener('click',()=>{
     if(op.closest('.q').dataset.done) return;
     op.closest('.q').querySelectorAll('.opt').forEach(x=>x.classList.remove('pick'));
     op.classList.add('pick');
   }));
   document.getElementById('check').onclick=()=>{
-    let score=0, answered=0;
+    let score=0;
     box.querySelectorAll('.q').forEach((qe,qi)=>{
-      const pick=qe.querySelector('.opt.pick');
-      if(!pick) return;
-      answered++;
-      const ok=+pick.dataset.o===QUIZ[qi].a;
-      if(ok) score++;
+      const pick=qe.querySelector('.opt.pick'); if(!pick) return;
+      if(+pick.dataset.o===QUIZ[qi].a) score++;
       qe.dataset.done='1';
       qe.querySelectorAll('.opt').forEach(o=>{
-        const oi=+o.dataset.o;
-        if(oi===QUIZ[qi].a) o.classList.add('right');
+        if(+o.dataset.o===QUIZ[qi].a) o.classList.add('right');
         else if(o.classList.contains('pick')) o.classList.add('wrong');
         o.classList.remove('pick');
       });
       qe.querySelector('.exp').classList.add('show');
     });
-    const pct=Math.round(score/QUIZ.length*100);
-    const el=document.getElementById('score');
-    el.textContent=`${score} / ${QUIZ.length} (${pct}%)`;
+    const pct=Math.round(score/QUIZ.length*100), el=document.getElementById('score');
+    el.textContent=`${ar(score)} / ${ar(QUIZ.length)} (${ar(pct)}%)`;
     el.className='score '+(pct>=70?'good':'bad');
-    const L=S.db.lessons[n]||{};
-    L.score=Math.max(L.score||0,score);
+    const L=S.db.lessons[n]||{}; L.score=Math.max(L.score||0,score);
+    const lm=document.getElementById('lockmsg');
     if(pct>=70){ L.passed=true; save();
-      document.getElementById('lockmsg').innerHTML=`<div class="badge-lock" style="background:#f0fdf4;border-color:#bbf7d0;color:#166534">
-        ✓ عدّيت الاختبار. الدرس اللي بعده اتفتح. <a href="#/db/${Math.min(n+1,LESSONS.length)}" style="font-weight:800;text-decoration:underline">يلا نكمّل</a></div>`;
-      if(n+1<=LESSONS.length && LESSONS[n+1] && !LESSONS[n+1].ready){
-        document.getElementById('lockmsg').innerHTML+=`<div class="badge-lock" style="margin-top:8px">الدرس ${n+1} لسه بيتجهّز — هتلاقيه هنا أول ما يخلص.</div>`;
-      }
+      lm.innerHTML=`<div class="badge-lock" style="background:#f0fdf4;border-color:#bbf7d0;color:#166534">
+        ✓ عدّيت الاختبار. الدرس اللي بعده اتفتح.
+        <a href="#/db/${Math.min(n+1,LESSONS.length)}" style="font-weight:800;text-decoration:underline">يلا نكمّل</a></div>`;
     } else { save();
-      document.getElementById('lockmsg').innerHTML=`<div class="badge-lock">محتاج ٧ صح على الأقل. رجّع الفيديو عند الجزء اللي غلطت فيه وسمعه تاني، وبعدها جرّب من جديد.</div>`;
+      lm.innerHTML=`<div class="badge-lock">محتاج ٧ صح على الأقل. رجّع الفيديو عند الجزء اللي غلطت فيه وسمعه تاني.</div>`;
     }
-    document.getElementById('lockmsg').scrollIntoView({behavior:'smooth',block:'center'});
+    lm.scrollIntoView({behavior:'smooth',block:'center'});
   };
   document.getElementById('reset').onclick=()=>buildQuiz(n);
 }
-
-/* ================= chapters ================= */
-const CHAPTERS = [{"t": 78.7, "time": "1:18", "title": "المشكلة"}, {"t": 230.2, "time": "3:50", "title": "يعني إيه قاعدة بيانات؟"}, {"t": 310.7, "time": "5:10", "title": "بيانات ومعلومة"}, {"t": 369.6, "time": "6:09", "title": "الجدول: صفوف وأعمدة"}, {"t": 453.5, "time": "7:33", "title": "المفتاح الأساسي"}, {"t": 549.6, "time": "9:09", "title": "جدولين بيرتبطوا"}, {"t": 658.6, "time": "10:58", "title": "قاعدة البيانات ≠ البرنامج"}, {"t": 713.8, "time": "11:53", "title": "SQL ولا NoSQL؟"}, {"t": 791.8, "time": "13:11", "title": "خريطة الكورس"}, {"t": 842.3, "time": "14:02", "title": "الخلاصة"}];
-function renderChapters(){
-  const box=document.getElementById('chapters'); if(!box) return;
-  box.innerHTML=CHAPTERS.map(c=>`<button class="btn ghost" style="padding:8px 14px;font-size:12.5px"
-    onclick="(function(){var v=document.getElementById('v');document.getElementById('poster').classList.add('hide');v.currentTime=${c.t};v.play()})()">
-    <span style="font-family:monospace">${c.time}</span> ${c.title}</button>`).join('');
-}
-const _course=course;
-course=function(n){ _course(n); renderChapters(); };
 render();
 </script>
 </body>
