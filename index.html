@@ -414,7 +414,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=219"></script>
+<script src="data.js?v=220"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1450,7 +1450,7 @@ function p3inner(w,d){
   }
   if(w==="menox"){
     if(d.mx)return ytFrame(d.mx,"شرح MENOX");
-    return '<div class="psoon"><b>مفيش فيديو</b><span>قناة MENOX مغطّتش المحاضرة دي لحد دلوقتي.</span></div>';
+    return '<div class="psoon"><b>مفيش فيديو</b><span>'+(d.sid==="math1"?"قناة MENOX مغطّتش المحاضرة دي لحد دلوقتي.":"مفيش فيديو يوتيوب للمحاضرة دي لحد دلوقتي.")+'</span></div>';
   }
   if(d.bv)return '<video controls playsinline preload="metadata" poster="'+d.bv.replace(/\.mp4$/,".jpg")+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+d.bv+'"></video>';
   if(d.bookYt)return inApp()
@@ -1458,12 +1458,13 @@ function p3inner(w,d){
     :ytFrame(ytSrc(d.bookYt,0),"محاضرة الكتاب");
   return '<div class="psoon"><b>مفيش فيديو</b><span>مفيش فيديو محاضرة للموضوع ده لحد دلوقتي.</span></div>';
 }
-function p3src(w,l){
+function p3src(w,l,sid){
   if(w==="mine")return "شرح أحمودي";
-  if(w==="menox")return "MENOX — حاسبات ومعلومات المنوفية";
+  if(w==="menox")return (sid==="math1")?"MENOX — حاسبات ومعلومات المنوفية":"يوتيوب";
   return SRCMAP[l.__k||""]||"";
 }
-function player3(l){
+function player3(s,l){
+  var sid=s?s.id:"math1";
   var bv=(l.video&&/^assets\/.*\.mp4$/.test(l.video))?l.video:"";
   var ytv=(l.summary||[]).filter(function(b){return b.t==="ytv"&&b.v})[0];
   var yid=ytv?ytv.v:(ytId(l.video||"")||ytId(l.yt||"")||"");
@@ -1471,20 +1472,20 @@ function player3(l){
   var mineF=(l.mine&&/^assets\/.*\.mp4$/.test(l.mine))?l.mine:"";
   var mineVtt=l.mineVtt||"",minePoster=l.minePoster||"";
   var mineY=(!mineF&&l.mine)?ytId(l.mine):"";
-  var mx=ytId(l.yt2||"");
+  var mx=(sid==="math1")?ytId(l.yt2||""):((altFor(sid,l)||{}).v||ytId(l.yt||""));
   var cur=(mineF||mineY)?"mine":(mx?"menox":((bv||bookYt)?"book":"mine"));
-  var a=altFor("math1",l),altv=(a&&a.v)?a.v:"";
+  var a=(sid==="math1")?altFor("math1",l):null,altv=(a&&a.v)?a.v:"";
   if(altv&&(altv===mx||altv===bookYt))altv="";
   var h='<div class="card tpcard">';
   h+='<div class="pswbar psw3">'
     +'<button class="pswb'+(cur==="mine"?" on":"")+'" type="button" data-psw="mine"><b>مشغل ١</b><span>شرح أحمودي</span></button>'
-    +'<button class="pswb'+(cur==="menox"?" on":"")+'" type="button" data-psw="menox"><b>مشغل ٢</b><span>MENOX</span></button>'
+    +'<button class="pswb'+(cur==="menox"?" on":"")+'" type="button" data-psw="menox"><b>مشغل ٢</b><span>'+(sid==="math1"?"MENOX":"يوتيوب")+'</span></button>'
     +'<button class="pswb'+(cur==="book"?" on":"")+'" type="button" data-psw="book"><b>مشغل ٣</b><span>محاضرة الكتاب</span></button>'
     +'</div>';
-  var d={mineF:mineF,mineY:(mineY?ytSrc(mineY,0):""),mx:(mx?ytSrc(mx,0):""),bv:bv,bookYt:bookYt,mineVtt:mineVtt,minePoster:minePoster};
-  h+='<div class="vid pf" data-cur="'+cur+'" data-minefile="'+mineF+'" data-mineyt="'+d.mineY+'" data-minevtt="'+mineVtt+'" data-mineposter="'+minePoster+'" data-menox="'+d.mx+'" data-bookfile="'+bv+'" data-bookyt="'+bookYt+'" data-srcmine="'+esc(p3src("mine",l))+'" data-srcmenox="'+esc(p3src("menox",l))+'" data-srcbook="'+esc(p3src("book",l))+'">'
+  var d={mineF:mineF,mineY:(mineY?ytSrc(mineY,0):""),mx:(mx?ytSrc(mx,0):""),bv:bv,bookYt:bookYt,mineVtt:mineVtt,minePoster:minePoster,sid:sid};
+  h+='<div class="vid pf" data-cur="'+cur+'" data-minefile="'+mineF+'" data-mineyt="'+d.mineY+'" data-minevtt="'+mineVtt+'" data-mineposter="'+minePoster+'" data-menox="'+d.mx+'" data-bookfile="'+bv+'" data-bookyt="'+bookYt+'" data-srcmine="'+esc(p3src("mine",l,sid))+'" data-srcmenox="'+esc(p3src("menox",l,sid))+'" data-srcbook="'+esc(p3src("book",l,sid))+'">'
     +p3inner(cur,d)+'</div>';
-  h+='<div class="pfcap" data-cap><b>المصدر:</b> '+esc(p3src(cur,l))+'</div>';
+  h+='<div class="pfcap" data-cap><b>المصدر:</b> '+esc(p3src(cur,l,sid))+'</div>';
   if(altv)h+='<div class="pmeta"><a href="https://www.youtube.com/watch?v='+altv+'" target="_blank" rel="noopener">شرح عربي تاني'+(a.who?' — '+esc(a.who):'')+' ↗</a></div>';
   if(bookYt)h+='<div class="pmeta pbook"'+(cur==="book"?"":' style="display:none"')+'><a href="https://www.youtube.com/watch?v='+bookYt+'" target="_blank" rel="noopener">افتح المحاضرة على يوتيوب</a><div class="ythint">لو يوتيوب طلب تسجيل دخول أو تأكيد إنك مش روبوت، دوس «افتح المحاضرة على يوتيوب».</div></div>';
   h+='</div>';
@@ -1899,7 +1900,7 @@ function lecture(sid,lid){
   var partsBlk=(l.parts&&l.parts.length)?v:'';
   var four=(s.id==='discrete')?fourHtml(l):'';
   var onlyPlayer=(s.id==='math1');
-  var tp=onlyPlayer?((s.id==='math1'&&l.id>=2&&l.id<=6)?player3(l):topPlayer(l,altFor(s.id,l))):((l.parts&&l.parts.length)?'':topPlayer(l,altFor(s.id,l)));
+  var tp=onlyPlayer?((s.id==='math1'&&l.id>=2&&l.id<=6)?player3(s,l):topPlayer(l,altFor(s.id,l))):((s.id==='intro'&&l.id<=6)?player3(s,l):((l.parts&&l.parts.length)?'':topPlayer(l,altFor(s.id,l))));
   var h=onlyPlayer?(lh+tp+glossaryCard(l)+m1Body(s,l)):(lh+tp+partsBlk+four+sm+bankCard(l,s.id)+'<div id="qz"></div>');
   app.innerHTML=h;
   katex(app);

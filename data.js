@@ -1,4 +1,4 @@
-window.STUDY_VER="v219";
+window.STUDY_VER="v220";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -950,7 +950,7 @@ window.STUDY = {
     {q:"Which function is even?", o:["$y=x^3$","$y=x^5+x$","$y=1-x^4$","$y=2x-x^2$"], a:2, why:"Even means $f(-x)=f(x)$, and $1-(-x)^4=1-x^4$."},
     {q:"On which interval is $y=x^2$ decreasing?", o:["$[0,\\infty)$","$(-\\infty,0]$","$(-\\infty,\\infty)$","it is never decreasing"], a:1, why:"For negative x, a bigger x gives a smaller square, so the graph falls on the left side."}
   ] } },
-        { id: 4, title: "النهايات (Limits)", video: "", yt: "TUl_SKLfm5g", yt2: "PZQyOhSkhSw", note: "الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي مكتوبة هنا بأرقام صفحات الفصل التاني (من ١ لـ ٥) وبأرقام الـ PDF بين قوسين. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
+        { id: 4, title: "النهايات (Limits)", video: "", yt: "TUl_SKLfm5g", mine: "assets/math1/l4.mp4", mineVtt: "assets/math1/l4.vtt", minePoster: "assets/math1/l4.jpg", yt2: "PZQyOhSkhSw", note: "الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي مكتوبة هنا بأرقام صفحات الفصل التاني (من ١ لـ ٥) وبأرقام الـ PDF بين قوسين. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
   parts: [
           {title:"النهايات ومثال 1 ومثال 2 ومثال 3 ومثال 4 ومثال 5 (2.1)", pages:"صفحات ١-٥", video:"assets/videos/math1-l4-p1.mp4"},
           {title:"قوانين النهايات والصور غير المعيّنة ومبرهنة الساندوتش (2.1.1-2.1.3)", pages:"صفحات ٦-٩", video:"assets/videos/math1-l4-p2.mp4", yt:"HQq4TFzYfek"},
