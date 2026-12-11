@@ -56,7 +56,7 @@ L.push({ id: 1, title: "المحاضرة 1: الحاسب إيه وأنواعه",
   Q("Which type of computer is the most powerful?", ["Microcomputer", "Minicomputer", "Mainframe", "Supercomputer"], 3, "Supercomputers are the most powerful."),
   Q("Data after processing is called:", ["A program", "An algorithm", "Information", "Hardware"], 2, "Processed data becomes information.")
  ] } });
-L.push({ id: 2, title: "المحاضرة 2: أنظمة الأعداد والجبر البوليني", video: "none", note: NOTE,
+L.push({ id: 2, title: "المحاضرة 2: أنظمة الأعداد والجبر البوليني", video: "none", mine: "assets/intro/l2.mp4", mineVtt: "assets/intro/l2.vtt", minePoster: "assets/intro/l2.jpg", note: NOTE,
  summary: [
   H("البيانات في الحاسب (Data in a Computer)"),
   S(["Numeric, text, date, graphics, image, audio and video. Data must be converted into a format the computer understands.", "Analog data is continuous: any value in a range. Digital data is discrete: a series of binary numbers.", "The ALU does arithmetic and logic. An integer is a whole number; a floating-point number has a fractional part."],
@@ -145,7 +145,7 @@ L.push({ id: 2, title: "المحاضرة 2: أنظمة الأعداد والجب
   Q("De Morgan: what is (A+B)' equal to?", ["A'+B'", "A'B'", "AB", "A+B"], 1, "Break the bar and change the sign: (A+B)' = A'B'.")
  ] } });
 
-L.push({ id: 3, title: "المحاضرة 3: مقدمة في جافا وأنواع البيانات", video: "none", note: NOTE,
+L.push({ id: 3, title: "المحاضرة 3: مقدمة في جافا وأنواع البيانات", video: "none", mine: "assets/intro/l3.mp4", mineVtt: "assets/intro/l3.vtt", minePoster: "assets/intro/l3.jpg", note: NOTE,
  summary: [
   H("البرامج ولغات البرمجة (Programs and Languages)"),
   S(["Computer programs, known as software, are instructions to the computer. Computers do not understand human languages, so you need to use computer languages to communicate with them.", "Machine language is a set of primitive instructions built into every computer. The instructions are in the form of binary code.", "Since the computer cannot understand assembly language, a program called assembler is used to convert assembly language programs into machine code.", "The high-level languages are English-like and easy to learn and program."],
