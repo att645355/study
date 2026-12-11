@@ -749,6 +749,51 @@ L.push({ id: 6, title: "المحاضرة 6: حل المشكلات والخوار
   Q("What is the first step of problem solving?", ["Writing the code", "Testing", "Problem definition", "Debugging"], 2, "First you must understand exactly what must be solved.")
  ] } });
 
+
+  /* 2026-12-11: نفصل محاضرة ٢ لقسمين (أنظمة الأعداد + الجبر البوليني) ونعيد ترقيم الباقي لـ٨ محاضرات */
+  (function () {
+    var byId = {}; L.forEach(function (x) { byId[x.id] = x; });
+    if (!byId[2] || byId[8]) return;
+    var groups = [], cur = null;
+    byId[2].summary.forEach(function (b) { if (b.t === "h") { cur = []; groups.push(cur); } if (cur) cur.push(b); });
+    var A = [], B = [];
+    groups.forEach(function (g, i) { (i < 6 ? A : B).push.apply(i < 6 ? A : B, g); });
+    var QZ = (byId[2].quiz && byId[2].quiz.questions) || [];
+    var l2 = byId[2];
+    l2.title = "المحاضرة 2: أنظمة الأعداد (Number Systems)";
+    l2.summary = A;
+    l2.quiz = { pass: 70, questions: QZ.slice(0, 4).concat([
+      Q("What is the 2's complement of 0101?", ["1010", "1011", "0101", "1101"], 1, "Flip the bits to get 1010, then add 1 = 1011."),
+      Q("The octal number 17 equals in decimal:", ["15", "17", "23", "16"], 0, "1×8 + 7 = 15.")
+    ]) };
+    var l3 = {
+      id: 3, title: "المحاضرة 3: الجبر البوليني (Boolean Algebra)",
+      video: "none", mine: "", mineVtt: "", minePoster: "", note: NOTE,
+      summary: B,
+      quiz: { pass: 70, questions: [QZ[4]].concat([
+        Q("A NAND gate outputs 1 when:", ["both inputs are 1", "both inputs are 0", "any input is 0", "the inputs differ"], 2, "NAND is NOT(AND): it outputs 0 only when both inputs are 1."),
+        Q("Which theorem is used to simplify A + A·B ?", ["A·B", "A", "B", "A + B"], 1, "Absorption: A + A·B = A."),
+        Q("SOP means:", ["Sum of Products", "System of Parts", "Sequence of Processes", "Set of Pairs"], 0, "SOP = Sum of Products, built from the rows where the output is 1."),
+        Q("A truth table with 3 inputs has how many rows?", ["6", "8", "9", "16"], 1, "2^3 = 8 combinations.")
+      ]) }
+    };
+    var out = [byId[1], l2, l3];
+    [3, 4, 5, 6].forEach(function (old) {
+      var x = byId[old]; if (!x) return;
+      x.id = old + 1;
+      x.title = String(x.title).replace(/^المحاضرة\s*\d+\s*:/, "المحاضرة " + (old + 1) + ":");
+      out.push(x);
+    });
+    out.push({
+      id: 8, title: "المحاضرة 8: الذكاء الاصطناعي (Artificial Intelligence)",
+      video: "none", mine: "", mineVtt: "", minePoster: "", note: NOTE,
+      soon: true, soonMsg: "سلايدات المحاضرة لسه مجتش — الصفحة هتتفتح أول ما توصل.",
+      summary: [], quiz: { pass: 70, questions: [] }
+    });
+    L.length = 0;
+    out.forEach(function (x) { L.push(x); });
+  })();
+
 window.STUDY.subjects.splice(3, 0, {
   id: "intro", title: "Intro to Computers", ar: "مقدمة في الحاسب",
   active: true, lectures: L
