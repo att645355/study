@@ -95,7 +95,11 @@ h1.pt{font-size:22px;line-height:1.35;margin:14px 14px 6px;font-weight:800}
 /* ---------- player ---------- */
 .player{margin:14px 14px 0}
 .vidbox{position:relative;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--sh)}
+<<<<<<< Updated upstream
 .vidbox video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 110px);object-fit:contain;background:#000}
+=======
+.vidbox video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#000}
+>>>>>>> Stashed changes
 .tabs{display:flex;gap:6px;background:#eceee8;border-radius:14px;padding:4px;margin:14px 14px 0}
 .tabs button{flex:1;border:0;background:transparent;border-radius:11px;padding:9px 6px;font-size:13px;
   font-family:inherit;font-weight:800;color:#6b7260;cursor:pointer}
@@ -279,7 +283,7 @@ const LESSONS = [
   {n:6,t:"الأداء والفهارس",d:"الفهرسة · خطة التنفيذ · تحسين السرعة",dur:"—",ready:false,thumb:"media/db/th6.jpg"},
   {n:7,t:"المعاملات والأمان",d:"ACID · النسخ الاحتياطي · الصلاحيات",dur:"—",ready:false,thumb:"media/db/th7.jpg"}
 ];
-const CHAPTERS = {1: [{"t": 47.4, "time": "0:47", "title": "المشكلة"}, {"t": 142.4, "time": "2:22", "title": "يعني إيه قاعدة بيانات؟"}, {"t": 200.3, "time": "3:20", "title": "بيانات ومعلومة"}, {"t": 242.4, "time": "4:02", "title": "الجدول: صفوف وأعمدة"}, {"t": 311.7, "time": "5:11", "title": "المفتاح الأساسي"}, {"t": 386.0, "time": "6:26", "title": "جدولين بيرتبطوا"}, {"t": 472.1, "time": "7:52", "title": "قاعدة البيانات ≠ البرنامج"}, {"t": 511.3, "time": "8:31", "title": "SQL ولا NoSQL؟"}, {"t": 567.0, "time": "9:27", "title": "خريطة الكورس"}, {"t": 597.7, "time": "9:57", "title": "الخلاصة"}], 2: [{"t": 54.0, "time": "0:54", "title": "الكيان"}, {"t": 110.2, "time": "1:50", "title": "غلطة الخانة"}, {"t": 150.7, "time": "2:30", "title": "أنواع العلاقات"}, {"t": 205.2, "time": "3:25", "title": "واحد لكثير"}, {"t": 276.8, "time": "4:36", "title": "جدول الربط"}, {"t": 327.6, "time": "5:27", "title": "إزاي تقرا المخطط"}, {"t": 369.9, "time": "6:09", "title": "القيود"}, {"t": 484.8, "time": "8:04", "title": "مخطط الدوري"}, {"t": 543.1, "time": "9:03", "title": "الخلاصة"}]};
+const CHAPTERS = {1: [{"t": 47.4, "time": "0:47", "title": "المشكلة"}, {"t": 142.3, "time": "2:22", "title": "يعني إيه قاعدة بيانات؟"}, {"t": 200.3, "time": "3:20", "title": "بيانات ومعلومة"}, {"t": 242.3, "time": "4:02", "title": "الجدول: صفوف وأعمدة"}, {"t": 311.6, "time": "5:11", "title": "المفتاح الأساسي"}, {"t": 385.9, "time": "6:25", "title": "جدولين بيرتبطوا"}, {"t": 471.9, "time": "7:51", "title": "قاعدة البيانات ≠ البرنامج"}, {"t": 511.1, "time": "8:31", "title": "SQL ولا NoSQL؟"}, {"t": 566.8, "time": "9:26", "title": "خريطة الكورس"}, {"t": 597.5, "time": "9:57", "title": "الخلاصة"}], 2: [{"t": 54.0, "time": "0:54", "title": "الكيان"}, {"t": 110.1, "time": "1:50", "title": "غلطة الخانة"}, {"t": 150.6, "time": "2:30", "title": "أنواع العلاقات"}, {"t": 205.1, "time": "3:25", "title": "واحد لكثير"}, {"t": 276.7, "time": "4:36", "title": "جدول الربط"}, {"t": 327.5, "time": "5:27", "title": "إزاي تقرا المخطط"}, {"t": 369.8, "time": "6:09", "title": "القيود"}, {"t": 484.7, "time": "8:04", "title": "مخطط الدوري"}, {"t": 543.0, "time": "9:02", "title": "الخلاصة"}]};
 const VIEWS = "١٢٠ مشاهدة";   /* placeholder — عدّلها لو حبيت */
 
 /* ================= state ================= */
