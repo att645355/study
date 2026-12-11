@@ -281,6 +281,10 @@ body.nohead header{display:none}
 body.nohead main{padding-top:14px}
 
 
+.m1grid{display:flex;flex-direction:column;gap:6px}
+.m1btn{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;background:#fafafa;border:1px solid #f0f0f0;border-radius:12px;padding:9px 11px}
+.m1btn b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--m);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.m1btn span{flex:1;min-width:0;font-size:13px;line-height:1.4}
 .lt{unicode-bidi:isolate}
 .ythint{font-size:11px;color:#999;margin-top:6px}
 .pcard.txt{padding:14px 16px;margin:0 0 10px}
@@ -340,7 +344,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=194"></script>
+<script src="data.js?v=195"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -775,12 +779,20 @@ function home(){
   var pr=prayState(), done=PRAYERS.filter(function(x){return pr[x]}).length;
   var h='<div class="bigbtns"><a class="bigbtn study" href="#/study"><span class="bic">'+IC.book+'</span><b>دراسة</b><small>المواد والمحاضرات</small></a>'
    +'<a class="bigbtn train" href="#/train"><span class="bic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h2v6H4zM7 7h2v10H7zM17 7h2v10h-2zM20 9h2v6h-2zM10 11h4v2h-4z"/></svg></span><b>تمرين</b><small>السعرات والتمارين</small></a></div>'
-   +remHomeCard()+'<div id="mt"></div>';
   h+='<div class="card"><h2>'+IC.check+'الصلوات <span class="h2sub"><span dir="ltr">'+ar(done)+' / '+ar(PRAYERS.length)+'</span></span></h2><div class="prays">';
   PRAYERS.forEach(function(x){
     h+='<button class="pray'+(pr[x]?' on':'')+'" data-pray="'+x+'"><span class="pk">'+IC.check+'</span><span>'+x+'</span></button>';
   });
   h+='</div></div>';
+  var m1=D.subjects.filter(function(x){return x.id==="math1"})[0];
+  if(m1&&m1.lectures&&m1.lectures.length){
+    h+='<div class="card"><h2>'+IC.book+'ماث ١ — المحاضرات</h2><div class="m1grid">';
+    m1.lectures.forEach(function(l){
+      h+='<a class="m1btn" href="#/s/math1/'+l.id+'"><b>'+ar(l.id)+'</b><span>'+esc(l.title)+'</span></a>';
+    });
+    h+='</div></div>';
+  }
+  h+=remHomeCard()+'<div id="mt"></div>';
   app.innerHTML=h;
   remBind();
 
