@@ -1,4 +1,4 @@
-window.STUDY_VER="v229";
+window.STUDY_VER="v230";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -1557,7 +1557,7 @@ window.STUDY = {
 ],
       refs: [{ title: "كتاب Math 1 (Calculus) - Tikrit University", sub: "مرجع PDF بالإنجليزي، ٢١٢ صفحة", href: "assets/math1-calculus.pdf" }] },
     
-    { id: "physics", title: "Physics", ar: "فيزياء", lectures: [] },
+    { id: "physics", title: "Semiconductors", ar: "أشباه موصلات", lectures: [] },
     { id: "creative", title: "Creative Thinking", ar: "التفكير الإبداعي", lectures: [] },
     { id: "report", title: "Report Writing", ar: "كتابة التقارير", active: true, lectures: [
       { id: 1, title: "المحاضرة 1: مقدمة في الكتابة الفنية والعلمية", video: "assets/videos/report-l1.mp4",
