@@ -258,6 +258,7 @@ table.tb td.l{direction:ltr;text-align:left}
 .bigbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 16px}
 .bigbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px 10px;border-radius:18px;text-decoration:none;color:#fff;background:#1f7a1f}
 .bigbtn.train{background:#b3541e}
+.bigbtn.courses{grid-column:1/-1;background:#14170f;color:#b6e23a;flex-direction:row;justify-content:center;gap:10px;padding:16px 10px}
 .bigbtn b{font-size:20px}
 .bigbtn small{font-size:12px;opacity:.85}
 .bigbtn .bic svg{width:26px;height:26px;fill:currentColor}
@@ -1083,7 +1084,7 @@ function home(){
   setBack(null);document.title="دراسة";document.body.classList.add("nohead");
   var pr=prayState(), done=PRAYERS.filter(function(x){return pr[x]}).length;
   var h='<div class="bigbtns"><a class="bigbtn study" href="#/study"><span class="bic">'+IC.book+'</span><b>دراسة</b><small>المواد والمحاضرات</small></a>'
-   +'<a class="bigbtn train" href="#/train"><span class="bic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h2v6H4zM7 7h2v10H7zM17 7h2v10h-2zM20 9h2v6h-2zM10 11h4v2h-4z"/></svg></span><b>تمرين</b><small>السعرات والتمارين</small></a></div>'
+   +'<a class="bigbtn train" href="#/train"><span class="bic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h2v6H4zM7 7h2v10H7zM17 7h2v10h-2zM20 9h2v6h-2zM10 11h4v2h-4z"/></svg></span><b>تمرين</b><small>السعرات والتمارين</small></a>'+'<a class="bigbtn courses" href="courses/"><span class="bic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><b>كورسات</b><small>شرح فيديو + اختبارات</small></a></div>'
   h+='<div class="card"><h2>'+IC.check+'الصلوات <span class="h2sub"><span dir="ltr">'+ar(done)+' / '+ar(PRAYERS.length)+'</span></span></h2><div class="prays">';
   PRAYERS.forEach(function(x){
     h+='<button class="pray'+(pr[x]?' on':'')+'" data-pray="'+x+'"><span class="pk">'+IC.check+'</span><span>'+x+'</span></button>';
