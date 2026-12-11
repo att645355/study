@@ -403,7 +403,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=183"></script>
+<script src="data.js?v=184"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1115,8 +1115,7 @@ function orbInit(){
   if(window.ORBVIZ)ORBVIZ.init(document.getElementById("orbcv"));
   orbResolveVoice();
   o.onclick=function(e){if(e&&e.stopPropagation)e.stopPropagation();orbTap()};
-  document.addEventListener("pointerdown",orbTap,{once:true});
-  setTimeout(function(){if(!ORB.greeted)orbGreet()},450);
+  document.addEventListener("pointerdown",function(){TTS.unlocked=true},{once:true});
   var f=document.getElementById("orbfrm");
   if(f)f.onsubmit=function(e){
     e.preventDefault();
