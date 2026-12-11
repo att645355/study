@@ -28,7 +28,7 @@ function exCard(){
   function chip(x){return '<a class="exchip" href="'+exLink(x.id)+'" target="_blank" rel="noopener"><b>'+x.y+'</b><span>امتحان</span></a>'}
   var h='<div class="sec">الامتحانات السابقة</div>';
   h+='<div class="excard">'
-    +'<button class="exbtn" type="button" data-ex="1">'+IC.doc+'<b>حل الامتحانات السابقة</b><span>نهائي '+ar(E.final.length)+' · ميدتيرم '+ar(E.mid.length)+'</span></button>'
+    +'<button class="exbtn" type="button" data-ex="1">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;flex:none;color:var(--grn)"><path d="M6 2h9l4 4v16H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>'+'<b>حل الامتحانات السابقة</b><span>نهائي '+ar(E.final.length)+' · ميدتيرم '+ar(E.mid.length)+'</span></button>'
     +'<div class="expanel" id="expanel">'
       +'<div class="exrow"><div class="exlbl">نهائي</div><div class="exchips">'+E.final.map(chip).join('')+'</div></div>'
       +'<div class="exrow"><div class="exlbl">ميدتيرم</div><div class="exchips">'+E.mid.map(chip).join('')+'</div></div>'
