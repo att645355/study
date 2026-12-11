@@ -366,7 +366,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=198"></script>
+<script src="data.js?v=199"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -797,6 +797,10 @@ function remSchedule(){
   });
 }
 /* ===== مادة اليوم + الوجبات + التقدم ===== */
+var CAPS={
+  math0:{t:"كبسولة هند — اللي هتعدي الرياضيات بالعند",f:"assets/math0-capsule.pdf",s:"ملخص المنهج كامل PDF — غلاف وفهرس وكل المحاضرات ومراجعة القوانين"},
+  discrete:{t:"كبسولة أم أماني — لتجنب الدور التاني",f:"assets/discrete-capsule.pdf",s:"ملخص المنهج كامل PDF — غلاف وفهرس وكل المحاضرات ومراجعة القوانين"}
+};
 function subjOf(id){return D.subjects.filter(function(x){return x.id===id})[0]}
 function arShort(s){return String(s.ar||s.title||'').replace(/\s*\(.*\)\s*/,' ').trim()}
 function todaySubs(){
@@ -1153,6 +1157,8 @@ h+='<div class="row'+(ok?'':' off')+'"'+(ok?' onclick="location.hash=\'#/s/'+s.i
   if(s.id==='discrete')h+='<div class="sec">شرح عربي على يوتيوب</div><div class="list"><a class="row" style="text-decoration:none;color:inherit" href="'+ALTCH.url+'" target="_blank" rel="noopener"><div class="av">'+IC.play+'</div><div class="rt"><b>الرياضيات المتقطعة — '+esc(ALTCH.name)+'</b><small>قناة يوتيوب · شرح عربي لكل مواضيع المادة</small></div>'+IC.chev+'</a></div>';
   if(s.refs){h+='<div class="sec">مراجع</div><div class="list">'+s.refs.map(function(r){return'<a class="row" style="text-decoration:none;color:inherit" href="'+esc(r.href)+'" target="_blank" rel="noopener"><div class="av">'+IC.book+'</div><div class="rt"><b>'+esc(r.title)+'</b><small>'+esc(r.sub)+'</small></div>'+IC.chev+'</a>'}).join("")+'</div>'}
   if(s.soon)h+='<div class="sec" style="text-align:center;font-weight:400">'+esc(s.soon)+'</div>';
+  var cap=CAPS[s.id];
+  if(cap)h+='<div class="sec">الكبسولة</div><div class="list"><a class="row caprow" style="text-decoration:none;color:inherit" href="'+esc(cap.f)+'" download><div class="av">'+IC.book+'</div><div class="rt"><b>'+esc(cap.t)+'</b><small>'+esc(cap.s)+'</small></div>'+IC.chev+'</a></div>';
   app.innerHTML=h;
 }
 
