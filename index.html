@@ -443,7 +443,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=244"></script>
+<script src="data.js?v=245"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=12"></script>
@@ -468,7 +468,7 @@ chev:'<svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'};
 function passed(s,l){return !!(P[s]&&P[s][l])}
 var FREE_UNTIL=Date.parse("2026-12-09T23:59:59+02:00");
 function freeNow(){return Date.now()<FREE_UNTIL}
-function unlocked(sub,i){if(sub&&(sub.id==='math0'||sub.id==='report'||sub.id==='discrete'))return true;if(freeNow())return true;if(i===0)return true;var p=sub.lectures[i-1];return passed(sub.id,p.id)||(!!p.soon&&unlocked(sub,i-1))}
+function unlocked(sub,i){if(sub&&(sub.id==='math0'||sub.id==='report'||sub.id==='discrete'))return true;if(freeNow())return true;if(i===0)return true;if(sub&&isForceOpen(sub.id,sub.lectures[i].id))return true;var p=sub.lectures[i-1];return passed(sub.id,p.id)||(!!p.soon&&unlocked(sub,i-1))}
 function inApp(){return /WhatsApp|FBAN|FBAV|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent)}
 function ytSrc(id,st){return "https://www.youtube.com/embed/"+id+"?rel=0&playsinline=1&modestbranding=1&enablejsapi=1"+(st?"&start="+st:"")+"&origin="+encodeURIComponent(location.origin)}
 function ytId(v){if(!v)return"";var m=String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(v)?v:"")}
@@ -946,6 +946,35 @@ var PROG_LS="study.prog.done.v1";
 function progLocal(){try{return JSON.parse(localStorage.getItem(PROG_LS))||{}}catch(e){return{}}}
 function progSetLocal(o){try{localStorage.setItem(PROG_LS,JSON.stringify(o))}catch(e){}}
 function progW(sid,lid){var k=sid+":"+lid,m=progLocal();if(m[k]!==undefined)return !!m[k];return !!PROG[k]}
+/* ===== 2026-12-11: ترحيل التقدم بعد تقسيم محاضرة ٢ لـ٨ محاضرات ===== */
+var OPEN_LS="study.open.v1";
+function openMap(){try{return JSON.parse(localStorage.getItem(OPEN_LS))||{}}catch(e){return{}}}
+function openSave(o){try{localStorage.setItem(OPEN_LS,JSON.stringify(o))}catch(e){}}
+function isForceOpen(sid,lid){var o=openMap();return !!(o[sid]&&o[sid].indexOf(lid)>=0)}
+function migrateIntro(){
+  try{
+    if(localStorage.getItem("study.mig.v2"))return;
+    var m=progLocal(), changed=false;
+    [6,5,4,3].forEach(function(old){
+      var from="intro:"+old, to="intro:"+(old+1);
+      if(m[from]!==undefined&&m[to]===undefined){m[to]=m[from];delete m[from];changed=true}
+    });
+    if(changed)progSetLocal(m);
+    var s=subsMap(), sch=false;
+    [6,5,4,3].forEach(function(old){
+      var from="intro:"+old, to="intro:"+(old+1);
+      if(s[from]!==undefined&&s[to]===undefined){s[to]=s[from];delete s[from];sch=true}
+    });
+    if(sch)subsSave(s);
+    var o=openMap();
+    if(m["intro:1"]&&(!o.intro||o.intro.indexOf(2)<0)){
+      o.intro=(o.intro||[]).concat([2,3]).filter(function(v,i,a){return a.indexOf(v)===i});
+      openSave(o);
+    }
+    localStorage.setItem("study.mig.v2","1");
+  }catch(e){}
+}
+migrateIntro();
 /* ===== مزامنة التقدم بين الأجهزة (Firebase) ===== */
 var FB_CFG={apiKey:"AIzaSyBkpgT86Cf7wI6AUd-7hRSgE8p58tKk6bo",authDomain:"study-a7moudi.firebaseapp.com",projectId:"study-a7moudi",storageBucket:"study-a7moudi.firebasestorage.app",messagingSenderId:"182262019765",appId:"1:182262019765:web:0420f9598b5dd05e45b0fc"};
 var FB={ready:false,user:null,db:null,auth:null,err:"",busy:false};
@@ -2074,6 +2103,7 @@ function route(){
 window.addEventListener("hashchange",route);route();
 try{if(localStorage.getItem('study.fb.on')==='1')fbLoad(function(){fbInit()})}catch(e){}
 Promise.all([remLoad(),planLoad(),mealsLoad(),progLoad(),epiLoad()]).then(function(){
+  migrateIntro();
   var hs=location.hash||"";
   if(hs.indexOf("#/rem")===0)remPage();
   else if(hs.indexOf("#/meals")===0)mealsPage();
