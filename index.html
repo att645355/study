@@ -316,6 +316,11 @@ body.nohead main{padding-top:14px}
 .pcard.txt{padding:14px 16px;margin:0 0 10px}
 .pcard.txt .ptt{margin:0}
 .tpcard{margin:0 0 14px}
+.say{display:inline-flex;align-items:center;gap:5px;border:1px solid #cfe3ab;background:#f4f9ea;color:#2f5200;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;line-height:1;white-space:nowrap}
+.say:active{transform:scale(.97)}
+.say[disabled]{opacity:.5;cursor:default}
+.gldict td{vertical-align:middle}
+.gldict .pr{color:#6b7260;font-size:12.5px}
 .pfcap{margin-top:9px;font-size:12px;line-height:1.7;color:#6b7260;background:#f7f9f1;border:1px solid #e6ecda;border-radius:10px;padding:8px 11px}
 .pfcap b{color:#2f5200;font-weight:700}
 #mt{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
@@ -372,7 +377,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=203"></script>
+<script src="data.js?v=205"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1263,6 +1268,36 @@ function topPlayer(l,alt){
   h+='</div>';
   return h;
 }
+function glossaryCard(l){
+  var rows=[];
+  (l.summary||[]).forEach(function(b){if(b.t==="gl"&&b.rows)rows=rows.concat(b.rows)});
+  var h='<div class="card gldict"><h2>'+IC.book+'قاموس المصطلحات</h2>';
+  if(!rows.length)return h+'<div class="ph">لسه مفيش مصطلحات متسجلة للمحاضرة دي.</div></div>';
+  var canSay=('speechSynthesis' in window);
+  h+='<div class="tw"><table class="tb"><tr><th>المصطلح</th><th>المعنى</th><th>النطق</th></tr>'+
+    rows.map(function(rw){
+      var term=String(rw[0]||"");
+      return '<tr><td class="l"><b dir="ltr">'+esc(term)+'</b></td><td>'+esc(rw[1]||"")+'</td><td>'+
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="pr" dir="ltr">'+esc(rw[2]||"")+'</span>'+
+        (canSay?'<button class="say" type="button" data-say="'+esc(term)+'">🔊 استمع</button>':'<button class="say" type="button" disabled>الصوت مش متاح</button>')+
+        '</div></td></tr>';
+    }).join("")+'</table></div></div>';
+  return h;
+}
+function sayTerm(btn){
+  var txt=btn.getAttribute("data-say")||"";
+  if(!txt||!('speechSynthesis' in window)){btn.disabled=true;btn.textContent="الصوت مش متاح";return}
+  try{
+    var ss=window.speechSynthesis, vs=ss.getVoices()||[];
+    var en=vs.filter(function(v){return /^en([-_]|$)/i.test(v.lang||"")});
+    var pick=en.filter(function(v){return /en[-_]US/i.test(v.lang)})[0]||en[0]||null;
+    ss.cancel();
+    var u=new SpeechSynthesisUtterance(txt);
+    u.lang="en-US";u.rate=0.9;
+    if(pick)u.voice=pick;
+    ss.speak(u);
+  }catch(e){btn.disabled=true;btn.textContent="الصوت مش متاح"}
+}
 function bt(x){var s=T(x);return s.replace(/[^\u0600-\u06FF«»…]+/g,function(m){return (/[A-Za-z0-9¬∧∨⊕→↔≡∀∃∈⊆⊂∪∩≠≤≥]/.test(m)&&m.trim().length>1)?'<span class="lt" dir="ltr">'+m+'</span>':m})}
 function fourHtml(l){
   var f=(window.D4||{})[l.id]; if(!f)return"";
@@ -1580,14 +1615,17 @@ function lecture(sid,lid){
   /* كل المواد بنفس الهيكل: العنوان، المشغل فوق، كارت الشرح العربي، الخلاصة، المحتوى، الامتحان */
   var partsBlk=(l.parts&&l.parts.length)?v:'';
   var four=(s.id==='discrete')?fourHtml(l):'';
-  var tp=(l.parts&&l.parts.length)?'':topPlayer(l,altFor(s.id,l));
-  var h=lh+tp+partsBlk+four+sm+bankCard(l,s.id)+'<div id="qz"></div>';
+  var onlyPlayer=(s.id==='math1');
+  var tp=onlyPlayer?topPlayer(l,altFor(s.id,l)):((l.parts&&l.parts.length)?'':topPlayer(l,altFor(s.id,l)));
+  var h=onlyPlayer?(lh+tp+glossaryCard(l)):(lh+tp+partsBlk+four+sm+bankCard(l,s.id)+'<div id="qz"></div>');
   app.innerHTML=h;
   katex(app);
   if(!app.__dl){app.__dl=1;app.addEventListener('click',function(ev){
     var t2=ev.target;
     var sw2=t2.closest?t2.closest('.pswb'):null;
     if(sw2){pswSwitch(sw2);return}
+    var sy2=t2.closest?t2.closest('.say'):null;
+    if(sy2){sayTerm(sy2);return}
     var pp2=t2.closest?t2.closest('.pfplay'):null;
     if(pp2){var pf2=pp2.closest('.pf');if(pf2){var e2=pf2.getAttribute('data-lecyt')||pf2.getAttribute('data-alt');if(e2){pf2.innerHTML=ytFrame(e2,'فيديو المحاضرة');pf2.setAttribute('data-cur',pf2.getAttribute('data-lecyt')?'lec':'alt')}}return}
     if(t2.closest&&t2.closest('.subnext')){openGate(t2.closest('.subnext'));return}
@@ -1605,7 +1643,7 @@ function lecture(sid,lid){
   });}
   var yrow=app.querySelector('.ytrow');
   if(yrow){yrow.addEventListener('scroll',function(){var c=yrow.children[0];if(!c)return;var step=c.getBoundingClientRect().width+12;var k=Math.round(Math.abs(yrow.scrollLeft)/step);if(k<0)k=0;if(k>yrow.children.length-1)k=yrow.children.length-1;var dd=app.querySelectorAll('.ytdots i');for(var j=0;j<dd.length;j++)dd[j].className=(j===k?'on':'')},{passive:true})}
-  quiz(s,i);
+  if(!onlyPlayer)quiz(s,i);
 }
 
 
