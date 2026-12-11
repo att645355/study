@@ -372,7 +372,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=201"></script>
+<script src="data.js?v=202"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1246,7 +1246,7 @@ function topPlayer(l,alt){
   var cur=(bv||lecYt)?"lec":"alt";
   var h='<div class="card tpcard">';
   if((bv||lecYt)&&altv){
-    h+='<div class="pswbar"><button class="pswb on" type="button" data-psw="lec">المحاضرة</button><button class="pswb" type="button" data-psw="alt">شرح عربي</button></div>';
+    h+='<div class="pswbar"><button class="pswb on" type="button" data-psw="lec">المحاضرة</button><button class="pswb" type="button" data-psw="alt">مشغل يوتيوب</button></div>';
   }
   h+='<div class="vid pf" data-cur="'+cur+'" data-lecfile="'+bv+'" data-lecyt="'+(lecYt?ytSrc(lecYt,0):"")+'" data-alt="'+(altv?ytSrc(altv,0):"")+'">';
   if(bv){
@@ -1261,9 +1261,9 @@ function topPlayer(l,alt){
   h+='</div>';
   var cap='';
   if(altv&&(bv||lecYt)){
-    cap='<div class="pfcap"><b>المحاضرة:</b> تسجيل المحاضرة زي ما هو. &nbsp;•&nbsp; <b>شرح عربي:</b> '+(alt.who?esc(alt.who):"شرح تاني للموضوع")+' على يوتيوب.</div>';
+    cap='<div class="pfcap"><b>المحاضرة:</b> تسجيل المحاضرة زي ما هو. &nbsp;•&nbsp; <b>مشغل يوتيوب:</b> '+(alt.who?esc(alt.who):"شرح تاني للموضوع")+' على يوتيوب.</div>';
   }else if(altv){
-    cap='<div class="pfcap"><b>شرح عربي:</b> '+(alt.who?esc(alt.who):"شرح عربي")+' على يوتيوب. مفيش تسجيل للمحاضرة دي، فالشرح العربي هو الأساسي هنا.</div>';
+    cap='<div class="pfcap"><b>مشغل يوتيوب:</b> '+(alt.who?esc(alt.who):"شرح عربي")+' على يوتيوب. مفيش تسجيل للمحاضرة دي، فالشرح العربي هو الأساسي هنا.</div>';
   }else if(bv||lecYt){
     cap='<div class="pfcap"><b>المحاضرة:</b> تسجيل المحاضرة. مفيش شرح عربي للمحاضرة دي لحد دلوقتي.</div>';
   }
