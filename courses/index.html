@@ -501,6 +501,9 @@ const COURSES = {
        logo:"media/cy/logo.png", views:"—", terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false, lessons_count:9},
   cy5: {id:"cy5", title:"السايبر · البرمجة الأمنية ببايثون", desc:"مستوى 5 من خطة السايبر.", cover:"media/cy/cover.jpg",
        logo:"media/cy/logo.png", views:"—", terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false, lessons_count:6},
+  tr: {id:"tr", title:"التداول من الصفر · مستوى ١", desc:"من أول فكرة في السوق لحد إدارة المخاطر، بأمثلة من حياتك اليومية (سوق الخضار، الميكروباص، سعر الموبايل). تعليم بس، مفيش نصايح مالية ولا وعود ربح.",
+       cover:"media/tr/cover.jpg", logo:"media/tr/logo.png", views:"—",
+       terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
 };
 let CUR = COURSES.db;
 
@@ -601,8 +604,9 @@ function applyCourseData(id, j){
   const h=location.hash||'#/';
   if(h.startsWith('#/'+id) || h==='#/' || h==='') render();
 }
-['en','cy'].forEach(id=>{
-  fetch('content/'+(id==='en'?'english':'cyber')+'-l1.json')
+const CONTENT_FILE={en:'english',cy:'cyber',tr:'tr'};
+['en','cy','tr'].forEach(id=>{
+  fetch('content/'+CONTENT_FILE[id]+'-l1.json')
     .then(r=>r.ok?r.json():null).then(j=>{ if(j) applyCourseData(id,j); }).catch(()=>{});
 });
 
