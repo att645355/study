@@ -342,7 +342,7 @@ const LESSONS = [
   {n:1,t:"يعني إيه قاعدة بيانات؟",d:"المشكلة · البيانات والمعلومة · الجداول · المفاتيح · SQL وNoSQL",
    dur:"11:07",ready:true,v:"media/db/l1.mp4",poster:"media/db/l1-poster.jpg",cc:"media/db/l1.vtt",thumb:"media/db/th1.jpg"},
   {n:2,t:"الجداول والعلاقات بالتفصيل",d:"الكيان · أنواع العلاقات · جدول الربط · أول مخطط",dur:"10:13",ready:true,v:"media/db/l2.mp4",poster:"media/db/l2-poster.jpg",cc:"media/db/l2.vtt",thumb:"media/db/th2.jpg"},
-  {n:3,t:"لغة SQL من الصفر",d:"SELECT · INSERT · UPDATE · DELETE",dur:"8:47",ready:true,v:"media/db/l3.mp4",poster:"media/db/l3-poster.jpg",cc:"media/db/l3.vtt",thumb:"media/db/th3.jpg"},
+  {n:3,t:"لغة SQL من الصفر",d:"SELECT · INSERT · UPDATE · DELETE",dur:"8:50",ready:true,v:"media/db/l3.mp4",poster:"media/db/l3-poster.jpg",cc:"media/db/l3.vtt",thumb:"media/db/th3.jpg"},
   {n:4,t:"تصميم قاعدة بيانات والتطبيع",d:"1NF · 2NF · 3NF · أخطاء شائعة",dur:"—",ready:false,thumb:"media/db/th4.jpg"},
   {n:5,t:"استعلامات أقوى",d:"JOIN · GROUP BY · دوال التجميع",dur:"—",ready:false,thumb:"media/db/th5.jpg"},
   {n:6,t:"الأداء والفهارس",d:"الفهرسة · خطة التنفيذ · تحسين السرعة",dur:"—",ready:false,thumb:"media/db/th6.jpg"},
@@ -368,9 +368,7 @@ const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
 function lstate(n){
   const ls=cstate().lessons;
   const L=ls[n]||{};
-  if(L.passed) return 'done';
-  if(n===1||(ls[n-1]&&ls[n-1].passed)) return 'open';
-  return 'locked';
+  return L.passed ? 'done' : 'open';   /* كل الدروس مفتوحة، الاختبار تقييم شخصي بس */
 }
 function prog(){
   const ls=cstate().lessons, LS=CUR.lessons;
@@ -454,8 +452,8 @@ function course(sel){
   const fav=!!cstate().fav;
   const rows=LS.map(l=>{
     const s=lstate(l.n);
-    const tag=s==='done'?'<span class="st done">اتفرجت ✓</span>':(s==='locked'?'<span class="st lock">مقفول</span>':(l.n===sel?'<span class="st now">بتشوفه</span>':''));
-    return `<div class="prow ${s==='locked'?'locked':''} ${l.n===sel?'cur':''}" data-l="${l.n}">
+    const tag=!l.ready?'<span class="st lock">قريبًا</span>':(s==='done'?'<span class="st done">اتفرجت ✓</span>':(l.n===sel?'<span class="st now">بتشوفه</span>':''));
+    return `<div class="prow ${l.ready?'':'locked'} ${l.n===sel?'cur':''}" data-l="${l.n}" data-ready="${l.ready?1:0}">
       <div class="thumb"><img src="${l.thumb}" alt=""><span class="idx">${ar(l.n)}</span><span class="dur">${l.dur}</span></div>
       <div class="tx"><b>${l.t}</b><small>${l.d}</small>${tag}</div>
     </div>`;
@@ -497,7 +495,7 @@ function course(sel){
     <div class="pprog"><div class="bar"><i style="width:${p.pct}%"></i></div><small>${ar(p.done)}/${ar(p.tot)} مكتمل</small></div>
   </div>`;
 
-  if(sel===1 || lstate(sel)!=='locked'){
+  if(L.ready){
     app.innerHTML = topbar + head + `
     <div class="cols">
       <div class="playcol">
@@ -541,13 +539,16 @@ function course(sel){
     </div>`;
   } else {
     app.innerHTML = head + `<div class="player"><div class="card" style="text-align:center">
-      <div style="font-size:40px">🔒</div><h2 style="justify-content:center">الدرس ده مقفول</h2>
-      <p style="font-size:13.5px;color:#7b8172;margin:0 0 12px">عدّي اختبار الدرس ${ar(L.n-1)} الأول، وبعدها يفتح لوحده.</p>
-      <a class="btn" href="#/db/${L.n-1}">ارجع للدرس ${ar(L.n-1)}</a></div></div>
+      <div style="font-size:40px">🎬</div><h2 style="justify-content:center">الدرس ده لسه بيتعمل</h2>
+      <p style="font-size:13.5px;color:#7b8172;margin:0 0 12px">الفيديو بيتبني درس ورا درس. أول ما يخلص هتلاقيه هنا على طول.</p>
+      <a class="btn" href="#/db/${nx.n}">روح لدرس ${ar(nx.n)}</a></div></div>
       <div class="plist">${rows}</div>`;
   }
 
-  app.querySelectorAll('.prow').forEach(el=>el.addEventListener('click',()=>go('#/'+CUR.id+'/'+el.dataset.l)));
+  app.querySelectorAll('.prow').forEach(el=>el.addEventListener('click',()=>{
+    if(el.dataset.ready==='0'){ toast('الدرس ده لسه بيتعمل'); return; }
+    go('#/'+CUR.id+'/'+el.dataset.l);
+  }));
   const url=location.origin+location.pathname+'#/'+CUR.id;
   app.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{
     try{ if(navigator.share){ await navigator.share({title:CUR.title,url}); return; } }catch(e){}
