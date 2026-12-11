@@ -288,6 +288,16 @@ body.nohead main{padding-top:14px}
 .m1btn.off{opacity:.55}
 .prays.one{grid-template-columns:1fr}
 .nbtns{display:flex;gap:8px}
+.srrow{display:flex;gap:12px;align-items:flex-start}
+.srpost{flex:0 0 92px;width:92px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#f0f0f0}
+.srpost.big{flex:0 0 116px;width:116px}
+.srpost img{width:100%;height:100%;object-fit:cover;display:block}
+.srbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.srtitle{font-size:16px}
+.srsub{font-size:12px;color:#888}
+.srline{font-size:13px;color:#444}
+.srnext{margin-top:2px;font-size:12.5px;color:#2f6b00;background:#f2f8e8;border:1px solid #e2efd0;border-radius:9px;padding:6px 8px}
+.srnext.done{color:#777;background:#f5f5f5;border-color:#eee}
 .nbtns .rembtn{flex:1}
 .rembtn.quiet{background:#f2f2f2;color:#666;border-color:#e6e6e6}
 .prays.one .pray{align-items:flex-start}
@@ -356,7 +366,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=197"></script>
+<script src="data.js?v=198"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -924,6 +934,12 @@ function notifEvents(){
   (MEALS||[]).filter(function(m){return !m.gym||gymDay()}).forEach(function(m){
     out.push({t:m.t,title:"وقت الأكل",body:m.name,tag:"meal-"+m.id,url:"#/meals"});
   });
+  if(EPI&&EPI.episodes){EPI.episodes.forEach(function(e){
+    if(!e.date)return;
+    var d=epiDate(e),td=new Date();
+    if(!d||d.getMonth()!==td.getMonth()||d.getDate()!==td.getDate())return;
+    out.push({t:EPI.time||"23:00",title:"حلقة جديدة من "+EPI.title,body:"الحلقة "+e.n+" نزلت على شاهد.","tag":"ep-"+e.n,url:"#/series"});
+  })}
   if(gymDay())out.push({t:"21:00",title:"التمرين","body":"النهارده تمرين الساعة ٩.","tag":"gym",url:"#/train"});
   return out;
 }
@@ -960,6 +976,73 @@ function notifCard(){
   return h;
 }
 window.notifAsk=notifAsk;window.notifTest=notifTest;window.notifOff=notifOff;
+/* ===== المسلسل ===== */
+var EPI=null;
+function epiLoad(){return fetch("episodes.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){EPI=j;return EPI}).catch(function(){EPI=null;return null})}
+function epiDate(e){if(!e.date)return null;var p=String(e.date).split("-");return new Date(+p[0],+p[1]-1,+p[2],0,0,0)}
+function epiAired(e){
+  if(!e.date)return true;
+  var d=epiDate(e),t=(EPI&&EPI.time)?String(EPI.time).split(":"):["23","00"];
+  d.setHours(+t[0],+t[1],0,0);
+  return Date.now()>=d.getTime();
+}
+function epiCount(){var a=0;(EPI&&EPI.episodes||[]).forEach(function(e){if(epiAired(e))a++});return a}
+function epiNext(){
+  var list=(EPI&&EPI.episodes)||[],out=null;
+  list.forEach(function(e){if(!out&&!epiAired(e))out=e});
+  return out;
+}
+function dayName(d){return ["الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"][d.getDay()]}
+function epiWhen(e){
+  var d=epiDate(e);if(!d)return "";
+  var td=new Date(),today=new Date(td.getFullYear(),td.getMonth(),td.getDate());
+  var diff=Math.round((d-today)/86400000);
+  if(diff===0)return "النهارده";
+  if(diff===1)return "بكرة";
+  return dayName(d)+" "+ar(d.getDate())+" "+["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"][d.getMonth()];
+}
+function seriesCard(){
+  if(!EPI||!EPI.title)return '<div id="seriescard"></div>';
+  var nx=epiNext(),n=epiCount(),tot=EPI.total||((EPI.episodes||[]).length);
+  var h='<div class="card srcard"><h2>'+IC.play+'المسلسل</h2><div class="srrow">';
+  if(EPI.poster)h+='<div class="srpost"><img src="'+esc(EPI.poster)+'" alt="'+esc(EPI.title)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\'"></div>';
+  h+='<div class="srbody"><b class="srtitle">'+esc(EPI.title)+'</b><small class="srsub">'+esc(EPI.sub||"")+'</small>'
+   +'<div class="srline">نزل <b>'+ar(n)+'</b> من '+ar(tot)+' حلقة</div>';
+  if(nx)h+='<div class="srnext">الحلقة '+ar(nx.n)+' — '+epiWhen(nx)+(EPI.time?' · '+epiTimeText():'')+'</div>';
+  else h+='<div class="srnext done">خلص المسلسل</div>';
+  h+='</div></div>';
+  if(EPI.cadence)h+='<div class="nt" style="margin:10px 0 0;font-size:12px">'+esc(EPI.cadence)+'</div>';
+  h+='<button class="rembtn" onclick="location.hash=\'#/series\'">كل الحلقات والمواعيد</button></div>';
+  return '<div id="seriescard">'+h+'</div>';
+}
+function epiTimeText(){
+  var t=String((EPI&&EPI.time)||"23:00").split(":"),hh=+t[0],mm=+t[1];
+  var ap=hh<12?"صباحًا":(hh<17?"بعد الضهر":(hh<20?"بالليل":"مساءً"));
+  var h12=hh%12;if(h12===0)h12=12;
+  return ar(h12)+(mm?":"+ar(("0"+mm).slice(-2)):"")+" "+ap;
+}
+function seriesPage(){
+  setBack("#/");document.title="المسلسل";
+  if(!EPI){app.innerHTML='<h2 class="pt">المسلسل</h2><div class="card"><div class="nt" style="margin:0;font-size:13px">مفيش بيانات للمسلسل.</div></div>';return}
+  var nx=epiNext(),n=epiCount(),tot=EPI.total||((EPI.episodes||[]).length);
+  var h='<h2 class="pt">'+esc(EPI.title)+'</h2>';
+  h+='<div class="card"><div class="srrow">';
+  if(EPI.poster)h+='<div class="srpost big"><img src="'+esc(EPI.poster)+'" alt="'+esc(EPI.title)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\'"></div>';
+  h+='<div class="srbody"><b class="srtitle">'+esc(EPI.title)+'</b><small class="srsub">'+esc(EPI.sub||"")+'</small><div class="srline">نزل <b>'+ar(n)+'</b> من '+ar(tot)+' حلقة</div>'
+   +(nx?'<div class="srnext">الجاية: الحلقة '+ar(nx.n)+' — '+epiWhen(nx)+'</div>':'<div class="srnext done">خلص المسلسل</div>')
+   +'</div></div>';
+  if(EPI.cadence)h+='<div class="nt" style="margin:10px 0 0;font-size:12px">'+esc(EPI.cadence)+'</div>';
+  h+='</div>';
+  h+='<div class="sec">الحلقات</div><div class="prays one">';
+  (EPI.episodes||[]).forEach(function(e){
+    var air=epiAired(e);
+    h+='<div class="pray'+(air?' on':'')+'"><span class="pk">'+IC.check+'</span><span class="ptxt"><b>'+ar(e.n)+'</b> '
+     +(air?(e.date?("نزلت "+epiWhen(e)):"نزلت"):(epiWhen(e)+(EPI.time?" · "+epiTimeText():"")))+'</span></div>';
+  });
+  h+='</div>';
+  if(EPI.note)h+='<div class="nt" style="margin:10px 0 0;font-size:11.5px;color:#8a8a8a">'+esc(EPI.note)+'</div>';
+  app.innerHTML=h;
+}
 function home(){
   setBack(null);document.title="دراسة";document.body.classList.add("nohead");
   var pr=prayState(), done=PRAYERS.filter(function(x){return pr[x]}).length;
@@ -970,7 +1053,7 @@ function home(){
     h+='<button class="pray'+(pr[x]?' on':'')+'" data-pray="'+x+'"><span class="pk">'+IC.check+'</span><span>'+x+'</span></button>';
   });
   h+='</div></div>';
-  h+=dayCards()+mealsCard()+progCard()+notifCard();
+  h+=dayCards()+seriesCard()+mealsCard()+progCard()+notifCard();
   h+=remHomeCard()+'<div id="mt"></div>';
   app.innerHTML=h;
   remBind();
@@ -1571,19 +1654,22 @@ function route(){
   else if(p[0]==="rem")remPage();
   else if(p[0]==="meals")mealsPage();
   else if(p[0]==="progress")progPage();
+  else if(p[0]==="series")seriesPage();
   else home();
 }
 window.addEventListener("hashchange",route);route();
-Promise.all([remLoad(),planLoad(),mealsLoad(),progLoad()]).then(function(){
+Promise.all([remLoad(),planLoad(),mealsLoad(),progLoad(),epiLoad()]).then(function(){
   var hs=location.hash||"";
   if(hs.indexOf("#/rem")===0)remPage();
   else if(hs.indexOf("#/meals")===0)mealsPage();
   else if(hs.indexOf("#/progress")===0)progPage();
+  else if(hs.indexOf("#/series")===0)seriesPage();
   else{
     var _rc=document.getElementById("remcard");if(_rc)_rc.outerHTML=remHomeCard();
     var _dc=document.getElementById("daycards");if(_dc)_dc.outerHTML=dayCards();
     var _mc=document.getElementById("mealscard");if(_mc)_mc.outerHTML=mealsCard();
     var _pc=document.getElementById("progcard");if(_pc)_pc.outerHTML=progCard();
+    var _sc=document.getElementById("seriescard");if(_sc)_sc.outerHTML=seriesCard();
     remBind();remSchedule()
   }
   notifRender();notifTick();setInterval(notifTick,60000);
