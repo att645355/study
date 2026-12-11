@@ -245,11 +245,11 @@
    "n": 2,
    "t": "كلمات التحكم في السلايد",
    "d": "definition · theorem · lemma · proof · example · note · hence · suppose",
-   "dur": "—",
-   "ready": false,
-   "v": "",
-   "poster": "",
-   "cc": "",
+   "dur": "5:33",
+   "ready": true,
+   "v": "media/en/l2.mp4",
+   "poster": "media/en/l2-poster.jpg",
+   "cc": "media/en/l2.vtt",
    "thumb": "media/en/th2.jpg",
    "bullets": [
     "Definition = معنى · Theorem = نتيجة كبيرة · Lemma = نتيجة مساعدة · Corollary = نتيجة مباشرة.",
@@ -427,6 +427,53 @@
      "en": "Hence, the function is continuous at every point.",
      "ar": "إذن، الدالة متصلة عند كل نقطة.",
      "x": "Hence = إذن/لهذا السبب. زي therefore و thus، الفرق في الشكل مش في المعنى."
+    }
+   ],
+   "chapters": [
+    {
+     "t": 0,
+     "time": "0:00",
+     "title": "مقدمة"
+    },
+    {
+     "t": 31.8,
+     "time": "0:31",
+     "title": "٥ كلمات بتقول نوع السلايد"
+    },
+    {
+     "t": 51.1,
+     "time": "0:51",
+     "title": "إيه هو · إيه اللي صح · ليه"
+    },
+    {
+     "t": 77.4,
+     "time": "1:17",
+     "title": "الجملة الأولى"
+    },
+    {
+     "t": 145.9,
+     "time": "2:25",
+     "title": "Hence · Thus · Therefore"
+    },
+    {
+     "t": 184.0,
+     "time": "3:04",
+     "title": "Definition ولا Prove؟"
+    },
+    {
+     "t": 197.9,
+     "time": "3:17",
+     "title": "مصطلحات الدرس"
+    },
+    {
+     "t": 217.4,
+     "time": "3:37",
+     "title": "الخلاصة"
+    },
+    {
+     "t": 236.3,
+     "time": "3:56",
+     "title": "سلايد حقيقية"
     }
    ]
   },
