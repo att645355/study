@@ -441,13 +441,13 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=237"></script>
+<script src="data.js?v=240"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=10"></script>
 <script src="math1x.js?v=1"></script>
 <script src="resume.js?v=2"></script>
-<script src="exams.js?v=1"></script>
+<script src="exams.js?v=2"></script>
 <script src="bank.js?v=1"></script>
 <script>window.addEventListener("load",function(){try{route()}catch(e){}});</script>
 <script>
@@ -1328,7 +1328,7 @@ h+='<div class="row'+(ok?'':' off')+'"'+(ok?' onclick="location.hash=\'#/s/'+s.i
   });
   h+='</div>';
 
-  if(s.id==='intro'&&typeof exCard==='function')h+=exCard();
+  if(s.id==='intro'&&typeof exCard==='function'){try{h+=exCard()}catch(e){}}
   if(s.id==='discrete')h+='<div class="sec">شرح عربي على يوتيوب</div><div class="list"><a class="row" style="text-decoration:none;color:inherit" href="'+ALTCH.url+'" target="_blank" rel="noopener"><div class="av">'+IC.play+'</div><div class="rt"><b>الرياضيات المتقطعة — '+esc(ALTCH.name)+'</b><small>قناة يوتيوب · شرح عربي لكل مواضيع المادة</small></div>'+IC.chev+'</a></div>';
 
   if(s.soon)h+='<div class="sec" style="text-align:center;font-weight:400">'+esc(s.soon)+'</div>';
