@@ -1,4 +1,4 @@
-window.STUDY_VER="v215";
+window.STUDY_VER="v216";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -711,7 +711,7 @@ window.STUDY = {
           {q:"The parabola y = -2x^2 opens:", o:["upward", "downward", "to the right", "to the left"], a:1, why:"a is negative, so the parabola opens downward."},
           {q:"The line y = 3x + 5 has y-intercept:", o:["3", "5", "-5", "1/3"], a:1, why:"In y = mx + b, b is the y-intercept, so it is 5."}
         ] } },
-{ id: 3, title: "الدوال (Functions)", video: "", yt: "73D1Mr1UXgw", note: "النص الإنجليزي في الصناديق الخضرا منقول من الكتاب (Section 1.3) زي ما هو. الصيغ الرياضية اللي الكتاب طبعها في صور مكسورة في نسخة الـ PDF مكتوبة هنا بالرموز، والترجمة والشرح والامتحان مكتوبين عشانك.",
+{ id: 3, title: "الدوال (Functions)", video: "", yt: "73D1Mr1UXgw", mine: "assets/math1/l3.mp4", mineVtt: "assets/math1/l3.vtt", minePoster: "assets/math1/l3.jpg", note: "النص الإنجليزي في الصناديق الخضرا منقول من الكتاب (Section 1.3) زي ما هو. الصيغ الرياضية اللي الكتاب طبعها في صور مكسورة في نسخة الـ PDF مكتوبة هنا بالرموز، والترجمة والشرح والامتحان مكتوبين عشانك.",
   parts: [
           {title:"الدالة والمجال والمدى ورسم الدالة", pages:"صفحات ٣٢-٣٣", video:"assets/videos/math1-l3-p1.mp4", yt:"Sy4Cr-J1uQE"},
           {title:"الدوال بأجزاء والتزايد والتناقص والزوجية والفردية", pages:"صفحات ٣٤-٤٠", video:"assets/videos/math1-l3-p2.mp4", yt:"v1GGpfXETH0"},
