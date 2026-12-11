@@ -387,6 +387,11 @@ body.nohead main{padding-top:14px}
 .altplayi{flex:0 0 26px;height:26px;border-radius:50%;background:var(--m);display:flex;align-items:center;justify-content:center}
 .altplayi svg{width:14px;height:14px;fill:#fff}
 .altplayt{flex:1;font-size:12.5px;font-weight:600;line-height:1.35}
+.pswbar{display:flex;gap:8px;margin:0 0 10px}
+.pswb{flex:1;border:1px solid #ececef;background:#fafafa;color:#666;border-radius:10px;padding:9px 0;font:inherit;font-size:12.5px;font-weight:600}
+.pswb.on{background:var(--m);border-color:var(--m);color:#fff}
+.ytres{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;color:#5c6357;font-weight:600}
+.ytres button{border:1px solid #e2e5df;background:#fafafa;color:#4b5147;border-radius:9px;padding:5px 10px;font:inherit;font-size:11.5px;font-weight:600}
 </style>
 </head>
 <body>
@@ -395,7 +400,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=170"></script>
+<script src="data.js?v=172"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -417,7 +422,7 @@ var FREE_UNTIL=Date.parse("2026-12-09T23:59:59+02:00");
 function freeNow(){return Date.now()<FREE_UNTIL}
 function unlocked(sub,i){if(sub&&(sub.id==='math0'||sub.id==='report'||sub.id==='discrete'))return true;if(freeNow())return true;if(i===0)return true;var p=sub.lectures[i-1];return passed(sub.id,p.id)||(!!p.soon&&unlocked(sub,i-1))}
 function inApp(){return /WhatsApp|FBAN|FBAV|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent)}
-function ytSrc(id,st){return "https://www.youtube.com/embed/"+id+"?rel=0&playsinline=1&modestbranding=1"+(st?"&start="+st:"")+"&origin="+encodeURIComponent(location.origin)}
+function ytSrc(id,st){return "https://www.youtube.com/embed/"+id+"?rel=0&playsinline=1&modestbranding=1&enablejsapi=1"+(st?"&start="+st:"")+"&origin="+encodeURIComponent(location.origin)}
 function ytId(v){if(!v)return"";var m=String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(v)?v:"")}
 function lectureReady(l){return !!(l.summary&&l.quiz&&l.quiz.questions&&l.quiz.questions.length)}
 function setBack(h){if(h){back.classList.add("on");back.onclick=function(){location.hash=h}}else back.classList.remove("on")}
@@ -1495,7 +1500,7 @@ function topPlayer(l){
   if(!bv&&!yid)return"";
   var yt=yid?("https://www.youtube.com/watch?v="+yid):"";
   var h='<div class="card tpcard">';
-  if(bv&&yid)h+='<button class="psw" type="button">شغّل نسخة يوتيوب</button>';
+  if(bv&&yid)h+='<div class="pswbar"><button class="pswb on" type="button" data-psw="b">مشغل ١</button><button class="pswb" type="button" data-psw="y">مشغل يوتيوب</button></div>';
   h+='<div class="vid pf" data-cur="'+(bv?'b':'n')+'" data-bv="'+bv+'" data-yt="'+(yid?ytSrc(yid,0):"")+'">'
    +(bv?'<video controls playsinline preload="metadata" poster="'+bv.replace(/\.mp4$/,".jpg")+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+bv+'"></video>'
       :(inApp()
@@ -1516,6 +1521,112 @@ function fourHtml(l){
     +'<div class="card"><h2>'+IC.quiz+'سؤال من عندك</h2><p class="qtxt">'+bt(f.q)+'</p><button class="qshow" type="button">اعرض الحل</button><div class="qans" data-open="0">'+bt(f.a)+'</div></div>';
   return h;
 }
+/* ===== حفظ موضع الفيديو (يوتيوب) ===== */
+var YTP={},YTP_SEQ=0;
+function ytPosKey(vid,st){return "ytpos:"+vid+(st?"@"+st:"")}
+function ytPosGet(k){var v=lsGet(k,null);return (typeof v==="number"&&isFinite(v))?v:null}
+function ytPosSet(k,t){lsSet(k,Math.round(t))}
+function ytPosClear(k){try{localStorage.removeItem(k)}catch(e){}}
+function ytFmt(t){t=Math.max(0,Math.floor(t));var m=Math.floor(t/60),x=t%60;return ar(m)+":"+ar(("0"+x).slice(-2))}
+function ytPost(w,o){try{w.postMessage(JSON.stringify(o),"*")}catch(e){}}
+function ytCmd(rec,func,args){ytPost(rec.fr.contentWindow,{event:"command",func:func,args:args||[]})}
+function ytListen(rec){
+  var tries=0;
+  (function go(){
+    if(!rec.fr.isConnected)return;
+    ytPost(rec.fr.contentWindow,{event:"listening",id:rec.id,channel:"widget"});
+    ytCmd(rec,"getCurrentTime");
+    if(++tries<4)setTimeout(go,600*tries);
+  })();
+}
+function ytAttach(fr){
+  if(!fr||fr.tagName!=="IFRAME"||fr.__ytp)return;
+  var src=fr.getAttribute("src")||"",m=src.match(/youtube\.com\/embed\/([\w-]{11})/);
+  if(!m)return;
+  var st=src.match(/[?&]start=(\d+)/);
+  fr.__ytp=1;
+  var rec={fr:fr,vid:m[1],key:ytPosKey(m[1],st?st[1]:""),id:"ytp"+(++YTP_SEQ),t:0,dur:0,state:-1,seeked:false};
+  YTP[rec.id]=rec;
+  fr.setAttribute("data-ytp",rec.id);
+  var saved=ytPosGet(rec.key);
+  if(saved!==null&&saved>=10){
+    var holder=fr.parentNode,line=document.createElement("div");
+    line.className="ytres";line.setAttribute("data-line",rec.id);
+    line.innerHTML='<span>كمّلت من '+ytFmt(saved)+'</span><button type="button" data-ytfrom="'+rec.id+'">من الأول</button>';
+    if(holder&&holder.parentNode)holder.parentNode.insertBefore(line,holder.nextSibling);
+  }
+  ytListen(rec);
+}
+var YT_PENDING={};
+function ytResume(rec){
+  if(rec.seeked)return;
+  if(typeof YT_PENDING[rec.vid]==="number"&&YT_PENDING[rec.vid]>0){
+    var pend=YT_PENDING[rec.vid];delete YT_PENDING[rec.vid];
+    rec.seeked=true;rec.t=pend;ytPosSet(rec.key,pend);
+    ytCmd(rec,"seekTo",[pend,true]);return;
+  }
+  var saved=ytPosGet(rec.key);
+  if(saved===null){rec.seeked=true;return}
+  var dur=rec.dur||0;
+  if(saved<10||(dur&&saved>dur-10)){ytPosClear(rec.key);rec.seeked=true;return}
+  rec.seeked=true;
+  ytCmd(rec,"seekTo",[saved,true]);
+}
+function ytFlush(){
+  for(var k in YTP){
+    var r=YTP[k];if(!r)continue;
+    if(r.state===0){ytPosClear(r.key);continue}
+    if(r.t>=10)ytPosSet(r.key,r.t);
+  }
+}
+window.addEventListener("message",function(ev){
+  var d=ev.data;
+  if(typeof d==="string"){if(d.charAt(0)!=="{")return;try{d=JSON.parse(d)}catch(e){return}}
+  if(!d||(d.event!=="infoDelivery"&&d.event!=="initialDelivery")||!d.info)return;
+  var rec=YTP[d.id];if(!rec)return;
+  var i=d.info;
+  if(typeof i.currentTime==="number")rec.t=i.currentTime;
+  if(typeof i.duration==="number"&&i.duration>0)rec.dur=i.duration;
+  if(typeof i.playerState==="number")rec.state=i.playerState;
+  if(!rec.seeked&&(rec.state===1||rec.state===2||rec.state===5||rec.dur>0))ytResume(rec);
+  if(rec.state===0)ytPosClear(rec.key);
+  else if(rec.state===2&&rec.t>=10)ytPosSet(rec.key,rec.t);
+},false);
+setInterval(function(){
+  for(var k in YTP){
+    var r=YTP[k];if(!r||!r.fr.isConnected)continue;
+    if(r.state===1||r.state===2||!r.dur)ytCmd(r,"getCurrentTime");
+  }
+},5000);
+window.addEventListener("pagehide",ytFlush);
+window.addEventListener("beforeunload",ytFlush);
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest("[data-ytfrom]"):null;
+  if(!b)return;
+  var rec=YTP[b.getAttribute("data-ytfrom")];if(!rec)return;
+  ytPosClear(rec.key);ytCmd(rec,"seekTo",[0,true]);rec.t=0;rec.seeked=true;
+  var line=b.parentNode;if(line)line.style.display="none";
+},false);
+(function(){
+  function scan(root){
+    if(!root||!root.querySelectorAll)return;
+    var fs=root.querySelectorAll('iframe[src*="youtube.com/embed/"]');
+    for(var i=0;i<fs.length;i++)ytAttach(fs[i]);
+  }
+  function boot(){
+    scan(document);
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        for(var i=0;i<m.addedNodes.length;i++){
+          var n=m.addedNodes[i];
+          if(n.nodeType!==1)continue;
+          if(n.tagName==="IFRAME")ytAttach(n);else scan(n);
+        }
+      });
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
 /* ===== مشغل تاني: شرح عربي للرياضيات المنفصلة — د. أحمد حجاج ===== */
 var ALTCH={
   name:"د. أحمد حجاج",
@@ -1542,6 +1653,36 @@ function altCard(l){
   return '<div class="card altcard"><h2>'+IC.play+'مشغل تاني — شرح عربي</h2>'
    +'<div class="nt" style="margin:0 0 12px;font-size:12.5px">نفس موضوع المحاضرة بشرح عربي من قناة '+esc(ALTCH.name)+' على يوتيوب. <a href="'+ALTCH.url+'" target="_blank" rel="noopener">قائمة التشغيل كاملة</a></div>'
    +body+'</div>';
+}
+function ytRecIn(el){
+  for(var k in YTP){var r=YTP[k];if(r&&r.fr&&el.contains(r.fr))return r}
+  return null;
+}
+function pswSwitch(btn){
+  var bar=btn.closest(".pswbar"),card=btn.closest(".card"),f=card?card.querySelector(".pf"):null;
+  if(!f)return;
+  var to=btn.getAttribute("data-psw"),cur=f.getAttribute("data-cur");
+  var bv=f.getAttribute("data-bv")||"",yt=f.getAttribute("data-yt")||"";
+  if(to===cur)return;
+  var t=0,vEl=f.querySelector("video");
+  if(vEl&&isFinite(vEl.currentTime))t=vEl.currentTime;
+  else{var r=ytRecIn(f);if(r&&isFinite(r.t))t=r.t}
+  t=Math.max(0,Math.round(t));
+  if(to==="y"&&yt){
+    var m=yt.match(/embed\/([\w-]{11})/);
+    if(m&&t>0)YT_PENDING[m[1]]=t;
+    f.innerHTML='<iframe src="'+yt+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>';
+    f.setAttribute("data-cur","y");
+  }else if(to==="b"&&bv){
+    f.innerHTML='<video controls playsinline preload="metadata" poster="'+bv.replace(/\.mp4$/,".jpg")+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+bv+'"></video>';
+    f.setAttribute("data-cur","b");
+    var nv=f.querySelector("video");
+    if(nv&&t>0){
+      var go=function(){try{if(nv.readyState>=1){nv.currentTime=t;nv.removeEventListener("loadedmetadata",go)}}catch(e){}};
+      nv.addEventListener("loadedmetadata",go);setTimeout(go,900);
+    }
+  }
+  if(bar){var bs=bar.querySelectorAll(".pswb");for(var i=0;i<bs.length;i++)bs[i].className="pswb"+(bs[i]===btn?" on":"")}
 }
 function altOpen(chip){
   var box=chip.parentNode.querySelector(".altbox");if(!box)return;
@@ -1595,13 +1736,8 @@ function lecture(sid,lid){
     katex(app);
     if(!app.__dl2){app.__dl2=1;app.addEventListener("click",function(ev){
       var t3=ev.target;
-      var sw=t3.closest?t3.closest(".psw"):null;
-      if(sw){var card=sw.closest(".card"),f=card?card.querySelector(".pf"):null;
-        if(f){var cur=f.getAttribute("data-cur"),bv=f.getAttribute("data-bv"),yt=f.getAttribute("data-yt");
-          if(cur==="b"&&yt){f.innerHTML='<iframe src="'+yt+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>';f.setAttribute("data-cur","y");sw.textContent="شغّل فيديو المعيد";}
-          else if(bv){f.innerHTML='<video controls playsinline preload="metadata" poster="'+bv.replace(/\.mp4$/,".jpg")+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+bv+'"></video>';f.setAttribute("data-cur","b");sw.textContent="شغّل نسخة يوتيوب";}
-        }
-        return;}
+      var sw=t3.closest?t3.closest(".pswb"):null;
+      if(sw){pswSwitch(sw);return;}
       var pp=t3.closest?t3.closest(".pfplay"):null;
       if(pp){var pf=pp.closest(".pf");if(pf){var e2=pf.getAttribute("data-yt");pf.innerHTML='<iframe src="'+e2+'" title="شرح على يوتيوب" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>';pf.setAttribute("data-cur","y");}return;}
       var qs=t3.closest?t3.closest(".qshow"):null;
