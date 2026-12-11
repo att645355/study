@@ -498,7 +498,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=254"></script>
+<script src="data.js?v=255"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=13"></script>
@@ -718,7 +718,7 @@ function mCardHTML(list){
 function loadMatches(){
   var box=document.getElementById("mt"); if(!box)return;
   var c=lsGet("matches",null);
-  if(c&&c.d&&c.d.length)box.innerHTML=mCardHTML(c.d);
+  if(c&&c.d&&c.d.length)box.innerHTML=mCardHTML(c.d.filter(function(r){return r.today}));
   if(c&&Date.now()-c.t<30*60000)return;
   var base="https://www.thesportsdb.com/api/v1/json/123/";
   var jobs=MTEAMS.map(function(t){
@@ -736,14 +736,14 @@ function loadMatches(){
       if(rec.today)todayIds.push(t[0]);
     });
     if(!out.length)return;
-    if(!todayIds.length){box.innerHTML=mCardHTML(out);lsSet("matches",{t:Date.now(),d:out});return}
+    if(!todayIds.length){box.innerHTML="";lsSet("matches",{t:Date.now(),d:[]});return}
     fetch(base+"livescore.php?s=Soccer").then(function(r){return r.json()}).catch(function(){return null}).then(function(lv){
       var live=(lv&&lv.livescore)||[];
       out.forEach(function(rec){
         var hit=live.filter(function(x){return x.strHomeTeam===rec.home&&x.strAwayTeam===rec.away})[0];
         if(hit){rec.live=true;rec.hs=hit.intHomeScore;rec.as=hit.intAwayScore}
       });
-      box.innerHTML=mCardHTML(out);lsSet("matches",{t:Date.now(),d:out});
+      box.innerHTML=mCardHTML(out.filter(function(r){return r.today}));lsSet("matches",{t:Date.now(),d:out.filter(function(r){return r.today})});
     });
   }).catch(function(){});
 }
@@ -756,7 +756,7 @@ var WEEK={
   1:[{s:"discrete",t:"09:00",k:"سكشن"},{s:"discrete",t:"11:00",k:"سكشن"},{s:"discrete",t:"13:00",k:"سكشن"}],
   2:[{s:"intro",t:"09:00",k:"سكشن"},{s:"math1",t:"11:00",k:"محاضرة"},{s:"physics",t:"13:00",k:"محاضرة"}],
   3:[{s:"intro",t:"09:00",k:"محاضرة"},{s:"intro",t:"11:00",k:"سكشن"}],
-  4:[],5:[],6:[{s:"math0",t:"09:00",k:"محاضرة"}]
+  4:[],5:[],6:[]
 };
 var SPLIT={0:"صدر وظهر",1:"ذراع وأكتاف",3:"رجل وبطن وكارديو",4:"صدر وظهر"};
 var DAYP={};
