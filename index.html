@@ -403,7 +403,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=188"></script>
+<script src="data.js?v=189"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1772,6 +1772,7 @@ var ALTCH={
 /* ===== مشغل شرح عربي لماث ١ ===== */
 /* 1) MENOX — حاسبات ومعلومات جامعة المنوفية (نفس كلية أحمودي) */
 var ALTCH2={
+  ttl:"شرح عربي — MENOX (حاسبات ومعلومات المنوفية)",
   name:"MENOX — حاسبات ومعلومات المنوفية",
   url:"https://www.youtube.com/playlist?list=PLV-osdYRq6vU",
   vids:{
@@ -1780,6 +1781,7 @@ var ALTCH2={
 };
 /* 2) د. أحمد حجاج — كالكولاس ١ (شرح تفصيلي للدوال) */
 var ALTCH3={
+  ttl:"شرح عربي — د. أحمد حجاج",
   name:"د. أحمد حجاج",
   url:"https://www.youtube.com/playlist?list=PLxIvc-MGOs6gkSl_PPAVJpebKDLo-ijEC",
   vids:{
@@ -1791,6 +1793,7 @@ var ALTCH3={
 };
 /* 3) MENOX — ملخص أساسيات التفاضل والتكامل */
 var ALTCH4={
+  ttl:"شرح عربي — ملخص MENOX",
   name:"MENOX — ملخص أساسيات التفاضل والتكامل",
   url:"https://www.youtube.com/playlist?list=PLV-osdYRq6vU",
   vids:{
@@ -1805,7 +1808,7 @@ function altCard(l,CH){
      +'<span class="altplayi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>'
      +'<span class="altplayt">'+esc(x[1])+'</span></button><div class="altbox"></div></div>';
   }).join("");
-  return '<div class="card altcard"><h2>'+IC.play+'مشغل تاني — شرح عربي</h2>'
+  return '<div class="card altcard"><h2>'+IC.play+(CH.ttl||'مشغل تاني — شرح عربي')+'</h2>'
    +'<div class="nt" style="margin:0 0 12px;font-size:12.5px">نفس موضوع المحاضرة بشرح عربي من قناة '+esc(CH.name)+' على يوتيوب. <a href="'+CH.url+'" target="_blank" rel="noopener">قائمة التشغيل كاملة</a></div>'
    +body+'</div>';
 }
