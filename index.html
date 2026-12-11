@@ -356,10 +356,6 @@ body.nohead main{padding-top:14px}
 .pfcap{margin-top:9px;font-size:12px;line-height:1.7;color:#6b7260;background:#f7f9f1;border:1px solid #e6ecda;border-radius:10px;padding:8px 11px}
 .pfcap b{color:#2f5200;font-weight:700}
 /* كابشن الفيديو: أصغر، خلفية شفافة، وتحت خالص جوه الصورة */
-.ccbox{position:absolute;left:5%;right:5%;bottom:6%;text-align:center;pointer-events:none;z-index:2}
-.cctxt{display:inline-block;max-width:100%;background:rgba(0,0,0,.6);color:#fff;font-size:13px;line-height:1.5;padding:2px 9px;border-radius:6px;white-space:normal}
-.cctxt:empty{display:none}
-@media(max-width:520px){.cctxt{font-size:11px}}
 #mt{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
 .mcard{background:#fff;border:1px solid #eee;border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .mcomp{font-size:11px;color:#888;margin-bottom:8px;text-align:center}
@@ -414,7 +410,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=224"></script>
+<script src="data.js?v=225"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=2"></script>
@@ -1411,38 +1407,11 @@ function topPlayer(l,alt){
   return h;
 }
 /* ===== تلات مشغلات لماث ١: ١ شرح أحمودي · ٢ MENOX · ٣ محاضرة الكتاب ===== */
-/* كابشن الفيديو: بنرسمه بنفسنا جوه الصورة عشان نتحكم في مكانه وحجمه */
-function ccDraw(v){
-  if(!v||v.tagName!=="VIDEO")return;
-  var box=v.parentNode?v.parentNode.querySelector(".cctxt"):null;
-  if(!box)return;
-  var tr=v.textTracks&&v.textTracks.length?v.textTracks[0]:null;
-  if(!tr)return;
-  try{if(tr.mode!=="hidden")tr.mode="hidden"}catch(e){}
-  var t="";
-  if(tr.activeCues)for(var i=0;i<tr.activeCues.length;i++)t+=(i?" ":"")+tr.activeCues[i].text;
-  box.textContent=t.replace(/\s+/g," ").trim();
-}
-function ccArm(v,n){
-  if(!v||v.tagName!=="VIDEO")return;
-  var tr=v.textTracks&&v.textTracks.length?v.textTracks[0]:null;
-  if(tr){
-    try{tr.mode="hidden"}catch(e){}
-    if(!tr.__cc){tr.__cc=1;v.addEventListener("loadeddata",function(){try{tr.mode="hidden"}catch(e){}})}
-    return;
-  }
-  if((n||0)<8)setTimeout(function(){ccArm(v,(n||0)+1)},350);
-}
-document.addEventListener("loadedmetadata",function(ev){ccArm(ev.target,0)},true);
-setTimeout(function(){var vs=document.querySelectorAll("video");for(var i=0;i<vs.length;i++)ccArm(vs[i],0)},1500);
 function p3inner(w,d){
   if(w==="mine"){
     if(d.mineF){
       var mp=d.minePoster||d.mineF.replace(/\.mp4$/,".jpg");
-      return '<video controls playsinline preload="metadata" poster="'+mp+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+d.mineF+'">'
-        +(d.mineVtt?'<track kind="captions" src="'+d.mineVtt+'" srclang="ar" label="العربي" default>':'')
-        +'</video>'
-        ;
+      return '<video controls playsinline preload="metadata" poster="'+mp+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+d.mineF+'"></video>';
     }
     if(d.mineY)return ytFrame(d.mineY,"شرح أحمودي");
     return '<div class="psoon"><b>قريب</b><span>فيديو الشرح بتاعي لسه بيتسجل — هيتحط هنا أول ما يخلص.</span></div>';
@@ -1503,7 +1472,6 @@ function psw3(btn){
   if(t>0&&(to==="menox"||to==="book")){var sv=to==="menox"?d.mx:d.bookYt;var mm=sv.match(/embed\/([\w-]{11})/);if(mm)YT_PENDING[mm[1]]=t}
   f.innerHTML=p3inner(to,d);
   f.setAttribute("data-cur",to);
-  var nv2=f.querySelector("video");if(nv2)ccArm(nv2,0);
   var cap=card.querySelector("[data-cap]");
   if(cap){var sc=f.getAttribute("data-src"+to)||"";cap.innerHTML=sc?'<b>المصدر:</b> '+esc(sc):''}
   var bk=card.querySelector(".pbook");if(bk)bk.style.display=(to==="book")?"":"none";
