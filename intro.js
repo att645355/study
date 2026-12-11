@@ -697,6 +697,14 @@ L.push({ id: 6, title: "المحاضرة 6: حل المشكلات والخوار
   TB(["الخطوة", "المطلوب فيها"], [["1 تعريف", "إيه المطلوب بالظبط"], ["2 تحليل", "Input و Process و Output"], ["3 تصميم", "خوارزمية أو فلو تشارت"], ["4 تنفيذ", "كتابة الكود"], ["5 اختبار", "تصحيح الأخطاء"]]),
   Rc(["تعريف، تحليل، تصميم، تنفيذ، اختبار", "التصميم قبل الكود"]),
 
+  H("مثال محلول: موجب ولا سالب (Flowchart Example)"),
+  S(["Problem: read a number from the user and print whether it is positive or negative.", "Steps: start → read the number N → check N >= 0 → if yes print \"Positive\" → if no print \"Negative\" → end.", "The check is a decision, so it is drawn as a diamond with two exits: Yes and No.", "Pseudocode: START / READ N / IF N >= 0 THEN PRINT \"Positive\" ELSE PRINT \"Negative\" / END IF / END"],
+    ["المشكلة: اقرأ رقم من المستخدم واطبع هل هو موجب ولا سالب.", "الخطوات: ابدأ → اقرأ الرقم N → اسأل هل N أكبر من أو يساوي صفر → لو آه اطبع Positive → لو لأ اطبع Negative → انتهي.", "السؤال قرار، فبيترسم معيّن (diamond) وله خرجين: Yes و No.", "الـ Pseudocode: ابدأ / اقرأ N / لو N ≥ 0 اطبع Positive وإلا اطبع Negative / انتهي."]),
+  Ex("s", ["القرار في الفلو تشارت دايمًا معيّن، والعمليات مستطيل، والبداية والنهاية بيضاوي.", "الشرط هنا N ≥ 0 عشان الصفر يعتبر موجب في المثال ده."]),
+  Ex("d", ["لو غيّرت الشرط لـ N > 0، الصفر هيبقى سالب، وده غلط منطقي مش خطأ في الكود. عشان كده بنكتب الشرط بدقة قبل ما نرسم.", "نفس الخطوات بالظبط بتتكتب بـ pseudocode أو بلغة برمجة، والنتيجة واحدة."]),
+  TB(["الرمز", "معناه", "في المثال"], [["بيضاوي", "بداية أو نهاية", "Start / End"], ["متوازي أضلاع", "إدخال أو إخراج", "Read N / Print"], ["مستطيل", "عملية", "حساب أو تعيين"], ["معيّن", "قرار", "N ≥ 0 ؟"]]),
+  Rc(["اقرأ N ← اسأل N ≥ 0 ← اطبع موجب أو سالب", "القرار = معيّن بخروجين", "الصفر موجب في المثال"]),
+
   H("نموذج IPO والتحليل"),
   S(["The IPO model organizes a problem into three basic parts: INPUT (data entered into the program), PROCESS (operations performed on the data), OUTPUT (result produced by the program).", "Example: Average of three numbers. Input: A, B, C. Process: Average = (A + B + C) / 3. Output: Average.", "Ask three questions: What information do we have? What must we do? What result is required?"],
     ["نموذج IPO بيقسم المشكلة لتلات أجزاء: المدخلات (البيانات اللي بتدخل البرنامج)، المعالجة (العمليات على البيانات)، المخرجات (النتيجة اللي البرنامج بيطلعها).", "مثال: متوسط تلات أرقام. المدخلات A و B و C، والمعالجة Average = (A+B+C)/3، والمخرج هو المتوسط.", "اسأل تلات أسئلة: إيه المعلومات اللي عندنا؟ إيه اللي لازم نعمله؟ إيه النتيجة المطلوبة؟"]),
