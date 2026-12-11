@@ -1,4 +1,4 @@
-window.STUDY_VER="v212";
+window.STUDY_VER="v213";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -537,7 +537,7 @@ window.STUDY = {
     {q:r`حلول المعادلة $|x-1|=4$ هي:`, o:[r`$x=5$ فقط`, r`$x=5$ و $x=-3$`, r`$x=-5$ و $x=3$`, r`$x=3$ و $x=4$`], a:1, why:r`$x-1=4$ أو $x-1=-4$، فـ $x=5$ أو $x=-3$.`},
     {q:r`حل المتباينة $|x-2|<1$ هو:`, o:["(1, 3)","(−1, 1)","(−∞, 1) ∪ (3, ∞)","[1, 3]"], a:0, why:r`$-1<x-2<1$ فنجمع 2: $1<x<3$.`}
   ]} },
-{ id: 2, title: "الخطوط والدوائر والقطوع المكافئة (Lines, Circles, Parabolas)", video: "", yt: "JL_MS5FuFkU", note: "النص الإنجليزي في الصناديق الخضرا منقول من الكتاب (Section 1.2) زي ما هو. الصيغ الرياضية اللي الكتاب طبعها في صور مكسورة في نسخة الـ PDF مكتوبة هنا بالرموز، والترجمة والشرح والامتحان مكتوبين عشانك.",
+{ id: 2, title: "الخطوط والدوائر والقطوع المكافئة (Lines, Circles, Parabolas)", video: "", yt: "JL_MS5FuFkU", mine: "assets/math1/l2.mp4", mineVtt: "assets/math1/l2.vtt", minePoster: "assets/math1/l2.jpg", note: "النص الإنجليزي في الصناديق الخضرا منقول من الكتاب (Section 1.2) زي ما هو. الصيغ الرياضية اللي الكتاب طبعها في صور مكسورة في نسخة الـ PDF مكتوبة هنا بالرموز، والترجمة والشرح والامتحان مكتوبين عشانك.",
         parts: [
           {title:"الإحداثيات والميل", pages:"صفحات ٧-١٢", video:"assets/videos/math1-l2-p1.mp4"},
           {title:"معادلة الخط المستقيم", pages:"صفحات ١٣-١٨", video:"assets/videos/math1-l2-p2.mp4"},

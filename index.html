@@ -409,7 +409,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=212"></script>
+<script src="data.js?v=213"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1408,7 +1408,12 @@ function topPlayer(l,alt){
 /* ===== تلات مشغلات لماث ١: ١ شرح أحمودي · ٢ MENOX · ٣ محاضرة الكتاب ===== */
 function p3inner(w,d){
   if(w==="mine"){
-    if(d.mineF)return '<video controls playsinline preload="metadata" poster="'+d.mineF.replace(/\.mp4$/,".jpg")+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+d.mineF+'"></video>';
+    if(d.mineF){
+      var mp=d.minePoster||d.mineF.replace(/\.mp4$/,".jpg");
+      return '<video controls playsinline preload="metadata" poster="'+mp+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+d.mineF+'">'
+        +(d.mineVtt?'<track kind="captions" src="'+d.mineVtt+'" srclang="ar" label="العربي" default>':'')
+        +'</video>';
+    }
     if(d.mineY)return ytFrame(d.mineY,"شرح أحمودي");
     return '<div class="psoon"><b>قريب</b><span>فيديو الشرح بتاعي لسه بيتسجل — هيتحط هنا أول ما يخلص.</span></div>';
   }
@@ -1433,6 +1438,7 @@ function player3(l){
   var yid=ytv?ytv.v:(ytId(l.video||"")||ytId(l.yt||"")||"");
   var bookYt=(!bv&&yid&&!ytv)?yid:"";
   var mineF=(l.mine&&/^assets\/.*\.mp4$/.test(l.mine))?l.mine:"";
+  var mineVtt=l.mineVtt||"",minePoster=l.minePoster||"";
   var mineY=(!mineF&&l.mine)?ytId(l.mine):"";
   var mx=ytId(l.yt2||"");
   var cur=(mineF||mineY)?"mine":(mx?"menox":((bv||bookYt)?"book":"mine"));
@@ -1444,8 +1450,8 @@ function player3(l){
     +'<button class="pswb'+(cur==="menox"?" on":"")+'" type="button" data-psw="menox"><b>مشغل ٢</b><span>MENOX</span></button>'
     +'<button class="pswb'+(cur==="book"?" on":"")+'" type="button" data-psw="book"><b>مشغل ٣</b><span>محاضرة الكتاب</span></button>'
     +'</div>';
-  var d={mineF:mineF,mineY:(mineY?ytSrc(mineY,0):""),mx:(mx?ytSrc(mx,0):""),bv:bv,bookYt:bookYt};
-  h+='<div class="vid pf" data-cur="'+cur+'" data-minefile="'+mineF+'" data-mineyt="'+d.mineY+'" data-menox="'+d.mx+'" data-bookfile="'+bv+'" data-bookyt="'+bookYt+'" data-srcmine="'+esc(p3src("mine",l))+'" data-srcmenox="'+esc(p3src("menox",l))+'" data-srcbook="'+esc(p3src("book",l))+'">'
+  var d={mineF:mineF,mineY:(mineY?ytSrc(mineY,0):""),mx:(mx?ytSrc(mx,0):""),bv:bv,bookYt:bookYt,mineVtt:mineVtt,minePoster:minePoster};
+  h+='<div class="vid pf" data-cur="'+cur+'" data-minefile="'+mineF+'" data-mineyt="'+d.mineY+'" data-minevtt="'+mineVtt+'" data-mineposter="'+minePoster+'" data-menox="'+d.mx+'" data-bookfile="'+bv+'" data-bookyt="'+bookYt+'" data-srcmine="'+esc(p3src("mine",l))+'" data-srcmenox="'+esc(p3src("menox",l))+'" data-srcbook="'+esc(p3src("book",l))+'">'
     +p3inner(cur,d)+'</div>';
   h+='<div class="pfcap" data-cap><b>المصدر:</b> '+esc(p3src(cur,l))+'</div>';
   if(altv)h+='<div class="pmeta"><a href="https://www.youtube.com/watch?v='+altv+'" target="_blank" rel="noopener">شرح عربي تاني'+(a.who?' — '+esc(a.who):'')+' ↗</a></div>';
@@ -1462,7 +1468,7 @@ function psw3(btn){
   if(vEl&&isFinite(vEl.currentTime))t=vEl.currentTime;
   else{var r=ytRecIn(f);if(r&&isFinite(r.t))t=r.t}
   t=Math.max(0,Math.round(t));
-  var d={mineF:f.getAttribute("data-minefile")||"",mineY:f.getAttribute("data-mineyt")||"",mx:f.getAttribute("data-menox")||"",bv:f.getAttribute("data-bookfile")||"",bookYt:f.getAttribute("data-bookyt")||""};
+  var d={mineF:f.getAttribute("data-minefile")||"",mineY:f.getAttribute("data-mineyt")||"",mx:f.getAttribute("data-menox")||"",bv:f.getAttribute("data-bookfile")||"",bookYt:f.getAttribute("data-bookyt")||"",mineVtt:f.getAttribute("data-minevtt")||"",minePoster:f.getAttribute("data-mineposter")||""};
   if(t>0&&(to==="menox"||to==="book")){var sv=to==="menox"?d.mx:d.bookYt;var mm=sv.match(/embed\/([\w-]{11})/);if(mm)YT_PENDING[mm[1]]=t}
   f.innerHTML=p3inner(to,d);
   f.setAttribute("data-cur",to);
