@@ -282,6 +282,25 @@ table.tb td.l{direction:ltr;text-align:left}
 .wlist{display:flex;flex-direction:column;gap:6px}
 .wrow{display:flex;justify-content:space-between;padding:7px 10px;border-radius:10px;background:#fafafa;border:1px solid #f0f0f0;font-size:13px}
 body.nohead header{display:none}
+body.bare header{background:transparent;border:0;box-shadow:none;padding:10px 10px 0;position:static}
+body.bare header h1{display:none}
+body.bare .hb{background:#eef3e4;color:#2f5200;border:1px solid #dfe5d2}
+body.bare main{padding-top:4px}
+.q2{padding:12px 0;border-top:1px solid #eef0ea}
+.q2:first-of-type{border-top:0;padding-top:2px}
+.q2q{margin:0 0 8px;font-size:15px;font-weight:600;line-height:1.8}
+.q2opts{display:grid;gap:8px}
+.q2o{text-align:start;border:1px solid #e2e6da;background:#fafbf7;color:#26301c;border-radius:11px;padding:10px 12px;font:inherit;font-size:14px;cursor:pointer;line-height:1.6}
+.q2o:active{transform:scale(.995)}
+.q2o.ok{background:#eaf7d6;border-color:#7fc400;font-weight:600}
+.q2o.bad{background:#fdeceb;border-color:#e2a09c;color:#8a3b36}
+.q2o[disabled]{cursor:default}
+.q2fb:empty{display:none}
+.q2fb{margin-top:8px;font-size:13.5px}
+.q2ok{background:#eef8dd;border:1px solid #cfe3ab;border-radius:10px;padding:8px 11px;color:#2f5200}
+.q2ok span{display:block;margin-top:4px;color:#4a5a37;font-weight:400}
+.q2bad{background:#fdeceb;border:1px solid #f0c9c6;border-radius:10px;padding:8px 11px;color:#8a3b36}
+.q2fin{margin-top:12px;display:flex;align-items:center;gap:8px;background:#eef8dd;border:1px solid #cfe3ab;border-radius:12px;padding:10px 12px;color:#2f5200;font-weight:700}
 body.nohead main{padding-top:14px}
 
 
@@ -377,10 +396,11 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=205"></script>
+<script src="data.js?v=206"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
+<script src="math1x.js?v=1"></script>
 <script>
 (function(){
 var D=window.STUDY,K="study.progress.v1",app=document.getElementById("app"),back=document.getElementById("back");
@@ -875,6 +895,7 @@ var PROG_LS="study.prog.done.v1";
 function progLocal(){try{return JSON.parse(localStorage.getItem(PROG_LS))||{}}catch(e){return{}}}
 function progSetLocal(o){try{localStorage.setItem(PROG_LS,JSON.stringify(o))}catch(e){}}
 function progW(sid,lid){var k=sid+":"+lid,m=progLocal();if(m[k]!==undefined)return !!m[k];return !!PROG[k]}
+function progMark(sid,lid){var m=progLocal();m[sid+":"+lid]=1;progSetLocal(m);try{P[sid]=P[sid]||{};P[sid][lid]=1;save()}catch(e){}}
 function progToggle(sid,lid){var m=progLocal(),k=sid+":"+lid,cur=progW(sid,lid);m[k]=cur?0:1;progSetLocal(m);return !!m[k]}
 function progTotals(){
   var ok=0,tot=0;
@@ -1251,7 +1272,7 @@ function topPlayer(l,alt){
   var cur=(bv||lecYt)?"lec":"alt";
   var h='<div class="card tpcard">';
   if((bv||lecYt)&&altv){
-    h+='<div class="pswbar"><button class="pswb on" type="button" data-psw="lec">مشغل</button><button class="pswb" type="button" data-psw="alt">مشغل يوتيوب</button></div>';
+    h+='<div class="pswbar"><button class="pswb on" type="button" data-psw="lec">مشغل ١</button><button class="pswb" type="button" data-psw="alt">مشغل يوتيوب</button></div>';
   }
   h+='<div class="vid pf" data-cur="'+cur+'" data-lecfile="'+bv+'" data-lecyt="'+(lecYt?ytSrc(lecYt,0):"")+'" data-alt="'+(altv?ytSrc(altv,0):"")+'">';
   if(bv){
@@ -1267,6 +1288,46 @@ function topPlayer(l,alt){
   if(lecUrl){h+='<div class="pmeta"><a href="'+lecUrl+'" target="_blank" rel="noopener">افتح المحاضرة على يوتيوب</a><div class="ythint">لو يوتيوب طلب تسجيل دخول أو تأكيد إنك مش روبوت، دوس «افتح المحاضرة على يوتيوب».</div></div>'}
   h+='</div>';
   return h;
+}
+function m1Body(s,l){
+  var x=(window.M1X||{})[s.id+":"+l.id]||null;
+  if(!x)return '<div class="card"><h2>'+IC.book+'خلاصة الحكاية</h2><div class="ph">محتوى المحاضرة دي لسه مش جاهز.</div></div>';
+  var h='';
+  h+='<div class="card"><h2>'+IC.book+'خلاصة الحكاية</h2><div class="sm">'+x.kh.map(function(t){return '<p>'+T(t)+'</p>'}).join("")+'</div></div>';
+  h+='<div class="card"><h2>'+IC.check+'أهم النقاط</h2><ul class="sm ulpts">'+x.pts.map(function(t){return '<li>'+T(t)+'</li>'}).join("")+'</ul></div>';
+  h+='<div class="card"><h2>'+IC.book+'الحكاية كلها في جملة واحدة</h2><p class="onesent">'+T(x.one)+'</p></div>';
+  h+='<div class="card"><h2>'+IC.book+'مثال عليها والحل</h2><div class="exs"><div class="lb">مثال</div><p>'+bt(x.ex.q)+'</p><ol class="steps">'+x.ex.steps.map(function(t){return '<li>'+T(t)+'</li>'}).join("")+'</ol><div class="exa">'+bt(x.ex.a)+'</div></div></div>';
+  h+='<div class="card" id="q2wrap"><h2>'+IC.quiz+'سؤالين لتتميم المحاضرة</h2><div class="nt" style="margin:0 0 12px;font-size:12.5px">جاوب الاتنين صح والمحاضرة تتحسب خلصت وتظهر في قسم التقدم.</div>';
+  x.qs.forEach(function(q,i){
+    h+='<div class="q2" data-done="0" data-why="'+esc(q.why||"")+'"><p class="q2q">'+ar(i+1)+'. '+T(q.q)+'</p><div class="q2opts">'+
+      q.o.map(function(o,oi){return '<button class="q2o" type="button" data-ok="'+(oi===q.a?'1':'0')+'">'+T(o)+'</button>'}).join("")+
+      '</div><div class="q2fb"></div></div>';
+  });
+  h+='<div id="q2done"></div></div>';
+  return h;
+}
+function answerQ2(btn){
+  var box=btn.closest(".q2");if(!box||box.getAttribute("data-done")==="1")return;
+  var fb=box.querySelector(".q2fb"),ok=btn.getAttribute("data-ok")==="1",why=box.getAttribute("data-why")||"";
+  if(ok){
+    box.setAttribute("data-done","1");
+    btn.classList.add("ok");
+    var all=box.querySelectorAll(".q2o");for(var i=0;i<all.length;i++)all[i].disabled=true;
+    fb.innerHTML='<div class="q2ok">صح ✓'+(why?'<span>'+T(why)+'</span>':'')+'</div>';
+    if(fb.querySelector(".katex")===null)katex(fb);
+    var wrap=document.getElementById("q2wrap");
+    if(wrap){
+      var done=wrap.querySelectorAll('.q2[data-done="1"]').length,tot=wrap.querySelectorAll(".q2").length;
+      if(done>=tot&&CUR.s&&CUR.l){
+        progMark(CUR.s,CUR.l.id);
+        var d=document.getElementById("q2done");
+        if(d)d.innerHTML='<div class="q2fin">'+IC.check+'<span>المحاضرة خلصت — اتعلّمت في قسم التقدم.</span></div>';
+      }
+    }
+  }else{
+    btn.classList.add("bad");btn.disabled=true;
+    fb.innerHTML='<div class="q2bad">مش صح — جرّب تاني.</div>';
+  }
 }
 function glossaryCard(l){
   var rows=[];
@@ -1617,7 +1678,7 @@ function lecture(sid,lid){
   var four=(s.id==='discrete')?fourHtml(l):'';
   var onlyPlayer=(s.id==='math1');
   var tp=onlyPlayer?topPlayer(l,altFor(s.id,l)):((l.parts&&l.parts.length)?'':topPlayer(l,altFor(s.id,l)));
-  var h=onlyPlayer?(lh+tp+glossaryCard(l)):(lh+tp+partsBlk+four+sm+bankCard(l,s.id)+'<div id="qz"></div>');
+  var h=onlyPlayer?(lh+tp+glossaryCard(l)+m1Body(s,l)):(lh+tp+partsBlk+four+sm+bankCard(l,s.id)+'<div id="qz"></div>');
   app.innerHTML=h;
   katex(app);
   if(!app.__dl){app.__dl=1;app.addEventListener('click',function(ev){
@@ -1626,6 +1687,8 @@ function lecture(sid,lid){
     if(sw2){pswSwitch(sw2);return}
     var sy2=t2.closest?t2.closest('.say'):null;
     if(sy2){sayTerm(sy2);return}
+    var qo2=t2.closest?t2.closest('.q2o'):null;
+    if(qo2){answerQ2(qo2);return}
     var pp2=t2.closest?t2.closest('.pfplay'):null;
     if(pp2){var pf2=pp2.closest('.pf');if(pf2){var e2=pf2.getAttribute('data-lecyt')||pf2.getAttribute('data-alt');if(e2){pf2.innerHTML=ytFrame(e2,'فيديو المحاضرة');pf2.setAttribute('data-cur',pf2.getAttribute('data-lecyt')?'lec':'alt')}}return}
     if(t2.closest&&t2.closest('.subnext')){openGate(t2.closest('.subnext'));return}
@@ -1735,6 +1798,7 @@ function nights(sid){
 function route(){
   document.body.classList.remove("nohead");
   var p=(location.hash||"#/").replace(/^#\/?/,"").split("/");
+  document.body.classList.toggle("bare",p[0]==="s");
   window.scrollTo(0,0);
   if(p[0]==="n"&&p[1])nights(p[1]);
   else if(p[0]==="s"&&p[1]&&p[2])lecture(p[1],p[2]);
