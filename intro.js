@@ -268,7 +268,7 @@ L.push({ id: 4, title: "المحاضرة 4: جمل التحكم (if و switch و
   Q("Where does the else go when there are no braces?", ["With the first if", "With the nearest if before it", "With the last if in the file", "Nowhere"], 1, "The else matches the nearest if in the same block.")
  ] } });
 
-L.push({ id: 5, title: "المحاضرة 5: الشبكات والاتصالات", video: "none", note: NOTE,
+L.push({ id: 5, title: "المحاضرة 5: الشبكات والاتصالات", video: "none", mine: "assets/intro/l5.mp4", mineVtt: "assets/intro/l5.vtt", minePoster: "assets/intro/l5.jpg", note: NOTE,
  summary: [
   H("الشبكة إيه؟ (Computer Networking)"),
   S(["Computer networking is the process of inter connecting two or more computers so that the users can communicate with each other, share resources, overcome other limitations of stand-alone systems."],
