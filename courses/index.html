@@ -201,7 +201,7 @@ const SUMMARY = [
   "<b>DBMS</b> هو البرنامج اللي بيدير القاعدة (MySQL، PostgreSQL، SQLite، Firestore) — والقاعدة هي الداتا نفسها.",
   "<b>SQL</b> للداتا المنظمة والعلاقات الكتير، و<b>NoSQL</b> للمستندات المرنة والبداية السريعة."
 ];
-const QUIZ = [
+const QUIZZES = {1: [
   {q:"يعني إيه قاعدة بيانات؟",o:["ملف إكسل كبير على اللابتوب","مكان منظم لتخزين البيانات والوصول لها بسرعة وأمان","برنامج بيعرض صفحات الويب","نسخة احتياطية من الملفات"],a:1,
    e:"التعريف فيه ٣ كلمات أساسية: مكان + منظم + سريع. لو أي واحدة مش موجودة، مش قاعدة بيانات."},
   {q:"إيه الفرق بين البيانات والمعلومة؟",o:["مفيش فرق، نفس الحاجة","البيانات خام من غير معنى، والمعلومة بيانات ليها سياق","المعلومة أصغر من البيانات","البيانات هي اللي ليها معنى"],a:1,
@@ -222,18 +222,64 @@ const QUIZ = [
    e:"Firestore من نوع NoSQL: مستندات مرنة شبه JSON، ومش لازم كل مستند بنفس الشكل."},
   {q:"إمتى تختار SQL؟",o:["لما الداتا شكلها بيتغير كل يوم","لما الداتا منظمة وفيها علاقات كتير ومحتاج أسئلة معقدة","لما مش عارف تختار","لما تحب تخزن صور بس"],a:1,
    e:"SQL قوي في العلاقات والتقارير المعقدة. NoSQL مريح لما الشكل بيتغير أو عايز تبدأ بسرعة."}
-];
+],
+2: [
+  {q:"إيه هو «الكيان» في تصميم قاعدة البيانات؟",o:["أي عمود في الجدول","أي حاجة ليها وجود لوحدها وبتاخد جدول","أي رقم في الصف","اسم قاعدة البيانات"],a:1,
+   e:"الكيان حاجة نقدر نحكي عنها لوحدها: لاعب، فريق، ماتش. الخاصية مش كيان، دي عمود."},
+  {q:"«أهداف اللاعب» تتخزن إزاي صح؟",o:["عمود فيه لستة أرقام: 12, 7, 15","كل هدف يبقى صف في جدول goals","خانة نص فيها الأهداف بالكلام","مش تتخزن أصلاً"],a:1,
+   e:"لستة جوه خانة واحدة مستحيل تتجمع أو تتفلتر. كل هدف صف لوحده في جدول goals."},
+  {q:"فريق واحد عنده لاعيبة كتير، وكل لاعب في فريق واحد. نوع العلاقة إيه؟",o:["واحد لواحد","واحد لكثير","كثير لكثير","مفيش علاقة"],a:1,
+   e:"دي أشهر علاقة في أي تصميم: واحد لكثير. الفريق «الواحد» واللاعيبة «الكثير»."},
+  {q:"المفتاح الأجنبي بيتحط فين في علاقة واحد لكثير؟",o:["في جانب الواحد","في جانب الكثير","في جدول تالت","في الاتنين"],a:1,
+   e:"في جانب الكثير: team_id جوه جدول players. الفريق الواحد مينفعش يبقى فيه خانة واحدة تحمل لاعيبة كتير."},
+  {q:"لاعب بيلعب ماتشات كتير والماتش فيه لاعيبة كتير. تعملها إزاي؟",o:["خانة فيها أرقام اللاعيبة","خانة فيها أرقام الماتشات","جدول ربط فيه player_id وmatch_id","جدولين منفصلين بدون ربط"],a:2,
+   e:"كثير لكثير بتتحل بجدول ربط في النص، زي appearances، وكل صف = لاعب لعب ماتش."},
+  {q:"في جدول appearances، إيه المفتاح الأساسي؟",o:["appearance_id بس","(player_id + match_id) مع بعض","match_id بس","مفيش مفتاح"],a:1,
+   e:"الاتنين مع بعض بيكوّنوا مفتاح مركّب، وده بيمنع تكرار نفس اللاعب في نفس الماتش."},
+  {q:"لو حاولت تضيف هدف للاعب رقم ٩٩ مش موجود في جدول اللاعيبة، يحصل إيه؟",o:["الهدف يتسجل عادي","قاعدة البيانات ترفض الإدخال","اللاعب يتعمل أوتوماتيك","الهدف يتحول لماتش"],a:1,
+   e:"ده قيد المفتاح الأجنبي: بيرفض أي إدخال بيشاور على صف مش موجود."},
+  {q:"إيه فايدة قيد UNIQUE؟",o:["يمنع الخانة تبقى فاضية","يمنع تكرار نفس القيمة","يسرّع الاستعلام","بيشيل البيانات القديمة"],a:1,
+   e:"UNIQUE يمنع التكرار، زي رقم القميص جوه نفس الفريق أو الإيميل في جدول المستخدمين. NOT NULL بيمنع الفراغ."},
+  {q:"ترتيب الدوري وإجمالي أهداف كل لاعب: نخزنهم ولا نحسبهم؟",o:["نخزنهم في جدول ثابت","نحسبهم باستعلام من الماتشات والأهداف","نخزنهم في عمود نص","نكتبهم بإيدينا كل ماتش"],a:1,
+   e:"البيانات المحسوبة تتجاب باستعلام. تخزينها معناه إنك لازم تفتكر تحدّثها كل ماتش، وأول نسيان يبقى الرقم غلط."},
+  {q:"إيه أضعف تصميم من دول؟",o:["جدول players وجدول teams ومفتاح أجنبي","عمود فيه «9, 7, 5» لكل لاعيبة الماتش","جدول appearances للاعب والماتش","جدول goals فيه player_id وmatch_id"],a:1,
+   e:"أكتر من قيمة في خانة واحدة بيكسر كل حاجة: مفيش جمع، مفيش فلترة، ومفيش فهرسة."}
+]
+};
+
+
+const LESSON_TEXT = {
+ 1: {bullets: [
+   "ليه ملف إكسل مش كفاية لتطبيق شغال.",
+   "الفرق بين البيانات والمعلومة.",
+   "الجدول: الصف والعمود — والمفتاح الأساسي.",
+   "إزاي جدولين بيرتبطوا ببعض (واحد لكثير).",
+   "SQL ولا NoSQL… وإمتى تختار إيه."]},
+ 2: {bullets: [
+   "إيه الحاجة اللي تستاهل تبقى جدول (الكيان).",
+   "ليه «لستة في خانة واحدة» بتكسر التصميم.",
+   "أنواع العلاقات التلاتة: واحد لواحد · واحد لكثير · كثير لكثير.",
+   "جدول الربط والمفتاح المركّب (لاعب × ماتش).",
+   "القيود: FOREIGN KEY · NOT NULL · UNIQUE · CHECK.",
+   "مخطط دوري كورة كامل بإيدك."],
+  sum: [
+   "<b>الكيان</b> حاجة ليها وجود لوحدها، وبيتحول لجدول. الخصائص بتبقى أعمدة، وكل خانة قيمة واحدة.",
+   "<b>العلاقات</b> تلاتة: واحد لواحد (فريق/مدرب)، واحد لكثير (فريق/لاعيبة)، كثير لكثير (لاعب/ماتش) وبتتحل بجدول ربط.",
+   "<b>المفتاح الأجنبي</b> بيتحط في جانب «الكثير»، وفي جدول الربط الاتنين مع بعض بيكوّنوا المفتاح المركّب.",
+   "<b>القيود</b> هي اللي بتحمي البيانات: FOREIGN KEY بيمنع إشارة لصف مش موجود، NOT NULL بيمنع الفراغ، UNIQUE بيمنع التكرار، وCHECK بيحط شرط على القيمة.",
+   "<b>البيانات المحسوبة</b> زي الترتيب والإجماليات تتجاب باستعلام، مش تتخزن في عمود."]}
+};
 const LESSONS = [
   {n:1,t:"يعني إيه قاعدة بيانات؟",d:"المشكلة · البيانات والمعلومة · الجداول · المفاتيح · SQL وNoSQL",
    dur:"11:07",ready:true,v:"media/db/l1.mp4",poster:"media/db/l1-poster.jpg",cc:"media/db/l1.vtt",thumb:"media/db/th1.jpg"},
-  {n:2,t:"الجداول والعلاقات بالتفصيل",d:"أنواع العلاقات · الكيانات · أول مخطط",dur:"—",ready:false,thumb:"media/db/th2.jpg"},
+  {n:2,t:"الجداول والعلاقات بالتفصيل",d:"الكيان · أنواع العلاقات · جدول الربط · أول مخطط",dur:"10:13",ready:true,v:"media/db/l2.mp4",poster:"media/db/l2-poster.jpg",cc:"media/db/l2.vtt",thumb:"media/db/th2.jpg"},
   {n:3,t:"لغة SQL من الصفر",d:"SELECT · INSERT · UPDATE · DELETE",dur:"—",ready:false,thumb:"media/db/th3.jpg"},
   {n:4,t:"تصميم قاعدة بيانات والتطبيع",d:"1NF · 2NF · 3NF · أخطاء شائعة",dur:"—",ready:false,thumb:"media/db/th4.jpg"},
   {n:5,t:"استعلامات أقوى",d:"JOIN · GROUP BY · دوال التجميع",dur:"—",ready:false,thumb:"media/db/th5.jpg"},
   {n:6,t:"الأداء والفهارس",d:"الفهرسة · خطة التنفيذ · تحسين السرعة",dur:"—",ready:false,thumb:"media/db/th6.jpg"},
   {n:7,t:"المعاملات والأمان",d:"ACID · النسخ الاحتياطي · الصلاحيات",dur:"—",ready:false,thumb:"media/db/th7.jpg"}
 ];
-const CHAPTERS = [{"t": 47.4, "time": "0:47", "title": "المشكلة"}, {"t": 142.4, "time": "2:22", "title": "يعني إيه قاعدة بيانات؟"}, {"t": 200.3, "time": "3:20", "title": "بيانات ومعلومة"}, {"t": 242.4, "time": "4:02", "title": "الجدول: صفوف وأعمدة"}, {"t": 311.7, "time": "5:11", "title": "المفتاح الأساسي"}, {"t": 386.0, "time": "6:26", "title": "جدولين بيرتبطوا"}, {"t": 472.1, "time": "7:52", "title": "قاعدة البيانات ≠ البرنامج"}, {"t": 511.3, "time": "8:31", "title": "SQL ولا NoSQL؟"}, {"t": 567.0, "time": "9:27", "title": "خريطة الكورس"}, {"t": 597.7, "time": "9:57", "title": "الخلاصة"}];
+const CHAPTERS = {1: [{"t": 47.4, "time": "0:47", "title": "المشكلة"}, {"t": 142.4, "time": "2:22", "title": "يعني إيه قاعدة بيانات؟"}, {"t": 200.3, "time": "3:20", "title": "بيانات ومعلومة"}, {"t": 242.4, "time": "4:02", "title": "الجدول: صفوف وأعمدة"}, {"t": 311.7, "time": "5:11", "title": "المفتاح الأساسي"}, {"t": 386.0, "time": "6:26", "title": "جدولين بيرتبطوا"}, {"t": 472.1, "time": "7:52", "title": "قاعدة البيانات ≠ البرنامج"}, {"t": 511.3, "time": "8:31", "title": "SQL ولا NoSQL؟"}, {"t": 567.0, "time": "9:27", "title": "خريطة الكورس"}, {"t": 597.7, "time": "9:57", "title": "الخلاصة"}], 2: [{"t": 54.0, "time": "0:54", "title": "الكيان"}, {"t": 110.2, "time": "1:50", "title": "غلطة الخانة"}, {"t": 150.7, "time": "2:30", "title": "أنواع العلاقات"}, {"t": 205.2, "time": "3:25", "title": "واحد لكثير"}, {"t": 276.8, "time": "4:36", "title": "جدول الربط"}, {"t": 327.6, "time": "5:27", "title": "إزاي تقرا المخطط"}, {"t": 369.9, "time": "6:09", "title": "القيود"}, {"t": 484.8, "time": "8:04", "title": "مخطط الدوري"}, {"t": 543.1, "time": "9:03", "title": "الخلاصة"}]};
 const VIEWS = "١٢٠ مشاهدة";   /* placeholder — عدّلها لو حبيت */
 
 /* ================= state ================= */
@@ -358,13 +404,7 @@ function course(sel){
         </div>
         <div class="pane on" id="p-vid">
           <div class="card"><h2><span class="dot"></span>إيه اللي هتفهمه في الدرس ده</h2>
-            <ul class="sum">
-              <li>ليه ملف إكسل مش كفاية لتطبيق شغال.</li>
-              <li>الفرق بين البيانات والمعلومة.</li>
-              <li>الجدول: الصف والعمود — والمفتاح الأساسي.</li>
-              <li>إزاي جدولين بيرتبطوا ببعض (واحد لكثير).</li>
-              <li>SQL ولا NoSQL… وإمتى تختار إيه.</li>
-            </ul>
+            <ul class="sum">${((LESSON_TEXT[L.n]||{}).bullets||[]).map(b=>`<li>${b}</li>`).join('')}</ul>
           </div>
           <div class="card"><h2><span class="dot"></span>محطات الفيديو</h2>
             <div class="chips" id="chapters"></div></div>
@@ -379,7 +419,7 @@ function course(sel){
             ${TERMS.map(t=>`<tr><td class="en">${t[0]}</td><td>${t[1]}</td><td class="pr">${t[2]}</td><td>${t[3]}</td></tr>`).join('')}
           </table></div></div></div>
         <div class="pane" id="p-sum"><div class="card"><h2><span class="dot"></span>خلاصة الدرس</h2>
-          <ul class="sum">${SUMMARY.map(s=>`<li>${s}</li>`).join('')}</ul></div></div>
+          <ul class="sum">${((LESSON_TEXT[L.n]||{}).sum||SUMMARY).map(s=>`<li>${s}</li>`).join('')}</ul></div></div>
         <div class="pane" id="p-quiz"><div class="card"><h2><span class="dot"></span>اختبار الدرس</h2>
           <div style="font-size:13px;color:#7b8172;margin-bottom:12px">١٠ أسئلة · محتاج ٧ صح (٧٠٪) عشان الدرس اللي بعده يفتح. كل سؤال فيه شرح للإجابة.</div>
           <div id="quiz"></div>
@@ -410,22 +450,25 @@ function course(sel){
     b.classList.add('on'); document.getElementById('p-'+b.dataset.tab).classList.add('on');
   }));
   if(document.getElementById('quiz')) buildQuiz(L.n);
-  renderChapters();
+  renderChapters(L.n);
 }
 function go(h){location.hash=h}
 function markWatched(n){
   const L=S.db.lessons[n]||{};
   if(L.watched) return; L.watched=true; S.db.lessons[n]=L; save();
 }
-function renderChapters(){
+function renderChapters(n){
   const box=document.getElementById('chapters'); if(!box) return;
-  box.innerHTML=CHAPTERS.map(c=>`<button onclick="(function(){var v=document.getElementById('v');v.currentTime=${c.t};v.play()})()"><b>${c.time}</b>${c.title}</button>`).join('');
+  const CH=CHAPTERS[n]||[];
+  box.innerHTML=CH.map(c=>`<button onclick="(function(){var v=document.getElementById('v');v.currentTime=${c.t};v.play()})()"><b>${c.time}</b>${c.title}</button>`).join('');
 }
 
 /* ================= quiz ================= */
 function buildQuiz(n){
   const box=document.getElementById('quiz'); if(!box) return;
-  box.innerHTML=QUIZ.map((q,qi)=>`<div class="q" data-q="${qi}">
+  const QZ=QUIZZES[n]||[];
+  if(!QZ.length){box.innerHTML='<div class="hint" style="text-align:center">اختبار الدرس ده لسه مش جاهز.</div>';return;}
+  box.innerHTML=QZ.map((q,qi)=>`<div class="q" data-q="${qi}">
     <div class="qh"><i>${ar(qi+1)}</i><span>${q.q}</span></div>
     ${q.o.map((o,oi)=>`<div class="opt" data-o="${oi}"><span class="k">${['أ','ب','ج','د'][oi]}</span><span>${o}</span></div>`).join('')}
     <div class="exp"><b>ليه؟ </b>${q.e}</div></div>`).join('');
@@ -438,17 +481,17 @@ function buildQuiz(n){
     let score=0;
     box.querySelectorAll('.q').forEach((qe,qi)=>{
       const pick=qe.querySelector('.opt.pick'); if(!pick) return;
-      if(+pick.dataset.o===QUIZ[qi].a) score++;
+      if(+pick.dataset.o===QZ[qi].a) score++;
       qe.dataset.done='1';
       qe.querySelectorAll('.opt').forEach(o=>{
-        if(+o.dataset.o===QUIZ[qi].a) o.classList.add('right');
+        if(+o.dataset.o===QZ[qi].a) o.classList.add('right');
         else if(o.classList.contains('pick')) o.classList.add('wrong');
         o.classList.remove('pick');
       });
       qe.querySelector('.exp').classList.add('show');
     });
-    const pct=Math.round(score/QUIZ.length*100), el=document.getElementById('score');
-    el.textContent=`${ar(score)} / ${ar(QUIZ.length)} (${ar(pct)}%)`;
+    const pct=Math.round(score/QZ.length*100), el=document.getElementById('score');
+    el.textContent=`${ar(score)} / ${ar(QZ.length)} (${ar(pct)}%)`;
     el.className='score '+(pct>=70?'good':'bad');
     const L=S.db.lessons[n]||{}; L.score=Math.max(L.score||0,score);
     const lm=document.getElementById('lockmsg');
