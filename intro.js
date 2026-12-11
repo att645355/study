@@ -787,8 +787,22 @@ L.push({ id: 6, title: "المحاضرة 6: حل المشكلات والخوار
     out.push({
       id: 8, title: "المحاضرة 8: الذكاء الاصطناعي (Artificial Intelligence)",
       video: "none", mine: "", mineVtt: "", minePoster: "", note: NOTE,
-      soon: true, soonMsg: "سلايدات المحاضرة لسه مجتش — الصفحة هتتفتح أول ما توصل.",
-      summary: [], quiz: { pass: 70, questions: [] }
+      summary: [
+        H("المحاضرة لسه بتتكتب (Content Coming)"),
+        S(["The written summary of the AI lecture is not here yet. The video below is the full lecture.", "Artificial Intelligence is the field that makes computers do tasks that used to need human thinking, such as learning, understanding language and making decisions."],
+          ["المحتوى المكتوب لمحاضرة الذكاء الاصطناعي لسه بيتكتب. الفيديو اللي تحت هو المحاضرة كاملة.", "الذكاء الاصطناعي هو المجال اللي بيخلي الحاسب يعمل مهام كانت محتاجة تفكير إنسان، زي التعلم وفهم اللغة واتخاذ القرار."]),
+        Rc(["الفيديو موجود، والمحتوى المكتوب جاي", "AI = تعلم + فهم لغة + قرار"])
+      ],
+      quiz: { pass: 70, questions: [] }
+    });
+    out.forEach(function (x) {
+      if (x.id >= 2 && x.id <= 8) {
+        x.mine = "assets/intro/l" + x.id + ".mp4";
+        x.mineVtt = "assets/intro/l" + x.id + ".vtt";
+        x.minePoster = "assets/intro/l" + x.id + ".jpg";
+        x.soon = false;
+        delete x.soonMsg;
+      }
     });
     L.length = 0;
     out.forEach(function (x) { L.push(x); });
