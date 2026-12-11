@@ -400,7 +400,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=174"></script>
+<script src="data.js?v=176"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1360,8 +1360,7 @@ function home(){
   orbInit();
   mktWire();
   remBind();
-  remLoad().then(function(){remRefresh();remSchedule()});
-  planLoad().then(function(){remRefresh()});
+
   loadMatches();
   app.querySelectorAll(".pray").forEach(function(b){
     b.onclick=function(){
@@ -1908,6 +1907,10 @@ function route(){
   else home();
 }
 window.addEventListener("hashchange",route);route();
+Promise.all([remLoad(),planLoad()]).then(function(){
+  if((location.hash||"").indexOf("#/rem")===0)remPage();
+  else{var _rc=document.getElementById("remcard");if(_rc)_rc.outerHTML=remHomeCard();remBind();remSchedule()}
+});
 })();
 </script>
 <script>
