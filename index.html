@@ -44,6 +44,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .chev{color:#b4b9a8;transform:scaleX(-1)}
 .card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px #0001}
 .card h2{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:8px}
+.altcard h2{display:block}
+.altcard h2 svg{vertical-align:-3px;margin-inline-end:6px}
 .card h2 svg{color:var(--m)}
 .crumb{font-size:13px;color:var(--mut);margin:2px 4px 10px}
 h2.pt{font-size:20px;margin:4px 4px 12px}
@@ -403,7 +405,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=190"></script>
+<script src="data.js?v=192"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=1"></script>
@@ -1772,7 +1774,7 @@ var ALTCH={
 /* ===== مشغل شرح عربي لماث ١ ===== */
 /* 1) MENOX — حاسبات ومعلومات جامعة المنوفية (نفس كلية أحمودي) */
 var ALTCH2={
-  ttl:"شرح عربي — MENOX (حاسبات ومعلومات المنوفية)",
+  ttl:"شرح عربي — MENOX (المنوفية)",
   name:"MENOX — حاسبات ومعلومات المنوفية",
   url:"https://www.youtube.com/playlist?list=PLV-osdYRq6vU",
   vids:{
@@ -1928,7 +1930,13 @@ function lecture(sid,lid){
     var sc='<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(sumOf(s,l)?'<div class="sm" id="sm">'+summaryHtml(sumOf(s,l))+'</div>':'<div class="ph">الملخص هيتكتب بعد ما تبعتها</div>')+'</div>';
     h='<div class="lhead"><div class="crumb">'+esc(s.ar)+' / '+esc(l.title)+'</div><h2 class="pt">'+esc(l.title)+'</h2></div>'+sv+sc+bankCard(l,s.id)+'<div id="qz"></div>';
   }
-  else if(clx){h=lh+'<div class="lec one"><div>'+sm+'</div></div>'+(s.id==='math1'?m1Alt(l):'')+bankCard(l,s.id)+'<div id="qz"></div>';}
+  else if(clx){
+    if(s.id==='math1'){
+      h=topPlayer(l)+m1Alt(l)+(l.parts&&l.parts.length?v:'')+sm+bankCard(l,s.id)+'<div id="qz"></div>';
+    }else{
+      h=lh+'<div class="lec one"><div>'+sm+'</div></div>'+bankCard(l,s.id)+'<div id="qz"></div>';
+    }
+  }
   else{h=lh+'<div class="lec"><div class="vcol">'+v+'</div><div>'+sm+'</div></div>'+(s.id==='math1'?m1Alt(l):'')+bankCard(l,s.id)+'<div id="qz"></div>';}
   app.innerHTML=h;
   katex(app);
