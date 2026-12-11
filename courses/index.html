@@ -95,7 +95,7 @@ h1.pt{font-size:22px;line-height:1.35;margin:14px 14px 6px;font-weight:800}
 /* ---------- player ---------- */
 .player{margin:14px 14px 0}
 .vidbox{position:relative;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--sh)}
-.vidbox video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vidbox video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 110px);object-fit:contain;background:#000}
 .tabs{display:flex;gap:6px;background:#eceee8;border-radius:14px;padding:4px;margin:14px 14px 0}
 .tabs button{flex:1;border:0;background:transparent;border-radius:11px;padding:9px 6px;font-size:13px;
   font-family:inherit;font-weight:800;color:#6b7260;cursor:pointer}
@@ -451,6 +451,8 @@ function course(sel){
   }));
   if(document.getElementById('quiz')) buildQuiz(L.n);
   renderChapters(L.n);
+  const _pl=document.querySelector('.player');
+  if(_pl&&document.getElementById('v')) requestAnimationFrame(function(){_pl.scrollIntoView({block:'center'});});
 }
 function go(h){location.hash=h}
 function markWatched(n){
