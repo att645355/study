@@ -146,6 +146,23 @@ table.terms td.pr{color:var(--mut);font-size:11.5px;direction:ltr;text-align:lef
 .qres{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
 .score{font-size:15px;font-weight:800}
 .score.good{color:var(--ok)}.score.bad{color:var(--bad)}
+.card.rsec p{margin:0 0 10px;line-height:1.95;font-size:14.5px;color:#2a2f22}
+.card.rsec .src{margin-top:8px;font-size:11.5px;color:#7b8172;border-top:1px dashed #e2e6d8;padding-top:7px}
+.m0read{margin-top:12px}
+.m0read .rsec{background:#fff;border:1px solid #e6e9df;border-radius:14px;padding:14px 16px;margin-top:10px}
+.m0read .rsec h3{margin:0 0 8px;font-size:15px;color:#1d2a0c}
+.m0read .rsec p{margin:0 0 9px;line-height:1.9;font-size:14.5px;color:#2a2f22}
+.m0read .src{margin-top:8px;font-size:11.5px;color:#7b8172;border-top:1px dashed #e2e6d8;padding-top:7px}
+.m0code{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid #1e2418;background:#12160f}
+.m0code .bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#1a2015;color:#cfe3a3;font-size:12px}
+.m0code .bar b{font-weight:700}
+.m0code .bar button{background:#2a3320;color:#d7e8b6;border:0;border-radius:8px;padding:4px 10px;font-size:11.5px;cursor:pointer}
+.m0code pre{margin:0;padding:12px 14px;overflow:auto;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.75;color:#e6f0d8}
+.m0code .cm{color:#7f8f6a}
+.m0code .kw{color:#b6e23a}
+.m0code .st{color:#ffd479}
+.soonbox{display:flex;align-items:center;justify-content:center;text-align:center;background:#f4f6ef;border:1px dashed #cfd6c2;border-radius:14px;color:#7b8172;font-size:13px;min-height:120px;padding:16px}
+.badge-done{position:absolute;top:10px;inset-inline-start:10px;background:#0b7a3b;color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;z-index:2}
 .badge-lock{display:flex;gap:10px;align-items:center;background:#fff7ed;border:1px solid #fed7aa;
   color:#9a3412;border-radius:14px;padding:12px 14px;font-size:13px;margin-top:10px}
 
@@ -496,10 +513,10 @@ const COURSES = {
        cover:"media/en/cover.jpg", logo:"media/en/logo.png", views:"—",
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
   cy: {id:"cy", title:"السايبر سيكيورتي · مستوى ١", desc:"من أول مبدأ في الأمن لحد أول تحليل حقيقي، بأمثلة من مواقع بتستخدمها كل يوم.",
-       cover:"media/cy/cover.jpg", logo:"media/cy/logo.png", views:"—",
+       cover:"media/cy/cover.jpg", logo:"media/cy/logo.png", views:"—", done_no_quiz:true,
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
   cy2: {id:"cy2", title:"السايبر · الشبكات والأنظمة", desc:"مستوى 2 من خطة السايبر.", cover:"media/cy/cover.jpg",
-       logo:"media/cy/logo.png", views:"—", terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false, lessons_count:9},
+       logo:"media/cy/logo.png", views:"—", terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, read:{}, code:{}, ready:false, lessons_count:9},
   cy3: {id:"cy3", title:"السايبر · أمن الويب والتطبيقات", desc:"مستوى 3 من خطة السايبر.", cover:"media/cy/cover.jpg",
        logo:"media/cy/logo.png", views:"—", terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false, lessons_count:9},
   cy4: {id:"cy4", title:"السايبر · مكافحة الاختراق والدفاع", desc:"مستوى 4 من خطة السايبر.", cover:"media/cy/cover.jpg",
@@ -567,16 +584,17 @@ function hub(){
   const cards = Object.values(COURSES).map(c=>{
     const ls=c.lessons||[], rd=ls.filter(l=>l.ready);
     const st=cstate(c.id), done=ls.filter(l=>(st.lessons[l.n]||{}).passed).length;
-    const pct=ls.length?Math.round(done/ls.length*100):0;
+    const pct=c.done_no_quiz?100:(ls.length?Math.round(done/ls.length*100):0);
     const first=rd.find(l=>!(st.lessons[l.n]||{}).passed)||rd[0];
     const img=c.cover?`<img src="${c.cover}" alt="" onerror="this.style.display='none'">`
       :`<div style="text-align:center;color:#fff"><div style="font-size:44px">${c.emoji||"📘"}</div>
          <div style="color:#b6e23a;font-weight:800">${c.short||""}</div></div>`;
-    const tag=rd.length?`<span class="soon">${ar(rd.length)} فيديو</span>`:`<span class="soon">قريباً</span>`;
+    const hasVid=ls.some(l=>l.v);
+    const tag=c.done_no_quiz?`<span class="badge-done">متمم</span>`:(rd.length?`<span class="soon">${ar(rd.length)} ${hasVid?'فيديو':'درس جاهز'}</span>`:`<span class="soon">قريباً</span>`);
     const cta=rd.length
       ? `<a class="btn wide" href="#/${c.id}/${first.n}">${done?'كمّل الكورس':'ابدأ الدرس الأول'}</a>`
       : `<button class="btn ghost wide" disabled>لسه مش جاهز</button>`;
-    const meta=rd.length?`${ar(rd.length)} فيديو · ${rd[0].dur} · مستوى مبتدئ`:(c.lessons_count?`${ar(c.lessons_count)} دروس · قريباً`:'المحتوى بيتجهّز');
+    const meta=hasVid?`${ar(rd.length)} فيديو · ${rd[0].dur} · مستوى مبتدئ`:(ls.length?`${ar(ls.length)} دروس · ${rd.length?ar(rd.length)+' جاهز الآن':'قريباً'}`:(c.lessons_count?`${ar(c.lessons_count)} دروس · قريباً`:'المحتوى بيتجهّز'));
     return `<div class="cc">
       <div class="cimg" style="display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#1d2a0c,#0b0b0b 70%)">${img}${tag}</div>
       <div class="cbody"><h3>${c.title}</h3><p>${meta}</p>
@@ -603,14 +621,16 @@ function applyCourseData(id, j){
     if(l.quiz) c.quiz[l.n]=l.quiz;
     if(l.chapters) c.chapters[l.n]=l.chapters;
     if(l.terms) c.terms=c.terms.concat(l.terms);
+    if(l.read){ c.read=c.read||{}; c.read[l.n]=l.read; }
+    if(l.code){ c.code=c.code||{}; c.code[l.n]=l.code; }
   });
   c.lessons.sort((a,b)=>a.n-b.n);
   c.ready=c.lessons.some(l=>l.ready);
   const h=location.hash||'#/';
   if(h.startsWith('#/'+id) || h==='#/' || h==='') render();
 }
-const CONTENT_FILE={en:'english',cy:'cyber',tr:'tr'};
-['en','cy','tr'].forEach(id=>{
+const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',tr:'tr'};
+['en','cy','cy2','tr'].forEach(id=>{
   fetch('content/'+CONTENT_FILE[id]+'-l1.json')
     .then(r=>r.ok?r.json():null).then(j=>{ if(j) applyCourseData(id,j); }).catch(()=>{});
 });
@@ -685,6 +705,22 @@ const EXAMPLES = {
 }
 };
 
+
+function hl(src){
+  const esc=String(src).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return esc.replace(/(#[^\n]*)/g,'<span class="cm">$1</span>')
+    .replace(/('[^'\n]*'|"[^"\n]*")/g,'<span class="st">$1</span>')
+    .replace(/\b(def|import|from|return|if|elif|else|for|while|in|not|and|or|print|with|as|class|try|except|True|False|None|function|const|let|var|echo|sudo|cat|grep|awk|chmod|find|ss|systemctl)\b/g,'<span class="kw">$1</span>');
+}
+document.addEventListener('click',function(e){
+  const b=e.target.closest&&e.target.closest('[data-copy]'); if(!b) return;
+  const box=b.closest('.m0code'); const pre=box&&box.querySelector('pre'); if(!pre) return;
+  const txt=pre.innerText;
+  const done=()=>{ b.textContent='اتنسخ'; setTimeout(()=>{b.textContent='نسخ';},1500); };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(()=>toast('مقدرتش أنسخ — علّم الكود بإيدك')); }
+  else { toast('مقدرتش أنسخ — علّم الكود بإيدك'); }
+});
+
 /* ================= صفحة الدرس بالقالب الموحّد ================= */
 function renderUnified(sel){
   const LS=CUR.lessons;
@@ -695,6 +731,10 @@ function renderUnified(sel){
   const pts=(T.bullets||[]);
   const terms=(CUR.terms||[]);
   const quiz=(CUR.quiz[L.n]||[]);
+  const readSecs=(CUR.read&&CUR.read[L.n])||[];
+  const codeSecs=(CUR.code&&CUR.code[L.n])||[];
+  const readHtml=readSecs.length?('<div class="m0read">'+readSecs.map(sc=>`<div class="rsec"><h3>${sc.h}</h3>${(sc.p||[]).map(x=>`<p>${x}</p>`).join('')}${sc.src?`<div class="src">المصدر: ${sc.src}</div>`:''}</div>`).join('')+'</div>'):'';
+  const codeHtml=codeSecs.length?codeSecs.map(cd=>`<div class="m0code"><div class="bar"><b>${cd.title||cd.lang||'code'}</b><button type="button" data-copy>نسخ</button></div><pre><code>${hl(cd.src||'')}</code></pre></div>`).join(''):'';
   const chips=LS.map(l=>`<a class="m0chip ${l.n===sel?'on':''}${l.ready?'':' off'}" href="#/${CUR.id}/${l.n}">${ar(l.n)}</a>`).join('');
   const rows=LS.map(l=>`<a class="m0row ${l.n===sel?'on':''}" href="#/${CUR.id}/${l.n}"><span class="n">${l.ready?ar(l.n):'—'}</span><span>${l.t}</span></a>`).join('');
   const sumHtml=sum.length?sum.map(x=>`<div class="k">${x}</div>`).join(''):'<div class="k">قريب.</div>';
@@ -728,7 +768,9 @@ function renderUnified(sel){
     </div>
     <div class="m0cols">
       <div>
-        <div class="vid"><video controls playsinline preload="metadata" poster="${L.poster||''}" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="${L.v||''}"></video></div>
+        ${L.v?`<div class="vid"><video controls playsinline preload="metadata" poster="${L.poster||''}" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="${L.v||''}"></video></div>`:`<div class="soonbox">فيديو الدرس هيتسجل قريب — الشرح الكامل تحت</div>`}
+        ${readHtml}
+        ${codeHtml}
         ${((EXAMPLES[CUR.id]||{})[L.n]||[]).length?`<div class="m0ex"><b>مثال محلول خطوة بخطوة</b><ol>${EXAMPLES[CUR.id][L.n].map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}
         <div class="m0q"><b>سؤالين على الدرس</b>${quiz.length?qHtml('quick',quiz.slice(0,2)):'<div class="k">قريب.</div>'}</div>
         <div class="m0q"><b>امتحان الدرس</b>${quiz.length?qHtml('exam',quiz):'<div class="k">قريب.</div>'}</div>
@@ -824,14 +866,14 @@ function course(sel){
       <img src="${CUR.cover}" alt="">
       <div class="veil"></div>
       <div class="mini"><img src="${CUR.logo}" alt=""></div>
-      <span class="cnt">${ic.list}${LS.length} فيديو</span>
+      <span class="cnt">${ic.list}${ar(LS.length)} ${LS.some(l=>l.v)?'فيديو':'دروس'}</span>
     </div>
     <h1 class="pt">${CUR.title}</h1>
     <div class="pmeta">
       <span class="src">دراسة</span>
       <svg class="vrf" viewBox="0 0 24 24"><path d="M12 2l2.4 2.1 3.1-.4 1 3 2.9 1.2-1 3 1 3-2.9 1.2-1 3-3.1-.4L12 20l-2.4-2.1-3.1.4-1-3L2.6 14l1-3-1-3 2.9-1.2 1-3 3.1.4z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
       <span class="dot">·</span><span>قائمة تشغيل</span>
-      <span class="dot">·</span><span>${ar(LS.length)} فيديو</span>
+      <span class="dot">·</span><span>${ar(LS.length)} ${LS.some(l=>l.v)?'فيديو':'دروس'}</span>
       <span class="dot">·</span><span>${CUR.views}</span>
     </div>
     <div class="pdesc" id="pdesc">${CUR.desc} <span class="more" id="more">المزيد…</span></div>
@@ -848,9 +890,8 @@ function course(sel){
     <div class="cols">
       <div class="playcol">
         <div class="player">
-          <div class="vidbox">
-            <video id="v" controls playsinline preload="metadata" poster="${L.poster}" src="${L.v||''}"></video>
-          </div>
+          ${L.v?`<div class="vidbox"><video id="v" controls playsinline preload="metadata" poster="${L.poster||''}" src="${L.v||''}"></video></div>`
+                :`<div class="soonbox">فيديو الدرس هيتسجل قريب — الشرح الكامل تحت</div>`}
         </div>
         <div class="tabs">
           <button class="on" data-tab="vid">الشرح</button>
@@ -862,8 +903,9 @@ function course(sel){
           <div class="card"><h2><span class="dot"></span>إيه اللي هتفهمه في الدرس ده</h2>
             <ul class="sum">${((CUR.text[L.n]||{}).bullets||[]).map(b=>`<li>${b}</li>`).join('')}</ul>
           </div>
-          <div class="card"><h2><span class="dot"></span>محطات الفيديو</h2>
-            <div class="chips" id="chapters"></div></div>
+          ${((CUR.read||{})[L.n]||[]).length?((CUR.read||{})[L.n]).map(sc=>`<div class="card rsec"><h2><span class="dot"></span>${sc.h}</h2>${(sc.p||[]).map(x=>`<p>${x}</p>`).join('')}${sc.src?`<div class="src">المصدر: ${sc.src}</div>`:''}</div>`).join(''):''}
+          ${((CUR.code||{})[L.n]||[]).length?((CUR.code||{})[L.n]).map(cd=>`<div class="m0code"><div class="bar"><b>${cd.title||cd.lang||'code'}</b><button type="button" data-copy>نسخ</button></div><pre><code>${hl(cd.src||'')}</code></pre></div>`).join(''):''}
+          ${((CUR.chapters||{})[L.n]||[]).length?`<div class="card"><h2><span class="dot"></span>محطات الفيديو</h2><div class="chips" id="chapters"></div></div>`:''}
           <div class="card"><h2><span class="dot"></span>المصطلحات اللي هتسمعها</h2>
             <div class="chips">${CUR.terms.slice(0,6).map(t=>`<button onclick="document.querySelector('[data-tab=terms]').click()">${t[0]}</button>`).join('')}</div>
             <div style="margin-top:10px;font-size:12.5px;color:#7b8172">كلها مترجمة ومكتوب نطقها في تبويب «المصطلحات».</div>
