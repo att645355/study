@@ -708,9 +708,8 @@ const EXAMPLES = {
 
 function hl(src){
   const esc=String(src).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  return esc.replace(/(#[^\n]*)/g,'<span class="cm">$1</span>')
-    .replace(/('[^'\n]*'|"[^"\n]*")/g,'<span class="st">$1</span>')
-    .replace(/\b(def|import|from|return|if|elif|else|for|while|in|not|and|or|print|with|as|class|try|except|True|False|None|function|const|let|var|echo|sudo|cat|grep|awk|chmod|find|ss|systemctl)\b/g,'<span class="kw">$1</span>');
+  return esc.replace(/(#[^\n]*)|('[^'\n]*'|"[^"\n]*")|\b(def|import|from|return|if|elif|else|for|while|in|not|and|or|print|with|as|class|try|except|True|False|None|function|const|let|var|echo|sudo|cat|grep|awk|chmod|find|ss|systemctl)\b/g,
+    function(m,cm,st,kw){ if(cm) return '<span class="cm">'+cm+'</span>'; if(st) return '<span class="st">'+st+'</span>'; return '<span class="kw">'+kw+'</span>'; });
 }
 document.addEventListener('click',function(e){
   const b=e.target.closest&&e.target.closest('[data-copy]'); if(!b) return;
