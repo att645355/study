@@ -498,10 +498,10 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=287"></script>
-<script src="discrete.js?v=3"></script>
+<script src="data.js?v=288"></script>
+<script src="discrete.js?v=4"></script>
 <script src="discrete4.js?v=1"></script>
-<script src="intro.js?v=14"></script>
+<script src="intro.js?v=15"></script>
 <script src="math1x.js?v=1"></script>
 <script src="resume.js?v=2"></script>
 <script src="exams.js?v=5"></script>
@@ -1437,7 +1437,7 @@ function summaryHtml(blocks){
     if(b.t==="ul")return"<ul>"+b.x.map(function(i){return"<li>"+T(i)+"</li>"}).join("")+"</ul>";
     if(b.t==="f")return'<div class="fm">$$'+esc(b.x)+'$$</div>';
     if(b.t==="n")return'<div class="nt">'+T(b.x)+"</div>";
-    if(b.t==="src")return'<div class="src"><div class="en" dir="ltr"><span class="lb">من الكتاب</span>'+[].concat(b.en).map(function(x){return'<div class="ln">'+esc(x)+'</div>'}).join("")+'</div><div class="arx"><span class="lb">الترجمة</span>'+[].concat(b.ar).map(function(x){return'<div class="ln">'+AR(x)+'</div>'}).join("")+'</div></div>';
+    if(b.t==="src")return'<div class="src">'+(b.en?'<div class="en" dir="ltr"><span class="lb">من الكتاب</span>'+[].concat(b.en).map(function(x){return'<div class="ln">'+esc(x)+'</div>'}).join("")+'</div>':'')+'<div class="arx"><span class="lb">'+((b.en)?'الترجمة':'من المصدر')+'</span>'+[].concat(b.ar||[]).map(function(x){return'<div class="ln">'+AR(x)+'</div>'}).join("")+'</div><div style="font-size:11px;color:#8a917f;margin-top:4px">المصدر: '+esc(b.ref||'سلايدات المحاضرة')+'</div></div>';
     if(b.t==="ex"){var lab={s:"شرح بسيط",d:"شرح أعمق",r:"تلخيص: اتأكد إنك فهمت"}[b.k];return'<div class="exp '+b.k+'"><span class="lb">'+lab+'</span>'+summaryHtml(b.x)+'</div>'}
     if(b.t==="kh")return'<div class="kh"><span class="lb">خلاصة</span>'+summaryHtml(b.x)+'</div>'
     if(b.t==="tb")return'<div class="tw"><table class="tb'+(b.l&&b.l.length?' ltr':'')+'"><tr>'+b.h.map(function(c){return"<th>"+esc(c)+"</th>"}).join("")+'</tr>'+b.rows.map(function(rw){return"<tr>"+rw.map(function(c,ci){return'<td'+(b.l&&b.l.indexOf(ci)>-1?' class="l"':'')+'>'+esc(c)+"</td>"}).join("")+"</tr>"}).join("")+'</table></div>';
@@ -2296,7 +2296,8 @@ function sbBlock(b,mode){
   if(b.t==='src'){
     var en=[].concat(b.en||[]).map(function(x){return '<div dir="ltr" style="text-align:left">'+esc(x)+'</div>'}).join('');
     var ar2=[].concat(b.ar||[]).map(function(x){return '<div>'+m0Lt(x)+'</div>'}).join('');
-    return '<div class="k"><div style="background:#f7f8f3;border-radius:10px;padding:8px;margin:6px 0;font-size:12.5px">'+en+'</div><div>'+ar2+'</div></div>';
+    var ref='<div style="font-size:11px;color:#8a917f;margin-top:6px">المصدر: '+esc(b.ref||'سلايدات المحاضرة')+'</div>';
+    return '<div class="k">'+(en?'<div style="background:#f7f8f3;border-radius:10px;padding:8px;margin:6px 0;font-size:12.5px">'+en+'</div>':'')+'<div>'+ar2+'</div>'+ref+'</div>';
   }
   if(b.t==='ex')return '<div class="k">'+([].concat(b.x||[]).map(function(x){
       if(x.t==='ul')return '<ul>'+x.x.map(function(y){return '<li>'+m0Lt(y)+'</li>'}).join('')+'</ul>';

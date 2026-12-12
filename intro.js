@@ -5,7 +5,7 @@
   var NOTE = "النص الإنجليزي في الصناديق الخضرا منقول من سلايدات المحاضرة (ملفات الدكتورة إلهام حمزة، مقدمة في الحاسبات) زي ما هو. الترجمة والشرح والامتحانات مكتوبين عشانك.";
   function P(a) { return a.map(function (x) { return { t: "p", x: x }; }); }
   function H(x) { return { t: "h", x: x }; }
-  function S(en, ar) { return { t: "src", en: en, ar: ar }; }
+  function S(en, ar) { return { t: "src", ar: ar }; }   /* English side dropped: Arabic only, with a short source line */
   function Ex(k, a) { return { t: "ex", k: k, x: P(a) }; }
   function Rc(a) { return { t: "ex", k: "r", x: [{ t: "ul", x: a }] }; }
   function G(rows) { return { t: "gl", rows: rows }; }

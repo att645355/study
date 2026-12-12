@@ -5,7 +5,7 @@
   var NOTE = "النص الإنجليزي في الصناديق الخضرا منقول من سلايدات المحاضرة (ملف Class رقم المحاضرة، سلايدات CS 441 للدكتور Hauskrecht جامعة بيتسبرج) زي ما هو. الرموز اللي ما اتنسختش في الملف اتكتبت تاني. الترجمة والشرح مكتوبين عشانك.";
   function P(a) { return a.map(function (x) { return { t: "p", x: x }; }); }
   function H(x) { return { t: "h", x: x }; }
-  function S(en, ar) { return { t: "src", en: en, ar: ar }; }
+  function S(en, ar) { return { t: "src", ar: ar }; }   /* English side dropped: Arabic only, with a short source line */
   function Ex(k, a) { return { t: "ex", k: k, x: P(a) }; }
   function Rc(a) { return { t: "ex", k: "r", x: [{ t: "ul", x: a }] }; }
   function G(rows) { return { t: "gl", rows: rows }; }
