@@ -73,11 +73,11 @@ L.push({ id: 1, title: "Class 1: المنطق والقضايا (Propositional Lo
   G([["Logic", "المنطق", "لوجيك"], ["Proposition", "قضية", "بروبوزيشن"], ["Truth value", "قيمة الصدق", "ترووث فاليو"], ["Truth table", "جدول الصدق", "ترووث تيبل"], ["Negation (¬)", "النفي", "نيجيشن"], ["Conjunction (∧)", "العطف (و)", "كونجانكشن"], ["Disjunction (∨)", "الفصل (أو)", "ديسجانكشن"], ["Exclusive or (⊕)", "أو الحصرية", "إكسكلوسيف أور"], ["Implication (→)", "الاستلزام", "إمبليكيشن"], ["Hypothesis", "الفرض", "هايبوثيسيس"], ["Conclusion", "النتيجة", "كونكلوجن"], ["Converse", "العكس", "كونفرس"], ["Contrapositive", "المعاكس الإيجابي", "كونتراپوزتيف"], ["Inverse", "المعكوس", "إنفرس"], ["Biconditional (↔)", "الاستلزام الثنائي", "بايكونديشنال"], ["Compound proposition", "قضية مركبة", "كومباوند بروبوزيشن"]])
  ],
  quiz: { pass: 70, questions: [
-  Q("Which one is a proposition? (a proposition is a statement that is either true or false)", ["How are you?", "x + 5 = 3", "5 + 2 = 8", "Close the door."], 2, "5 + 2 = 8 is false, but it still has a truth value, so it is a proposition. x + 5 = 3 has no truth value until x is given, so it is not a proposition. A question and a command are not statements that can be true or false."),
-  Q(r`p is true and q is false. What is $p\wedge q$?`, ["True", "False", "It depends", "Not defined"], 1, "A conjunction is true only when both parts are true."),
-  Q(r`p is true and q is true. What is $p\oplus q$ (exclusive or)?`, ["True", "False", "It depends", "Not defined"], 1, "Exclusive or is true when exactly one of p and q is true."),
-  Q(r`When is $p\rightarrow q$ false?`, ["p is false and q is true", "p is true and q is false", "p and q are both false", "p and q are both true"], 1, "An implication is false only when p is true and q is false."),
-  Q(r`Which statement is the contrapositive of $p\rightarrow q$?`, [r`$q\rightarrow p$`, r`$\neg p\rightarrow\neg q$`, r`$\neg q\rightarrow\neg p$`, r`$\neg p\rightarrow q$`], 2, "The contrapositive reverses the order and negates both parts.")
+  Q("أنهي واحدة قضية؟ (القضية جملة إما صح أو غلط)", ["إزاي حالك؟", "x + 5 = 3", "5 + 2 = 8", "اقفل الباب."], 2, "5 + 2 = 8 غلط، بس ليها قيمة صدق فتبقى قضية. x + 5 = 3 ملها قيمة صدق لحد ما نحدد x، فمش قضية. السؤال والأمر مش جمل ينفع نقول عليها صح أو غلط."),
+  Q(r`لو p صح و q غلط، تبقى $p\wedge q$ إيه؟`, ["صح", "غلط", "بيختلف", "مش معرّفة"], 1, "الـ and بتطلع صح بس لما الطرفين الاتنين صح."),
+  Q(r`لو p صح و q صح، تبقى $p\oplus q$ (الـ or الحصرية) إيه؟`, ["صح", "غلط", "بيختلف", "مش معرّفة"], 1, "الـ or الحصرية بتطلع صح لما واحد بس من الطرفين يكون صح."),
+  Q(r`إمتى $p\rightarrow q$ تبقى غلط؟`, ["p غلط و q صح", "p صح و q غلط", "الاتنين غلط", "الاتنين صح"], 1, "الاستلزام بيبقى غلط بس لما الفرض صح والنتيجة غلط."),
+  Q(r`أنهي جملة هي عكس النقيض (contrapositive) لـ $p\rightarrow q$؟`, [r`$q\rightarrow p$`, r`$\neg p\rightarrow\neg q$`, r`$\neg q\rightarrow\neg p$`, r`$\neg p\rightarrow q$`], 2, "عكس النقيض بيقلب الترتيب وينفي الطرفين.")
  ] } });
 L.push({ id: 2, title: "Class 2: قوانين التكافؤ وتمثيل الصدق في الكمبيوتر (Propositional Logic)", video: "assets/videos/disc-l2.mp4", note: NOTE,
  summary: [
@@ -145,11 +145,11 @@ L.push({ id: 2, title: "Class 2: قوانين التكافؤ وتمثيل الص
   G([["Boolean variable", "متغير بولياني", "بوليان ڤاريابل"], ["Bit string", "سلسلة بتات", "بت سترينج"], ["Bitwise operation", "عملية على البتات", "بتوايز أوبريشن"], ["Inference", "الاستنتاج", "إنفيرنس"], ["Expert system", "نظام خبير", "إكسبرت سيستم"], ["Tautology", "حشو صحيح (صح دايما)", "توتولوجي"], ["Contradiction", "تناقض (غلط دايما)", "كونتراديكشن"], ["Contingency", "قضية احتمالية", "كونتينجنسي"], ["Logical equivalence", "التكافؤ المنطقي", "لوجيكال إيكويڤالنس"], ["DeMorgan's Laws", "قوانين دي مورجان", "دي مورجان لوز"], ["Identity law", "قانون المحايد", "أيدنتيتي لو"], ["Domination law", "قانون السيطرة", "دومينيشن لو"], ["Distributive law", "قانون التوزيع", "ديستريبيوتيف لو"]])
  ],
  quiz: { pass: 70, questions: [
-  Q("What does 1 (True) mean in a Boolean variable?", ["False", "True", "Unknown", "Not a value"], 1, "In computer representation, 1 means True and 0 means False."),
-  Q(r`What is $1010 \vee 0101$ (bitwise or)?`, ["0000", "1010", "1111", "0101"], 2, "Bitwise or gives 1 when at least one bit is 1."),
-  Q(r`What is $1010 \oplus 0101$ (bitwise exclusive or)?`, ["0000", "1010", "1111", "0101"], 2, "The bits are different in every position, so the result is 1111."),
-  Q("A proposition that is always false is called:", ["A tautology", "A contradiction", "A contingency", "A proposition"], 1, "A contradiction is false for all truth values."),
-  Q(r`Which one is DeMorgan's law?`, [r`$\neg(p\vee q) \equiv \neg p \wedge \neg q$`, r`$\neg(p\vee q) \equiv \neg p \vee \neg q$`, r`$p\rightarrow q \equiv q\rightarrow p$`, r`$\neg(\neg p) \equiv \neg p$`], 0, "DeMorgan: the negation of or becomes and with both parts negated.")
+  Q("الـ 1 (True) معناها إيه في متغير Boolean؟", ["غلط", "صح", "مش معروف", "مش قيمة"], 1, "في تمثيل الكمبيوتر 1 معناها صح، و0 معناها غلط."),
+  Q(r`$1010 \vee 0101$ (or بت لو بت) بتساوي إيه؟`, ["0000", "1010", "1111", "0101"], 2, "الـ or بت لو بت بتطلع 1 لو أي بت من الاتنين 1."),
+  Q(r`$1010 \oplus 0101$ (xor بت لو بت) بتساوي إيه؟`, ["0000", "1010", "1111", "0101"], 2, "البتات مختلفة في كل خانة، فالنتيجة 1111."),
+  Q("القضية اللي دايمًا غلط اسمها إيه؟", ["توتولوجي", "تناقض", "احتمالية", "قضية"], 1, "التناقض بيبقى غلط في كل قيم الصدق."),
+  Q("أنهي واحدة قانون دي مورجان؟", [r`$\neg(p\vee q) \equiv \neg p \wedge \neg q$`, r`$\neg(p\vee q) \equiv \neg p \vee \neg q$`, r`$p\rightarrow q \equiv q\rightarrow p$`, r`$\neg(\neg p) \equiv \neg p$`], 0, "دي مورجان: نفي الـ or بيبقى and مع نفي الطرفين.")
  ] } });
 L.push({ id: 3, title: "Class 3: منطق المحمولات (Predicate Logic)", video: "assets/videos/disc-l3.mp4", note: NOTE,
  summary: [
@@ -212,11 +212,11 @@ L.push({ id: 3, title: "Class 3: منطق المحمولات (Predicate Logic)",
   G([["Predicate logic", "منطق المحمولات", "بريديكيت لوجيك"], ["Constant", "ثابت", "كونستنت"], ["Variable", "متغير", "ڤاريابل"], ["Universe of discourse", "عالم الخطاب", "يونيڤيرس أوف ديسكورس"], ["Predicate", "محمول", "بريديكيت"], ["Quantifier", "مكمم", "كوانتيفاير"], ["Universal quantifier ∀", "المكمم الشامل", "يونيڤيرسال كوانتيفاير"], ["Existential quantifier ∃", "المكمم الوجودي", "إجزيسْتِنشال كوانتيفاير"], ["Propositional function", "دالة قضية", "بروبوزيشنال فانكشن"], ["Counterexample", "مثال مضاد", "كاونتر إجزامبل"]])
  ],
  quiz: { pass: 70, questions: [
-  Q("What does P(x) mean alone?", ["A proposition", "A predicate with a free variable", "A constant", "A quantifier"], 1, "P(x) has a free variable, so it is not a proposition."),
-  Q(r`What does $\forall x\,P(x)$ mean?`, ["P(x) is true for all x", "P(x) is true for one x", "P(x) is false for all x", "P(x) is never true"], 0, "The universal quantifier means P(x) holds for every x in the domain."),
-  Q(r`What does $\exists x\,P(x)$ mean?`, ["P(x) is true for all x", "P(x) is true for at least one x", "P(x) is false for all x", "P(x) has no value"], 1, "The existential quantifier means there is at least one x that makes P(x) true."),
-  Q("A constant models:", ["A specific object", "A property", "A relation", "A truth value"], 0, "A constant is a specific object like John or 7."),
-  Q(r`$\forall x\,P(x)$ is false when:`, ["P(x) is true for all x", "There is an x where P(x) is false", "There is an x where P(x) is true", "P(x) is never true"], 1, "One counterexample is enough to make a universal statement false.")
+  Q("$P(x)$ لوحدها معناها إيه؟", ["قضية", "محمول فيه متغير حر", "ثابت", "مكمم"], 1, "P(x) فيها متغير حر، فمش قضية."),
+  Q(r`$\forall x\,P(x)$ معناها إيه؟`, ["P(x) صح لكل x", "P(x) صح لواحد x", "P(x) غلط لكل x", "P(x) مش صح أبدًا"], 0, "المكمم الشامل معناه إن P(x) بتنطبق على كل x في المجال."),
+  Q(r`$\exists x\,P(x)$ معناها إيه؟`, ["P(x) صح لكل x", "P(x) صح لواحد على الأقل", "P(x) غلط لكل x", "P(x) ملها قيمة"], 1, "المكمم الوجودي معناه فيه على الأقل x واحدة بتخلي P(x) صح."),
+  Q("الثابت (constant) بيمثل إيه؟", ["شيء محدد", "خاصية", "علاقة", "قيمة صدق"], 0, "الثابت شيء محدد زي أحمد أو الرقم 7."),
+  Q(r`$\forall x\,P(x)$ تبقى غلط إمتى؟`, ["لما P(x) صح لكل x", "لما فيه x بتخلي P(x) غلط", "لما فيه x بتخلي P(x) صح", "لما P(x) مش صح أبدًا"], 1, "مثال مضاد واحد كفاية عشان يخلي الجملة الشاملة غلط.")
  ] } });
 L.push({ id: 4, title: "Class 4: الترجمة بالمكممات والمكممات المتداخلة", video: "assets/videos/disc-l4.mp4", note: NOTE,
  summary: [
@@ -263,11 +263,11 @@ L.push({ id: 4, title: "Class 4: الترجمة بالمكممات والمكم�
   G([["Translation", "الترجمة", "ترانزليشن"], ["Nested quantifiers", "المكممات المتداخلة", "نيستد كوانتيفايرز"], ["Order of quantifiers", "ترتيب المكممات", "أوردر أوف كوانتيفايرز"], ["Domain of discourse", "عالم الخطاب", "دوماين أوف ديسكورس"], ["Predicate", "محمول", "بريديكيت"], ["Universal statement", "جملة شاملة", "يونيڤيرسال ستيتمنت"], ["Existential statement", "جملة وجودية", "إجزيسْتِنشال ستيتمنت"]])
  ],
  quiz: { pass: 70, questions: [
-  Q(r`"All students are smart" is written as:`, [r`$\forall x\,(S(x)\rightarrow P(x))$`, r`$\forall x\,(S(x)\wedge P(x))$`, r`$\exists x\,(S(x)\rightarrow P(x))$`, r`$\exists x\,(S(x)\wedge P(x))$`], 0, "Universal statements use implication: for all x, if x is a student then x is smart."),
-  Q(r`"Some students are smart" is written as:`, [r`$\forall x\,(S(x)\rightarrow P(x))$`, r`$\forall x\,(S(x)\wedge P(x))$`, r`$\exists x\,(S(x)\wedge P(x))$`, r`$\exists x\,(S(x)\rightarrow P(x))$`], 2, "Existential statements use conjunction: there is an x that is a student and smart."),
-  Q(r`What does $\exists y\,\forall x\,L(x,y)$ mean?`, ["Everybody loves somebody", "There is someone whom everybody loves", "Nobody loves anybody", "Everybody loves Raymond"], 1, "The fixed y is loved by all x."),
-  Q("When does the order of two quantifiers matter?", ["Never", "When they are the same type", "When they are different types", "Always"], 2, "Order matters only when the quantifiers are different types."),
-  Q(r`"No S is P" is written as:`, [r`$\forall x\,(S(x)\rightarrow P(x))$`, r`$\forall x\,(S(x)\rightarrow\neg P(x))$`, r`$\exists x\,(S(x)\wedge\neg P(x))$`, r`$\neg\forall x\,P(x)$`], 1, "No S is P means every S is not P.")
+  Q("«كل الطلبة شاطرين» بتتكتب إزاي؟", [r`$\forall x\,(S(x)\rightarrow P(x))$`, r`$\forall x\,(S(x)\wedge P(x))$`, r`$\exists x\,(S(x)\rightarrow P(x))$`, r`$\exists x\,(S(x)\wedge P(x))$`], 0, "الجمل الشاملة بتستخدم الاستلزام: لكل x، لو x طالب يبقى x شاطر."),
+  Q("«بعض الطلبة شاطرين» بتتكتب إزاي؟", [r`$\forall x\,(S(x)\rightarrow P(x))$`, r`$\forall x\,(S(x)\wedge P(x))$`, r`$\exists x\,(S(x)\wedge P(x))$`, r`$\exists x\,(S(x)\rightarrow P(x))$`], 2, "الجمل الوجودية بتستخدم and: فيه x طالب وشاطر في نفس الوقت."),
+  Q(r`$\exists y\,\forall x\,L(x,y)$ معناها إيه؟`, ["كل واحد بيحب حد", "فيه حد كل الناس بتحبه", "محدش بيحب حد", "كل الناس بتحب واحد بعينه كل يوم"], 1, "الـ y ثابتة والكل بيعملها L(x,y)، يعني فيه شخص كل الناس بتحبه."),
+  Q("إمتى ترتيب المكممين بيفرق؟", ["عمره ما بيفرق", "لما يكونوا نفس النوع", "لما يكونوا أنواع مختلفة", "دايمًا بيفرق"], 2, "الترتيب بيفرق بس لما المكممين أنواع مختلفة."),
+  Q("«مفيش S هي P» بتتكتب إزاي؟", [r`$\forall x\,(S(x)\rightarrow P(x))$`, r`$\forall x\,(S(x)\rightarrow\neg P(x))$`, r`$\exists x\,(S(x)\wedge\neg P(x))$`, r`$\neg\forall x\,P(x)$`], 1, "«مفيش S هي P» معناها كل S مش P.")
  ] } });
 L.push({ id: 5, title: "Class 5: نفي المكممات وطرق الإثبات", video: "assets/videos/disc-l5.mp4", note: NOTE,
  summary: [
@@ -315,11 +315,11 @@ L.push({ id: 5, title: "Class 5: نفي المكممات وطرق الإثبات
   G([["Negation of quantifiers", "نفي المكممات", "نيجيشن أوف كوانتيفايرز"], ["Theorem", "نظرية", "ثيورم"], ["Proof", "إثبات", "پروف"], ["Axiom", "مسلمة", "أكسيوم"], ["Premise", "مقدمة", "بريميس"], ["Rule of inference", "قاعدة استنتاج", "رول أوف إنفيرنس"], ["Modus ponens", "قانون الفصل", "مودوس پونينز"], ["Modus tollens", "قانون النفي", "مودوس تولينز"], ["Direct proof", "إثبات مباشر", "دايركت پروف"], ["Indirect proof", "إثبات غير مباشر", "إندايركت پروف"], ["Proof by contradiction", "إثبات بالتناقض", "پروف باي كونتراديكشن"]])
  ],
  quiz: { pass: 70, questions: [
-  Q(r`What is $\neg\forall x\,P(x)$ equivalent to?`, [r`$\forall x\,\neg P(x)$`, r`$\exists x\,\neg P(x)$`, r`$\neg\exists x\,P(x)$`, r`$\exists x\,P(x)$`], 1, "The negation of a universal statement is an existential statement with a negated predicate."),
-  Q(r`What is $\neg\exists x\,P(x)$ equivalent to?`, [r`$\forall x\,\neg P(x)$`, r`$\exists x\,\neg P(x)$`, r`$\forall x\,P(x)$`, r`$\neg\forall x\,P(x)$`], 0, "The negation of an existential statement is a universal statement with a negated predicate."),
-  Q(r`From $p$ and $p\rightarrow q$, what can we infer?`, ["p", "q", "not p", "not q"], 1, "This is modus ponens."),
-  Q("In a proof by contradiction of p -> q, we assume:", ["p and q", "p and not q", "not p and q", "not p and not q"], 1, "We assume the hypothesis and the negation of the conclusion, then reach a contradiction."),
-  Q("A direct proof of p -> q starts by assuming:", ["q is true", "p is true", "q is false", "p is false"], 1, "A direct proof assumes p and shows q follows.")
+  Q(r`$\neg\forall x\,P(x)$ بتساوي إيه؟`, [r`$\forall x\,\neg P(x)$`, r`$\exists x\,\neg P(x)$`, r`$\neg\exists x\,P(x)$`, r`$\exists x\,P(x)$`], 1, "نفي الجملة الشاملة بيبقى جملة وجودية بالمحمول منفي."),
+  Q(r`$\neg\exists x\,P(x)$ بتساوي إيه؟`, [r`$\forall x\,\neg P(x)$`, r`$\exists x\,\neg P(x)$`, r`$\forall x\,P(x)$`, r`$\neg\forall x\,P(x)$`], 0, "نفي الجملة الوجودية بيبقى جملة شاملة بالمحمول منفي."),
+  Q(r`من $p$ و$p\rightarrow q$ نستنتج إيه؟`, ["p", "q", "مش p", "مش q"], 1, "القاعدة دي اسمها modus ponens."),
+  Q("في الإثبات بالتناقض لـ p -> q، بنفترض إيه؟", ["p و q", "p وليس q", "ليس p و q", "ليس p وليس q"], 1, "بنفترض الفرض ونفي النتيجة، وبعدين نوصل لتناقض."),
+  Q("الإثبات المباشر لـ p -> q بيبدأ بافتراض إيه؟", ["q صح", "p صح", "q غلط", "p غلط"], 1, "بنفترض p ونوضح إن q لازم تتبعها.")
  ] } });
 L.push({ id: 6, title: "Class 6: باقي طرق الإثبات (Proof Methods)", video: "assets/videos/disc-l6.mp4", note: NOTE,
  summary: [
@@ -366,11 +366,11 @@ L.push({ id: 6, title: "Class 6: باقي طرق الإثبات (Proof Methods)"
   G([["Vacuous proof", "الإثبات الفارغ", "ڤاكيووس پروف"], ["Trivial proof", "الإثبات التافه", "تريڤيال پروف"], ["Proof by cases", "الإثبات بالحالات", "پروف باي كيسز"], ["Proof of equivalence", "إثبات التكافؤ", "پروف أوف إيكويڤالنس"], ["Existence proof", "إثبات الوجود", "إجزيسْتِنس پروف"], ["Constructive", "بنائي", "كونستركتيڤ"], ["Nonconstructive", "غير بنائي", "نون كونستركتيڤ"], ["Counterexample", "مثال مضاد", "كاونتر إجزامبل"]])
  ],
  quiz: { pass: 70, questions: [
-  Q("A vacuous proof works when:", ["The conclusion is always true", "The hypothesis is always false", "Both p and q are true", "The hypothesis is always true"], 1, "If the hypothesis is always false, the implication is always true."),
-  Q("A trivial proof works when:", ["The hypothesis is always false", "The conclusion is always true", "p and q are both false", "p implies q is false"], 1, "If the conclusion is always true, the implication is true no matter what p is."),
-  Q("Proof by cases is useful when:", ["The statement splits into separate cases", "The statement is a tautology", "There is no conclusion", "The hypothesis is false"], 0, "Each case is proved separately and all cases must hold."),
-  Q(r`To prove $p\leftrightarrow q$, we must prove:`, [r`$p\rightarrow q$ only`, r`$q\rightarrow p$ only`, r`Both $p\rightarrow q$ and $q\rightarrow p$`, r`$\neg p\rightarrow\neg q$`], 2, "An equivalence needs both directions."),
-  Q("A constructive existence proof:", ["Shows an example that satisfies the statement", "Shows a contradiction", "Shows all cases", "Shows the hypothesis is false"], 0, "Constructive means you find the actual example.")
+  Q("الإثبات الفارغ (vacuous proof) بيشتغل إمتى؟", ["لما النتيجة صح دايمًا", "لما الفرض غلط دايمًا", "لما p و q الاتنين صح", "لما الفرض صح دايمًا"], 1, "لو الفرض غلط دايمًا، الاستلزام بيبقى صح دايمًا."),
+  Q("الإثبات التافه (trivial proof) بيشتغل إمتى؟", ["لما الفرض غلط دايمًا", "لما النتيجة صح دايمًا", "لما p و q الاتنين غلط", "لما الاستلزام غلط"], 1, "لو النتيجة صح دايمًا، الاستلزام يبقى صح مهما كانت p."),
+  Q("الإثبات بالحالات بيفيد إمتى؟", ["لما الجملة بتنقسم لحالات منفصلة", "لما الجملة توتولوجي", "لما مفيش نتيجة", "لما الفرض غلط"], 0, "كل حالة بتثبت لوحدها ولازم كل الحالات تتغطى."),
+  Q(r`عشان نثبت $p\leftrightarrow q$ لازم نثبت إيه؟`, [r`$p\rightarrow q$ بس`, r`$q\rightarrow p$ بس`, r`الاتنين $p\rightarrow q$ و$q\rightarrow p$`, r`$\neg p\rightarrow\neg q$`], 2, "التكافؤ محتاج الاتجاهين مع بعض."),
+  Q("الإثبات الوجودي البنائي (constructive) بيعمل إيه؟", ["بيطلع مثال بيحقق الجملة", "بيطلع تناقض", "بيغطي كل الحالات", "بيوضح إن الفرض غلط"], 0, "البنائي معناه إنك تلاقي المثال نفسه.")
  ] } });
 L.push({ id: 7, title: "Class 7: المجموعات (Sets)", video: "assets/videos/disc-l7.mp4", note: NOTE,
  summary: [
@@ -441,11 +441,11 @@ L.push({ id: 7, title: "Class 7: المجموعات (Sets)", video: "assets/vide
   G([["Set", "مجموعة", "سيت"], ["Element / member", "عنصر / عضو", "إليمينت"], ["Set builder notation", "صيغة باني المجموعة", "سيت بيلدر نوتيشن"], ["Universal set U", "المجموعة الشاملة", "يونيڤيرسال سيت"], ["Empty set ∅", "المجموعة الخالية", "إمبتي سيت"], ["Subset ⊆", "مجموعة جزئية", "سبسيت"], ["Proper subset ⊂", "جزئية حقيقية", "بروبر سبسيت"], ["Cardinality |S|", "الكاردينالية", "كارديناليتي"], ["Power set P(S)", "مجموعة القوى", "پاور سيت"], ["n-tuple", "الـ n-tuple المرتب", "إن تيوبل"], ["Cartesian product", "حاصل الضرب الديكارتي", "كارتيزيان پروداكت"], ["Union ∪", "الاتحاد", "يونيون"], ["Intersection ∩", "التقاطع", "إنترسيكشن"], ["Disjoint", "منفصلتين", "ديسچوينت"], ["Set difference", "الفرق", "سيت ديفرنس"]])
  ],
  quiz: { pass: 70, questions: [
-  Q("Which of these sets is equal to {1,2,3}?", ["{1,2}", "{3,1,2}", "{1,2,4}", "{1,2,2}"], 1, "A set is unordered, so {3,1,2} is the same set."),
-  Q("Is the empty set a subset of every set?", ["Yes", "No", "Only of finite sets", "Only of itself"], 0, "The empty set has no elements, so the subset condition holds."),
-  Q(r`If $|S| = 3$, what is $|P(S)|$?`, ["3", "6", "8", "9"], 2, "The power set has 2^n elements."),
-  Q(r`$A=\{1,2,3\}$ and $B=\{3,4\}$. What is $A\cap B$?`, ["{1,2}", "{3}", "{1,2,3,4}", "{}"], 1, "The intersection contains elements in both sets."),
-  Q(r`$A=\{1,2,3\}$ and $B=\{3,4\}$. What is $A-B$?`, ["{1,2}", "{3}", "{4}", "{1,2,4}"], 0, "The difference keeps elements of A that are not in B.")
+  Q("أنهي مجموعة من دول تساوي {1,2,3}؟", ["{1,2}", "{3,1,2}", "{1,2,4}", "{1,2,2}"], 1, "المجموعة مش مرتبة، فـ {3,1,2} هي نفس المجموعة."),
+  Q("هل المجموعة الخالية مجموعة جزئية من كل مجموعة؟", ["أيوه", "لأ", "بس من المجموعات المحدودة", "بس من نفسها"], 0, "المجموعة الخالية مفيهاش عناصر، فشرط المجموعة الجزئية بيتحقق."),
+  Q("لو $|S| = 3$، تبقى $|P(S)|$ كام؟", ["3", "6", "8", "9"], 2, "مجموعة القوى عدد عناصرها 2 أس n."),
+  Q(r`$A=\{1,2,3\}$ و$B=\{3,4\}$. تبقى $A\cap B$ إيه؟`, ["{1,2}", "{3}", "{1,2,3,4}", "{}"], 1, "التقاطع فيه العناصر اللي موجودة في المجموعتين."),
+  Q(r`$A=\{1,2,3\}$ و$B=\{3,4\}$. تبقى $A-B$ إيه؟`, ["{1,2}", "{3}", "{4}", "{1,2,4}"], 0, "الفرق بياخد عناصر A اللي مش موجودة في B.")
  ] } });
 L.push({ id: 8, title: "Class 8: متممات المجموعات والدوال (Sets and Functions)", video: "assets/videos/disc-l8.mp4", note: NOTE,
  summary: [
@@ -508,11 +508,11 @@ L.push({ id: 8, title: "Class 8: متممات المجموعات والدوال 
   G([["Complement", "المتمم", "كومپليمينت"], ["Set identity", "متطابقة مجموعات", "سيت أيدنتيتي"], ["Membership table", "جدول العضوية", "ميمبرشيب تيبل"], ["Absorption law", "قانون الامتصاص", "أبسورپشن لو"], ["Generalized union", "الاتحاد العام", "چينيرالايزد يونيون"], ["Bit string", "سلسلة بتات", "بت سترينج"], ["Function f: A → B", "دالة", "فانكشن"], ["Domain", "المجال", "دوماين"], ["Codomain", "المجال المقابل", "كودوماين"], ["Range", "المدى", "رينچ"], ["Image", "صورة", "إيميج"], ["Pre-image", "أصل", "پري إيميج"], ["Injective", "واحد-لواحد", "إنجكتيڤ"], ["Surjective", "شاملة", "سيرچكتيڤ"], ["Bijective", "تقابل", "بايجكتيڤ"]])
  ],
  quiz: { pass: 70, questions: [
-  Q(r`$U=\{1,2,3,4,5\}$ and $A=\{1,3\}$. What is the complement of $A$?`, ["{1,3}", "{2,4,5}", "{1,2,3,4,5}", "{}"], 1, "The complement has the elements of U that are not in A."),
-  Q(r`Which one is DeMorgan's law for sets?`, [r`$\overline{A\cap B}=\overline{A}\cup\overline{B}$`, r`$\overline{A\cap B}=\overline{A}\cap\overline{B}$`, r`$A\cap B=B\cap A$`, r`$A\cup A=A$`], 0, "The complement of an intersection is the union of the complements."),
-  Q("In a bit string for sets, the union is modeled with:", ["bitwise and", "bitwise or", "bitwise not", "bitwise xor"], 1, "The union uses bitwise or."),
-  Q("A function must assign to each element of A:", ["No element of B", "Exactly one element of B", "At least two elements of B", "Any number of elements of B"], 1, "Each element of A gets exactly one element of B."),
-  Q("A function that is both one-to-one and onto is called:", ["An injection", "A surjection", "A bijection", "A relation"], 2, "A bijection is one-to-one and onto.")
+  Q(r`$U=\{1,2,3,4,5\}$ و$A=\{1,3\}$. تبقى مجموعة التتميم بتاعة $A$ إيه؟`, ["{1,3}", "{2,4,5}", "{1,2,3,4,5}", "{}"], 1, "التتميم فيه عناصر U اللي مش في A."),
+  Q("أنهي واحدة قانون دي مورجان للمجموعات؟", [r`$\overline{A\cap B}=\overline{A}\cup\overline{B}$`, r`$\overline{A\cap B}=\overline{A}\cap\overline{B}$`, r`$A\cap B=B\cap A$`, r`$A\cup A=A$`], 0, "تتميم التقاطع = اتحاد التتميمين."),
+  Q("في تمثيل المجموعات ببتات، الاتحاد بيتمثل بـ:", ["and بت لو بت", "or بت لو بت", "not بت لو بت", "xor بت لو بت"], 1, "الاتحاد بيستخدم or بت لو بت."),
+  Q("الدالة لازم تحدد لكل عنصر في A إيه؟", ["مفيش عنصر من B", "عنصر واحد بالظبط من B", "عنصرين على الأقل من B", "أي عدد من عناصر B"], 1, "كل عنصر في A بياخد عنصر واحد بالظبط من B."),
+  Q("الدالة اللي واحدة-لواحد وشاملة في نفس الوقت اسمها إيه؟", ["دالة متقابلة داخليًا (injection)", "دالة شاملة (surjection)", "تقابل (bijection)", "علاقة"], 2, "التقابل معناه واحدة-لواحد وشاملة مع بعض.")
  ] } });
 L.push({ id: 9, title: "Class 9: الدوال — التزايد والعكس والتركيب (Functions)", video: "assets/videos/disc-l9.mp4", note: NOTE,
  summary: [
@@ -567,11 +567,11 @@ L.push({ id: 9, title: "Class 9: الدوال — التزايد والعكس و
   G([["Identity function", "دالة الهوية", "أيدنتيتي فانكشن"], ["Inverse function", "الدالة العكسية", "إنڤيرس فانكشن"], ["Invertible", "قابلة للعكس", "إنڤيرتيبل"], ["Composition g∘f", "تركيب الدوال", "كومپوزيشن"], ["Strictly increasing", "متزايدة تماما", "ستريكتلي إنكريسينج"], ["Strictly decreasing", "متناقصة تماما", "ستريكتلي ديكريسنج"], ["Floor function", "دالة الأرضية", "فلور فانكشن"], ["Ceiling function", "دالة السقف", "سيلينج فانكشن"], ["Factorial", "المضروب", "فاكتوريال"], ["Bijection", "تقابل", "بايجكتيڤ"]])
  ],
  quiz: { pass: 70, questions: [
-  Q("A function that is one-to-one but not onto on an infinite set:", ["Does not exist", "Exists, for example f(z) = 2z on Z", "Exists only on finite sets", "Is always a bijection"], 1, "f(z) = 2z is one-to-one but odd numbers have no pre-image."),
-  Q("The identity function iA(x) equals:", ["0", "1", "x", "A"], 2, "The identity function returns the input."),
-  Q("An inverse function exists only if f is:", ["One-to-one", "Onto", "A bijection", "Increasing"], 2, "A bijection is needed for the inverse to be a function."),
-  Q(r`$f(x)=2x$ and $g(x)=x^2$. What is $(f\circ g)(x)$?`, [r`$2x^2$`, r`$4x^2$`, r`$x^2+2x$`, r`$2x$`], 0, "f(g(x)) = 2(x^2) = 2x^2."),
-  Q("What is floor(2.9)?", ["2", "3", "2.9", "0"], 0, "The floor is the largest integer less than or equal to 2.9.")
+  Q("دالة واحدة-لواحد بس مش شاملة على مجموعة غير محدودة:", ["مش موجودة", "موجودة، زي f(z) = 2z على الأعداد الصحيحة", "موجودة بس على المجموعات المحدودة", "دايمًا تقابل"], 1, "f(z) = 2z واحدة-لواحد، بس الأعداد الفردية ملهاش سابق."),
+  Q("دالة الهوية iA(x) بتساوي إيه؟", ["0", "1", "x", "A"], 2, "دالة الهوية بترجع نفس المدخل."),
+  Q("الدالة العكسية بتوجد بس لو f كانت إيه؟", ["واحدة-لواحد", "شاملة", "تقابل", "متزايدة"], 2, "العكس محتاج تقابل عشان يبقى دالة."),
+  Q(r`$f(x)=2x$ و$g(x)=x^2$. تبقى $(f\circ g)(x)$ إيه؟`, ["$2x^2$", "$4x^2$", "$x^2+2x$", "$2x$"], 0, "f(g(x)) = 2 × (x^2) = 2x^2."),
+  Q("floor(2.9) بتساوي كام؟", ["2", "3", "2.9", "0"], 0, "الـ floor هو أكبر عدد صحيح أقل من أو يساوي 2.9.")
  ] } });
 window.STUDY.subjects.splice(2, 0, {
   id: "discrete", title: "Discrete Math", ar: "الرياضيات المنفصلة",
