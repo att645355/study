@@ -254,7 +254,7 @@ window.STUDY = {
           {q:r`المرافق (Conjugate) للعدد $5-7i$:`, o:["-5+7i","5+7i","-5-7i","7-5i"], a:1, why:"بنغير إشارة الجزء التخيلي بس."},
           {q:r`قيمة $i^{10}$:`, o:["1","i","-1","-i"], a:2, why:"10 ÷ 4 باقي 2 فـ i^10 = i^2 = -1."}
         ]} },
-      { id: 9, title: "السكشن 9: Argand Plane والصيغة القطبية", video: "", yt: "WwRoNxtGh5k", note: NOTE,
+      { id: 9, title: "السكشن 9: Argand Plane والصيغة القطبية", video: "", yt: "WwRoNxtGh5k", mine: "assets/math0/l9.mp4", mineVtt: "assets/math0/l9.vtt", minePoster: "assets/math0/l9.jpg", note: NOTE,
         summary: [
           {t:"h", x:"مستوى أرجاند (Argand Plane)"},
           {t:"p", x: r`العدد $z=a+bi$ بيتمثل بالنقطة $(a,b)$: المحور الأفقي للحقيقي والرأسي للتخيلي.`},
@@ -278,7 +278,7 @@ window.STUDY = {
           {q:r`زاوية العدد $-1$:`, o:["0",r`$\pi/2$`,r`$\pi$`,r`$-\pi$ بس`], a:2, why:"النقطة (-1,0) على المحور الحقيقي السالب."},
           {q:r`النقطة اللي بتمثل $-2+3i$ في أرجاند:`, o:["(2,3) في الربع الأول","(-2,3) في الربع التاني","(3,-2) في الربع الرابع","(-2,-3) في الربع التالت"], a:1, why:"حقيقي سالب وتخيلي موجب."}
         ]} },
-      { id: 10, title: "السكشن 10: الضرب والقوى والجذور للأعداد المركبة", video: "", yt: "t52RUX838Q8", note: NOTE,
+      { id: 10, title: "السكشن 10: الضرب والقوى والجذور للأعداد المركبة", video: "", yt: "t52RUX838Q8", mine: "assets/math0/l10.mp4", mineVtt: "assets/math0/l10.vtt", minePoster: "assets/math0/l10.jpg", note: NOTE,
         summary: [
           {t:"h", x:"الضرب والقسمة في الصيغة القطبية"},
           {t:"f", x: r`z_1z_2=r_1r_2\left[\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\right]`},
