@@ -731,9 +731,9 @@ function renderUnified(sel){
         <div class="m0q"><b>سؤالين على الدرس</b>${quiz.length?qHtml('quick',quiz.slice(0,2)):'<div class="k">قريب.</div>'}</div>
         <div class="m0q"><b>امتحان الدرس</b>${quiz.length?qHtml('exam',quiz):'<div class="k">قريب.</div>'}</div>
         ${CUR.id==="db"?`<div class="m0card" style="margin-top:12px"><h3><span class="dot"></span>الكتاب</h3>
-          <a class="prow bookrow" id="booklink" href="../assets/db-book-preview.pdf" target="_blank" rel="noopener">
+          <a class="prow bookrow" id="booklink" href="../assets/db-book.pdf" target="_blank" rel="noopener">
             <div class="thumb"><img src="media/db/cover.jpg" alt=""><span class="tagpdf">PDF</span></div>
-            <div class="tx"><b>كتاب قواعد البيانات (PDF)</b><small>المرجع الكامل اللي الكورس مبني عليه · افتحه أو نزّله</small></div></a>
+            <div class="tx"><b>Database Fundamentals (PDF)</b><small>The full course book — English with Arabic translation. Read or download.</small></div></a>
         </div>`:''}
       </div>
       <div class="m0side">
@@ -792,7 +792,7 @@ function course(sel){
   if(CUR.id==="db" && CUR.ready){ renderUnified(sel); return; }
   const L=LS.find(x=>x.n===sel), st=lstate(L.n), p=prog(), nx=nextLesson();
   const fav=!!cstate().fav;
-  const BOOK={title:"كتاب قواعد البيانات (PDF)",desc:"المرجع الكامل اللي الكورس مبني عليه · افتحه أو نزّله",file:"../assets/db-book-preview.pdf",cover:"media/db/cover.jpg"};
+  const BOOK={title:"Database Fundamentals (PDF)",desc:"The full course book — English with Arabic translation. Read or download.",file:"../assets/db-book.pdf",cover:"media/db/cover.jpg"};
   const bookCard=()=>`<a class="prow bookrow" id="booklink" href="${BOOK.file}" target="_blank" rel="noopener">
       <div class="thumb"><img src="${BOOK.cover}" alt=""><span class="tagpdf">PDF</span></div>
       <div class="tx"><b>${BOOK.title}</b><small>${BOOK.desc}</small></div></a>`;
