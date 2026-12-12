@@ -844,7 +844,7 @@ function course(sel){
     const s=lstate(l.n);
     const tag=!l.ready?'<span class="st lock">قريبًا</span>':(s==='done'?'<span class="st done">اتفرجت ✓</span>':(l.n===sel?'<span class="st now">بتشوفه</span>':''));
     return `<div class="prow ${l.ready?'':'locked'} ${l.n===sel?'cur':''}" data-l="${l.n}" data-ready="${l.ready?1:0}">
-      <div class="thumb"><img src="${l.thumb}" alt=""><span class="idx">${ar(l.n)}</span><span class="dur">${l.dur}</span></div>
+      <div class="thumb"><img src="${l.thumb||CUR.cover}" alt=""><span class="idx">${ar(l.n)}</span><span class="dur"${l.dur&&l.dur!=="—"?'':' style="display:none"'}>${l.dur}</span></div>
       <div class="tx"><b>${l.t}</b><small>${l.d}</small>${tag}</div>
     </div>`;
   }).join("");
