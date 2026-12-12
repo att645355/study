@@ -613,6 +613,74 @@ const CONTENT_FILE={en:'english',cy:'cyber',tr:'tr'};
     .then(r=>r.ok?r.json():null).then(j=>{ if(j) applyCourseData(id,j); }).catch(()=>{});
 });
 
+/* أمثلة محلولة لكل درس — مبنية على محتوى الدرس نفسه */
+const EXAMPLES = {
+ 1: ["عندك شيت إكسل فيه أوردرات زتونة: اسم العميل، المطعم، الأصناف، الإجمالي.",
+     "الصفوف دي بيانات خام. لما تسأل «مين أكتر عميل بيطلب؟» الجواب اسمه معلومة.",
+     "أول مشكلة: اسم العميل والمطعم متكررين في كل صف، فتغيير اسم مطعم معناه تعديل عشرات الصفوف.",
+     "الحل: نفصل جدول customers (id, name) وجدول orders (id, customer_id, restaurant_id, total).",
+     "عمود id هو المفتاح الأساسي: رقم مميز لكل صف وميتكررش.",
+     "customer_id في orders مفتاح أجنبي بيرجع لـ customers.id — ده اللي بيربط الجدولين.",
+     "العلاقة بقت واحد لكثير: عميل واحد ليه أوردرات كتير، وكل أوردر لعميل واحد.",
+     "الأوردرات والفلوس تفضل SQL؛ لو احتجت بحث سريع في نص حر زي التعليقات، وقتها NoSQL."],
+ 2: ["المطعم كيان ليه وجود لوحده → جدول restaurants (id, name, area).",
+     "الصنف كيان كمان → جدول items (id, restaurant_id, name, price).",
+     "كل صنف تابع لمطعم واحد، والمطعم ليه أصناف كتير → واحد لكثير، والمفتاح في جانب الكثير (items.restaurant_id).",
+     "الأوردر بيحتوي أصناف كتير، والصنف بيتطلب في أوردرات كتير → كثير لكثير.",
+     "كثير لكثير محتاج جدول ربط: order_items (order_id, item_id, qty).",
+     "المفتاح في جدول الربط مركّب: (order_id + item_id) مع بعض بيميزوا الصف.",
+     "القيود: FOREIGN KEY على order_id و item_id، NOT NULL على qty، CHECK (qty > 0)، UNIQUE على (order_id, item_id).",
+     "ارسم المخطط: customers → orders → order_items → items → restaurants، والأسهم على المفاتيح."],
+ 3: ["اقرا كل الأوردرات اللي فوق ١٠٠: SELECT id, total FROM orders WHERE total > 100;",
+     "رتبهم من الأغلى: زوّد ORDER BY total DESC.",
+     "عدّ الأوردرات لكل مطعم: SELECT restaurant_id, COUNT(*) FROM orders GROUP BY restaurant_id;",
+     "فلتر على نتيجة التجميع: HAVING COUNT(*) > 5 (مش WHERE).",
+     "هات اسم العميل مع الأوردر: SELECT c.name, o.total FROM orders o JOIN customers c ON c.id = o.customer_id;",
+     "عدّل إجمالي أوردر واحد: UPDATE orders SET total = total + 10 WHERE id = 7;",
+     "احذف أوردر: DELETE FROM orders WHERE id = 7; — من غير WHERE الجملة بتضرب الجدول كله.",
+     "ترتيب التنفيذ الحقيقي: FROM ← WHERE ← GROUP BY ← HAVING ← SELECT ← ORDER BY."],
+ 4: ["ابدأ من المتطلبات: «العميل يطلب أصناف من مطعم، ولكل أوردر إجمالي».",
+     "التصميم الغلط: جدول واحد فيه (اسم العميل، تليفونه، اسم المطعم، أسماء الأصناف، السعر).",
+     "1NF: كل خانة قيمة واحدة → عمود «أسماء الأصناف» مينفعش، فكل صنف يبقى صف في جدول items.",
+     "2NF: أي خاصية بتعتمد على جزء من المفتاح المركّب تتنقل لجدولها (بيانات الصنف في items مش في order_items).",
+     "3NF: اسم المطعم بيعتمد على restaurant_id مش على الأوردر → جدول restaurants لوحده.",
+     "النتيجة خمس جداول: customers · restaurants · items · orders · order_items.",
+     "ضيف القيود: PRIMARY KEY لكل جدول، FOREIGN KEY لكل ربط، NOT NULL و UNIQUE و CHECK على القيم المهمة.",
+     "اختبر التصميم: غيّر اسم مطعم — بيتعدل في صف واحد بس، وده الفرق اللي التطبيع بيعمله."],
+ 5: ["السؤال: أعلى ٣ مطاعم بإجمالي مبيعات. ابدأ من أصغر جدول فيه الأرقام: order_items.",
+     "جوين مع items عشان تعرف سعر الصنف ومطعمه: JOIN items i ON i.id = oi.item_id.",
+     "جوين مع restaurants عشان تجيب الاسم: JOIN restaurants r ON r.id = i.restaurant_id.",
+     "جمّع لكل مطعم: GROUP BY r.id و SUM(oi.qty * i.price).",
+     "رتب وحدد: ORDER BY total DESC LIMIT 3.",
+     "سؤال بالنفي: العملاء اللي مجابوش أوردر → LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL.",
+     "لو محتاج ترتيب جوه كل مجموعة (أفضل ٣ أصناف لكل مطعم) استخدم ROW_NUMBER() OVER (PARTITION BY r.id ORDER BY total DESC).",
+     "ابنِ الاستعلام طبقة طبقة واختبر بعد كل خطوة بدل ما تكتبه كله مرة واحدة."],
+ 6: ["استعلام بطيء: SELECT * FROM orders WHERE YEAR(created_at) = 2026;",
+     "شغّل EXPLAIN قبله: لو مكتوب SCAN TABLE orders يبقى بيمسح الجدول كله.",
+     "الدالة YEAR() على العمود بتمنع استخدام أي فهرس موجود.",
+     "أعد كتابة الشرط على شكل مدى: WHERE created_at BETWEEN '2026-01-01' AND '2026-12-31'.",
+     "ضيف فهرس: CREATE INDEX idx_orders_created ON orders(created_at);",
+     "شغّل EXPLAIN تاني: المفروض يقول SEARCH ... USING INDEX.",
+     "قِس الفرق بنفس الاستعلام ونفس البيانات قبل وبعد، وسجّل الرقم.",
+     "افتكر: الفهرس بيسرّع القراية وببطّأ الكتابة، فمتحطش فهارس على كل عمود."],
+ 7: ["التحويل بين حسابين لازم ينجح كله أو يفشل كله.",
+     "BEGIN; — بداية المعاملة.",
+     "UPDATE accounts SET balance = balance - 50 WHERE id = 1;",
+     "UPDATE accounts SET balance = balance + 50 WHERE id = 2;",
+     "لو الاتنين نجحوا: COMMIT; — التغيير بيثبت.",
+     "لو التانية فشلت: ROLLBACK; — الأولى بترجع زي ما كانت، فالفلوس مش بتضيع.",
+     "الأمان: GRANT صلاحية SELECT بس للمستخدم اللي بيقرا، ومتديش DELETE لكل حد.",
+     "ضد SQL Injection: استخدم بارامترات (prepared statements) بدل ما تحط نص المستخدم جوه الاستعلام."],
+ 8: ["افتح القاعدة: sqlite3 zotouna.db",
+     "اعمل جدول العملاء: CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);",
+     "وباقي الجداول بنفس الطريقة مع القيود: restaurants · items · orders · order_items (FOREIGN KEY لكل ربط).",
+     "ضيف بيانات: ٤ عملاء · ٣ مطاعم · ١٠ أصناف · ٥ أوردرات.",
+     "اسأل سؤال حقيقي: SELECT c.name, o.total FROM orders o JOIN customers c ON c.id = o.customer_id;",
+     "إجمالي كل أوردر: SELECT order_id, SUM(qty * price) FROM order_items JOIN items ON items.id = order_items.item_id GROUP BY order_id;",
+     "جرّب تغلط: ضيف أوردر لعميل مش موجود → القاعدة ترفض: FOREIGN KEY constraint failed.",
+     "عدّل اسم مطعم في جدول restaurants — بيتغير في مكان واحد، وكل الاستعلامات بتشوف الاسم الجديد."]
+};
+
 /* ================= صفحة الدرس بالقالب الموحّد ================= */
 function renderUnified(sel){
   const LS=CUR.lessons;
@@ -657,7 +725,7 @@ function renderUnified(sel){
     <div class="m0cols">
       <div>
         <div class="vid"><video controls playsinline preload="metadata" poster="${L.poster||''}" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="${L.v||''}"></video></div>
-        <div class="m0ex"><b>مثال محلول خطوة بخطوة</b><div class="k" style="margin-top:8px">قريب — المثال المحلول بيتكتب مع تحديث الدرس.</div></div>
+        <div class="m0ex"><b>مثال محلول خطوة بخطوة</b>${(EXAMPLES[L.n]&&EXAMPLES[L.n].length)?('<ol>'+EXAMPLES[L.n].map(x=>`<li>${x}</li>`).join('')+'</ol>'):'<div class="k" style="margin-top:8px">قريب.</div>'}</div>
         <div class="m0q"><b>سؤالين على الدرس</b>${quiz.length?qHtml('quick',quiz.slice(0,2)):'<div class="k">قريب.</div>'}</div>
         <div class="m0q"><b>امتحان الدرس</b>${quiz.length?qHtml('exam',quiz):'<div class="k">قريب.</div>'}</div>
         <div class="m0card" style="margin-top:12px"><h3><span class="dot"></span>الكتاب</h3>
