@@ -1,4 +1,4 @@
-window.STUDY_VER="v275";
+window.STUDY_VER="v276";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -1668,7 +1668,7 @@ window.STUDY = {
           {q:"العلاقة بين ثيفينين ونورتون؟", o:["$Vth = In × Rth$", "$Vth = In ÷ Rth$", "$Vth = Rth ÷ In$", "مفيش علاقة"], a:0, why:"الاتنين تمثيل لنفس الشبكة، والعلاقة $Vth = In × Rth$"},
           {q:"أقصى قدرة بتتنقل للحمل إمتى؟", o:["لما $RL = Rth$", "لما RL أكبر ما يمكن", "لما $RL =$ صفر", "لما $RL = 2Rth$"], a:0, why:"أقصى نقل قدرة عند تساوي الحمل مع مقاومة الشبكة."}
         ]} },
-      { id: 7, title: "المضخم التشغيلي: الأساسيات والدوائر الأولى", yt: "r0hYt2rsdMQ", mine: "",
+      { id: 7, title: "المضخم التشغيلي: الأساسيات والدوائر الأولى", yt: "r0hYt2rsdMQ", ytalways: true, ytsub: "شرح د. أشرف", mine: "assets/physics/l7.mp4", mineVtt: "assets/physics/l7.vtt", minePoster: "assets/physics/l7.jpg",
         summary: [
           {t:"h", x:"المضخم التشغيلي إيه؟"},
           {t:"p", x:"مكبر العمليات (Op-Amp) دايرة متكاملة بتكبر فرق الجهد بين مدخلين، واسمه جاي من استخدامه في الكمبيوترات التناظرية زمان."},
@@ -1684,7 +1684,7 @@ window.STUDY = {
           {q:"كسب مكبر العكس؟", o:["سالب $Rf ÷ Rin$", "$1 + Rf ÷ R1$", "موجب $Rf ÷ Rin$", "$Rin ÷ Rf$"], a:0, why:"مكبر العكس كسبه سالب $Rf ÷ Rin$"},
           {q:"مقاومة دخل المكبر المثالي؟", o:["لا نهائية", "صفر", "10 كيلو أوم", "بتتغير مع الكسب"], a:0, why:"لا نهائية يعني مفيش تيار داخل للمدخلات."}
         ]} },
-      { id: 8, title: "المضخم التشغيلي: تكملة وتطبيقات", yt: "hIQu-fDjnT4", mine: "",
+      { id: 8, title: "المضخم التشغيلي: تكملة وتطبيقات", yt: "hIQu-fDjnT4", ytalways: true, ytsub: "شرح د. أشرف", mine: "assets/physics/l8.mp4", mineVtt: "assets/physics/l8.vtt", minePoster: "assets/physics/l8.jpg",
         summary: [
           {t:"h", x:"مكبر غير العكس"},
           {t:"p", x:"الدخل على المدخل الموجب، والكسب $= 1 + Rf ÷ R1$، ودايمًا أكبر من واحد والإشارة مش بتتقلب."},
@@ -1699,7 +1699,7 @@ window.STUDY = {
           {q:"مكبرين كسبهم 5 و4 على التوالي، الكسب الكلي؟", o:["20", "9", "1.25", "45"], a:0, why:"الكسب الكلي حاصل الضرب: $5 × 4 = 20$"},
           {q:"مكبر الفرق بيعمل إيه؟", o:["بيطلع فرق بين دخلين", "بيجمع كل الدخلات", "بيقلب الإشارة", "بيحوّل تيار لجهد"], a:0, why:"بيطلع فرق الجهد بين الدخلين مضروب في الكسب."}
         ]} },
-      { id: 9, title: "الدايود ونماذجه", yt: "s96xdmSY93k", mine: "",
+      { id: 9, title: "الدايود ونماذجه", yt: "s96xdmSY93k", ytalways: true, ytsub: "شرح محمد ماهر", mine: "assets/physics/l9.mp4", mineVtt: "assets/physics/l9.vtt", minePoster: "assets/physics/l9.jpg",
         summary: [
           {t:"h", x:"وصلة PN"},
           {t:"p", x:"الدايود منطقة نوع n فيها إلكترونات كتير، ومنطقة نوع p فيها فتحات كتير، وبينهم وصلة PN."},
@@ -1717,7 +1717,7 @@ window.STUDY = {
           {q:"الدايود المثالي في الانحياز الأمامي؟", o:["قصر وجهد صفر", "مفتوح وتيار صفر", "مقاومة كبيرة", "مصدر 0.7 فولت"], a:0, why:"المثالي قصر في الأمامي ومفتوح في الخلفي."},
           {q:"منطقة النضوب بتتكوّن إزاي؟", o:["بإعادة اتحاد الإلكترونات بالفتحات", "بالتسخين", "بإضافة شوائب خماسية", "بالانحياز الخلفي"], a:0, why:"إعادة الاتحاد بتفرغ المنطقة من الشحنات الحرة."}
         ]} },
-      { id: 10, title: "المكثف والملف", yt: "BtWzsw9_6YM", mine: "", summary: [] }
+      { id: 10, title: "المكثف والملف", yt: "BtWzsw9_6YM", ytalways: true, ytsub: "SREE Tutorials", mine: "assets/physics/l10.mp4", mineVtt: "assets/physics/l10.vtt", minePoster: "assets/physics/l10.jpg", summary: [] }
     ] },
     { id: "creative", title: "Creative Thinking", ar: "التفكير الإبداعي", lectures: [] },
     { id: "report", title: "Report Writing", ar: "كتابة التقارير", active: true, lectures: [
