@@ -776,6 +776,8 @@ function renderUnified(sel){
 
 /* ================= course ================= */
 function course(sel){
+  const cid=(location.hash.split('/')[1]||'db');
+  CUR=COURSES[cid]||COURSES.db;
   const LS0=(CUR.lessons||[]);
   if(!LS0.length){
     app.innerHTML = `<div class="hub"><div class="card" style="text-align:center;margin-top:40px">
@@ -785,8 +787,6 @@ function course(sel){
       <a class="btn" href="#/">رجوع للكورسات</a></div></div>`;
     return;
   }
-  const cid=(location.hash.split('/')[1]||'db');
-  CUR=COURSES[cid]||COURSES.db;
   const LS=CUR.lessons;
   sel=Math.min(Math.max(sel||1,1),LS.length);
   if(CUR.id==="db" && CUR.ready){ renderUnified(sel); return; }
