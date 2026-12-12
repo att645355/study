@@ -79,6 +79,8 @@ h1.pt{font-size:22px;line-height:1.35;margin:14px 14px 6px;font-weight:800}
 .thumb{position:relative;width:154px;flex:none;border-radius:12px;overflow:hidden;background:#0b0b0b;
   aspect-ratio:16/9}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.bookrow .thumb{width:82px;aspect-ratio:3/4;border-radius:8px;box-shadow:0 2px 8px #0003}
+.bookrow .thumb img{object-fit:cover}
 .thumb .dur{position:absolute;inset-inline-end:5px;bottom:5px;background:#000000cc;color:#fff;
   font-size:10.5px;border-radius:4px;padding:1px 5px;font-weight:700;direction:ltr}
 .thumb .idx{position:absolute;inset-inline-start:5px;top:5px;background:#000000b3;color:#b6e23a;
@@ -732,7 +734,7 @@ function renderUnified(sel){
         <div class="m0q"><b>امتحان الدرس</b>${quiz.length?qHtml('exam',quiz):'<div class="k">قريب.</div>'}</div>
         ${CUR.id==="db"?`<div class="m0card" style="margin-top:12px"><h3><span class="dot"></span>الكتاب</h3>
           <a class="prow bookrow" id="booklink" href="../assets/db-book.pdf" target="_blank" rel="noopener">
-            <div class="thumb"><img src="media/db/cover.jpg" alt=""><span class="tagpdf">PDF</span></div>
+            <div class="thumb"><img src="media/db/book-cover.png" alt=""><span class="tagpdf">PDF</span></div>
             <div class="tx"><b>Database Fundamentals (PDF)</b><small dir="ltr" style="display:block;text-align:right;unicode-bidi:isolate">The full course book — English with Arabic translation. Read or download.</small></div></a>
         </div>`:''}
       </div>
@@ -792,7 +794,7 @@ function course(sel){
   if(CUR.id==="db" && CUR.ready){ renderUnified(sel); return; }
   const L=LS.find(x=>x.n===sel), st=lstate(L.n), p=prog(), nx=nextLesson();
   const fav=!!cstate().fav;
-  const BOOK={title:"Database Fundamentals (PDF)",desc:"The full course book — English with Arabic translation. Read or download.",file:"../assets/db-book.pdf",cover:"media/db/cover.jpg"};
+  const BOOK={title:"Database Fundamentals (PDF)",desc:"The full course book — English with Arabic translation. Read or download.",file:"../assets/db-book.pdf",cover:"media/db/book-cover.png"};
   const bookCard=()=>`<a class="prow bookrow" id="booklink" href="${BOOK.file}" target="_blank" rel="noopener">
       <div class="thumb"><img src="${BOOK.cover}" alt=""><span class="tagpdf">PDF</span></div>
       <div class="tx"><b>${BOOK.title}</b><small>${BOOK.desc}</small></div></a>`;
