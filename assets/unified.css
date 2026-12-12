@@ -37,3 +37,7 @@
 .m0q .qo.wrong{background:#fef2f2;border-color:#fecaca;color:#991b1b}
 .m0q .qw{display:none;font-size:12.5px;color:#4b5563;background:#f7f8f3;border-radius:10px;padding:8px;margin-top:6px}
 .m0q .qw.show{display:block}
+
+/* المشغل داخل القالب الموحّد — مقاس ثابت مهما كانت صفحة الاستضافة */
+.m0wrap .vid{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;margin-bottom:12px}
+.m0wrap .vid video,.m0wrap .vid iframe{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;background:#000;border:0}
