@@ -1,4 +1,4 @@
-window.STUDY_VER="v285";
+window.STUDY_VER="v286";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -2704,33 +2704,11 @@ window.CLIPS={"math0:8":[{"yt":"tCWJIOvFO3M","s":0,"e":1100},{"yt":"tCWJIOvFO3M"
   function Q(q, o, a, why) { return { q: q, o: o, a: a, why: why }; }
   var R = {
     1: [
-      Q("What is technical communication?",
-        ["Writing about any topic in English.",
-         "Communicating specialized information clearly to a specific audience.",
-         "Writing long sentences with difficult words.",
-         "Talking about computers with your friends."], 1,
-        "Technical communication = specialized information, a specific audience, and clear language."),
-      Q("Which sentence is better for a technical report?",
-        ["The system is very fast.",
-         "The system is good and fast.",
-         "The system answers a request in 120 ms on average.",
-         "The system works nicely."], 2,
-        "A number is specific and measurable. The other three are opinions."),
-      Q("In technical writing, who is the audience?",
-        ["The person who writes the report.",
-         "The people who will read the document.",
-         "The company that sells the software.",
-         "The programming language you used."], 1,
-        "The audience is the reader. The language depends on what the reader already knows."),
-      Q("Which one is a characteristic of effective technical writing?",
-        ["Long sentences", "Personal opinions", "Conciseness", "Difficult vocabulary"], 2,
-        "Conciseness means the information is given without unnecessary words."),
-      Q("What is the difference between accuracy and precision?",
-        ["Accuracy is speed, precision is length.",
-         "Accuracy is correctness, precision is exactness.",
-         "They mean the same thing.",
-         "Accuracy is for reports, precision is for emails."], 1,
-        "Accuracy = the information is correct. Precision = the information is exact, for example 120 ms instead of \"fast\".")
+      Q("إيه هو التواصل الفني؟", ["الكتابة عن أي موضوع بالإنجليزي.", "توصيل معلومات متخصصة بوضوح لجمهور محدد.", "كتابة جمل طويلة بكلمات صعبة.", "الكلام عن الكمبيوترات مع أصحابك."], 1, "التواصل الفني = معلومات متخصصة، لجمهور محدد، بشكل واضح ومباشر."),
+      Q("أنهي جملة أفضل لتقرير فني؟", ["النظام سريع جدًا.", "النظام كويس وسريع.", "النظام بيرد على الطلب في 120 مللي ثانية في المتوسط.", "النظام بيشتغل بشكل جميل."], 2, "الرقم محدد وقابل للقياس، والتلاتة التانية مجرد رأي."),
+      Q("في الكتابة الفنية، مين هو الجمهور؟", ["الشخص اللي بيكتب التقرير.", "الناس اللي هتقرأ المستند.", "الشركة اللي بتبيع البرنامج.", "لغة البرمجة اللي استخدمتها."], 1, "الجمهور هو القارئ، واللغة بتتحدد على حسب اللي القارئ عارفه أصلًا."),
+      Q("أنهي واحدة من خصائص الكتابة الفنية الفعالة؟", ["جمل طويلة", "آراء شخصية", "الإيجاز", "مفردات صعبة"], 2, "الإيجاز معناه إن المعلومة تتقدم من غير كلمات زيادة."),
+      Q("إيه الفرق بين الدقة (accuracy) والضبط (precision)؟", ["الدقة سرعة، والضبط طول.", "الدقة صحة المعلومة، والضبط إحكام القياس.", "الاتنين نفس الحاجة.", "الدقة للتقارير، والضبط للإيميلات."], 1, "الدقة = المعلومة صح. الضبط = القياسات متقاربة ومحكمة.")
     ]
   };
   var s = window.STUDY.subjects.filter(function (x) { return x.id === 'report'; })[0];
