@@ -12,7 +12,7 @@
   function TB(h, rows) { return { t: "tb", h: h, rows: rows, l: h.map(function (_, i) { return i; }) }; }
   function Q(q, o, a, why) { return { q: q, o: o, a: a, why: why }; }
   function YTV(v,s,e,note){return {t:"ytv",v:v,s:s||0,e:e||0,n:note||""}}
-L.push({ id: 1, title: "Class 1: المنطق والقضايا (Propositional Logic)", video: "", note: NOTE,
+L.push({ id: 1, title: "Class 1: المنطق والقضايا (Propositional Logic)", video: "", mine: "assets/discrete/l1.mp4", mineVtt: "assets/discrete/l1.vtt", minePoster: "assets/discrete/l1.jpg", note: NOTE,
  summary: [
   H("المنطق والقضية (Logic and Proposition)"),
   YTV("dOZ6Bam4Bks",114,427),
