@@ -498,7 +498,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=278"></script>
+<script src="data.js?v=279"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=13"></script>
@@ -2318,8 +2318,8 @@ function sbPlayers(s,l){
   if(!alt2&&a&&a.v)alt2=a.v;
   if(alt2&&out[0]&&out[0].kind==='yt'&&out[0].src===alt2)alt2='';
   var num=function(k){return 'مشغل '+ar(k)};
-  if(l.ytalways&&mine&&l.yt&&ytId(l.yt)&&!(out[0]&&out[0].kind==='yt'&&out[0].src===ytId(l.yt))){
-    out.push({label:num(out.length+1),sub:(l.ytsub||'شرح د. أشرف'),kind:'yt',src:ytId(l.yt)});
+  if(mine&&l.yt&&ytId(l.yt)&&!(out[0]&&out[0].kind==='yt'&&out[0].src===ytId(l.yt))){
+    out.push({label:num(out.length+1),sub:(l.ytsub||'فيديو المرجع'),kind:'yt',src:ytId(l.yt)});
   }
   if(alt2)out.push({label:num(out.length+1),sub:(l.yt2sub||(s.id==='math1'?'MENOX':((a&&a.who)||'شرح عربي'))),kind:'yt',src:alt2});
   return out;
