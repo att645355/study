@@ -1416,11 +1416,11 @@
    "n": 7,
    "t": "الأرقام في الحياة",
    "d": "السعر · الوقت · التاريخ · العمر · in/on/at",
-   "dur": "—",
-   "ready": false,
-   "v": "",
-   "poster": "",
-   "cc": "",
+   "dur": "4:47",
+   "ready": true,
+   "v": "media/en/l7.mp4",
+   "poster": "media/en/l7-poster.jpg",
+   "cc": "media/en/l7.vtt",
    "thumb": "media/en/th7.jpg",
    "bullets": [
     "How much is it? = بكام · It costs … = سعره.",
@@ -1598,6 +1598,58 @@
      "en": "My birthday is on the first of January.",
      "ar": "عيد ميلادي في أول يناير.",
      "x": "on + يوم أو تاريخ · in + شهر أو سنة · at + ساعة."
+    }
+   ],
+   "chapters": [
+    {
+     "t": 0,
+     "time": "0:00",
+     "title": "مقدمة"
+    },
+    {
+     "t": 28.0,
+     "time": "0:28",
+     "title": "السعر والفلوس"
+    },
+    {
+     "t": 50.0,
+     "time": "0:50",
+     "title": "الوقت بالساعة"
+    },
+    {
+     "t": 95.0,
+     "time": "1:35",
+     "title": "at + الساعة · in the morning"
+    },
+    {
+     "t": 110.0,
+     "time": "1:50",
+     "title": "on + التاريخ"
+    },
+    {
+     "t": 122.0,
+     "time": "2:02",
+     "title": "at · on · in"
+    },
+    {
+     "t": 150.0,
+     "time": "2:30",
+     "title": "كلمات الوقت"
+    },
+    {
+     "t": 180.0,
+     "time": "3:00",
+     "title": "مصطلحات الدرس"
+    },
+    {
+     "t": 200.0,
+     "time": "3:20",
+     "title": "الخلاصة"
+    },
+    {
+     "t": 220.0,
+     "time": "3:40",
+     "title": "موقف في محل"
     }
    ]
   },
