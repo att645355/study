@@ -875,7 +875,7 @@ function course(sel){
         <div class="pane" id="p-sum"><div class="card"><h2><span class="dot"></span>خلاصة الدرس</h2>
           <ul class="sum">${((CUR.text[L.n]||{}).sum||CUR.summary).map(s=>`<li>${s}</li>`).join('')}</ul></div></div>
         <div class="pane" id="p-quiz"><div class="card"><h2><span class="dot"></span>اختبار الدرس</h2>
-          <div style="font-size:13px;color:#7b8172;margin-bottom:12px">١٠ أسئلة · محتاج ٧ صح (٧٠٪) عشان الدرس اللي بعده يفتح. كل سؤال فيه شرح للإجابة.</div>
+          <div style="font-size:13px;color:#7b8172;margin-bottom:12px">${ar((CUR.quiz[L.n]||[]).length)} أسئلة · محتاج ${ar(Math.ceil((CUR.quiz[L.n]||[]).length*0.7))} صح (٧٠٪). كل سؤال فيه شرح للإجابة.</div>
           <div id="quiz"></div>
           <div class="qres"><button class="btn" id="check">صحّح الإجابات</button>
             <button class="btn ghost" id="reset">إعادة</button><div class="score" id="score"></div></div>
@@ -971,17 +971,18 @@ function buildQuiz(n){
       });
       qe.querySelector('.exp').classList.add('show');
     });
+    const need=Math.ceil(QZ.length*0.7);
     const pct=Math.round(score/QZ.length*100), el=document.getElementById('score');
     el.textContent=`${ar(score)} / ${ar(QZ.length)} (${ar(pct)}%)`;
     el.className='score '+(pct>=70?'good':'bad');
     const ls=cstate().lessons; const L=ls[n]||{}; L.score=Math.max(L.score||0,score);
     const lm=document.getElementById('lockmsg');
-    if(pct>=70){ L.passed=true; save();
+    if(score>=need){ L.passed=true; save();
       lm.innerHTML=`<div class="badge-lock" style="background:#f0fdf4;border-color:#bbf7d0;color:#166534">
         ✓ عدّيت الاختبار. الدرس اللي بعده اتفتح.
         <a href="#/${CUR.id}/${Math.min(n+1,CUR.lessons.length)}" style="font-weight:800;text-decoration:underline">يلا نكمّل</a></div>`;
     } else { save();
-      lm.innerHTML=`<div class="badge-lock">محتاج ٧ صح على الأقل. رجّع الفيديو عند الجزء اللي غلطت فيه وسمعه تاني.</div>`;
+      lm.innerHTML=`<div class="badge-lock">محتاج ${ar(need)} صح على الأقل من ${ar(QZ.length)}. رجّع الفيديو عند الجزء اللي غلطت فيه وسمعه تاني.</div>`;
     }
     lm.scrollIntoView({behavior:'smooth',block:'center'});
   };
