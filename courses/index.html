@@ -615,6 +615,7 @@ const CONTENT_FILE={en:'english',cy:'cyber',tr:'tr'};
 
 /* أمثلة محلولة لكل درس — مبنية على محتوى الدرس نفسه */
 const EXAMPLES = {
+ db: {
  1: ["عندك شيت إكسل فيه أوردرات زتونة: اسم العميل، المطعم، الأصناف، الإجمالي.",
      "الصفوف دي بيانات خام. لما تسأل «مين أكتر عميل بيطلب؟» الجواب اسمه معلومة.",
      "أول مشكلة: اسم العميل والمطعم متكررين في كل صف، فتغيير اسم مطعم معناه تعديل عشرات الصفوف.",
@@ -679,6 +680,7 @@ const EXAMPLES = {
      "إجمالي كل أوردر: SELECT order_id, SUM(qty * price) FROM order_items JOIN items ON items.id = order_items.item_id GROUP BY order_id;",
      "جرّب تغلط: ضيف أوردر لعميل مش موجود → القاعدة ترفض: FOREIGN KEY constraint failed.",
      "عدّل اسم مطعم في جدول restaurants — بيتغير في مكان واحد، وكل الاستعلامات بتشوف الاسم الجديد."]
+}
 };
 
 /* ================= صفحة الدرس بالقالب الموحّد ================= */
@@ -725,14 +727,14 @@ function renderUnified(sel){
     <div class="m0cols">
       <div>
         <div class="vid"><video controls playsinline preload="metadata" poster="${L.poster||''}" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="${L.v||''}"></video></div>
-        <div class="m0ex"><b>مثال محلول خطوة بخطوة</b>${(EXAMPLES[L.n]&&EXAMPLES[L.n].length)?('<ol>'+EXAMPLES[L.n].map(x=>`<li>${x}</li>`).join('')+'</ol>'):'<div class="k" style="margin-top:8px">قريب.</div>'}</div>
+        ${((EXAMPLES[CUR.id]||{})[L.n]||[]).length?`<div class="m0ex"><b>مثال محلول خطوة بخطوة</b><ol>${EXAMPLES[CUR.id][L.n].map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}
         <div class="m0q"><b>سؤالين على الدرس</b>${quiz.length?qHtml('quick',quiz.slice(0,2)):'<div class="k">قريب.</div>'}</div>
         <div class="m0q"><b>امتحان الدرس</b>${quiz.length?qHtml('exam',quiz):'<div class="k">قريب.</div>'}</div>
-        <div class="m0card" style="margin-top:12px"><h3><span class="dot"></span>الكتاب</h3>
+        ${CUR.id==="db"?`<div class="m0card" style="margin-top:12px"><h3><span class="dot"></span>الكتاب</h3>
           <a class="prow bookrow" id="booklink" href="../assets/db-book-preview.pdf" target="_blank" rel="noopener">
             <div class="thumb"><img src="media/db/cover.jpg" alt=""><span class="tagpdf">PDF</span></div>
             <div class="tx"><b>كتاب قواعد البيانات (PDF)</b><small>المرجع الكامل اللي الكورس مبني عليه · افتحه أو نزّله</small></div></a>
-        </div>
+        </div>`:''}
       </div>
       <div class="m0side">
         <div class="m0card"><h3><span class="dot"></span>الدروس</h3><div class="m0list">${rows}</div></div>
@@ -786,7 +788,7 @@ function course(sel){
   CUR=COURSES[cid]||COURSES.db;
   const LS=CUR.lessons;
   sel=Math.min(Math.max(sel||1,1),LS.length);
-  if(CUR.ready){ renderUnified(sel); return; }
+  if(CUR.id==="db" && CUR.ready){ renderUnified(sel); return; }
   const L=LS.find(x=>x.n===sel), st=lstate(L.n), p=prog(), nx=nextLesson();
   const fav=!!cstate().fav;
   const BOOK={title:"كتاب قواعد البيانات (PDF)",desc:"المرجع الكامل اللي الكورس مبني عليه · افتحه أو نزّله",file:"../assets/db-book-preview.pdf",cover:"media/db/cover.jpg"};
