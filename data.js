@@ -1,4 +1,4 @@
-window.STUDY_VER="v257";
+window.STUDY_VER="v258";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -44,7 +44,7 @@ window.STUDY = {
   },
   subjects: [
     { id: "math0", title: "Math 0", ar: "رياضة 0", active: true, lectures: [
-      { id: 1, title: "السكشن 1: العد والتباديل والتوافيق", video: "", yt: "VIfF_Ipgce4", note: NOTE,
+      { id: 1, title: "السكشن 1: العد والتباديل والتوافيق", video: "", yt: "VIfF_Ipgce4", mine: "assets/math0/l1.mp4", mineVtt: "assets/math0/l1.vtt", minePoster: "assets/math0/l1.jpg", note: NOTE,
         summary: [
           {t:"h", x:"مبدأ العد الأساسي (Fundamental Counting Principle)"},
           {t:"p", x: r`لو عندك عمليتين ورا بعض، الأولى ليها $n_1$ طريقة والتانية ليها $n_2$ طريقة، يبقى العدد الكلي $n_1 \times n_2$. وده بيتكرر لأي عدد من الخطوات.`},
