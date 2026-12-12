@@ -946,11 +946,11 @@
    "n": 5,
    "t": "إنجليزي الرياضة ٢",
    "d": "variable · constant · coefficient · equation · inequality · interval · function · domain · range · slope",
-   "dur": "—",
-   "ready": false,
-   "v": "",
-   "poster": "",
-   "cc": "",
+   "dur": "5:15",
+   "ready": true,
+   "v": "media/en/l5.mp4",
+   "poster": "media/en/l5-poster.jpg",
+   "cc": "media/en/l5.vtt",
    "thumb": "media/en/th5.jpg",
    "bullets": [
     "variable = متغير · constant = ثابت · coefficient = معامل.",
@@ -1129,17 +1129,69 @@
      "ar": "كل ما x يزيد، y يقل.",
      "x": "as = كل ما · increases = يزيد · decreases = يقل."
     }
+   ],
+   "chapters": [
+    {
+     "t": 0,
+     "time": "0:00",
+     "title": "مقدمة"
+    },
+    {
+     "t": 27.8,
+     "time": "0:27",
+     "title": "variable · constant · coefficient"
+    },
+    {
+     "t": 57.4,
+     "time": "0:57",
+     "title": "equation · inequality"
+    },
+    {
+     "t": 79.2,
+     "time": "1:19",
+     "title": "الجملة الأولى"
+    },
+    {
+     "t": 119.3,
+     "time": "1:59",
+     "title": "as · increases · decreases"
+    },
+    {
+     "t": 133.6,
+     "time": "2:13",
+     "title": "الدالة والرسم"
+    },
+    {
+     "t": 180.6,
+     "time": "3:00",
+     "title": "قالب سؤال شبه مضمون"
+    },
+    {
+     "t": 199.1,
+     "time": "3:19",
+     "title": "مصطلحات الدرس"
+    },
+    {
+     "t": 221.6,
+     "time": "3:41",
+     "title": "الخلاصة"
+    },
+    {
+     "t": 238.7,
+     "time": "3:58",
+     "title": "اقرا معايا"
+    }
    ]
   },
   {
    "n": 6,
    "t": "عرّف نفسك في ٦ جمل",
    "d": "اسم · سن · كلية · مدينة · هواية · هدف · الأخطاء الشائعة",
-   "dur": "—",
-   "ready": false,
-   "v": "",
-   "poster": "",
-   "cc": "",
+   "dur": "5:02",
+   "ready": true,
+   "v": "media/en/l6.mp4",
+   "poster": "media/en/l6-poster.jpg",
+   "cc": "media/en/l6.vtt",
    "thumb": "media/en/th6.jpg",
    "bullets": [
     "٦ جمل تكفي: اسم، سن، كلية، مدينة، هواية، هدف.",
@@ -1305,6 +1357,58 @@
      "en": "In my free time, I like building websites.",
      "ar": "في وقت فراغي، بحب أبني مواقع.",
      "x": "In my free time = في وقت فراغي · I like + ing = بحب أعمل."
+    }
+   ],
+   "chapters": [
+    {
+     "t": 0,
+     "time": "0:00",
+     "title": "مقدمة"
+    },
+    {
+     "t": 28.7,
+     "time": "0:28",
+     "title": "القالب: ٦ جمل"
+    },
+    {
+     "t": 44.4,
+     "time": "0:44",
+     "title": "الجملة الأولى"
+    },
+    {
+     "t": 65.5,
+     "time": "1:05",
+     "title": "الجملة التانية"
+    },
+    {
+     "t": 88.5,
+     "time": "1:28",
+     "title": "I like + ing"
+    },
+    {
+     "t": 113.8,
+     "time": "1:53",
+     "title": "٤ أخطاء شائعة"
+    },
+    {
+     "t": 149.9,
+     "time": "2:29",
+     "title": "كلمات التعريف"
+    },
+    {
+     "t": 172.6,
+     "time": "2:52",
+     "title": "مصطلحات الدرس"
+    },
+    {
+     "t": 191.4,
+     "time": "3:11",
+     "title": "الخلاصة"
+    },
+    {
+     "t": 207.8,
+     "time": "3:27",
+     "title": "تعريف كامل"
     }
    ]
   },
