@@ -753,8 +753,9 @@ function renderUnified(sel){
   app.querySelectorAll('.m0q').forEach(card=>{
     card.querySelectorAll('.qo').forEach(b=>{
       b.addEventListener('click',()=>{
-        const kind=card.getAttribute('data-kind'),qi=+b.getAttribute('data-qi'),oi=+b.getAttribute('data-oi');
-        const QS=JSON.parse(card.getAttribute('data-qs'));
+        const wrap=card.querySelector('[data-qs]')||card;
+        const kind=wrap.getAttribute('data-kind'),qi=+b.getAttribute('data-qi'),oi=+b.getAttribute('data-oi');
+        const QS=JSON.parse(wrap.getAttribute('data-qs'));
         if(localStorage.getItem('uq:'+CUR.id+':'+L.n+':'+kind+':'+qi)!==null)return;
         localStorage.setItem('uq:'+CUR.id+':'+L.n+':'+kind+':'+qi,String(oi));
         card.querySelectorAll('.qo[data-qi="'+qi+'"]').forEach(x=>{
