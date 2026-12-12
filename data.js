@@ -1,4 +1,4 @@
-window.STUDY_VER="v286";
+window.STUDY_VER="v287";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -717,11 +717,11 @@ window.STUDY = {
             ["Completing the square","إكمال المربع","كومپليتينج ذا سكوير"]]}
         ],
         quiz: { pass: 70, questions: [
-          {q:"What is the slope of the line through (1, 2) and (3, 6)?", o:["1", "2", "3", "4"], a:1, why:"m = (6-2)/(3-1) = 4/2 = 2."},
-          {q:"A horizontal line has a slope of:", o:["zero", "one", "infinity", "undefined"], a:0, why:"A horizontal line does not rise, so the slope is 0."},
-          {q:"What is the standard equation of a circle with center (h, k) and radius r?", o:["(x+h)^2 + (y+k)^2 = r", "(x-h)^2 + (y-k)^2 = r^2", "y = mx + b", "x^2 + y^2 = r"], a:1, why:"The circle equation is (x-h)^2 + (y-k)^2 = r^2."},
-          {q:"The parabola y = -2x^2 opens:", o:["upward", "downward", "to the right", "to the left"], a:1, why:"a is negative, so the parabola opens downward."},
-          {q:"The line y = 3x + 5 has y-intercept:", o:["3", "5", "-5", "1/3"], a:1, why:"In y = mx + b, b is the y-intercept, so it is 5."}
+          {q:"إيه ميل الخط اللي بيعدي بالنقطتين (1, 2) و(3, 6)؟", o:["1", "2", "3", "4"], a:1, why:"الميل = (6 − 2) ÷ (3 − 1) = 4 ÷ 2 = 2."},
+          {q:"الخط الأفقي ميله بيساوي إيه؟", o:["صفر", "واحد", "ما لا نهاية", "غير معرّف"], a:0, why:"الخط الأفقي مبيطلعش، فالميل صفر."},
+          {q:"إيه المعادلة القياسية للدايرة اللي مركزها (h, k) ونصف قطرها r؟", o:["$(x+h)^2 + (y+k)^2 = r$", "$(x-h)^2 + (y-k)^2 = r^2$", "$y = mx + b$", "$x^2 + y^2 = r$"], a:1, why:"معادلة الدايرة: $(x-h)^2 + (y-k)^2 = r^2$."},
+          {q:"القطع المكافئ $y = -2x^2$ بيتفتح ناحية إيه؟", o:["لفوق", "لتحت", "لليمين", "للشمال"], a:1, why:"معامل x تربيع سالب، فالقطع بيتفتح لتحت."},
+          {q:"الخط $y = 3x + 5$ بيقطع محور y عند كام؟", o:["3", "5", "-5", "1/3"], a:1, why:"في $y = mx + b$، الـ b هو تقاطع محور y، فهو 5."}
         ] } },
 { id: 3, title: "الدوال (Functions)", video: "", yt: "73D1Mr1UXgw", mine: "assets/math1/l3.mp4", mineVtt: "assets/math1/l3.vtt", minePoster: "assets/math1/l3.jpg", note: "النص الإنجليزي في الصناديق الخضرا منقول من الكتاب (Section 1.3) زي ما هو. الصيغ الرياضية اللي الكتاب طبعها في صور مكسورة في نسخة الـ PDF مكتوبة هنا بالرموز، والترجمة والشرح والامتحان مكتوبين عشانك.",
   parts: [
@@ -956,11 +956,11 @@ window.STUDY = {
 
   ],
   quiz: { pass:70, questions: [
-    {q:"What is the domain of $y=\\sqrt{x-3}$ ?", o:["$x\\ge 3$","$x\\le 3$","all real numbers","$x\\ne 3$"], a:0, why:"The number under the square root cannot be negative, so $x-3\\ge 0$, which means $x\\ge 3$."},
-    {q:"What is the range of $y=x^2$ ?", o:["$(-\\infty,\\infty)$","$[0,\\infty)$","$(-\\infty,0]$","$[1,\\infty)$"], a:1, why:"A square is never negative, and every number from 0 up is a square of something."},
-    {q:"For $f(x)=1-x$ when $x\\le 1$ and $f(x)=x^2$ when $x>1$, what is $f(2)$ ?", o:["1","0","4","-1"], a:2, why:"2 is greater than 1, so use the second rule: $2^2=4$."},
-    {q:"Which function is even?", o:["$y=x^3$","$y=x^5+x$","$y=1-x^4$","$y=2x-x^2$"], a:2, why:"Even means $f(-x)=f(x)$, and $1-(-x)^4=1-x^4$."},
-    {q:"On which interval is $y=x^2$ decreasing?", o:["$[0,\\infty)$","$(-\\infty,0]$","$(-\\infty,\\infty)$","it is never decreasing"], a:1, why:"For negative x, a bigger x gives a smaller square, so the graph falls on the left side."}
+    {q:"إيه مجال الدالة $y=\\sqrt{x-3}$؟", o:["$x\\ge 3$", "$x\\le 3$", "كل الأعداد الحقيقية", "$x\\ne 3$"], a:0, why:"اللي تحت الجذر ما ينفعش يكون سالب، فـ $x-3\\ge 0$ يعني $x\\ge 3$."},
+    {q:"إيه مدى الدالة $y=x^2$؟", o:["$(-\\infty,\\infty)$", "$[0,\\infty)$", "$(-\\infty,0]$", "$[1,\\infty)$"], a:1, why:"المربع عمره ما يكون سالب، وكل رقم من صفر وطالع هو مربع لحاجة."},
+    {q:"لو $f(x)=1-x$ لما $x\\le 1$ و$f(x)=x^2$ لما $x>1$، تبقى $f(2)$ كام؟", o:["1", "0", "4", "-1"], a:2, why:"الـ 2 أكبر من 1، فنستخدم القاعدة التانية: $2^2=4$."},
+    {q:"أنهي دالة زوجية؟", o:["$y=x^3$", "$y=x^5+x$", "$y=1-x^4$", "$y=2x-x^2$"], a:2, why:"الزوجية معناها $f(-x)=f(x)$، و$1-(-x)^4=1-x^4$."},
+    {q:"على أنهي فترة الدالة $y=x^2$ بتنقص؟", o:["$[0,\\infty)$", "$(-\\infty,0]$", "$(-\\infty,\\infty)$", "عمرها ما بتنقص"], a:1, why:"لما x سالبة، كل ما x تكبر المربع يصغر، فالرسم بينزل في الناحية الشمال."}
   ] } },
         { id: 4, title: "النهايات (Limits)", video: "", yt: "TUl_SKLfm5g", mine: "assets/math1/l4.mp4", mineVtt: "assets/math1/l4.vtt", minePoster: "assets/math1/l4.jpg", yt2: "PZQyOhSkhSw", note: "الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي مكتوبة هنا بأرقام صفحات الفصل التاني (من ١ لـ ٥) وبأرقام الـ PDF بين قوسين. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
   parts: [
@@ -1129,11 +1129,11 @@ window.STUDY = {
 
   ],
   quiz: { pass:70, questions: [
-    {q:"What is $\\lim_{x\\to 2}(x^2-x+2)$ ?", o:["2","4","0","does not exist"], a:1, why:"The function is a polynomial, so substitute x = 2: 4 - 2 + 2 = 4."},
-    {q:"What is $\\lim_{x\\to 1}\\dfrac{x-1}{x^2-1}$ ?", o:["0","1","0.5","does not exist"], a:2, why:"Factor the bottom as (x-1)(x+1), cancel (x-1), and 1/(x+1) gives 1/2."},
-    {q:"If $f(x)=k$ is a constant, what is $\\lim_{x\\to a} k$ ?", o:["0","a","k","does not exist"], a:2, why:"A constant function stays at k, so its limit is k at every point."},
-    {q:"What happens to $\\lim_{x\\to 0}\\dfrac{1}{x^2}$ ?", o:["it equals 0","it equals 1","it does not exist; the values grow without bound","it equals -1"], a:2, why:"1/x^2 gets larger and larger as x nears 0, so no real number is approached."},
-    {q:"Why does $\\lim_{x\\to 0}\\sin(\\pi/x)$ not exist?", o:["it equals 0","the values oscillate between 1 and -1","the function is a constant","it equals 1"], a:1, why:"The sine values keep swinging between 1 and -1, so they never settle near one number."}
+    {q:"كام $\\lim_{x\\to 2}(x^2-x+2)$؟", o:["2", "4", "0", "مش موجودة"], a:1, why:"الدالة كثيرة حدود، فنعوّض بـ x = 2: 4 − 2 + 2 = 4."},
+    {q:"كام $\\lim_{x\\to 1}\\dfrac{x-1}{x^2-1}$؟", o:["0", "1", "0.5", "مش موجودة"], a:2, why:"حلّل المقام (x−1)(x+1)، واختصر (x−1)، فيفضل 1÷(x+1) اللي بيدي 1÷2."},
+    {q:"لو $f(x)=k$ دالة ثابتة، تبقى $\\lim_{x\\to a} k$ كام؟", o:["0", "a", "k", "مش موجودة"], a:2, why:"الدالة الثابتة بتفضل k، فنهايتها k عند أي نقطة."},
+    {q:"إيه اللي بيحصل لـ $\\lim_{x\\to 0}\\dfrac{1}{x^2}$؟", o:["بتساوي 0", "بتساوي 1", "مش موجودة، والقيم بتكبر من غير حد", "بتساوي -1"], a:2, why:"1÷x² بتكبر أكتر وأكتر لما x تقرب من صفر، فمفيش عدد حقيقي بتقرب منه."},
+    {q:"ليه $\\lim_{x\\to 0}\\sin(\\pi/x)$ مش موجودة؟", o:["بتساوي 0", "القيم بتتذبذب بين 1 و-1", "الدالة ثابتة", "بتساوي 1"], a:1, why:"قيم الجيب بتفضل تتأرجح بين 1 و-1، فمبتستقرش عند رقم واحد."}
   ] }},
         { id: 5, title: "الاتصال (Continuity)", video: "", yt: "czVVbhO9AX8", mine: "assets/math1/l5.mp4", mineVtt: "assets/math1/l5.vtt", minePoster: "assets/math1/l5.jpg", note: "المحاضرة دي هي Section 2.2 من الفصل التاني. الفصل التاني في الكتاب بيبدأ ترقيم صفحاته من جديد، فصفحات المحاضرة دي هي صفحات ١٨ لـ ٢٥ من الفصل التاني، واللي بتقابل صفحات ٩٩ لـ ١٠٦ في ملف الـ PDF. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
   parts: [
@@ -1398,11 +1398,11 @@ window.STUDY = {
      trap:`خد بالك إن الجذر هنا ما بيبقاش مشكلة عند 0 و 1، لأن اللي تحته بيساوي 1 وصفر، والاتنين مش سالبين. المشكلة كانت هتظهر لو كان تحت الجذر رقم سالب.`}
   ],
   quiz: { pass:70, questions: [
-    {q:"A function $f$ is continuous at $x=a$ when:", o:["f(a) is defined","the limit as x approaches a exists","the limit as x approaches a equals f(a)","f is a polynomial"], a:2, why:"All three conditions together mean the limit equals the function value. That is the definition."},
-    {q:"For $f(x)=1/x^2$ when $x\\neq 0$ and $f(0)=1$, why is $f$ discontinuous at 0?", o:["f(0) is not defined","the limit at 0 does not exist","the limit equals f(0)","the function is not a fraction"], a:1, why:"f(0) is defined as 1, but 1/x^2 grows without bound, so no limit exists at 0."},
-    {q:"For $f(x)=\\dfrac{x^2-x-2}{x-2}$ when $x\\neq 2$ and $f(2)=1$, why is $f$ discontinuous at 2?", o:["f(2) is not defined","the limit at 2 does not exist","the limit is 3 but f(2) = 1","the function has no graph"], a:2, why:"Factor the top as (x-2)(x+1), cancel, and the limit is x+1 = 3. That is not equal to 1."},
-    {q:"What value of $a$ makes $f(x)=x^2-1$ for $x<3$ and $f(x)=2ax$ for $x\\ge 3$ continuous at $x=3$?", o:["3/4","8","4/3","6"], a:2, why:"The left limit is 9-1 = 8, and f(3) = 6a. Set 8 = 6a, so a = 8/6 = 4/3."},
-    {q:"Why is $f(x)=1-\\sqrt{1-x^2}$ continuous on $[-1,1]$?", o:["because it is a polynomial","because at each endpoint the one-sided limit equals the function value","because f(-1) is not defined","because the denominator is not zero"], a:1, why:"Inside the interval the root is defined and the function is a combination of continuous ones. At -1 and 1 we only have one side, and that one-sided limit equals f there."}
+    {q:"الدالة $f$ متصلة عند $x=a$ لما:", o:["$f(a)$ معرّفة", "النهاية عند a موجودة", "النهاية عند a بتساوي $f(a)$", "الدالة كثيرة حدود"], a:2, why:"التلات شروط مع بعض معناها إن النهاية بتساوي قيمة الدالة، وده معنى الاتصال."},
+    {q:"لو $f(x)=1/x^2$ لما $x\\neq 0$ و$f(0)=1$، ليه $f$ غير متصلة عند 0؟", o:["$f(0)$ مش معرّفة", "النهاية عند 0 مش موجودة", "النهاية بتساوي $f(0)$", "الدالة مش كسر"], a:1, why:"$f(0)$ معرّفة بـ1، بس 1÷x² بتكبر من غير حد، فمفيش نهاية عند 0."},
+    {q:"لو $f(x)=\\dfrac{x^2-x-2}{x-2}$ لما $x\\neq 2$ و$f(2)=1$، ليه $f$ غير متصلة عند 2؟", o:["$f(2)$ مش معرّفة", "النهاية عند 2 مش موجودة", "النهاية 3 بس $f(2) = 1$", "الدالة ملها رسم"], a:2, why:"حلّل البسط (x−2)(x+1) واختصر، فالنهاية x+1 = 3، ودي مش بتساوي $f(2)$."},
+    {q:"أنهي قيمة لـ $a$ بتخلي $f(x)=x^2-1$ لما $x<3$ و$f(x)=2ax$ لما $x\\ge 3$ متصلة عند $x=3$؟", o:["3/4", "8", "4/3", "6"], a:2, why:"النهاية من الشمال 9 − 1 = 8، و$f(3) = 6a$. نساوي: 8 = 6a، يعني a = 8÷6 = 4÷3."},
+    {q:"ليه $f(x)=1-\\sqrt{1-x^2}$ متصلة على $[-1,1]$؟", o:["لأنها كثيرة حدود", "لأن عند كل طرف النهاية من ناحية واحدة بتساوي قيمة الدالة", "لأن $f(-1)$ مش معرّفة", "لأن المقام مش صفر"], a:1, why:"جوه الفترة الجذر معرّف والدالة تركيب لدوال متصلة، وعند الطرفين النهاية من ناحية واحدة بتساوي قيمة الدالة."}
   ] }},
         { id: 6, title: "المشتقة ومعدلات التغير", video: "", yt: "RZYAZu5P-S8", mine: "assets/math1/l6.mp4", mineVtt: "assets/math1/l6.vtt", minePoster: "assets/math1/l6.jpg", yt2: "EnRISZHE5Fg", note: "المحاضرة دي هي بداية الفصل التالت من الكتاب (Chapter 3: Differentiation)، وصفحاتها من ١ لـ ٥ من الفصل التالت، واللي بتقابل صفحات ١٠٧ لـ ١١١ في ملف الـ PDF. النص الإنجليزي في الصناديق الخضرا منقول من الكتاب زي ما هو، والترجمة والشرح والامتحان مكتوبين عشانك.",
   parts: [
@@ -1553,11 +1553,11 @@ window.STUDY = {
      trap:`ميل صفر مش معناه إن الدالة صفر. الدالة ممكن تكون عند قيمة كبيرة جداً وميلها صفر في نفس الوقت.`}
   ],
   quiz: { pass:70, questions: [
-    {q:"The derivative of a function at a point is:", o:["the value of the function there","the slope of the tangent line there","the area under the curve there","the value of x there"], a:1, why:"The derivative is the slope of the tangent at that point, found as a limit of secant slopes."},
-    {q:"The difference quotient of $f$ at $x_0$ with increment $h$ is:", o:["f(x0 + h) + f(x0)","[f(x0 + h) - f(x0)] / h","h / [f(x0 + h) - f(x0)]","f(x0) / h"], a:1, why:"It is the change in the function value divided by the change in x."},
-    {q:"What is the slope of $y=1/x$ at $x=a$?", o:["$1/a^2$","$-1/a^2$","$-a^2$","$a^2$"], a:1, why:"Working out the difference quotient gives -1/(a(a+h)), and as h goes to 0 that is -1/a^2."},
-    {q:"At which points does the curve $y=1/x$ have slope $-1/4$?", o:["(2, 1/2) only","(-2, -1/2) only","(2, 1/2) and (-2, -1/2)","(4, 1/4)"], a:2, why:"Setting -1/a^2 = -1/4 gives a^2 = 4, so a = 2 or a = -2."},
-    {q:"What does $dy/dx$ mean?", o:["the derivative of y with respect to x","y divided by x","the value of y when x is zero","the slope of the x-axis"], a:0, why:"It is one of the standard notations for the derivative of y with respect to x."}
+    {q:"مشتقة الدالة عند نقطة هي:", o:["قيمة الدالة عندها", "ميل المماس عندها", "المساحة تحت المنحنى عندها", "قيمة x عندها"], a:1, why:"المشتقة هي ميل المماس عند النقطة، وبتتحسب كنهاية ميل القاطعين."},
+    {q:"حاصل فرق الميل للدالة $f$ عند $x_0$ بزيادة $h$ بيساوي إيه؟", o:["f(x0 + h) + f(x0)", "[f(x0 + h) - f(x0)] ÷ h", "h ÷ [f(x0 + h) - f(x0)]", "f(x0) ÷ h"], a:1, why:"هو تغيّر قيمة الدالة مقسوم على تغيّر x."},
+    {q:"إيه ميل $y=1/x$ عند $x=a$؟", o:["$1/a^2$", "$-1/a^2$", "$-a^2$", "$a^2$"], a:1, why:"حاصل فرق الميل بيطلع $-1/(a(a+h))$، ولما h تقرب من صفر بيبقى $-1/a^2$."},
+    {q:"عند أنهي نقط المنحنى $y=1/x$ ميله $-1/4$؟", o:["(2, 1/2) بس", "(-2, -1/2) بس", "(2, 1/2) و(-2, -1/2)", "(4, 1/4)"], a:2, why:"نساوي $-1/a^2 = -1/4$ فيبقى $a^2 = 4$، يعني a = 2 أو a = -2."},
+    {q:"$dy/dx$ معناها إيه؟", o:["مشتقة y بالنسبة لـ x", "y مقسومة على x", "قيمة y لما x تساوي صفر", "ميل محور x"], a:0, why:"دي واحدة من الصيغ المعروفة لمشتقة y بالنسبة لـ x."}
   ] }},
 { id: 7, title: "قواعد الاشتقاق ومشتقات الدوال المثلثية", video: "", soon: true, soonMsg: "الفيديو والملخص والامتحان لسه بيتكتبوا", summary: null, quiz: null },
 { id: 8, title: "قاعدة السلسلة والاشتقاق الضمني", video: "", soon: true, soonMsg: "الفيديو والملخص والامتحان لسه بيتكتبوا", summary: null, quiz: null },
