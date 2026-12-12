@@ -1,4 +1,4 @@
-window.STUDY_VER="v266";
+window.STUDY_VER="v267";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -1569,7 +1569,18 @@ window.STUDY = {
 ],
       refs: [{ title: "كتاب Math 1 (Calculus) - Tikrit University", sub: "مرجع PDF بالإنجليزي، ٢١٢ صفحة", href: "assets/math1-calculus.pdf" }] },
     
-    { id: "physics", title: "Semiconductors", ar: "أشباه موصلات", lectures: [] },
+    { id: "physics", title: "Semiconductors", ar: "أشباه موصلات", active: true, lectures: [
+      { id: 1, title: "المحاضرة ١ — مقدمة في أشباه الموصلات (شرح د. أشرف)", yt: "CtbFwFxl1bo", mine: "", summary: [] },
+      { id: 2, title: "المحاضرة ٢ (شرح د. أشرف)", yt: "Q2DgDYVRaRk", mine: "", summary: [] },
+      { id: 3, title: "المحاضرة ٣ (شرح د. أشرف)", yt: "ifG84eUAYlI", mine: "", summary: [] },
+      { id: 4, title: "المحاضرة ٤ — جزئين (شرح د. أشرف)", yt: "drRmHl8E9Bk", yt2: "RX-Ja29kluk", yt2sub: "الجزء التاني", mine: "", summary: [] },
+      { id: 5, title: "المحاضرة ٥ (شرح د. أشرف)", yt: "TOO3DJ4Ttr4", mine: "", summary: [] },
+      { id: 6, title: "المحاضرة ٦ (شرح د. أشرف)", yt: "eKdHFjvCngQ", mine: "", summary: [] },
+      { id: 7, title: "المحاضرة ٧ (شرح د. أشرف)", yt: "r0hYt2rsdMQ", mine: "", summary: [] },
+      { id: 8, title: "المحاضرة ٨ (شرح د. أشرف)", yt: "hIQu-fDjnT4", mine: "", summary: [] },
+      { id: 9, title: "الدايود — شرح إضافي (محمد ماهر)", yt: "s96xdmSY93k", mine: "", summary: [] },
+      { id: 10, title: "المكثف والملف — شرح إضافي (SREE Tutorials)", yt: "BtWzsw9_6YM", mine: "", summary: [] }
+    ] },
     { id: "creative", title: "Creative Thinking", ar: "التفكير الإبداعي", lectures: [] },
     { id: "report", title: "Report Writing", ar: "كتابة التقارير", active: true, lectures: [
       { id: 1, title: "المحاضرة 1: مقدمة في الكتابة الفنية والعلمية", video: "assets/videos/report-l1.mp4",

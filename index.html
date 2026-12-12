@@ -498,7 +498,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=266"></script>
+<script src="data.js?v=267"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=13"></script>
@@ -524,7 +524,7 @@ chev:'<svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'};
 function passed(s,l){return !!(P[s]&&P[s][l])}
 var FREE_UNTIL=Date.parse("2026-12-09T23:59:59+02:00");
 function freeNow(){return Date.now()<FREE_UNTIL}
-function unlocked(sub,i){if(sub&&(sub.id==='math0'||sub.id==='report'||sub.id==='discrete'))return true;if(freeNow())return true;if(i===0)return true;if(sub&&isForceOpen(sub.id,sub.lectures[i].id))return true;var p=sub.lectures[i-1];return passed(sub.id,p.id)||(!!p.soon&&unlocked(sub,i-1))}
+function unlocked(sub,i){if(sub&&(sub.id==='math0'||sub.id==='report'||sub.id==='discrete'||sub.id==='physics'))return true;if(freeNow())return true;if(i===0)return true;if(sub&&isForceOpen(sub.id,sub.lectures[i].id))return true;var p=sub.lectures[i-1];return passed(sub.id,p.id)||(!!p.soon&&unlocked(sub,i-1))}
 function inApp(){return /WhatsApp|FBAN|FBAV|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent)}
 function ytSrc(id,st){return "https://www.youtube.com/embed/"+id+"?rel=0&playsinline=1&modestbranding=1&enablejsapi=1"+(st?"&start="+st:"")+"&origin="+encodeURIComponent(location.origin)}
 function ytId(v){if(!v)return"";var m=String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(v)?v:"")}
@@ -2316,7 +2316,8 @@ function sbPlayers(s,l){
   var alt2=l.yt2?ytId(l.yt2):'';
   var a=altFor?altFor(s.id,l):null;
   if(!alt2&&a&&a.v)alt2=a.v;
-  if(alt2)out.push({label:'مشغل ٢',sub:(s.id==='math1'?'MENOX':((a&&a.who)||'شرح عربي')),kind:'yt',src:alt2});
+  if(alt2&&out[0]&&out[0].kind==='yt'&&out[0].src===alt2)alt2='';
+  if(alt2)out.push({label:'مشغل ٢',sub:(l.yt2sub||(s.id==='math1'?'MENOX':((a&&a.who)||'شرح عربي'))),kind:'yt',src:alt2});
   return out;
 }
 function sbPlayerBox(pl){
@@ -2361,9 +2362,9 @@ function subjPage(sid,n){
   if(l.mine2&&/^assets\/.*\.mp4$/.test(l.mine2)){
     h+='<div style="margin-top:10px"><div class="partlbl">الجزء التاني</div><div class="vid"><video controls playsinline preload="metadata" poster="'+esc(l.minePoster2||l.mine2.replace(/\.mp4$/,'.jpg'))+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+esc(l.mine2)+'"></video></div></div>';
   }
-  h+='<div class="m0ex"><b>مثال محلول خطوة بخطوة</b>'+(exs||'<div class="k" style="margin-top:8px">المثال المحلول هيتضاف مع تحديث محتوى المحاضرة.</div>')+'</div>';
-  h+='<div class="m0q"><b>سؤالين على المحاضرة</b>'+(quiz.length?sbQuiz(sid,l,2,'quick'):'<div class="k">الأسئلة لسه.</div>')+'</div>';
-  h+='<div class="m0q"><b>امتحان المحاضرة</b>'+(quiz.length?sbQuiz(sid,l,quiz.length,'exam'):'<div class="k">الامتحان لسه.</div>')+'</div>';
+  if(exs)h+='<div class="m0ex"><b>مثال محلول خطوة بخطوة</b>'+exs+'</div>';
+  if(quiz.length)h+='<div class="m0q"><b>سؤالين على المحاضرة</b>'+sbQuiz(sid,l,2,'quick')+'</div>';
+  if(quiz.length)h+='<div class="m0q"><b>امتحان المحاضرة</b>'+sbQuiz(sid,l,quiz.length,'exam')+'</div>';
   h+='</div>';
   h+='<div class="m0side">';
   h+='<div class="m0card"><h3><span class="dot"></span>المحاضرات</h3><div class="m0list">'+rows+'</div></div>';
