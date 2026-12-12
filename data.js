@@ -1,4 +1,4 @@
-window.STUDY_VER="v271";
+window.STUDY_VER="v272";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -1570,7 +1570,7 @@ window.STUDY = {
       refs: [{ title: "كتاب Math 1 (Calculus) - Tikrit University", sub: "مرجع PDF بالإنجليزي، ٢١٢ صفحة", href: "assets/math1-calculus.pdf" }] },
     
     { id: "physics", title: "Semiconductors", ar: "أشباه موصلات", active: true, lectures: [
-      { id: 1, title: "أساسيات الدوائر ووحدات القياس", yt: "CtbFwFxl1bo", mine: "",
+      { id: 1, title: "أساسيات الدوائر ووحدات القياس", yt2: "CtbFwFxl1bo", yt2sub: "شرح د. أشرف", mine: "assets/physics/l1.mp4", mineVtt: "assets/physics/l1.vtt", minePoster: "assets/physics/l1.jpg",
         summary: [
           {t:"h", x:"إيه اللي بندرسه؟"},
           {t:"p", x:"تحليل الدايرة معناه إيجاد الجهد على كل عنصر والتيار اللي بيمر فيه. الدايرة كلها مبنية على نظرية الدوائر ونظرية المجالات الكهرومغناطيسية."},

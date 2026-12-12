@@ -498,7 +498,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=271"></script>
+<script src="data.js?v=272"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=13"></script>
@@ -2309,7 +2309,7 @@ function sbBlock(b,mode){
 function sbPlayers(s,l){
   var out=[];
   var mine=(l.mine&&/^assets\/.*\.mp4$/.test(l.mine))?l.mine:((l.video&&/^assets\/.*\.mp4$/.test(l.video))?l.video:'');
-  if(mine)out.push({label:'مشغل ١',sub:'شرح أحمودي',kind:'file',src:mine,poster:l.minePoster||l.videoPoster||mine.replace(/\.mp4$/,'.jpg')});
+  if(mine)out.push({label:'مشغل ١',sub:'شرح أحمودي',kind:'file',src:mine,poster:l.minePoster||l.videoPoster||mine.replace(/\.mp4$/,'.jpg'),vtt:l.mineVtt||l.videoVtt||mine.replace(/\.mp4$/,'.vtt')});
   else if(l.mine&&ytId(l.mine))out.push({label:'مشغل ١',sub:'شرح أحمودي',kind:'yt',src:ytId(l.mine)});
   else if(l.video&&ytId(l.video)&&l.video!=='none')out.push({label:'مشغل ١',sub:'فيديو المحاضرة',kind:'yt',src:ytId(l.video)});
   else if(l.yt)out.push({label:'مشغل ١',sub:'فيديو المحاضرة',kind:'yt',src:ytId(l.yt)});
@@ -2322,7 +2322,7 @@ function sbPlayers(s,l){
 }
 function sbPlayerBox(pl){
   if(!pl)return '<div class="vid"><div class="vph">مفيش فيديو للمحاضرة دي لحد دلوقتي</div></div>';
-  if(pl.kind==='file')return '<div class="vid"><video controls playsinline preload="metadata" poster="'+esc(pl.poster)+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+esc(pl.src)+'"></video></div>';
+  if(pl.kind==='file')return '<div class="vid"><video controls playsinline preload="metadata" poster="'+esc(pl.poster)+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+esc(pl.src)+'">'+(pl.vtt?'<track kind="subtitles" srclang="ar" label="عربي" src="'+esc(pl.vtt)+'" default>':'')+'</video></div>';
   return '<div class="vid"><iframe src="'+ytSrc(pl.src,0)+'" title="'+esc(pl.label)+'" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
 }
 function subjPage(sid,n){
