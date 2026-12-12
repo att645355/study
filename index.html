@@ -498,7 +498,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=260"></script>
+<script src="data.js?v=261"></script>
 <script src="discrete.js?v=1"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=13"></script>
@@ -2292,13 +2292,13 @@ function sbBlock(b,mode){
   if(b.t==='p')return '<div class="k">'+m0Lt(b.x)+'</div>';
   if(b.t==='f')return '<div class="k" dir="ltr" style="text-align:center">$'+b.x+'$</div>';
   if(b.t==='n')return '<div class="k" style="color:#7a5c00">• '+esc(b.x)+'</div>';
-  if(b.t==='ul')return '<ul>'+b.x.map(function(x){return '<li>'+m0Lt(x)+'</li>'}).join('')+'</ul>';
+  if(b.t==='ul')return '<ul>'+[].concat(b.x||[]).map(function(x){return '<li>'+m0Lt(x)+'</li>'}).join('')+'</ul>';
   if(b.t==='src'){
-    var en=(b.en||[]).map(function(x){return '<div dir="ltr" style="text-align:left">'+esc(x)+'</div>'}).join('');
-    var ar2=(b.ar||[]).map(function(x){return '<div>'+m0Lt(x)+'</div>'}).join('');
+    var en=[].concat(b.en||[]).map(function(x){return '<div dir="ltr" style="text-align:left">'+esc(x)+'</div>'}).join('');
+    var ar2=[].concat(b.ar||[]).map(function(x){return '<div>'+m0Lt(x)+'</div>'}).join('');
     return '<div class="k"><div style="background:#f7f8f3;border-radius:10px;padding:8px;margin:6px 0;font-size:12.5px">'+en+'</div><div>'+ar2+'</div></div>';
   }
-  if(b.t==='ex')return '<div class="k">'+((b.x||[]).map(function(x){
+  if(b.t==='ex')return '<div class="k">'+([].concat(b.x||[]).map(function(x){
       if(x.t==='ul')return '<ul>'+x.x.map(function(y){return '<li>'+m0Lt(y)+'</li>'}).join('')+'</ul>';
       return '<div>'+m0Lt(x.x||'')+'</div>';
     }).join(''))+'</div>';
