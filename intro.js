@@ -195,11 +195,11 @@ L.push({ id: 1, title: "المحاضرة 1: الحاسب إيه وأنواعه",
   ]),
  ],
  quiz: { pass: 70, questions: [
-  Q("A computer processes data using the:", ["Printer", "CPU", "Keyboard", "Monitor"], 1, "The CPU does the processing."),
-  Q("Which device is used to manage network resources?", ["Desktop", "Server", "Tablet", "Laptop"], 1, "A server provides services to other computers."),
-  Q("The first generation of computers used:", ["Transistors", "Vacuum tubes", "Microprocessors", "Integrated circuits"], 1, "The first generation used vacuum tubes."),
-  Q("Which type of computer is the most powerful?", ["Microcomputer", "Minicomputer", "Mainframe", "Supercomputer"], 3, "Supercomputers are the most powerful."),
-  Q("Data after processing is called:", ["A program", "An algorithm", "Information", "Hardware"], 2, "Processed data becomes information.")
+  Q("الكمبيوتر بيعالج البيانات باستخدام إيه؟", ["الطابعة", "المعالج CPU", "الكيبورد", "الشاشة"], 1, "المعالج هو اللي بيعمل المعالجة."),
+  Q("أنهي جهاز بيستخدم لإدارة موارد الشبكة؟", ["ديسك توب", "سيرفر", "تابلت", "لابتوب"], 1, "السيرفر بيقدم خدمات لباقي الأجهزة."),
+  Q("الجيل الأول من الكمبيوترات كان بيستخدم إيه؟", ["الترانزستور", "الصمامات المفرغة (Vacuum tubes)", "المعالجات الدقيقة", "الدوائر المتكاملة"], 1, "الجيل الأول كان بيستخدم الصمامات المفرغة."),
+  Q("أنهي نوع كمبيوتر هو الأقوى؟", ["ميكرو كمبيوتر", "ميني كمبيوتر", "مين فريم", "سوبر كمبيوتر"], 3, "السوبر كمبيوتر هو الأقوى في الأنواع."),
+  Q("البيانات بعد المعالجة اسمها إيه؟", ["برنامج", "خوارزمية", "معلومة", "هاردوير"], 2, "البيانات بعد ما تتعالج بتبقى معلومة.")
  ] } });
 L.push({ id: 2, title: "المحاضرة 2: أنظمة الأعداد والجبر البوليني", video: "none", mine: "assets/intro/l2.mp4", mineVtt: "assets/intro/l2.vtt", minePoster: "assets/intro/l2.jpg", note: NOTE,
  summary: [
@@ -283,11 +283,11 @@ L.push({ id: 2, title: "المحاضرة 2: أنظمة الأعداد والجب
   Rc(["صف بـ 1 = منتيرم", "اجمعهم بـ OR", "بسّط لأقل حدود"])
  ],
  quiz: { pass: 70, questions: [
-  Q("How many bits are in one byte?", ["4", "8", "16", "32"], 1, "One byte has 8 bits, so it can hold 256 values."),
-  Q("What is the base of the hexadecimal system?", ["2", "8", "10", "16"], 3, "Hexadecimal is base 16, using 0 to 9 and A to F."),
-  Q("Convert 23 to binary.", ["10111", "11011", "10011", "11101"], 0, "Divide by 2 and read the remainders bottom to top: 10111."),
-  Q("What is 1 + 1 in binary?", ["0", "1", "10", "11"], 2, "1+1 gives sum 0 and carry 1, so the answer is 10."),
-  Q("De Morgan: what is (A+B)' equal to?", ["A'+B'", "A'B'", "AB", "A+B"], 1, "Break the bar and change the sign: (A+B)' = A'B'.")
+  Q("البايت الواحد فيه كام بت؟", ["4", "8", "16", "32"], 1, "البايت 8 بت، يعني بيشيل 256 قيمة."),
+  Q("نظام الستة عشر (Hexadecimal) أساسه كام؟", ["2", "8", "10", "16"], 3, "الستة عشر أساسه 16، وبيستخدم 0 إلى 9 وبعدها A إلى F."),
+  Q("حوّل 23 للنظام الثنائي.", ["10111", "11011", "10011", "11101"], 0, "اقسم على 2 واقرأ البواقي من تحت لفوق: 10111."),
+  Q("1 + 1 في النظام الثنائي بيساوي إيه؟", ["0", "1", "10", "11"], 2, "1+1 بيدي 0 مع ترحيل 1، فالنتيجة 10."),
+  Q("دي مورجان: (A+B)' بتساوي إيه؟", ["A'+B'", "A'B'", "AB", "A+B"], 1, "اكسر الخط وغيّر الإشارة: (A+B)' = A'B'.")
  ] } });
 
 L.push({ id: 3, title: "المحاضرة 3: مقدمة في جافا وأنواع البيانات", video: "none", mine: "assets/intro/l3.mp4", mineVtt: "assets/intro/l3.vtt", minePoster: "assets/intro/l3.jpg", note: NOTE,
@@ -445,11 +445,11 @@ L.push({ id: 3, title: "المحاضرة 3: مقدمة في جافا وأنوا�
 
  ],
  quiz: { pass: 70, questions: [
-  Q("What does a compiler do?", ["Runs the program line by line", "Translates the whole source code into machine code", "Finds logic errors", "Prints the output"], 1, "A compiler translates all the source code into a machine-code file first."),
-  Q("Which method must a Java class have so it can run?", ["start", "run", "main", "print"], 2, "The program starts from the main method."),
-  Q("What is the size of an int in Java?", ["8 bits", "16 bits", "32 bits", "64 bits"], 2, "int is 32 bits."),
-  Q("What does 5 / 2 give in Java?", ["2.5", "2", "3", "1"], 1, "Both numbers are integers, so the division is integer division and gives 2."),
-  Q("Which error does the compiler find?", ["Runtime error", "Logic error", "Syntax error", "None of them"], 2, "Syntax errors are detected by the compiler.")
+  Q("المترجم (compiler) بيعمل إيه؟", ["بيشغّل البرنامج سطر سطر", "بيترجم الكود كله لكود آلة مرة واحدة", "بيكتشف أخطاء المنطق", "بيطبع النتيجة"], 1, "المترجم بيترجم الكود كله لملف كود آلة الأول."),
+  Q("كلاس جافا لازم يكون فيه أنهي دالة عشان يشتغل؟", ["start", "run", "main", "print"], 2, "البرنامج بيبدأ من دالة main."),
+  Q("حجم النوع int في جافا كام؟", ["8 بت", "16 بت", "32 بت", "64 بت"], 2, "الـ int حجمه 32 بت."),
+  Q("5 / 2 بتدي إيه في جافا؟", ["2.5", "2", "3", "1"], 1, "الرقمين صحيحين، فالقسمة قسمة صحيحة وبتدي 2."),
+  Q("أنهي نوع أخطاء بيكتشفه المترجم؟", ["خطأ وقت التشغيل", "خطأ منطقي", "خطأ في الصياغة (Syntax)", "ولا واحد فيهم"], 2, "أخطاء الصياغة بيكتشفها المترجم.")
  ] } });
 
 L.push({ id: 4, title: "المحاضرة 4: جمل التحكم (if و switch والحلقات)", video: "none", mine: "assets/intro/l4.mp4", mineVtt: "assets/intro/l4.vtt", minePoster: "assets/intro/l4.jpg", note: NOTE,
@@ -569,11 +569,11 @@ L.push({ id: 4, title: "المحاضرة 4: جمل التحكم (if و switch و
 
  ],
  quiz: { pass: 70, questions: [
-  Q("What does a do-while loop do?", ["Runs zero times if the condition is false", "Runs the body first, then checks the condition", "Never ends", "Checks the condition before the body"], 1, "do-while runs the body once before testing the condition."),
-  Q("Why do we write break at the end of a case in switch?", ["To stop the whole program", "To go to the next case", "To end that case only", "It is not needed"], 2, "Without break, the next case also runs."),
-  Q("What is y = (x > 0) ? 1 : -1; equal to?", ["if (x > 0) y = 1; else y = -1;", "y = 1 always", "y = -1 always", "A loop"], 0, "The ? : operator is a short if/else."),
-  Q("Which loop is best when the number of repetitions is known?", ["while", "do-while", "for", "None"], 2, "Use for when you know how many times to repeat."),
-  Q("Where does the else go when there are no braces?", ["With the first if", "With the nearest if before it", "With the last if in the file", "Nowhere"], 1, "The else matches the nearest if in the same block.")
+  Q("حلقة do-while بتعمل إيه؟", ["بتشتغل صفر مرة لو الشرط غلط", "بتنفذ الجسم الأول وبعدين تفحص الشرط", "مبتخلصش أبدًا", "بتفحص الشرط قبل الجسم"], 1, "do-while بتنفذ الجسم مرة قبل ما تفحص الشرط."),
+  Q("ليه بنكتب break في آخر كل case في switch؟", ["عشان نوقف البرنامج كله", "عشان نروح للـ case اللي بعده", "عشان ننهي الـ case دي بس", "مش محتاجة"], 2, "من غير break الـ case اللي بعدها بتنفذ كمان."),
+  Q("y = (x > 0) ? 1 : -1; بتساوي إيه؟", ["if (x > 0) y = 1; else y = -1;", "y = 1 دايمًا", "y = -1 دايمًا", "حلقة تكرار"], 0, "المعامل ? : هو if/else مختصرة."),
+  Q("أنهي حلقة أفضل لما نعرف عدد التكرار؟", ["while", "do-while", "for", "ولا واحدة"], 2, "استخدم for لما تعرف عدد المرات."),
+  Q("الـ else بتروح لمين لما مفيش أقواس؟", ["لأول if", "لأقرب if قبلها", "لآخر if في الملف", "لمكان محدد"], 1, "الـ else بتتبع أقرب if في نفس البلوك.")
  ] } });
 
 L.push({ id: 5, title: "المحاضرة 5: الشبكات والاتصالات", video: "none", mine: "assets/intro/l5.mp4", mineVtt: "assets/intro/l5.vtt", minePoster: "assets/intro/l5.jpg", note: NOTE,
@@ -673,11 +673,11 @@ L.push({ id: 5, title: "المحاضرة 5: الشبكات والاتصالات"
   Rc(["EDI، حجوزات، بنوك، طب عن بعد", "Safe = سليمة، Secure = محمية"])
  ],
  quiz: { pass: 70, questions: [
-  Q("What is the main difference between a hub and a switch?", ["A hub is faster", "A switch sends data only to the intended device", "A hub uses IP addresses", "There is no difference"], 1, "A hub broadcasts to every device, a switch sends only to the target."),
-  Q("Which network covers a single city?", ["LAN", "MAN", "WAN", "PAN"], 1, "MAN covers one city and usually joins several LANs."),
-  Q("What does a router use to forward data?", ["MAC addresses only", "IP addresses", "Passwords", "Port numbers"], 1, "A router uses IP addresses to choose the best path."),
-  Q("What is an extranet?", ["A public network for everyone", "An intranet opened to business partners", "A type of LAN cable", "A firewall"], 1, "An extranet is an intranet that partners can also access."),
-  Q("What does TCP do with a long message?", ["Sends it as one block", "Breaks it into small packets", "Deletes it", "Compresses it"], 1, "TCP breaks the message into packets with addresses and sequence numbers.")
+  Q("الفرق الأساسي بين الـ hub والـ switch إيه؟", ["الـ hub أسرع", "الـ switch بيبعت البيانات للجهاز المقصود بس", "الـ hub بيستخدم عناوين IP", "مفيش فرق"], 1, "الـ hub بيبعت لكل الأجهزة، والـ switch بيبعت للهدف بس."),
+  Q("أنهي شبكة بتغطي مدينة واحدة؟", ["LAN", "MAN", "WAN", "PAN"], 1, "الـ MAN بتغطي مدينة وبتوصل أكتر من LAN."),
+  Q("الراوتر بيستخدم إيه عشان يوجّه البيانات؟", ["عناوين MAC بس", "عناوين IP", "كلمات السر", "أرقام المنافذ"], 1, "الراوتر بيستخدم عناوين IP عشان يختار أفضل مسار."),
+  Q("الإكسترانت (Extranet) إيه؟", ["شبكة عامة للكل", "إنترانت مفتوحة لشركاء العمل", "نوع كابل LAN", "جدار حماية"], 1, "الإكسترانت إنترانت بيقدر الشركاء يدخلوها."),
+  Q("الـ TCP بيعمل إيه مع الرسالة الطويلة؟", ["بيبعتاها كتلة واحدة", "بيقسمها لحزم صغيرة", "بيمسحها", "بيضغطها"], 1, "TCP بيقسم الرسالة لحزم فيها عناوين وأرقام ترتيب.")
  ] } });
 
 L.push({ id: 6, title: "المحاضرة 6: حل المشكلات والخوارزميات", video: "none", mine: "assets/intro/l6.mp4", mineVtt: "assets/intro/l6.vtt", minePoster: "assets/intro/l6.jpg", note: NOTE,
@@ -742,11 +742,11 @@ L.push({ id: 6, title: "المحاضرة 6: حل المشكلات والخوار
   Rc(["Testing و Debugging", "syntax، runtime، logic", "اختبر الحالات الحدية"])
  ],
  quiz: { pass: 70, questions: [
-  Q("What are the three parts of the IPO model?", ["Input, Process, Output", "Start, Stop, Print", "Read, Write, Save", "If, Else, End"], 0, "IPO means Input, Process and Output."),
-  Q("Which property says an algorithm must finish after a limited number of steps?", ["Input", "Output", "Finiteness", "Effectiveness"], 2, "Finiteness means it ends after a limited number of steps."),
-  Q("Which flowchart symbol is used for a decision?", ["Oval", "Rectangle", "Diamond", "Parallelogram"], 2, "A decision uses a diamond."),
-  Q("What is pseudocode?", ["A real programming language", "An English-like way to describe an algorithm", "A flowchart symbol", "A type of error"], 1, "Pseudocode describes the steps in simple English-like form."),
-  Q("What is the first step of problem solving?", ["Writing the code", "Testing", "Problem definition", "Debugging"], 2, "First you must understand exactly what must be solved.")
+  Q("نموذج IPO بيتكون من إيه؟", ["إدخال، معالجة، إخراج", "بداية، نهاية، طباعة", "قراءة، كتابة، حفظ", "if، else، end"], 0, "IPO يعني إدخال ومعالجة وإخراج."),
+  Q("أنهي خاصية بتقول إن الخوارزمية لازم تخلص بعد عدد خطوات محدود؟", ["الإدخال", "الإخراج", "الانتهائية (Finiteness)", "الفاعلية"], 2, "الانتهائية معناها إنها بتخلص بعد عدد خطوات محدود."),
+  Q("أنهي شكل في الفلو تشارت بنستخدمه للقرار؟", ["الشكل البيضاوي", "المستطيل", "المعيّن", "متوازي الأضلاع"], 2, "القرار بيتاخد شكل معيّن (Diamond)."),
+  Q("الـ pseudocode إيه؟", ["لغة برمجة حقيقية", "طريقة شبه الإنجليزي لوصف الخوارزمية", "شكل في الفلو تشارت", "نوع من الأخطاء"], 1, "الـ pseudocode بيوصف الخطوات بشكل بسيط شبه الإنجليزي."),
+  Q("أول خطوة في حل المشكلة إيه؟", ["كتابة الكود", "الاختبار", "تحديد المشكلة", "التصحيح"], 2, "الأول لازم تفهم بالظبط المطلوب حلّه.")
  ] } });
 
 
@@ -763,18 +763,18 @@ L.push({ id: 6, title: "المحاضرة 6: حل المشكلات والخوار
     l2.title = "المحاضرة 2: أنظمة الأعداد (Number Systems)";
     l2.summary = A;
     l2.quiz = { pass: 70, questions: QZ.slice(0, 4).concat([
-      Q("What is the 2's complement of 0101?", ["1010", "1011", "0101", "1101"], 1, "Flip the bits to get 1010, then add 1 = 1011."),
-      Q("The octal number 17 equals in decimal:", ["15", "17", "23", "16"], 0, "1×8 + 7 = 15.")
+      Q("الـ 2's complement للرقم 0101 إيه؟", ["1010", "1011", "0101", "1101"], 1, "اقلب البتات تطلع 1010، وزوّد 1 فتبقى 1011."),
+      Q("الرقم الثماني 17 بيساوي كام في النظام العشري؟", ["15", "17", "23", "16"], 0, "1×8 + 7 = 15.")
     ]) };
     var l3 = {
       id: 3, title: "المحاضرة 3: الجبر البوليني (Boolean Algebra)",
       video: "none", mine: "", mineVtt: "", minePoster: "", note: NOTE,
       summary: B,
       quiz: { pass: 70, questions: [QZ[4]].concat([
-        Q("A NAND gate outputs 1 when:", ["both inputs are 1", "both inputs are 0", "any input is 0", "the inputs differ"], 2, "NAND is NOT(AND): it outputs 0 only when both inputs are 1."),
-        Q("Which theorem is used to simplify A + A·B ?", ["A·B", "A", "B", "A + B"], 1, "Absorption: A + A·B = A."),
-        Q("SOP means:", ["Sum of Products", "System of Parts", "Sequence of Processes", "Set of Pairs"], 0, "SOP = Sum of Products, built from the rows where the output is 1."),
-        Q("A truth table with 3 inputs has how many rows?", ["6", "8", "9", "16"], 1, "2^3 = 8 combinations.")
+        Q("بوابة NAND بتطلع 1 إمتى؟", ["لما المدخلين الاتنين 1", "لما المدخلين الاتنين 0", "لما أي مدخل يكون 0", "لما المدخلين يختلفوا"], 2, "NAND هي NOT(AND): بتطلع 0 بس لما المدخلين 1."),
+        Q("أنهي نظرية بنستخدمها لتبسيط A + A·B؟", ["A·B", "A", "B", "A + B"], 1, "نظرية الامتصاص: A + A·B = A."),
+        Q("SOP معناها إيه؟", ["مجموع حاصلات الضرب (Sum of Products)", "نظام الأجزاء", "تسلسل العمليات", "مجموعة الأزواج"], 0, "SOP = Sum of Products، وبتتبني من الصفوف اللي الخرج فيها 1."),
+        Q("جدول حقيقة فيه 3 مدخلات فيه كام صف؟", ["6", "8", "9", "16"], 1, "2 أس 3 = 8 احتمالات.")
       ]) }
     };
     var out = [byId[1], l2, l3];
