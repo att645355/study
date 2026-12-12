@@ -629,7 +629,7 @@ function course(sel){
   sel=Math.min(Math.max(sel||1,1),LS.length);
   const L=LS.find(x=>x.n===sel), st=lstate(L.n), p=prog(), nx=nextLesson();
   const fav=!!cstate().fav;
-  const BOOK={title:"كتاب قواعد البيانات (PDF)",desc:"المرجع الكامل اللي الكورس مبني عليه · افتحه أو نزّله",file:"media/db/book.pdf",cover:"media/db/cover.jpg"};
+  const BOOK={title:"كتاب قواعد البيانات (PDF)",desc:"المرجع الكامل اللي الكورس مبني عليه · افتحه أو نزّله",file:"../assets/db-book-preview.pdf",cover:"media/db/cover.jpg"};
   const bookCard=()=>`<a class="prow bookrow" id="booklink" href="${BOOK.file}" target="_blank" rel="noopener">
       <div class="thumb"><img src="${BOOK.cover}" alt=""><span class="tagpdf">PDF</span></div>
       <div class="tx"><b>${BOOK.title}</b><small>${BOOK.desc}</small></div></a>`;
