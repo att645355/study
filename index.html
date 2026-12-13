@@ -490,6 +490,16 @@ body.nohead main{padding-top:14px}
 .m0q .qo.wrong{background:#fef2f2;border-color:#fecaca;color:#991b1b}
 .m0q .qw{display:none;font-size:12.5px;color:#4b5563;background:#f7f8f3;border-radius:10px;padding:8px;margin-top:6px}
 .m0q .qw.show{display:block}
+.bqi{border:1px solid #e3e7db;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fbfcf8}
+.bqt{display:flex;gap:8px;align-items:center;margin:0 0 6px}
+.bqn{width:20px;height:20px;border-radius:50%;background:#5a8f1f;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.bqsrc{font-size:11px;color:#5a8f1f;background:#eef5e2;border-radius:8px;padding:1px 8px}
+.bqsrc.sim{color:#7b8172;background:#f0f0ec}
+.bqen{direction:ltr;text-align:left;font-size:13.5px;line-height:1.55;color:#1d2413;margin:0 0 4px;unicode-bidi:isolate}
+.bqar{font-size:13px;color:#4a5240;line-height:1.6}
+.bqans{margin-top:8px;border-top:1px dashed #dfe4d6;padding-top:6px}
+.bqans summary{cursor:pointer;font-size:12.5px;color:#5a8f1f;font-weight:700}
+.bqans div{font-size:13px;color:#2a3120;line-height:1.7;margin-top:6px}
 </style>
 </head>
 <body>
@@ -498,7 +508,9 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=336"></script>
+<script src="data.js?v=337"></script>
+<script src="physics-q.js?v=337"></script>
+
 <script src="discrete.js?v=4"></script>
 <script src="discrete4.js?v=1"></script>
 <script src="intro.js?v=15"></script>
@@ -2373,6 +2385,18 @@ function subjPage(sid,n){
   h+='<div id="sbVid">'+sbPlayerBox(players[0])+'</div>';
   var ntU=(l&&(l.notes||((sid==='physics'&&l.id)?('assets/physics/l'+l.id+'_notes.pdf'):'')))||'';
   if(ntU)h+='<div class="card notecard" data-notes="'+esc(ntU)+'" style="margin-top:10px"><h3 style="margin:0 0 6px">ملخص المحاضرة PDF</h3><div style="font-size:13px;color:#9aa38c;margin:0 0 10px">ملخص مكتوب لنفس المحاضرة — افتحه أو حمّله.</div><a class="btn wide" href="'+esc(ntU)+'" target="_blank" rel="noopener">افتح ملخص المحاضرة PDF</a></div>';
+
+  var bq=(l&&l.bookq)||((sid==='physics'&&window.PHYSQ&&PHYSQ[l.id])||[]);
+  if(bq.length){
+    h+='<div class="card bqcard" style="margin-top:10px"><h3 style="margin:0 0 4px">أسئلة الكتاب + أسئلة مشابهة</h3><div style="font-size:12.5px;color:#9aa38c;margin:0 0 10px">السؤال بالإنجليزي زي ما هو، وتحتيه الترجمة، والإجابة والشرح في الآخر.</div>';
+    bq.forEach(function(q,ix){
+      h+='<div class="bqi"><div class="bqt"><span class="bqn">'+(ix+1)+'</span>'+(q.src?'<span class="bqsrc">'+esc(q.src)+'</span>':'<span class="bqsrc sim">مشابه</span>')+'</div>'
+        +'<div class="bqen" dir="ltr">'+esc(q.en)+'</div>'
+        +'<div class="bqar">'+esc(q.ar)+'</div>'
+        +'<details class="bqans"><summary>الإجابة والشرح</summary><div>'+esc(q.a)+'</div></details></div>';
+    });
+    h+='</div>';
+  }
   if(l.mine2&&/^assets\/.*\.mp4$/.test(l.mine2)){
     h+='<div style="margin-top:10px"><div class="partlbl">الجزء التاني</div><div class="vid"><video controls playsinline preload="metadata" poster="'+esc(l.minePoster2||l.mine2.replace(/\.mp4$/,'.jpg'))+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+esc(l.mine2)+'"></video></div></div>';
   }
@@ -2472,7 +2496,7 @@ Promise.all([remLoad(),planLoad(),mealsLoad(),progLoad(),epiLoad()]).then(functi
 </script>
 <script>
 (function(){try{
-  var tag=document.querySelector('script[src*="data.js?v=336"]');if(!tag)return;
+  var tag=document.querySelector('script[src*="data.js?v=337"]');if(!tag)return;
   var mine=(tag.getAttribute('src').match(/v=(\d+)/)||[])[1];
   fetch('data.js?probe='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/STUDY_VER\s*=\s*"(\d+)"/);if(!m||!mine||m[1]===mine)return;
