@@ -631,7 +631,7 @@ function applyCourseData(id, j){
 }
 const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',tr:'tr'};
 ['en','cy','cy2','tr'].forEach(id=>{
-  fetch('content/'+CONTENT_FILE[id]+'-l1.json')
+  fetch('content/'+CONTENT_FILE[id]+'-l1.json',{cache:'no-store'})
     .then(r=>r.ok?r.json():null).then(j=>{ if(j) applyCourseData(id,j); }).catch(()=>{});
 });
 
