@@ -1,4 +1,4 @@
-window.STUDY_VER = "v323";
+window.STUDY_VER = "v324";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -1475,7 +1475,7 @@ window.STUDY = {
         ]} },
       { id: 5, title: "مبدأ التراكب — Superposition", mine: "assets/physics/l5.mp4", mineVtt: "assets/physics/l5.vtt", minePoster: "assets/physics/l5.jpg", ytalways: true, summary: [] },
       { id: 6, title: "ثيفينين ونورتون ونقل أقصى قدرة", mine: "assets/physics/l6.mp4", mineVtt: "assets/physics/l6.vtt", minePoster: "assets/physics/l6.jpg", ytalways: true, summary: [] },
-      { id: 7, title: "المضخم التشغيلي: الأساسيات والدوائر الأولى", ytalways: true,
+      { id: 7, title: "المضخم التشغيلي: الأساسيات والدوائر الأولى", mine: "assets/physics/l7.mp4", mineVtt: "assets/physics/l7.vtt", minePoster: "assets/physics/l7.jpg", ytalways: true,
         summary: [
           {t:"h", x:"المضخم التشغيلي إيه؟"},
           {t:"p", x:"مكبر العمليات (Op-Amp) دايرة متكاملة بتكبر فرق الجهد بين مدخلين، واسمه جاي من استخدامه في الكمبيوترات التناظرية زمان."},
