@@ -500,6 +500,10 @@ body.nohead main{padding-top:14px}
 .bqans{margin-top:8px;border-top:1px dashed #dfe4d6;padding-top:6px}
 .bqans summary{cursor:pointer;font-size:12.5px;color:#5a8f1f;font-weight:700}
 .bqans div{font-size:13px;color:#2a3120;line-height:1.7;margin-top:6px}
+.mcqq{padding:10px 0;border-bottom:1px dashed #e6e9df}
+.mcqq:last-child{border-bottom:0}
+.mcqo{direction:ltr;unicode-bidi:isolate;text-align:right}
+.mcqqt{font-size:13.5px;font-weight:600;display:flex;gap:6px;align-items:flex-start;line-height:1.5}
 </style>
 </head>
 <body>
@@ -508,8 +512,8 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=337"></script>
-<script src="physics-q.js?v=337"></script>
+<script src="data.js?v=338"></script>
+<script src="physics-q.js?v=338"></script>
 
 <script src="discrete.js?v=4"></script>
 <script src="discrete4.js?v=1"></script>
@@ -2031,6 +2035,8 @@ function lecture(sid,lid){
     if(sy2){sayTerm(sy2);return}
     var qo2=t2.closest?t2.closest('.q2o'):null;
     if(qo2){answerQ2(qo2);return}
+    var mo2=t2.closest?t2.closest('.mcqo'):null;
+    if(mo2){var blk=mo2.closest('.mcqq');if(blk&&!blk.getAttribute('data-done')){blk.setAttribute('data-done','1');var cor=+blk.getAttribute('data-correct'),pick=+mo2.getAttribute('data-oi');blk.querySelectorAll('.mcqo').forEach(function(b){var oi=+b.getAttribute('data-oi');if(oi===cor)b.classList.add('right');else if(oi===pick)b.classList.add('wrong');});var wq=blk.querySelector('.qw');if(wq)wq.style.display='block';}return}
     var pp2=t2.closest?t2.closest('.pfplay'):null;
     if(pp2){var pf2=pp2.closest('.pf');if(pf2){var e2=pf2.getAttribute('data-lecyt')||pf2.getAttribute('data-alt');if(e2){pf2.innerHTML=ytFrame(e2,'فيديو المحاضرة');pf2.setAttribute('data-cur',pf2.getAttribute('data-lecyt')?'lec':'alt')}}return}
     if(t2.closest&&t2.closest('.subnext')){openGate(t2.closest('.subnext'));return}
@@ -2397,6 +2403,17 @@ function subjPage(sid,n){
     });
     h+='</div>';
   }
+  var mq=(sid==='physics'&&window.PHYSMCQ&&PHYSMCQ[l.id])||[];
+  if(mq.length){
+    h+='<div class="card m0q mcqcard" style="margin-top:10px"><b>تدريب على شكل الكويز (اختيار من متعدد)</b><div style="font-size:12.5px;color:#9aa38c;margin:4px 0 8px">نفس الأسئلة بشكل الكويز — اختار إجابة واحدة صح.</div>';
+    mq.forEach(function(q,ix){
+      h+='<div class="mcqq" data-correct="'+q.a+'"><div class="mcqqt"><span class="bqn">'+(ix+1)+'</span><span dir="ltr" style="unicode-bidi:isolate">'+esc(q.q)+'</span></div>'
+        +'<div class="bqar" style="margin:4px 0 6px">'+esc(q.ar||'')+'</div>';
+      (q.o||[]).forEach(function(op,oi){ h+='<button class="qo mcqo" data-oi="'+oi+'">'+esc(op)+'</button>'; });
+      h+='<div class="qw">'+esc(q.e||'')+'</div></div>';
+    });
+    h+='</div>';
+  }
   if(l.mine2&&/^assets\/.*\.mp4$/.test(l.mine2)){
     h+='<div style="margin-top:10px"><div class="partlbl">الجزء التاني</div><div class="vid"><video controls playsinline preload="metadata" poster="'+esc(l.minePoster2||l.mine2.replace(/\.mp4$/,'.jpg'))+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+esc(l.mine2)+'"></video></div></div>';
   }
@@ -2496,7 +2513,7 @@ Promise.all([remLoad(),planLoad(),mealsLoad(),progLoad(),epiLoad()]).then(functi
 </script>
 <script>
 (function(){try{
-  var tag=document.querySelector('script[src*="data.js?v=337"]');if(!tag)return;
+  var tag=document.querySelector('script[src*="data.js?v=338"]');if(!tag)return;
   var mine=(tag.getAttribute('src').match(/v=(\d+)/)||[])[1];
   fetch('data.js?probe='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/STUDY_VER\s*=\s*"(\d+)"/);if(!m||!mine||m[1]===mine)return;
@@ -2526,6 +2543,23 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch
   document.addEventListener('DOMContentLoaded',chk);
   new MutationObserver(chk).observe(document.documentElement,{childList:true,subtree:true});
 })();
+</script>
+<script>
+/* mcqGlobalHandler: تصحيح اختيارات تدريب الكويز */
+document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('.mcqo'):null;
+  if(!b)return;
+  var blk=b.closest('.mcqq');
+  if(!blk||blk.getAttribute('data-done'))return;
+  blk.setAttribute('data-done','1');
+  var cor=+blk.getAttribute('data-correct'),pick=+b.getAttribute('data-oi');
+  blk.querySelectorAll('.mcqo').forEach(function(x){
+    var oi=+x.getAttribute('data-oi');
+    if(oi===cor)x.classList.add('right');
+    else if(oi===pick)x.classList.add('wrong');
+  });
+  var w=blk.querySelector('.qw'); if(w)w.style.display='block';
+},true);
 </script>
 <script src="assets/media-src.js?v=2"></script>
 </body>
