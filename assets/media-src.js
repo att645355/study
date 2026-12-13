@@ -8,14 +8,33 @@
     if (me) base = me.src.replace(/media-src\.js.*$/, '');
   } catch (e) {}
 
+  function rootPath() {
+    // base = .../study/assets/  → site root path = /study/
+    try { return new URL(base, location.href).pathname.replace(/assets\/$/, ''); } catch (e) { return '/'; }
+  }
+
   function keyOf(u) {
     if (!u) return '';
     var s = String(u).trim();
     if (!s || s.indexOf('data:') === 0 || s.indexOf('blob:') === 0) return '';
-    s = s.replace(/^https?:\/\/[^/]+\//, '');
-    s = s.replace(/^\.?\//, '');
-    s = s.split('?')[0].split('#')[0];
-    return s;
+    var path;
+    try { path = new URL(s, location.href).pathname; } catch (e) { path = s; }
+    var root = rootPath();
+    if (root && path.indexOf(root) === 0) path = path.slice(root.length);
+    path = path.replace(/^\/+/, '');
+    try { path = decodeURIComponent(path); } catch (e) {}
+    return path;
+  }
+
+  function lookup(k) {
+    if (!map || !k) return '';
+    if (map[k]) return map[k];
+    // احتياطي: لو المسار مكتوب نسبةً لمجلد فرعي، نطابق باللاحقة لو النتيجة وحيدة
+    var hit = '', count = 0;
+    for (var key in map) {
+      if (key.slice(-(k.length + 1)) === '/' + k || key === k) { hit = map[key]; count++; }
+    }
+    return count === 1 ? hit : '';
   }
 
   function rewrite(el) {
@@ -25,7 +44,7 @@
     if (!cur) return;
     if (cur.indexOf('releases/download') !== -1) return;
     var k = keyOf(cur);
-    var remote = map[k];
+    var remote = lookup(k);
     if (!remote) return;
     el.setAttribute('data-local-src', cur);
     el.setAttribute(attr, remote);
