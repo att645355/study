@@ -1975,7 +1975,14 @@ function lecture(sid,lid){
   if(ytb){v+='<div class="ytrow">'+ytb+'</div>'+(ytn>1?'<div class="ytdots">'+new Array(ytn+1).join('<i></i>').replace(/^<i>/,'<i class="on">')+'</div>':'')}
   l.__k=s.id+':'+l.id;
   CUR.s=s.id;CUR.l=l;
-  var sm=blockCard(s,l)+'<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(sumOf(s,l))+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
+  var notesCard=function(){
+    var u=l.notes||((s.id==='physics'&&l.id)?('assets/physics/l'+l.id+'_notes.pdf'):'');
+    if(!u) return '';
+    return '<div class="card notecard" data-notes="'+esc(u)+'"><h2>'+IC.book+'ملخص المحاضرة PDF</h2>'
+      +'<div style="font-size:13px;color:#7b8172;margin:0 0 10px">ملخص مكتوب لنفس المحاضرة — تقدر تفتحه أو تحمله.</div>'
+      +'<a class="btn wide" href="'+esc(u)+'" target="_blank" rel="noopener">افتح ملخص المحاضرة PDF</a></div>';
+  }();
+  var sm=notesCard+blockCard(s,l)+'<div class="card"><h2>'+IC.book+'ملخص المحاضرة</h2>'+(l.summary?(l.note?'<div class="nt" style="margin:0 0 10px;font-size:13px">'+esc(l.note)+'</div>':'')+'<div class="sm" id="sm">'+summaryHtml(sumOf(s,l))+'</div>':'<div class="ph">الملخص هيتكتب من ملفات المعيد بعد ما تبعتها</div>')+'</div>';
   var lh='<div class="lhead"><div class="crumb">'+esc(arShort(s))+' / '+T(l.title)+'</div><h2 class="pt">'+T(l.title)+'</h2>'
    +'</div>';
   if(s.id==="discrete"){
@@ -2364,6 +2371,8 @@ function subjPage(sid,n){
     }).join('')+'</div>';
   }
   h+='<div id="sbVid">'+sbPlayerBox(players[0])+'</div>';
+  var ntU=(l&&(l.notes||((sid==='physics'&&l.id)?('assets/physics/l'+l.id+'_notes.pdf'):'')))||'';
+  if(ntU)h+='<div class="card notecard" data-notes="'+esc(ntU)+'" style="margin-top:10px"><h3 style="margin:0 0 6px">ملخص المحاضرة PDF</h3><div style="font-size:13px;color:#9aa38c;margin:0 0 10px">ملخص مكتوب لنفس المحاضرة — افتحه أو حمّله.</div><a class="btn wide" href="'+esc(ntU)+'" target="_blank" rel="noopener">افتح ملخص المحاضرة PDF</a></div>';
   if(l.mine2&&/^assets\/.*\.mp4$/.test(l.mine2)){
     h+='<div style="margin-top:10px"><div class="partlbl">الجزء التاني</div><div class="vid"><video controls playsinline preload="metadata" poster="'+esc(l.minePoster2||l.mine2.replace(/\.mp4$/,'.jpg'))+'" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="'+esc(l.mine2)+'"></video></div></div>';
   }
@@ -2475,6 +2484,24 @@ Promise.all([remLoad(),planLoad(),mealsLoad(),progLoad(),epiLoad()]).then(functi
 </script>
 <script>
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+</script>
+<script>
+/* كارت ملخص PDF: بيتشال تلقائيًا لو الملف مش موجود */
+(function(){
+  var checked={};
+  function chk(){
+    document.querySelectorAll('.notecard[data-notes]').forEach(function(el){
+      var u=el.getAttribute('data-notes');
+      if(checked[u]){ if(checked[u]==='no') el.remove(); return; }
+      fetch(u,{method:'HEAD'}).then(function(r){
+        checked[u]=r.ok?'yes':'no';
+        if(!r.ok) el.remove();
+      }).catch(function(){checked[u]='no';el.remove();});
+    });
+  }
+  document.addEventListener('DOMContentLoaded',chk);
+  new MutationObserver(chk).observe(document.documentElement,{childList:true,subtree:true});
+})();
 </script>
 <script src="assets/media-src.js?v=2"></script>
 </body>
