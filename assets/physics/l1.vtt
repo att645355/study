@@ -1,151 +1,151 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:17.667
+00:00:00.000 --> 00:00:17.418
 المحاضرة الأولى في أشباه موصلات: أساسيات الدوائر ووحدات القياس. ماشيين على ملف المحاضرة، الفصل الأول، فقرة فقرة: أقرا الفقرة زي ما هي، وأترجمها وأشرحها، وأأكد على النقطة المهمة، وفي الآخر ملخص بطريقتي وأسئلة امتحان بالإنجليزي.
 
-00:00:17.667 --> 00:00:53.083
-الملف بيبدأ بمقدمة عن طريقة المذاكرة نفسها. بيقول: ⁦"The best approach is to work as many problems as possible in all of your courses."⁩ يعني أحسن طريقة إنك تحل مسائل كتير في كل موادك. وبيضيف: ⁦"Taking time to think about the problem and how you should solve it will always save you time and frustration in the end."⁩ يعني خد وقتك تفكر في المسألة وفي طريقة حلها، ده هيوفر عليك وقت ووجع دماغ في الآخر. النقطة اللي تثبتها: الفهم قبل الحل، والحل الكتير هو اللي بيثبّت.
+00:00:17.698 --> 00:00:52.837
+الملف بيبدأ بمقدمة عن طريقة المذاكرة نفسها. بيقول: "The best approach is to work as many problems as possible in all of your courses." يعني أحسن طريقة إنك تحل مسائل كتير في كل موادك. وبيضيف: "Taking time to think about the problem and how you should solve it will always save you time and frustration in the end." يعني خد وقتك تفكر في المسألة وفي طريقة حلها، ده هيوفر عليك وقت ووجع دماغ في الآخر. النقطة اللي تثبتها: الفهم قبل الحل، والحل الكتير هو اللي بيثبّت.
 
-00:00:53.083 --> 00:01:35.583
-دلوقتي الفصل نفسه. الملف بيقول: ⁦"Electric circuit theory and electromagnetic theory are the two fundamental theories upon which all branches of electrical engineering are built."⁩ يعني نظريتين بس هما اللي كل فروع الهندسة الكهربية مبنية عليهم: نظرية الدوائر الكهربية، ونظرية المجالات الكهرومغناطيسية. وبيقول كمان إن فروع زي القوى والآلات الكهربية والتحكم والإلكترونيات والاتصالات والأجهزة كلها مبنية على نظرية الدوائر. النقطة المهمة: المادة دي مش فرع، دي الأساس اللي كل حاجة واقفة عليه.
+00:00:53.117 --> 00:01:35.284
+دلوقتي الفصل نفسه. الملف بيقول: "Electric circuit theory and electromagnetic theory are the two fundamental theories upon which all branches of electrical engineering are built." يعني نظريتين بس هما اللي كل فروع الهندسة الكهربية مبنية عليهم: نظرية الدوائر الكهربية، ونظرية المجالات الكهرومغناطيسية. وبيقول كمان إن فروع زي القوى والآلات الكهربية والتحكم والإلكترونيات والاتصالات والأجهزة كلها مبنية على نظرية الدوائر. النقطة المهمة: المادة دي مش فرع، دي الأساس اللي كل حاجة واقفة عليه.
 
-00:01:35.583 --> 00:02:16.333
-وبيكمل: ⁦"In electrical engineering, we are often interested in communicating or transferring energy from one point to another. To do this requires an interconnection of electrical devices. Such interconnection is referred to as an electric circuit, and each component of the circuit is known as an element."⁩ الترجمة: إحنا في الهندسة الكهربية بننقل طاقة من نقطة لنقطة، وده محتاج توصيل أجهزة ببعض. التوصيل ده اسمه دايرة كهربية، وكل مكوّن فيها اسمه عنصر. يعني الدايرة ⁦=⁩ عناصر موصولة ببعض، وده تعريف لازم تحفظه بالظبط.
+00:01:35.564 --> 00:02:16.068
+وبيكمل: "In electrical engineering, we are often interested in communicating or transferring energy from one point to another. To do this requires an interconnection of electrical devices. Such interconnection is referred to as an electric circuit, and each component of the circuit is known as an element." الترجمة: إحنا في الهندسة الكهربية بننقل طاقة من نقطة لنقطة، وده محتاج توصيل أجهزة ببعض. التوصيل ده اسمه دايرة كهربية، وكل مكوّن فيها اسمه عنصر. يعني الدايرة = عناصر موصولة ببعض، وده تعريف لازم تحفظه بالظبط.
 
-00:02:16.333 --> 00:02:48.583
-الملف بيديك مثال بسيط: ⁦"A simple electric circuit is shown in Fig. 1.1. It consists of three basic elements: a battery, a lamp, and connecting wires."⁩ يعني الشكل ١.١ بيوضح دايرة بسيطة من تلات عناصر أساسية: بطارية، ولمبة، وأسلاك توصيل. وبعدين يقولك إن فيه دايرة حقيقية معقدة زي مستقبل راديو في الشكل ١.٢، ومعقدة بس تتحلل بنفس الطرق اللي هناخدها. النقطة: نفس القوانين تشتغل على لمبة ونفسها على مستقبل.
+00:02:16.348 --> 00:02:48.326
+الملف بيديك مثال بسيط: "A simple electric circuit is shown in Fig. 1.1. It consists of three basic elements: a battery, a lamp, and connecting wires." يعني الشكل ١.١ بيوضح دايرة بسيطة من تلات عناصر أساسية: بطارية، ولمبة، وأسلاك توصيل. وبعدين يقولك إن فيه دايرة حقيقية معقدة زي مستقبل راديو في الشكل ١.٢، ومعقدة بس تتحلل بنفس الطرق اللي هناخدها. النقطة: نفس القوانين تشتغل على لمبة ونفسها على مستقبل.
 
-00:02:48.583 --> 00:03:13.500
-وبعدها أهم جملة في المقدمة: ⁦"Our objective in this book is not the study of various uses and applications of circuits. Rather our major concern is the analysis of the circuits."⁩ يعني هدفنا مش ندرس استخدامات الدواير، هدفنا تحليل الدواير. وتعالى نأكد المعنى مرة كمان: إحنا مش بنحفظ فين بتستخدم، إحنا بنتعلم نعرف الدايرة بتتصرف إزاي.
+00:02:48.606 --> 00:03:13.242
+وبعدها أهم جملة في المقدمة: "Our objective in this book is not the study of various uses and applications of circuits. Rather our major concern is the analysis of the circuits." يعني هدفنا مش ندرس استخدامات الدواير، هدفنا تحليل الدواير. وتعالى نأكد المعنى مرة كمان: إحنا مش بنحفظ فين بتستخدم، إحنا بنتعلم نعرف الدايرة بتتصرف إزاي.
 
-00:03:13.500 --> 00:03:42.750
-وبيعرف التحليل: ⁦"By the analysis of a circuit, we mean a study of the behavior of the circuit: How does it respond to a given input? How do the interconnected elements and devices in the circuit interact?"⁩ يعني التحليل ⁦=⁩ دراسة سلوك الدايرة: بترد إزاي على دخل معين، والعناصر الموصولة بتتفاعل مع بعض إزاي. لو حفظت السؤالين دول، عرفت يعني إيه تحليل.
+00:03:13.522 --> 00:03:42.472
+وبيعرف التحليل: "By the analysis of a circuit, we mean a study of the behavior of the circuit: How does it respond to a given input? How do the interconnected elements and devices in the circuit interact?" يعني التحليل = دراسة سلوك الدايرة: بترد إزاي على دخل معين، والعناصر الموصولة بتتفاعل مع بعض إزاي. لو حفظت السؤالين دول، عرفت يعني إيه تحليل.
 
-00:03:42.750 --> 00:04:02.583
-وبيقولك المفاهيم اللي الفصل ده بيغطيها: ⁦"These concepts include charge, current, voltage, circuit elements, power, and energy."⁩ يعني الشحنة، والتيار، والجهد، وعناصر الدايرة، والقدرة، والطاقة. دول ست كلمات لو مسكتهم، الفصل ده كله تحت إيدك. وأول حاجة قبلهم: نظام الوحدات.
+00:03:42.752 --> 00:04:02.276
+وبيقولك المفاهيم اللي الفصل ده بيغطيها: "These concepts include charge, current, voltage, circuit elements, power, and energy." يعني الشحنة، والتيار، والجهد، وعناصر الدايرة، والقدرة، والطاقة. دول ست كلمات لو مسكتهم، الفصل ده كله تحت إيدك. وأول حاجة قبلهم: نظام الوحدات.
 
-00:04:02.583 --> 00:04:53.917
-الملف بيقول: ⁦"As electrical engineers, we deal with measurable quantities. Our measurement, however, must be communicated in a standard language that virtually all professionals can understand, irrespective of the country where the measurement is conducted. Such an international measurement language is the International System of Units (SI), adopted by the General Conference on Weights and Measures in 1960."⁩ يعني إحنا بنتعامل مع كميات مقاسة، ولازم نتواصل بيها بلغة موحدة كل المتخصصين يفهموها أي كان البلد. اللغة دي هي النظام الدولي للوحدات، واتعتمد سنة ١٩٦٠. النقطة: الوحدة مش تفصيلة، الوحدة هي اللغة.
+00:04:02.556 --> 00:04:53.667
+الملف بيقول: "As electrical engineers, we deal with measurable quantities. Our measurement, however, must be communicated in a standard language that virtually all professionals can understand, irrespective of the country where the measurement is conducted. Such an international measurement language is the International System of Units (SI), adopted by the General Conference on Weights and Measures in 1960." يعني إحنا بنتعامل مع كميات مقاسة، ولازم نتواصل بيها بلغة موحدة كل المتخصصين يفهموها أي كان البلد. اللغة دي هي النظام الدولي للوحدات، واتعتمد سنة ١٩٦٠. النقطة: الوحدة مش تفصيلة، الوحدة هي اللغة.
 
-00:04:53.917 --> 00:05:22.500
-وبيكمل: ⁦"In this system, there are six principal units from which the units of all other physical quantities can be derived. Table 1.1 shows the six units, their symbols, and the physical quantities they represent."⁩ يعني ست وحدات أساسية، ومنها تتشتق وحدات كل الكميات التانية. والجدول ١.١ بيوضح الست وحدات ورموزها. والنقطة اللي تثبتها: ستة بس، والباقي مشتق منهم.
+00:04:53.947 --> 00:05:22.240
+وبيكمل: "In this system, there are six principal units from which the units of all other physical quantities can be derived. Table 1.1 shows the six units, their symbols, and the physical quantities they represent." يعني ست وحدات أساسية، ومنها تتشتق وحدات كل الكميات التانية. والجدول ١.١ بيوضح الست وحدات ورموزها. والنقطة اللي تثبتها: ستة بس، والباقي مشتق منهم.
 
-00:05:22.500 --> 00:05:46.500
-وبعدين يتكلم عن المضاعفات: ⁦"The SI units are used... the power of 10 to relate larger and smaller units to the basic unit."⁩ يعني بتربط الوحدات الكبيرة والصغيرة بالوحدة الأساسية بقوى العشرة. وده اللي بيخليك تكتب ١٠ أس ١٨ إكزا، و١٠ أس ١٢ تيرا، و١٠ أس سالب ١٢ بيكو. النقطة: كل التحويلات في المادة دي قوى عشرة، مش حفظ.
+00:05:22.520 --> 00:05:46.252
+وبعدين يتكلم عن المضاعفات: "The SI units are used... the power of 10 to relate larger and smaller units to the basic unit." يعني بتربط الوحدات الكبيرة والصغيرة بالوحدة الأساسية بقوى العشرة. وده اللي بيخليك تكتب ١٠ أس ١٨ إكزا، و١٠ أس ١٢ تيرا، و١٠ أس سالب ١٢ بيكو. النقطة: كل التحويلات في المادة دي قوى عشرة، مش حفظ.
 
-00:05:46.500 --> 00:06:12.667
-دلوقتي الشحنة. الملف بيقول: ⁦"The concept of electric charge is the underlying principle for explaining all electrical phenomena. Also, the most basic quantity in an electric circuit is the electric charge."⁩ يعني الشحنة هي المبدأ اللي تحته يتشرح أي ظاهرة كهربية، وهي الكمية الأساسية في الدايرة. وأكدها كمان مرة: لو مش فاهم الشحنة، اللي بعدها كله هيبقى حفظ.
+00:05:46.532 --> 00:06:12.405
+دلوقتي الشحنة. الملف بيقول: "The concept of electric charge is the underlying principle for explaining all electrical phenomena. Also, the most basic quantity in an electric circuit is the electric charge." يعني الشحنة هي المبدأ اللي تحته يتشرح أي ظاهرة كهربية، وهي الكمية الأساسية في الدايرة. وأكدها كمان مرة: لو مش فاهم الشحنة، اللي بعدها كله هيبقى حفظ.
 
-00:06:12.667 --> 00:06:32.083
-وبيديك مثال من حياتك: ⁦"We all experience the effect of electric charge when we try to remove our wool sweater and have it stick to our body or walk across a carpet and receive a shock."⁩ يعني كلنا حسينا الشحنة لما البلوف الصوف يلزق في جسمنا، أو لما نمشي على سجادة ونجيلنا شرارة. ده مش كلام نظري، ده إنت حسيته.
+00:06:12.685 --> 00:06:31.783
+وبيديك مثال من حياتك: "We all experience the effect of electric charge when we try to remove our wool sweater and have it stick to our body or walk across a carpet and receive a shock." يعني كلنا حسينا الشحنة لما البلوف الصوف يلزق في جسمنا، أو لما نمشي على سجادة ونجيلنا شرارة. ده مش كلام نظري، ده إنت حسيته.
 
-00:06:32.083 --> 00:07:13.333
-وبعدها التركيب: ⁦"All matter is made of fundamental building blocks known as atoms and that each atom consists of electrons, protons, and neutrons. We also know that the charge e on an electron is negative and equal in magnitude to 1.602 × 10⁻¹⁹ C, while a proton carries a positive charge of the same magnitude as the electron."⁩ يعني المادة كلها ذرات، والذرة فيها إلكترونات وبروتونات ونيوترونات. شحنة الإلكترون سالبة ومقدارها ⁦١.٦٠٢ × ١٠⁩ أس سالب ١٩ كولوم، والبروتون نفس المقدار بإشارة موجبة. احفظ الرقم ده، هييجي معانا في كل مثال.
+00:06:32.063 --> 00:07:13.027
+وبعدها التركيب: "All matter is made of fundamental building blocks known as atoms and that each atom consists of electrons, protons, and neutrons. We also know that the charge e on an electron is negative and equal in magnitude to 1.602 × 10⁻¹⁹ C, while a proton carries a positive charge of the same magnitude as the electron." يعني المادة كلها ذرات، والذرة فيها إلكترونات وبروتونات ونيوترونات. شحنة الإلكترون سالبة ومقدارها ١.٦٠٢ × ١٠ أس سالب ١٩ كولوم، والبروتون نفس المقدار بإشارة موجبة. احفظ الرقم ده، هييجي معانا في كل مثال.
 
-00:07:13.333 --> 00:07:42.167
-وبعدها تلات ملاحظات الملف بيلزمك بيهم. الأولى: ⁦"The coulomb is a large unit for charges. In 1 C of charge, there are 1/(1.602 × 10⁻¹⁹) = 6.24 × 10¹⁸ electrons."⁩ يعني الكولوم وحدة كبيرة جدًا: في الكولوم الواحد ⁦٦.٢٤ × ١٠⁩ أس ١٨ إلكترون. وعشان كده الشحنات اللي في المعمل بتتكتب بيكو أو نانو أو ميكرو كولوم. النقطة: الكولوم كبير، فمتتفاجئش من الأرقام الصغيرة.
+00:07:13.307 --> 00:07:41.855
+وبعدها تلات ملاحظات الملف بيلزمك بيهم. الأولى: "The coulomb is a large unit for charges. In 1 C of charge, there are 1/(1.602 × 10⁻¹⁹) = 6.24 × 10¹⁸ electrons." يعني الكولوم وحدة كبيرة جدًا: في الكولوم الواحد ٦.٢٤ × ١٠ أس ١٨ إلكترون. وعشان كده الشحنات اللي في المعمل بتتكتب بيكو أو نانو أو ميكرو كولوم. النقطة: الكولوم كبير، فمتتفاجئش من الأرقام الصغيرة.
 
-00:07:42.167 --> 00:08:21.833
-الملاحظة التانية: ⁦"According to experimental observations, the only charges that occur in nature are integral multiples of the electronic charge."⁩ يعني الشحنات اللي بتوجد في الطبيعة مضاعفات صحيحة لشحنة الإلكترون، مش أي كسر. والملاحظة التالتة: ⁦"The law of conservation of charge states that charge can neither be created nor destroyed, only transferred. Thus the algebraic sum of the electric charges in a system does not change."⁩ يعني الشحنة لا تُخلق ولا تفنى، بتتنقل بس، والمجموع الجبري للشحنات في أي نظام ثابت. النقطتين دول قانونين، مش معلومات.
+00:07:42.135 --> 00:08:21.528
+الملاحظة التانية: "According to experimental observations, the only charges that occur in nature are integral multiples of the electronic charge." يعني الشحنات اللي بتوجد في الطبيعة مضاعفات صحيحة لشحنة الإلكترون، مش أي كسر. والملاحظة التالتة: "The law of conservation of charge states that charge can neither be created nor destroyed, only transferred. Thus the algebraic sum of the electric charges in a system does not change." يعني الشحنة لا تُخلق ولا تفنى، بتتنقل بس، والمجموع الجبري للشحنات في أي نظام ثابت. النقطتين دول قانونين، مش معلومات.
 
-00:08:21.833 --> 00:08:54.000
-وبعد الشحنة، التيار. الملف بيقول: ⁦"When a conducting wire (consisting of several atoms) is connected to a battery (a source of electromotive force), the charges are compelled to move; positive charges move in one direction while negative charges move in the opposite direction. This motion of charges... "⁩ يعني لما توصل سلك موصل ببطارية، الشحنات بتتحرك: الموجبة في اتجاه، والسالبة في الاتجاه العكسي. حركة الشحنات دي هي التيار.
+00:08:21.808 --> 00:08:53.728
+وبعد الشحنة، التيار. الملف بيقول: "When a conducting wire (consisting of several atoms) is connected to a battery (a source of electromotive force), the charges are compelled to move; positive charges move in one direction while negative charges move in the opposite direction. This motion of charges... " يعني لما توصل سلك موصل ببطارية، الشحنات بتتحرك: الموجبة في اتجاه، والسالبة في الاتجاه العكسي. حركة الشحنات دي هي التيار.
 
-00:08:54.000 --> 00:09:27.167
-وبعدها الاتفاق: ⁦"This convention was introduced by Benjamin Franklin (1706–1790)... Although we now know that current in metallic conductors is due to negatively charged electrons, we will follow the universally [accepted convention]."⁩ يعني الاتجاه اللي بنرسمه هو اتجاه الشحنة الموجبة، ده اتفاق من أيام فرانكلين، ومع إن التيار في المعادن سببه إلكترونات سالبة، إحنا ماشيين على الاتفاق. النقطة: اتجاه التيار اتفاق، مش بالضرورة حركة الإلكترون.
+00:08:54.008 --> 00:09:26.919
+وبعدها الاتفاق: "This convention was introduced by Benjamin Franklin (1706–1790)... Although we now know that current in metallic conductors is due to negatively charged electrons, we will follow the universally [accepted convention]." يعني الاتجاه اللي بنرسمه هو اتجاه الشحنة الموجبة، ده اتفاق من أيام فرانكلين، ومع إن التيار في المعادن سببه إلكترونات سالبة، إحنا ماشيين على الاتفاق. النقطة: اتجاه التيار اتفاق، مش بالضرورة حركة الإلكترون.
 
-00:09:27.167 --> 00:09:46.083
-وبعدين القانون: ⁦"Mathematically, the relationship between current i, charge q, and time t is i = dq/dt."⁩ يعني التيار هو معدل تغير الشحنة بالنسبة للزمن. ووحدته الأمبير، والأمبير ⁦=⁩ كولوم في الثانية. النقطة اللي تثبتها: التيار مش شحنة، التيار سرعة مرور الشحنة.
+00:09:27.199 --> 00:09:45.766
+وبعدين القانون: "Mathematically, the relationship between current i, charge q, and time t is i = dq/dt." يعني التيار هو معدل تغير الشحنة بالنسبة للزمن. ووحدته الأمبير، والأمبير = كولوم في الثانية. النقطة اللي تثبتها: التيار مش شحنة، التيار سرعة مرور الشحنة.
 
-00:09:46.083 --> 00:10:05.000
-والعكس كمان موجود: ⁦"The charge transferred between time t₀ and t is obtained by integrating... q = ∫ i dt."⁩ يعني لو عندك التيار وعايز الشحنة، بتكامل التيار على الزمن. يعني الشحنة هي مساحة تحت منحنى التيار. اتنين على طول: مشتقة الشحنة تيار، وتكامل التيار شحنة.
+00:09:46.046 --> 00:10:04.680
+والعكس كمان موجود: "The charge transferred between time t₀ and t is obtained by integrating... q = ∫ i dt." يعني لو عندك التيار وعايز الشحنة، بتكامل التيار على الزمن. يعني الشحنة هي مساحة تحت منحنى التيار. اتنين على طول: مشتقة الشحنة تيار، وتكامل التيار شحنة.
 
-00:10:05.000 --> 00:10:41.500
-وبعدين أنواع التيار: ⁦"If the current does not change with time, but remains constant, we [call it direct current]. By convention the symbol I is used to represent such a constant current. A time-varying current is represented by the symbol i."⁩ يعني التيار الثابت اسمه مستمر، ورمزه حرف كبير ⁦I⁩، والتيار المتغير رمزه حرف صغير ⁦i.⁩ وأشهر متغير هو الجيبي، وده اللي في البيت. النقطة: الحرف الكبير للثابت، والصغير للمتغير، والفرق ده هييجي في الامتحان.
+00:10:04.960 --> 00:10:41.218
+وبعدين أنواع التيار: "If the current does not change with time, but remains constant, we [call it direct current]. By convention the symbol I is used to represent such a constant current. A time-varying current is represented by the symbol i." يعني التيار الثابت اسمه مستمر، ورمزه حرف كبير I، والتيار المتغير رمزه حرف صغير i. وأشهر متغير هو الجيبي، وده اللي في البيت. النقطة: الحرف الكبير للثابت، والصغير للمتغير، والفرق ده هييجي في الامتحان.
 
-00:10:41.500 --> 00:11:14.833
-والمثال الأول في الملف، ومهم جدًا لأنه بيطبق اللي فوق: ⁦"How much charge is represented by 4,600 electrons? Each electron has 1.602 × 10⁻¹⁹ C. Hence, 4,600 electrons will have 1.602 × 10⁻¹⁹ × 4,600 = 7.369 × 10⁻¹⁶ C."⁩ يعني شحنة ٤٦٠٠ إلكترون ⁦= ٤٦٠٠⁩ في ⁦١.٦٠٢ × ١٠⁩ أس سالب ١٩، وتطلع ⁦٧.٣٦٩ × ١٠⁩ أس سالب ١٦ كولوم. والإشارة سالبة لأن الإلكترونات سالبة. راجع الحساب: ⁦١.٦٠٢ × ٤.٦ = ٧.٣٦٩⁩، والأُس فضل سالب ١٦.
+00:10:41.498 --> 00:11:14.531
+والمثال الأول في الملف، ومهم جدًا لأنه بيطبق اللي فوق: "How much charge is represented by 4,600 electrons? Each electron has 1.602 × 10⁻¹⁹ C. Hence, 4,600 electrons will have 1.602 × 10⁻¹⁹ × 4,600 = 7.369 × 10⁻¹⁶ C." يعني شحنة ٤٦٠٠ إلكترون = ٤٦٠٠ في ١.٦٠٢ × ١٠ أس سالب ١٩، وتطلع ٧.٣٦٩ × ١٠ أس سالب ١٦ كولوم. والإشارة سالبة لأن الإلكترونات سالبة. راجع الحساب: ١.٦٠٢ × ٤.٦ = ٧.٣٦٩، والأُس فضل سالب ١٦.
 
-00:11:14.833 --> 00:12:08.333
-وبعد الشحنة والتيار، الجهد. الملف بيقول: ⁦"To move a unit charge... in a particular direction requires some work or energy transfer. This work is performed by an external electromotive force (emf)... This emf is also known as voltage or potential difference. The voltage v_ab between two points a and b in an electric circuit is the energy (or work) needed to move a unit charge from a to b."⁩ يعني عشان تحرك شحنة، لازم تبذل شغل، والشغل ده بيعمله مصدر قوة دافعة، وده هو الجهد أو فرق الجهد. وجهد ⁦a⁩ بالنسبة لـ ⁦b =⁩ الطاقة اللازمة لتحريك وحدة شحنة من ⁦a⁩ لـ ⁦b.⁩ النقطة: الجهد شغل على وحدة شحنة، مش شحنة.
+00:11:14.811 --> 00:12:08.062
+وبعد الشحنة والتيار، الجهد. الملف بيقول: "To move a unit charge... in a particular direction requires some work or energy transfer. This work is performed by an external electromotive force (emf)... This emf is also known as voltage or potential difference. The voltage v_ab between two points a and b in an electric circuit is the energy (or work) needed to move a unit charge from a to b." يعني عشان تحرك شحنة، لازم تبذل شغل، والشغل ده بيعمله مصدر قوة دافعة، وده هو الجهد أو فرق الجهد. وجهد a بالنسبة لـ b = الطاقة اللازمة لتحريك وحدة شحنة من a لـ b. النقطة: الجهد شغل على وحدة شحنة، مش شحنة.
 
-00:12:08.333 --> 00:12:25.500
-وبيكتب القانون: ⁦"v_ab = dw/dq"⁩ ووحدته الفولت، و⁦"1 volt = 1 joule/coulomb = 1 newton-meter/coulomb".⁩ يعني الفولت ⁦=⁩ جول على كولوم ⁦=⁩ نيوتن متر على كولوم. احفظ التحويل ده، بيحل مسائل كتير لوحده.
+00:12:08.342 --> 00:12:25.257
+وبيكتب القانون: "v_ab = dw/dq" ووحدته الفولت، و"1 volt = 1 joule/coulomb = 1 newton-meter/coulomb". يعني الفولت = جول على كولوم = نيوتن متر على كولوم. احفظ التحويل ده، بيحل مسائل كتير لوحده.
 
-00:12:25.500 --> 00:12:49.083
-وبعدها القطبية: الملف بيوضح إن الجهد ليه موجب وسالب، و⁦"v_ab = −v_ba".⁩ يعني الجهد من ⁦a⁩ لـ ⁦b⁩ هو سالب الجهد من ⁦b⁩ لـ ⁦a.⁩ وفي الشكل ١.٧ مثال: نقطة ⁦a⁩ أعلى من ⁦b⁩ بتسع فولت، يعني فيه هبوط جهد ٩ فولت من ⁦a⁩ لـ ⁦b⁩، أو بالعكس ارتفاع ٩ فولت من ⁦b⁩ لـ ⁦a.⁩ النقطة: نفس الحقيقة، اتجاهين للكلام، وإشارة معاكسة.
+00:12:25.537 --> 00:12:48.826
+وبعدها القطبية: الملف بيوضح إن الجهد ليه موجب وسالب، و"v_ab = −v_ba". يعني الجهد من a لـ b هو سالب الجهد من b لـ a. وفي الشكل ١.٧ مثال: نقطة a أعلى من b بتسع فولت، يعني فيه هبوط جهد ٩ فولت من a لـ b، أو بالعكس ارتفاع ٩ فولت من b لـ a. النقطة: نفس الحقيقة، اتجاهين للكلام، وإشارة معاكسة.
 
-00:12:49.083 --> 00:13:23.083
-وزي التيار، الجهد ليه نوعين: ⁦"a constant voltage is called a dc voltage and is represented by V, whereas a sinusoidally time-varying voltage is called an ac voltage and is represented by v. A dc voltage is commonly produced by a battery; ac [by generators]."⁩ يعني الجهد الثابت مستمر ورمزه ⁦V⁩ كبير، والمتغير الجيبي متردد ورمزه ⁦v⁩ صغير، والمستمر بتنتجه البطارية. نفس قاعدة الحروف اللي خدناها في التيار.
+00:12:49.106 --> 00:13:22.816
+وزي التيار، الجهد ليه نوعين: "a constant voltage is called a dc voltage and is represented by V, whereas a sinusoidally time-varying voltage is called an ac voltage and is represented by v. A dc voltage is commonly produced by a battery; ac [by generators]." يعني الجهد الثابت مستمر ورمزه V كبير، والمتغير الجيبي متردد ورمزه v صغير، والمستمر بتنتجه البطارية. نفس قاعدة الحروف اللي خدناها في التيار.
 
-00:13:23.083 --> 00:13:59.333
-وبعد الجهد، القدرة والطاقة. الملف بيقول: ⁦"we need to know how much power an electric device can handle. We all know from experience that a 100-watt bulb gives more light than a 60-watt bulb."⁩ يعني محتاجين نعرف الجهاز بيستحمل قدرة قد إيه، وكلنا عارفين إن لمبة ١٠٠ وات بتنور أكتر من ٦٠ وات. وبيضيف إن إحنا لما بندفع فاتورة الكهربا، بندفع مقابل الطاقة المستهلكة في فترة. النقطة: القدرة معدل، والطاقة كمية على مدى وقت.
+00:13:23.096 --> 00:13:59.026
+وبعد الجهد، القدرة والطاقة. الملف بيقول: "we need to know how much power an electric device can handle. We all know from experience that a 100-watt bulb gives more light than a 60-watt bulb." يعني محتاجين نعرف الجهاز بيستحمل قدرة قد إيه، وكلنا عارفين إن لمبة ١٠٠ وات بتنور أكتر من ٦٠ وات. وبيضيف إن إحنا لما بندفع فاتورة الكهربا، بندفع مقابل الطاقة المستهلكة في فترة. النقطة: القدرة معدل، والطاقة كمية على مدى وقت.
 
-00:13:59.333 --> 00:14:13.500
-والقانون: ⁦"p = dw/dt"⁩ و⁦"p = vi".⁩ يعني القدرة هي معدل بذل الطاقة، وبتساوي الجهد في التيار. والقدرة دي لحظية، ووحدتها الوات. النقطة اللي تثبتها: ⁦p = v × i⁩ هي أهم معادلة في الفصل ده كله.
+00:13:59.306 --> 00:14:13.259
+والقانون: "p = dw/dt" و"p = vi". يعني القدرة هي معدل بذل الطاقة، وبتساوي الجهد في التيار. والقدرة دي لحظية، ووحدتها الوات. النقطة اللي تثبتها: p = v × i هي أهم معادلة في الفصل ده كله.
 
-00:14:13.500 --> 00:14:45.500
-وبعدها أهم قاعدة إشارة: ⁦"If the power has a positive sign, power is being delivered to or absorbed by the element. If the power has a negative sign, power is being supplied by the element."⁩ يعني إشارة القدرة الموجبة معناها العنصر بيستهلك، والسالبة معناها العنصر بيغذّي الدايرة. والإشارة مش بتيجي من الرقم، بتيجي من اتجاه التيار وقطبية الجهد.
+00:14:13.539 --> 00:14:45.195
+وبعدها أهم قاعدة إشارة: "If the power has a positive sign, power is being delivered to or absorbed by the element. If the power has a negative sign, power is being supplied by the element." يعني إشارة القدرة الموجبة معناها العنصر بيستهلك، والسالبة معناها العنصر بيغذّي الدايرة. والإشارة مش بتيجي من الرقم، بتيجي من اتجاه التيار وقطبية الجهد.
 
-00:14:45.500 --> 00:15:26.417
-وده اسمه اتفاق الإشارة السلبي: ⁦"The voltage polarity and current direction must conform with those shown in Fig. 1.8(a) in order for the power to have a positive sign. This is known as the passive sign convention. By the passive sign convention, current enters through the positive polarity of the voltage."⁩ يعني التيار بيدخل من الطرف الموجب، وساعتها القدرة موجبة والعنصر بيستهلك. والمثال في الشكل ١.٨: ٤ فولت في ٣ أمبير ⁦= ١٢⁩ وات. النقطة: الإشارة بتتحدد من الاتجاه، وده اللي بيوقع الناس في الامتحان.
+00:14:45.475 --> 00:15:26.120
+وده اسمه اتفاق الإشارة السلبي: "The voltage polarity and current direction must conform with those shown in Fig. 1.8(a) in order for the power to have a positive sign. This is known as the passive sign convention. By the passive sign convention, current enters through the positive polarity of the voltage." يعني التيار بيدخل من الطرف الموجب، وساعتها القدرة موجبة والعنصر بيستهلك. والمثال في الشكل ١.٨: ٤ فولت في ٣ أمبير = ١٢ وات. النقطة: الإشارة بتتحدد من الاتجاه، وده اللي بيوقع الناس في الامتحان.
 
-00:15:26.417 --> 00:15:49.083
-وبيوضح الفرق: في الشكل ١.٩ العنصر بيستهلك ١٢ وات لأن التيار الموجب بيدخل الطرف الموجب، وفي الشكل ١.١٠ العنصر بيغذّي ١٢ وات لأن التيار الموجب بيدخل الطرف السالب. وبيقول: ⁦"an absorbing power of 12 W is equivalent to a supplying power of −12 W."⁩ يعني استهلاك ١٢ وات زي تغذية سالب ١٢ وات. نفس الحكاية بصيغتين.
+00:15:26.400 --> 00:15:48.777
+وبيوضح الفرق: في الشكل ١.٩ العنصر بيستهلك ١٢ وات لأن التيار الموجب بيدخل الطرف الموجب، وفي الشكل ١.١٠ العنصر بيغذّي ١٢ وات لأن التيار الموجب بيدخل الطرف السالب. وبيقول: "an absorbing power of 12 W is equivalent to a supplying power of −12 W." يعني استهلاك ١٢ وات زي تغذية سالب ١٢ وات. نفس الحكاية بصيغتين.
 
-00:15:49.083 --> 00:16:13.833
-وبعدها قانون حفظ الطاقة: ⁦"the law of conservation of energy must be obeyed in any electric circuit. For this reason, the algebraic sum of power in a circuit, at any instant of time, must be zero."⁩ يعني مجموع القدرات في أي دايرة في أي لحظة ⁦=⁩ صفر. اللي عنصر بياخده، عنصر تاني بيديه. النقطة: الطاقة مش بتضيع، بتتنقل.
+00:15:49.057 --> 00:16:13.515
+وبعدها قانون حفظ الطاقة: "the law of conservation of energy must be obeyed in any electric circuit. For this reason, the algebraic sum of power in a circuit, at any instant of time, must be zero." يعني مجموع القدرات في أي دايرة في أي لحظة = صفر. اللي عنصر بياخده، عنصر تاني بيديه. النقطة: الطاقة مش بتضيع، بتتنقل.
 
-00:16:13.833 --> 00:16:33.667
-والطاقة: ⁦"the energy absorbed or supplied by an element [is] w = ∫ p dt"⁩ وشركات الكهربا بتقيس الطاقة بالوات ساعة، مش بالجول. يعني الطاقة هي تكامل القدرة على الزمن، والفاتورة بالكيلو وات ساعة. وحدة الجول صغيرة على الفواتير، عشان كده بيستخدموا الوات ساعة.
+00:16:13.795 --> 00:16:33.364
+والطاقة: "the energy absorbed or supplied by an element [is] w = ∫ p dt" وشركات الكهربا بتقيس الطاقة بالوات ساعة، مش بالجول. يعني الطاقة هي تكامل القدرة على الزمن، والفاتورة بالكيلو وات ساعة. وحدة الجول صغيرة على الفواتير، عشان كده بيستخدموا الوات ساعة.
 
-00:16:33.667 --> 00:17:05.917
-دلوقتي عناصر الدايرة. الملف بيقول: ⁦"an element is the basic building block of a circuit. An electric circuit is simply an interconnection of the elements. Circuit analysis is the process of determining voltages across (or the currents through) the elements of the circuit."⁩ يعني العنصر هو لبنة البناء، والدايرة توصيل عناصر، والتحليل إنك تحدد الجهود والتيارات على كل عنصر. تاني مرة: التحليل ⁦=⁩ جهود وتيارات على العناصر.
+00:16:33.644 --> 00:17:05.610
+دلوقتي عناصر الدايرة. الملف بيقول: "an element is the basic building block of a circuit. An electric circuit is simply an interconnection of the elements. Circuit analysis is the process of determining voltages across (or the currents through) the elements of the circuit." يعني العنصر هو لبنة البناء، والدايرة توصيل عناصر، والتحليل إنك تحدد الجهود والتيارات على كل عنصر. تاني مرة: التحليل = جهود وتيارات على العناصر.
 
-00:17:05.917 --> 00:17:35.000
-والنوعين: ⁦"There are two types of elements found in electric circuits: passive elements and active elements. An active element is capable of generating energy while a passive element is not. Examples of passive elements are resistors, capacitors, and inductors."⁩ يعني عناصر ⁦passive⁩ مش بتولّد طاقة زي المقاومة والمكثف والملف، وعناصر ⁦active⁩ بتولّد طاقة. النقطة اللي تثبتها: المكثف والملف ⁦passive⁩، مش مصادر.
+00:17:05.890 --> 00:17:34.742
+والنوعين: "There are two types of elements found in electric circuits: passive elements and active elements. An active element is capable of generating energy while a passive element is not. Examples of passive elements are resistors, capacitors, and inductors." يعني عناصر passive مش بتولّد طاقة زي المقاومة والمكثف والملف، وعناصر active بتولّد طاقة. النقطة اللي تثبتها: المكثف والملف passive، مش مصادر.
 
-00:17:35.000 --> 00:18:03.000
-وأهم العناصر النشطة المصادر: ⁦"The most important active elements are voltage or current sources that generally deliver power to the circuit connected to them. There are two kinds of sources: independent and dependent [sources]."⁩ يعني المصادر نوعين: مستقلة وتابعة. والمستقل بيدي الدايرة اللي هي محتاجاه عشان يحافظ على جهده أو تياره.
+00:17:35.022 --> 00:18:02.682
+وأهم العناصر النشطة المصادر: "The most important active elements are voltage or current sources that generally deliver power to the circuit connected to them. There are two kinds of sources: independent and dependent [sources]." يعني المصادر نوعين: مستقلة وتابعة. والمستقل بيدي الدايرة اللي هي محتاجاه عشان يحافظ على جهده أو تياره.
 
-00:18:03.000 --> 00:18:31.250
-وبيفرق بينهم: ⁦"an ideal independent voltage source delivers to the circuit whatever current is necessary to maintain its terminal voltage... an ideal independent current source delivers to the circuit whatever voltage is necessary to maintain the designated current."⁩ يعني مصدر الجهد المثالي بيحافظ على جهده ويدّي أي تيار، ومصدر التيار المثالي بيحافظ على تياره ويدّي أي جهد. النقطة: الثابت في الأول الجهد، وفي التاني التيار.
+00:18:02.962 --> 00:18:31.010
+وبيفرق بينهم: "an ideal independent voltage source delivers to the circuit whatever current is necessary to maintain its terminal voltage... an ideal independent current source delivers to the circuit whatever voltage is necessary to maintain the designated current." يعني مصدر الجهد المثالي بيحافظ على جهده ويدّي أي تيار، ومصدر التيار المثالي بيحافظ على تياره ويدّي أي جهد. النقطة: الثابت في الأول الجهد، وفي التاني التيار.
 
-00:18:31.250 --> 00:19:04.667
-والمصادر التابعة: ⁦"Dependent sources are usually designated by diamond-shaped symbols... there are four [types]: 1. A voltage-controlled voltage source (VCVS). 2. A current-controlled voltage source (CCVS). 3. A voltage-controlled current source (VCCS). 4. A current-controlled current source (CCCS)."⁩ يعني تابعة معناها قيمتها بتعتمد على جهد أو تيار في مكان تاني في الدايرة، ورمزها معيّن، ولها أربع أنواع. احفظ الأربعة بالحروف: ⁦VCVS⁩ و ⁦CCVS⁩ و ⁦VCCS⁩ و ⁦CCCS.⁩
+00:18:31.290 --> 00:19:04.385
+والمصادر التابعة: "Dependent sources are usually designated by diamond-shaped symbols... there are four [types]: 1. A voltage-controlled voltage source (VCVS). 2. A current-controlled voltage source (CCVS). 3. A voltage-controlled current source (VCCS). 4. A current-controlled current source (CCCS)." يعني تابعة معناها قيمتها بتعتمد على جهد أو تيار في مكان تاني في الدايرة، ورمزها معيّن، ولها أربع أنواع. احفظ الأربعة بالحروف: VCVS و CCVS و VCCS و CCCS.
 
-00:19:04.667 --> 00:19:25.667
+00:19:04.665 --> 00:19:25.371
 كده الملف خلص. بطريقتي: الفصل ده كله ست كلمات: شحنة، وتيار، وجهد، وقدرة، وطاقة، وعناصر. الشحنة بتتحرك، فبقى فيه تيار، والحركة دي محتاجة شغل، فبقى فيه جهد، والاتنين مع بعض بيدّوا قدرة، والقدرة على الزمن طاقة، وكل ده بيحصل جوه عناصر. لو مسكت الخيط ده، مش هتحتاج تحفظ حاجة.
 
-00:19:25.667 --> 00:19:54.083
-ملخص مرتب: الشحنة بالكولوم، وشحنة الإلكترون ⁦١.٦٠٢ × ١٠⁩ أس سالب ١٩ كولوم. التيار ⁦i = dq/dt⁩ بالأمبير، والثابت رمزه ⁦I⁩ والمتغير ⁦i.⁩ الجهد ⁦v = dw/dq⁩ بالفولت، و⁦v_ab =⁩ سالب ⁦v_ba.⁩ القدرة ⁦p = vi⁩ بالوات، والطاقة ⁦w =⁩ تكامل ⁦p⁩ على الزمن، والفاتورة بالكيلو وات ساعة. العناصر نوعين: ⁦passive⁩ زي المقاومة والمكثف والملف، و⁦active⁩ زي المصادر، والمصادر مستقلة أو تابعة بأربع أنواع.
+00:19:25.651 --> 00:19:53.800
+ملخص مرتب: الشحنة بالكولوم، وشحنة الإلكترون ١.٦٠٢ × ١٠ أس سالب ١٩ كولوم. التيار i = dq/dt بالأمبير، والثابت رمزه I والمتغير i. الجهد v = dw/dq بالفولت، وv_ab = سالب v_ba. القدرة p = vi بالوات، والطاقة w = تكامل p على الزمن، والفاتورة بالكيلو وات ساعة. العناصر نوعين: passive زي المقاومة والمكثف والملف، وactive زي المصادر، والمصادر مستقلة أو تابعة بأربع أنواع.
 
-00:19:54.083 --> 00:19:59.167
+00:19:54.080 --> 00:19:58.859
 وأسئلة الامتحان بالإنجليزي، سؤال وجواب، تحفظهم زي ما هما:
 
-00:19:59.167 --> 00:20:09.750
-⁦Q: What is the most basic quantity in an electric circuit? A: Electric charge, measured in coulombs (C).⁩
+00:19:59.139 --> 00:20:09.471
+Q: What is the most basic quantity in an electric circuit? A: Electric charge, measured in coulombs (C).
 
-00:20:09.750 --> 00:20:13.417
-⁦Q: What is the charge of one electron? A: −1.602 × 10⁻¹⁹ C.⁩
+00:20:09.751 --> 00:20:13.152
+Q: What is the charge of one electron? A: −1.602 × 10⁻¹⁹ C.
 
-00:20:13.417 --> 00:20:26.417
-⁦Q: How is electric current defined? A: i = dq/dt, the rate of flow of electric charge, measured in amperes (A).⁩
+00:20:13.432 --> 00:20:26.164
+Q: How is electric current defined? A: i = dq/dt, the rate of flow of electric charge, measured in amperes (A).
 
-00:20:26.417 --> 00:20:37.583
-⁦Q: What is voltage? A: The energy needed to move a unit charge between two points, v = dw/dq, measured in volts (V).⁩
+00:20:26.444 --> 00:20:37.270
+Q: What is voltage? A: The energy needed to move a unit charge between two points, v = dw/dq, measured in volts (V).
 
-00:20:37.583 --> 00:20:44.917
-⁦Q: What is power? A: The rate of energy transfer, p = vi, measured in watts (W).⁩
+00:20:37.550 --> 00:20:44.614
+Q: What is power? A: The rate of energy transfer, p = vi, measured in watts (W).
 
-00:20:44.917 --> 00:20:58.417
-⁦Q: State the passive sign convention. A: Current enters the positive terminal of the element; then p = vi is positive and the element absorbs power.⁩
+00:20:44.894 --> 00:20:58.115
+Q: State the passive sign convention. A: Current enters the positive terminal of the element; then p = vi is positive and the element absorbs power.
 
-00:20:58.417 --> 00:21:15.833
-⁦Q: What is the difference between a passive and an active element? A: An active element can generate energy; a passive element cannot. Resistors, capacitors and inductors are passive.⁩
+00:20:58.395 --> 00:21:15.566
+Q: What is the difference between a passive and an active element? A: An active element can generate energy; a passive element cannot. Resistors, capacitors and inductors are passive.
 
-00:21:15.833 --> 00:21:23.250
-⁦Q: What are the four types of dependent sources? A: VCVS, CCVS, VCCS, and CCCS.⁩
+00:21:15.846 --> 00:21:22.988
+Q: What are the four types of dependent sources? A: VCVS, CCVS, VCCS, and CCCS.
 
-00:21:23.250 --> 00:21:38.500
-⁦Q: What is the difference between dc and ac current? A: dc current does not change with time and is denoted I; ac current varies sinusoidally with time and is denoted i.⁩
+00:21:23.268 --> 00:21:38.520
+Q: What is the difference between dc and ac current? A: dc current does not change with time and is denoted I; ac current varies sinusoidally with time and is denoted i.
