@@ -162,6 +162,16 @@ table.terms td.pr{color:var(--mut);font-size:11.5px;direction:ltr;text-align:lef
 .m0code .kw{color:#b6e23a}
 .m0code .st{color:#ffd479}
 .soonbox{display:flex;align-items:center;justify-content:center;text-align:center;background:#f4f6ef;border:1px dashed #cfd6c2;border-radius:14px;color:#7b8172;font-size:13px;min-height:120px;padding:16px}
+.vlist{display:flex;flex-direction:column;gap:8px}
+.vrow{display:flex;align-items:center;gap:10px;background:#f7f9f2;border:1px solid #e6e9df;border-radius:12px;padding:9px 11px}
+.vrow .vtx{flex:1;min-width:0}
+.vrow b{display:block;font-size:15px;color:#1d2a0c;direction:ltr;text-align:left;unicode-bidi:isolate}
+.vrow .var{display:block;font-size:13.5px;color:#2a2f22;margin-top:2px}
+.vrow .vpr{display:block;font-size:11.5px;color:#7b8172;margin-top:1px}
+.vspk{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #cfd6c2;background:#fff;color:#3f6b00;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+.vspk:active{transform:scale(.95)}
+.vspk.on{background:#b6e23a;border-color:#b6e23a;color:#1d2a0c}
+.vspk svg{width:17px;height:17px;fill:currentColor}
 .badge-done{position:absolute;top:10px;inset-inline-start:10px;background:#0b7a3b;color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;z-index:2}
 .badge-lock{display:flex;gap:10px;align-items:center;background:#fff7ed;border:1px solid #fed7aa;
   color:#9a3412;border-radius:14px;padding:12px 14px;font-size:13px;margin-top:10px}
@@ -509,7 +519,7 @@ const COURSES = {
   db: {id:"db", title:COURSE.title, desc:COURSE.desc, cover:COURSE.cover, logo:COURSE.logo,
        views:VIEWS, terms:TERMS, summary:SUMMARY, lessons:LESSONS,
        quiz:QUIZZES, chapters:CHAPTERS, text:LESSON_TEXT, ready:true},
-  en: {id:"en", title:"الإنجليزي · مستوى ١", desc:"مفردات بالعافية + نطق واستماع + جمل حقيقية، والشرح كله بالمصري.",
+  en: {id:"en", title:"كورس الإنجليزي — المستوى ١", desc:"مفردات بالعافية + نطق واستماع + جمل حقيقية، والشرح كله بالمصري.",
        cover:"media/en/cover.jpg", logo:"media/en/logo.png", views:"—",
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
   cy: {id:"cy", title:"السايبر سيكيورتي · مستوى ١", desc:"من أول مبدأ في الأمن لحد أول تحليل حقيقي، بأمثلة من مواقع بتستخدمها كل يوم.",
@@ -712,6 +722,23 @@ function hl(src){
     function(m,cm,st,kw){ if(cm) return '<span class="cm">'+cm+'</span>'; if(st) return '<span class="st">'+st+'</span>'; return '<span class="kw">'+kw+'</span>'; });
 }
 document.addEventListener('click',function(e){
+  const b=e.target.closest&&e.target.closest('[data-say]'); if(!b) return;
+  const word=b.getAttribute('data-say')||'';
+  if(!('speechSynthesis' in window)){ toast('المتصفح ده مش بيدعم النطق'); return; }
+  try{
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(word);
+    u.lang='en-US'; u.rate=0.9; u.pitch=1;
+    const vs=window.speechSynthesis.getVoices()||[];
+    const v=vs.find(x=>/^en[-_]US/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));
+    if(v) u.voice=v;
+    u.onstart=function(){ b.classList.add('on'); };
+    u.onend=function(){ b.classList.remove('on'); };
+    u.onerror=function(){ b.classList.remove('on'); };
+    window.speechSynthesis.speak(u);
+  }catch(err){ toast('مقدرتش أشغّل النطق'); }
+});
+document.addEventListener('click',function(e){
   const b=e.target.closest&&e.target.closest('[data-copy]'); if(!b) return;
   const box=b.closest('.m0code'); const pre=box&&box.querySelector('pre'); if(!pre) return;
   const txt=pre.innerText;
@@ -897,6 +924,7 @@ function course(sel){
           <button data-tab="terms">المصطلحات</button>
           <button data-tab="sum">الخلاصة</button>
           <button data-tab="quiz">الاختبار</button>
+          ${CUR.id==="en"?`<button data-tab="vocab">الكلمات</button>`:''}
         </div>
         <div class="pane on" id="p-vid">
           <div class="card"><h2><span class="dot"></span>إيه اللي هتفهمه في الدرس ده</h2>
@@ -923,6 +951,16 @@ function course(sel){
           <div class="qres"><button class="btn" id="check">صحّح الإجابات</button>
             <button class="btn ghost" id="reset">إعادة</button><div class="score" id="score"></div></div>
           <div id="lockmsg"></div></div></div>
+        ${CUR.id==="en"?(()=>{
+          const V=(((CUR.termsByLesson||{})[L.n])||CUR.terms||[]).filter(t=>t&&t[0]);
+          return `<div class="pane" id="p-vocab"><div class="card">
+            <h2><span class="dot"></span>كلمات الدرس</h2>
+            <div style="font-size:13px;color:#7b8172;margin-bottom:12px">${ar(V.length)} كلمة من الدرس نفسه · الكلمة والترجمة والنطق، ودوس على الزر تسمع النطق.</div>
+            <div class="vlist">${V.map(t=>`<div class="vrow">
+              <button class="vspk" type="button" data-say="${String(t[0]).replace(/"/g,'&quot;')}" aria-label="اسمع النطق"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+              <div class="vtx"><b>${t[0]}</b><span class="var">${t[1]||""}</span><span class="vpr">${t[2]||""}</span></div>
+            </div>`).join('')}</div>
+          </div></div>`;})():''}
       </div>
       <div class="plist side">${rows}${CUR.id==="db"?bookCard():""}</div>
     </div>`;
