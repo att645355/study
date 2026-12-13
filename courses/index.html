@@ -620,7 +620,7 @@ function applyCourseData(id, j){
     if(l.bullets) c.text[l.n]={bullets:l.bullets, sum:l.sum||[]};
     if(l.quiz) c.quiz[l.n]=l.quiz;
     if(l.chapters) c.chapters[l.n]=l.chapters;
-    if(l.terms) c.terms=c.terms.concat(l.terms);
+    if(l.terms){ c.terms=c.terms.concat(l.terms); c.termsByLesson=c.termsByLesson||{}; c.termsByLesson[l.n]=l.terms; }
     if(l.read){ c.read=c.read||{}; c.read[l.n]=l.read; }
     if(l.code){ c.code=c.code||{}; c.code[l.n]=l.code; }
   });
@@ -906,7 +906,7 @@ function course(sel){
           ${((CUR.code||{})[L.n]||[]).length?((CUR.code||{})[L.n]).map(cd=>`<div class="m0code"><div class="bar"><b>${cd.title||cd.lang||'code'}</b><button type="button" data-copy>نسخ</button></div><pre><code>${hl(cd.src||'')}</code></pre></div>`).join(''):''}
           ${((CUR.chapters||{})[L.n]||[]).length?`<div class="card"><h2><span class="dot"></span>محطات الفيديو</h2><div class="chips" id="chapters"></div></div>`:''}
           <div class="card"><h2><span class="dot"></span>المصطلحات اللي هتسمعها</h2>
-            <div class="chips">${CUR.terms.slice(0,6).map(t=>`<button onclick="document.querySelector('[data-tab=terms]').click()">${t[0]}</button>`).join('')}</div>
+            <div class="chips">${(((CUR.termsByLesson||{})[L.n])||CUR.terms).slice(0,6).map(t=>`<button onclick="document.querySelector('[data-tab=terms]').click()">${t[0]}</button>`).join('')}</div>
             <div style="margin-top:10px;font-size:12.5px;color:#7b8172">كلها مترجمة ومكتوب نطقها في تبويب «المصطلحات».</div>
           </div>
         </div>
