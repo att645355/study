@@ -525,6 +525,9 @@ const COURSES = {
   cy: {id:"cy", title:"السايبر سيكيورتي · مستوى ١", desc:"من أول مبدأ في الأمن لحد أول تحليل حقيقي، بأمثلة من مواقع بتستخدمها كل يوم.",
        cover:"media/cy/cover.jpg", logo:"media/cy/logo.png", views:"—", done_no_quiz:true,
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
+  cap: {id:"cap", title:"كورس الكابتن", desc:"ستة مستويات: العضلة والطاقة، التغذية، التقنية، البرمجة، تقييم العميل، والمهنية. تعليمي بمراجع — مش شهادة.",
+       cover:"media/cap/cover.svg", logo:"media/cap/logo.svg", views:"—",
+       terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, read:{}, code:{}, ready:false, lessons_count:6},
   cy2: {id:"cy2", title:"السايبر · الشبكات والأنظمة", desc:"مستوى 2 من خطة السايبر.", cover:"media/cy/cover.jpg",
        logo:"media/cy/logo.png", views:"—", terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, read:{}, code:{}, ready:false, lessons_count:9},
   cy3: {id:"cy3", title:"السايبر · أمن الويب والتطبيقات", desc:"مستوى 3 من خطة السايبر.", cover:"media/cy/cover.jpg",
@@ -639,8 +642,8 @@ function applyCourseData(id, j){
   const h=location.hash||'#/';
   if(h.startsWith('#/'+id) || h==='#/' || h==='') render();
 }
-const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',tr:'tr'};
-['en','cy','cy2','tr'].forEach(id=>{
+const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',cap:'captain',tr:'tr'};
+['en','cy','cy2','cap','tr'].forEach(id=>{
   fetch('content/'+CONTENT_FILE[id]+'-l1.json',{cache:'no-store'})
     .then(r=>r.ok?r.json():null).then(j=>{ if(j) applyCourseData(id,j); }).catch(()=>{});
 });
