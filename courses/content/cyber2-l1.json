@@ -249,58 +249,1602 @@
   {
    "n": 2,
    "t": "عنوان IP والـSubnet",
-   "d": "IPv4 · القناع · CIDR · حساب الشبكة والمدى",
+   "d": "IPv4 · القناع · CIDR · حساب الشبكة والمدى · العناوين الخاصة",
    "dur": "—",
-   "ready": false
+   "ready": true,
+   "read": [
+    {
+     "h": "عنوان IP إيه وشكله",
+     "p": [
+      "كل جهاز على الشبكة ليه عنوان IP، وهو اللي بيحدد هويته في طبقة الشبكة. في IPv4 العنوان ٣٢ بت، بنكتبهم أربع خانات كل واحدة من ٠ لـ٢٥٥، زي 192.168.1.10.",
+      "العنوان مش رقم واحد بسيط: بينقسم لجزئين — جزء بيحدد الشبكة، وجزء بيحدد الجهاز جوه الشبكة.",
+      "الأجهزة اللي على نفس الشبكة بيشتركوا في جزء الشبكة، وبيختلفوا في جزء الجهاز. الراوتر بيعرف يوصّل بين الشبكات من غير ما يحتاج يعرف كل جهاز بالاسم."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.4 §4.3 (IPv4 addressing)"
+    },
+    {
+     "h": "القناع: فين تنتهي الشبكة ويبدأ الجهاز",
+     "p": [
+      "القناع (subnet mask) هو اللي بيقولك الجزء ده شبكة والجزء ده جهاز. شكله زي العنوان: 255.255.255.0.",
+      "الطريقة: بتعمل AND بين العنوان والقناع، اللي يطلع هو عنوان الشبكة. الباقي هو عنوان الجهاز.",
+      "مثال: 192.168.1.10 مع قناع 255.255.255.0 → عنوان الشبكة 192.168.1.0، والجهاز رقم ١٠ فيها.",
+      "لو غيّرت القناع لـ255.255.0.0، الشبكة تبقى أوسع (192.168.0.0) وتشيل أجهزة أكتر، وده بيغيّر كل حساباتك."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.4 §4.3 (subnets and masks)"
+    },
+    {
+     "h": "CIDR: كتابة مختصرة",
+     "p": [
+      "بدل ما تكتب القناع كامل، بتكتب عدد البتات اللي بتحدد الشبكة بعد الشرطة: 192.168.1.10/24 معناها أول ٢٤ بت شبكة، وفاضل ٨ بت للجهاز.",
+      "/24 = 255.255.255.0، و/16 = 255.255.0.0، و/8 = 255.0.0.0.",
+      "عدد العناوين في أي شبكة = ٢ أس (٣٢ ناقص طول البادئة). /24 فيها ٢٥٦ عنوان، /16 فيها ٦٥٥٣٦."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.4 §4.3 (CIDR)"
+    },
+    {
+     "h": "حساب الشبكة والبث والمدى",
+     "p": [
+      "كل شبكة ليها عنوانان محجوزان: أول عنوان (عنوان الشبكة) وآخر عنوان (عنوان البث broadcast).",
+      "يعني في /24 عندك ٢٥٦ عنوان، بس ٢٥٤ منهم ينفع لأجهزة. 192.168.1.0 للشبكة، و192.168.1.255 للبث.",
+      "المدى القابل للاستخدام: من 192.168.1.1 لـ192.168.1.254.",
+      "لو حجزت عنوان لجهاز غلط بره مدى شبكته، مش هيعرف يكلم حد — وده أشهر سبب لمشكلة «متصل بس مفيش إنترنت»."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.4 §4.3 + §4.3.3 (DHCP)"
+    },
+    {
+     "h": "العناوين الخاصة وNAT",
+     "p": [
+      "فيه مدى عناوين محجوز للشبكات الداخلية، ومش بيتوجّه على الإنترنت: 10.0.0.0/8، و172.16.0.0/12، و192.168.0.0/16.",
+      "راوتر البيت بيستخدم واحد منهم جوه، وبيحوّل الاتصال للعنوان العام بتاعه — العملية دي اسمها NAT.",
+      "الميزة الأمنية: أجهزتك الداخلية مش مكشوفة بعنوان عام. العيب: أي حد جوه الشبكة بيشوف بعضه، فالحماية الحقيقية مش من NAT."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.4 §4.3 + RFC 1918 (العناوين الخاصة)"
+    },
+    {
+     "h": "DHCP: إزاي بتاخد عنوانك",
+     "p": [
+      "لما الموبايل يتوصل بالواي فاي، بيطلب عنوان من السيرفر بـDHCP. السيرفر بيرد بعنوان وقناع وجيت واي وDNS.",
+      "العنوان بيكون «إيجار» لفترة، وبيتجدد. عشان كده نفس الجهاز ممكن ياخد عنوان مختلف كل مرة.",
+      "من ناحية الأمن: أي جهاز جديد على الشبكة بياخد عنوان في ثواني — يعني الشبكة المفتوحة مش مكان آمن تلقائيًا."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.4 §4.3.3 (DHCP)"
+    }
+   ],
+   "code": [
+    {
+     "lang": "python",
+     "title": "حاسبة subnet بسيطة",
+     "src": "import ipaddress\n\nnet = ipaddress.ip_network('192.168.1.10/24', strict=False)\nprint('الشبكة:', net.network_address)\nprint('القناع:', net.netmask)\nprint('البث:', net.broadcast_address)\nprint('عدد الأجهزة:', net.num_addresses - 2)\nprint('أول جهاز:', list(net.hosts())[0])\nprint('آخر جهاز:', list(net.hosts())[-1])\n\n# جرّب تغيّر /24 لـ/26 وشوف الأرقام بتتغير إزاي\n"
+    }
+   ],
+   "bullets": [
+    "عنوان IP = جزء شبكة + جزء جهاز، والقناع هو اللي بيفصل بينهم.",
+    "CIDR بيكتب القناع كعدد بتات: /24 يعني ٢٥٦ عنوان، ٢٥٤ منهم لأجهزة.",
+    "أول عنوان في الشبكة وآخر عنوان محجوزين.",
+    "العناوين الخاصة (192.168 و10 و172.16) للشبكات الداخلية، وNAT هو اللي بيوصّلها بالخارج.",
+    "DHCP بيديك عنوان وقناع وجيت واي وDNS في ثواني."
+   ],
+   "sum": [
+    "العنوان لوحده مش كفاية — لازم القناع معاه.",
+    "AND بين العنوان والقناع = عنوان الشبكة.",
+    "عدد الأجهزة = ٢^(٣٢-البادئة) ناقص ٢.",
+    "NAT بيخفي شبكتك الداخلية، بس مش بديل عن الحماية.",
+    "أي جهاز على نفس الشبكة بيشوف حزمك لو الشبكة مش مشفّرة."
+   ],
+   "terms": [
+    [
+     "IP address",
+     "عنوان IP",
+     "آي بي أدرس",
+     "هوية الجهاز في طبقة الشبكة"
+    ],
+    [
+     "subnet mask",
+     "قناع الشبكة",
+     "سَبنِت ماسك",
+     "بيفصل جزء الشبكة عن جزء الجهاز"
+    ],
+    [
+     "CIDR",
+     "كتابة مختصرة للقناع",
+     "سايدر",
+     "بادئة زي /24 بدل القناع الكامل"
+    ],
+    [
+     "broadcast",
+     "بث",
+     "برودكاست",
+     "آخر عنوان في الشبكة، بيوصل لكل الأجهزة"
+    ],
+    [
+     "gateway",
+     "بوابة الشبكة",
+     "جيت واي",
+     "الراوتر اللي بيخرج منه الترافيك للخارج"
+    ],
+    [
+     "DHCP",
+     "بروتوكول توزيع العناوين",
+     "دي إتش سي بي",
+     "بيدّي الأجهزة عناوين تلقائيًا"
+    ],
+    [
+     "NAT",
+     "ترجمة العناوين",
+     "نات",
+     "بيحوّل عنوانك الداخلي لعنوان عام"
+    ],
+    [
+     "private address",
+     "عنوان خاص",
+     "برايفت أدرس",
+     "مدى محجوز للشبكات الداخلية"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does 192.168.1.10/24 mean?",
+     "o": [
+      "Network 192.168.1.0 with 24 usable hosts",
+      "First 24 bits are the network part",
+      "The device has 24 addresses",
+      "The mask is 255.255.0.0"
+     ],
+     "a": 1,
+     "e": "/24 = أول ٢٤ بت للشبكة، والباقي للجهاز. القناع بيبقى 255.255.255.0."
+    },
+    {
+     "q": "How many usable hosts in a /26 network?",
+     "o": [
+      "64",
+      "62",
+      "30",
+      "126"
+     ],
+     "a": 1,
+     "e": "٢^(٣٢−٢٦)=٦٤ عنوان، ناقص عنوان الشبكة والبث = ٦٢."
+    },
+    {
+     "q": "Which is a private IPv4 range?",
+     "o": [
+      "8.8.8.0/24",
+      "172.16.0.0/12",
+      "203.0.113.0/24",
+      "1.1.1.0/24"
+     ],
+     "a": 1,
+     "e": "172.16.0.0/12 من مدى RFC 1918 الخاص."
+    },
+    {
+     "q": "A device cannot reach the internet although Wi-Fi is connected. Most likely:",
+     "o": [
+      "Wrong subnet mask or gateway",
+      "Slow DNS",
+      "Browser cache",
+      "Expired certificate"
+     ],
+     "a": 0,
+     "e": "قناع أو جيت واي غلط = الجهاز مش عارف يخرج من شبكته."
+    },
+    {
+     "q": "What does NAT do?",
+     "o": [
+      "Encrypts traffic",
+      "Translates private addresses to a public one",
+      "Assigns IP addresses",
+      "Blocks malware"
+     ],
+     "a": 1,
+     "e": "NAT بيترجم عنوانك الداخلي لعنوان عام واحد عند الراوتر."
+    },
+    {
+     "q": "The broadcast address of 10.0.0.0/24 is:",
+     "o": [
+      "10.0.0.0",
+      "10.0.0.1",
+      "10.0.0.255",
+      "10.0.1.0"
+     ],
+     "a": 2,
+     "e": "آخر عنوان في الشبكة هو عنوان البث."
+    }
+   ]
   },
   {
    "n": 3,
    "t": "DNS: الاسم يتحول لعنوان",
    "d": "الاستعلام · السجلات · الكاش · ليه DNS هدف",
    "dur": "—",
-   "ready": false
+   "ready": true,
+   "read": [
+    {
+     "h": "DNS إيه: دفتر تليفونات الإنترنت",
+     "p": [
+      "المتصفح محتاج عنوان IP عشان يتكلم مع السيرفر، وإنت بتحفظ أسماء مش أرقام. DNS هو اللي بيترجم الاسم لعنوان.",
+      "كل استعلام بيروح لسيرفر DNS، بيرد بعنوان. العملية بتحصل في أقل من جزء من الثانية، وبتتكرر مع كل موقع.",
+      "من غير DNS، هتكتب 93.184.216.34 بدل example.com — وده مش عملي."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.2 §2.4 (DNS: The Internet's Directory Service)"
+    },
+    {
+     "h": "الهيكل: مين اللي بيرد",
+     "p": [
+      "فيه ثلاث طبقات: سيرفرات الجذر (root)، سيرفرات النطاقات العليا (TLD زي .com و.eg)، والسيرفر المسؤول عن النطاق نفسه (authoritative).",
+      "لما تسأل عن example.com، سيرفرك بيسأل الجذر، الجذر يدلّه على .com، و.com يدلّه على سيرفر النطاق، والنطاق يرد بالعنوان.",
+      "الرد بيتخزن مؤقتًا (cache) عند سيرفرك عشان الاستعلامات الجاية تبقى أسرع."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.2 §2.4 (hierarchy of name servers)"
+    },
+    {
+     "h": "أنواع السجلات اللي بتقابلها",
+     "p": [
+      "A: اسم → عنوان IPv4. ده أشهر واحد.",
+      "AAAA: اسم → عنوان IPv6. CNAME: اسم بيشاور على اسم تاني (alias).",
+      "MX: سيرفر الميل للنطاق. TXT: نص حر، وبيتستخدم في التحقق من ملكية النطاق وحماية الميل (SPF وDKIM). NS: سيرفرات النطاق المسؤولة."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.2 §2.4 (DNS records)"
+    },
+    {
+     "h": "الكاش وTTL",
+     "p": [
+      "كل سجل ليه مدة صلاحية TTL. خلال المدة دي السيرفرات بترد من الكاش من غير ما تسأل تاني.",
+      "TTL طويل = أسرع وأقل حمل، بس تغييراتك بتاخد وقت توصل. TTL قصير = تغييرات سريعة، بس استعلامات أكتر.",
+      "من ناحية الأمن: كاش مسموم معناه إن الرد الغلط بيفضل يتكرر لحد ما الـTTL يخلص."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.2 §2.4 (DNS caching)"
+    },
+    {
+     "h": "ليه DNS هدف للمهاجمين",
+     "p": [
+      "لأن كل حاجة بتبدأ بـDNS. لو قدرت تغيّر الرد، المستخدم يروح لموقع مزيّف بنفس الاسم بالظبط.",
+      "الهجمات المعروفة: انتحال رد DNS (spoofing)، وتسميم الكاش (cache poisoning)، والاستيلاء على النطاق نفسه.",
+      "الدفاع الأساسي اللي بيحميك كمستخدم: HTTPS مع شهادة صحيحة. حتى لو الاسم ودّاك لمكان غلط، الشهادة مش هتطابق."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.2 §2.4 + Stallings & Brown, Computer Security: Principles and Practice (4th ed.) — Part IV (network attacks)"
+    },
+    {
+     "h": "تشوف بنفسك: dig وnslookup",
+     "p": [
+      "أمر dig example.com A بيرجعلك العنوان ومعلومات السيرفر اللي رد.",
+      "لو شفت إجابة من الكاش هتلاقي TTL أقل من الأصل — ده طبيعي.",
+      "قارن الرد من سيرفرين مختلفين (8.8.8.8 و1.1.1.1). لو الردود مختلفة بشكل غريب، ده مؤشر يستحق الفحص."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.2 §2.4 (DNS tooling in practice)"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "قراءة استعلام DNS",
+     "src": "$ dig example.com A +noall +answer\n\nexample.com.   3600   IN   A   93.184.216.34\n\n# 3600 = مدة الكاش بالثواني (TTL)\n# A = سجل IPv4\n# نفس الاستعلام من سيرفر تاني:\n$ dig @1.1.1.1 example.com A +short\n"
+    }
+   ],
+   "bullets": [
+    "DNS بيترجم الاسم لعنوان IP — كل حاجة على الإنترنت بتبدأ منه.",
+    "الطبقات: جذر ← نطاق عليا ← سيرفر النطاق المسؤول.",
+    "السجلات: A وAAAA وCNAME وMX وTXT وNS.",
+    "TTL هي مدة الكاش، وطولها بيأثر على سرعة التغيير.",
+    "لو DNS اتسمم، الاسم الصح بيوديك مكان غلط — وHTTPS هو شبكة الأمان."
+   ],
+   "sum": [
+    "DNS مش موقع، ده نظام استعلامات هرمي.",
+    "الكاش بيخلي الدنيا سريعة، وبيخلي السم بطيء في الزوال.",
+    "TXT سجل مهم للأمان (SPF وDKIM).",
+    "أي شك في التوجيه: قارن رد سيرفرين وافحص الشهادة.",
+    "HTTPS بيحميك حتى لو الاسم اتوجه غلط."
+   ],
+   "terms": [
+    [
+     "DNS",
+     "نظام أسماء النطاقات",
+     "دي إن إس",
+     "بيترجم الأسماء لعناوين"
+    ],
+    [
+     "resolver",
+     "مُحلّل الأسماء",
+     "ريزولفر",
+     "السيرفر اللي بيسأل نيابة عنك"
+    ],
+    [
+     "authoritative",
+     "السيرفر المسؤول",
+     "أوثورِتَتِڤ",
+     "صاحب الإجابة الرسمية للنطاق"
+    ],
+    [
+     "TTL",
+     "مدة الصلاحية",
+     "تي تي إل",
+     "قد إيه الرد يفضل في الكاش"
+    ],
+    [
+     "A record",
+     "سجل A",
+     "إيه ريكورد",
+     "اسم ← عنوان IPv4"
+    ],
+    [
+     "CNAME",
+     "اسم مستعار",
+     "سي نيم",
+     "اسم بيشاور على اسم تاني"
+    ],
+    [
+     "MX",
+     "سجل البريد",
+     "إم إكس",
+     "سيرفر الميل للنطاق"
+    ],
+    [
+     "cache poisoning",
+     "تسميم الكاش",
+     "كاش بوازِنِنج",
+     "حقن رد غلط في الكاش"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which record maps a name to an IPv4 address?",
+     "o": [
+      "MX",
+      "TXT",
+      "A",
+      "NS"
+     ],
+     "a": 2,
+     "e": "A هو سجل IPv4. AAAA للـIPv6."
+    },
+    {
+     "q": "DNS is best described as:",
+     "o": [
+      "A website hosting service",
+      "A hierarchical distributed naming system",
+      "An encryption protocol",
+      "A firewall"
+     ],
+     "a": 1,
+     "e": "DNS نظام تسمية هرمي وموزّع، مش خدمة استضافة."
+    },
+    {
+     "q": "A shorter TTL means:",
+     "o": [
+      "Faster browsing and slower changes",
+      "Slower browsing and faster propagation of changes",
+      "No caching at all",
+      "Better encryption"
+     ],
+     "a": 1,
+     "e": "TTL قصير = الاستعلامات أكتر، بس التغييرات توصل أسرع."
+    },
+    {
+     "q": "Which record is used for email routing?",
+     "o": [
+      "A",
+      "MX",
+      "CNAME",
+      "AAAA"
+     ],
+     "a": 1,
+     "e": "MX بيحدد سيرفرات الميل للنطاق."
+    },
+    {
+     "q": "DNS cache poisoning allows an attacker to:",
+     "o": [
+      "Encrypt DNS traffic",
+      "Return a wrong IP for a domain",
+      "Change the domain owner",
+      "Speed up resolution"
+     ],
+     "a": 1,
+     "e": "بيخلي السيرفر يرد بعنوان غلط لفترة."
+    },
+    {
+     "q": "The strongest user-side protection against a spoofed DNS answer is:",
+     "o": [
+      "Using a different browser",
+      "HTTPS with a valid certificate",
+      "Clearing cookies",
+      "Turning off JavaScript"
+     ],
+     "a": 1,
+     "e": "الشهادة الصحيحة بتكشف إنك على سيرفر مش بتاع الموقع."
+    }
+   ]
   },
   {
    "n": 4,
    "t": "TCP وUDP: الباب اللي البيانات بتعدي منه",
-   "d": "البورتات · الاتصال · الترتيب · إعادة الإرسال",
+   "d": "البورتات · الاتصال · الترتيب · إعادة الإرسال · سطح الهجوم",
    "dur": "—",
-   "ready": false
+   "ready": true,
+   "read": [
+    {
+     "h": "ليه محتاجين طبقة نقل أصلًا",
+     "p": [
+      "جهازك فيه برامج كتير شغالة في نفس الوقت: المتصفح، واتساب، الميل. كلهم بيستخدموا نفس الشبكة.",
+      "طبقة النقل هي اللي بتفصل بينهم بأرقام البورتات. كل اتصال بيتعرف بأربعة حاجات: عنوانك، بورتك، عنوان الطرف التاني، وبورته.",
+      "البورت رقم من ٠ لـ٦٥٥٣٥. بعض الأرقام معروفة: ٨٠ و٤٤٣ للويب، ٥٣ لـDNS، ٢٢ لـSSH."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.3 §3.1–3.2 (Transport-Layer Services, Multiplexing)"
+    },
+    {
+     "h": "UDP: سريع من غير ضمانات",
+     "p": [
+      "UDP مش بيفتح اتصال، ومش بيضمن وصول ولا ترتيب. بيبعت وخلاص.",
+      "عشان كده سريع ومنخفض الحمل: مناسب للفيديو والصوت والألعاب وDNS.",
+      "العيب: لو حزمة ضاعت، محدش بيعيد إرسالها. التطبيق نفسه هو اللي لازم يتعامل مع الفقد لو مهم."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.3 §3.3 (Connectionless Transport: UDP)"
+    },
+    {
+     "h": "TCP: اتصال وضمانات",
+     "p": [
+      "TCP بيبدأ بـthree-way handshake: SYN، ثم SYN-ACK، ثم ACK. بعدها الطرفين عارفين بعض.",
+      "بيضمن الترتيب: كل بايت ليه رقم، والمستقبل بيرتب. وبيعيد إرسال اللي ضاع.",
+      "وبيتحكم في السرعة (flow control وcongestion control) عشان مايغرقش الشبكة ولا المستقبل."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.3 §3.5 (Connection-Oriented Transport: TCP)"
+    },
+    {
+     "h": "البورت المفتوح = باب",
+     "p": [
+      "أي خدمة شغالة على بورت بتبقى سامعة عليه. البورت المفتوح على الإنترنت بيتمسح (scan) في دقايق.",
+      "خدمة قديمة أو مش محدّثة على بورت مفتوح = ثغرة جاهزة. أقل خدمات شغالة = أقل سطح هجوم.",
+      "على لينكس، أمر ss -tulpn بيوريك البورتات اللي بتسمع والبرنامج المسؤول عنها."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.3 + Stallings & Brown, Computer Security: Principles and Practice (4th ed.) — Part IV (network attack surface)"
+    },
+    {
+     "h": "إزاي تشوف اتصالاتك بنفسك",
+     "p": [
+      "ss -tulpn: البورتات السامعة (TCP وUDP) مع اسم البرنامج.",
+      "ss -tan state established: الاتصالات المفتوحة دلوقتي — لو شفت اتصال خارجي غريب، ده مؤشر.",
+      "القاعدة: عرّف كل بورت شغال عندك، ولو مش عارف ليه شغال، اقفله."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.3 §3.5 (connection state in practice)"
+    }
+   ],
+   "code": [
+    {
+     "lang": "bash",
+     "title": "البورتات المفتوحة على جهازك",
+     "src": "# كل البورتات اللي بتسمع، ومعاها اسم البرنامج\nsudo ss -tulpn\n\n# الاتصالات المفتوحة دلوقتي\nss -tan state established\n\n# مثال ناتج:\n# Netid State  Local Address:Port   Process\n# tcp   LISTEN 0.0.0.0:22          sshd\n# tcp   LISTEN 127.0.0.1:5432      postgres\n\n# 22 مفتوح للعالم، و5432 على localhost بس — ده الفرق المهم\n"
+    }
+   ],
+   "bullets": [
+    "البورتات هي اللي بتفصل بين البرامج على نفس الجهاز.",
+    "UDP سريع من غير ضمانات، TCP مضمون ومرتب.",
+    "TCP بيبدأ بـhandshake من تلات رسايل.",
+    "كل بورت مفتوح هو باب — عرف كل واحد ليه شغال.",
+    "ss -tulpn هو أول أمر تشوف بيه جهازك من جوه."
+   ],
+   "sum": [
+    "الاتصال = عنوانين + بورتين.",
+    "UDP للسرعة، TCP للضمان.",
+    "ضاع بايت في TCP؟ بيتبعت تاني. في UDP؟ التطبيق يتصرف.",
+    "خدمة مش محتاجة = بورت مفتوح بلا داعي.",
+    "افحص جهازك بالبورتات قبل ما تفكر في أي حاجة تانية."
+   ],
+   "terms": [
+    [
+     "port",
+     "بورت",
+     "بورت",
+     "رقم بيفصل بين البرامج على نفس الجهاز"
+    ],
+    [
+     "handshake",
+     "مصافحة",
+     "هاند شيك",
+     "تلات رسايل بيفتحوا اتصال TCP"
+    ],
+    [
+     "UDP",
+     "بروتوكول بدون اتصال",
+     "يو دي بي",
+     "سريع من غير ضمان وصول"
+    ],
+    [
+     "TCP",
+     "بروتوكول موثوق",
+     "تي سي بي",
+     "بيضمن الترتيب وإعادة الإرسال"
+    ],
+    [
+     "socket",
+     "سوكيت",
+     "سوكِت",
+     "نقطة اتصال برنامج على بورت"
+    ],
+    [
+     "listening",
+     "سامع",
+     "ليسنِنج",
+     "البورت مستعد يستقبل اتصالات"
+    ],
+    [
+     "port scan",
+     "مسح البورتات",
+     "بورت سكان",
+     "فحص بورتات جهاز لمعرفة الشغال منها"
+    ],
+    [
+     "stateful",
+     "بيتابع الحالة",
+     "ستيتفُل",
+     "الجدار الناري بيفتكر حالة الاتصال"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which protocol guarantees ordered delivery?",
+     "o": [
+      "UDP",
+      "IP",
+      "TCP",
+      "ICMP"
+     ],
+     "a": 2,
+     "e": "TCP بيرتب ويعيد إرسال اللي ضاع."
+    },
+    {
+     "q": "DNS mostly uses:",
+     "o": [
+      "TCP on port 22",
+      "UDP on port 53",
+      "TCP on port 443",
+      "UDP on port 80"
+     ],
+     "a": 1,
+     "e": "استعلامات DNS بتستخدم UDP على ٥٣."
+    },
+    {
+     "q": "The TCP three-way handshake is:",
+     "o": [
+      "SYN, SYN-ACK, ACK",
+      "HELLO, ACK, BYE",
+      "SYN, ACK, FIN",
+      "GET, POST, PUT"
+     ],
+     "a": 0,
+     "e": "تلات رسايل: SYN ثم SYN-ACK ثم ACK."
+    },
+    {
+     "q": "A listening port on a public server means:",
+     "o": [
+      "The port is encrypted",
+      "A service is waiting for connections",
+      "The server is offline",
+      "Traffic is blocked"
+     ],
+     "a": 1,
+     "e": "البورت السامع معناها خدمة مستعدة تستقبل."
+    },
+    {
+     "q": "Why is UDP used for live video?",
+     "o": [
+      "It encrypts the stream",
+      "It retransmits lost packets",
+      "Low overhead and no waiting for retransmission",
+      "It compresses video"
+     ],
+     "a": 2,
+     "e": "الفيديو المباشر بيفضّل يتخطى الفقد بدل ما يستنى إعادة الإرسال."
+    },
+    {
+     "q": "Which command lists listening ports on Linux?",
+     "o": [
+      "ls -l",
+      "ss -tulpn",
+      "df -h",
+      "chmod -R 777"
+     ],
+     "a": 1,
+     "e": "ss -tulpn بيعرض البورتات السامعة والبرنامج المسؤول."
+    }
+   ]
   },
   {
    "n": 5,
    "t": "هجمات الشبكة: التنصت وMITM وانتحال DNS",
-   "d": "sniffing · ARP spoofing · DNS poisoning · TLS",
+   "d": "sniffing · ARP spoofing · MITM · DNS poisoning · حماية TLS",
    "dur": "—",
-   "ready": false
+   "ready": true,
+   "read": [
+    {
+     "h": "التنصت (sniffing)",
+     "p": [
+      "على شبكة مش مشفّرة، أي جهاز يقدر يشوف الحزم اللي بتعدي. ده اسمه sniffing.",
+      "على الواي فاي المفتوح، ده أسهل بكتير: جهاز واحد بيسمع كل الترافيك.",
+      "الحماية الأولى: التشفير. HTTPS بيمنع قراءة المحتوى، بس لسه بيبان مين بتكلم مين."
+     ],
+     "src": "Stallings & Brown, Computer Security: Principles and Practice (4th ed.) — Part IV (Network Security) + Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) Ch.1"
+    },
+    {
+     "h": "انتحال ARP وMITM",
+     "p": [
+      "في الشبكة المحلية، الأجهزة بتتعرف بعناوين MAC عن طريق ARP. مفيش تحقق قوي من الردود.",
+      "مهاجم بيبعت رد ARP بيقول «أنا الراوتر»، فالأجهزة تبعت ترافيكها عليه. ده ARP spoofing.",
+      "لما يقف في النص بينك وبين السيرفر، ده MITM — رجل في المنتصف. بيقدر يقرأ ويعدّل، ولو التشفير ضعيف يبقى كارثة."
+     ],
+     "src": "Stallings & Brown, Computer Security: Principles and Practice (4th ed.) — Part IV (Man-in-the-Middle)"
+    },
+    {
+     "h": "انتحال DNS",
+     "p": [
+      "لو قدرت ترد على استعلام DNS قبل السيرفر الحقيقي، المستخدم بيروح للعنوان اللي إنت عايزه.",
+      "في الشبكات المحلية ده سهل نسبيًا، لأن الاستعلامات UDP ومش موثّقة افتراضيًا.",
+      "النتيجة: نفس الاسم، صفحة مزيّفة، وبيانات تدخل تروح للمهاجم."
+     ],
+     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) Ch.2 §2.4 + Stallings & Brown, Computer Security: Principles and Practice (4th ed.) Part IV"
+    },
+    {
+     "h": "TLS: إيه اللي بيحميك فعلًا",
+     "p": [
+      "TLS بيشفّر الاتصال، وبيتحقق من هوية السيرفر بشهادة موقّعة من جهة موثوقة.",
+      "الشهادة بتربط الاسم بالمفتاح العام. لو الاسم مش مطابق، المتصفح بيحذّرك.",
+      "مهم: شهادة صحيحة على دومين غلط مش حماية. الشهادة بتحمي الاسم، مش الشخص."
+     ],
+     "src": "Stallings & Brown, Computer Security: Principles and Practice (4th ed.) — Part IV (TLS and certificates)"
+    },
+    {
+     "h": "علامات عملية في الاستخدام اليومي",
+     "p": [
+      "تحذير شهادة: متكملش. حتى لو الشكل مألوف.",
+      "شبكة واي فاي مفتوحة في مكان عام: اعتبرها مكشوفة، وخلّي كل حاجة HTTPS.",
+      "لينك جالك في رسالة بيوديك لتسجيل دخول: افتح الموقع بنفسك من المتصفح بدل اللينك."
+     ],
+     "src": "Stallings & Brown, Computer Security: Principles and Practice (4th ed.) — Part IV + Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) Ch.1"
+    },
+    {
+     "h": "الدفاع على مستوى الشبكة",
+     "p": [
+      "تقسيم الشبكة (segmentation) بيمنع المهاجم من رؤية كل حاجة.",
+      "مراقبة ARP وDHCP بتكشف الانتحال في الشبكات المُدارة.",
+      "استخدام DNS موثوق مع DoH/DoT بيقلل فرص التلاعب في الاستعلامات."
+     ],
+     "src": "Stallings & Brown, Computer Security: Principles and Practice (4th ed.) — Part IV (network defense)"
+    }
+   ],
+   "code": [
+    {
+     "lang": "python",
+     "title": "فحص سجل DNS والبحث عن نطاقات مشبوهة",
+     "src": "# سكربت دفاعي: بيقرأ سجل استعلامات DNS ويعلّم المشبوه\nimport re\n\nLOG = '''\n10:01 query A example.com\n10:02 query A paypa1-secure-login.com\n10:03 query A bank.example\n10:04 query A xn--80ak6aa92e.com\n'''\n\nBRANDS = ['paypal', 'bank', 'microsoft', 'google']\n\ndef suspicious(domain):\n    name = domain.split('.')[0].lower()\n    # أرقام بدل حروف: paypa1\n    if re.search(r'[0-9]', name) and any(b in name for b in BRANDS):\n        return 'رقم بدل حرف'\n    # شرطة زيادة في اسم براند\n    if any(b in name for b in BRANDS) and '-' in name:\n        return 'اسم براند + شرطة'\n    # نطاق مشفر (punycode)\n    if name.startswith('xn--'):\n        return 'نطاق مشفر'\n    return None\n\nfor line in LOG.strip().splitlines():\n    parts = line.split()\n    domain = parts[-1]\n    flag = suspicious(domain)\n    if flag:\n        print('!', domain, '->', flag)\n    else:\n        print(' ', domain, 'ok')\n"
+    }
+   ],
+   "bullets": [
+    "الشبكة المفتوحة = كل حزمك مكشوفة لأي جهاز.",
+    "ARP spoofing بيحط المهاجم في نص الطريق.",
+    "DNS انتحال بيوديك لموقع مزيّف بنفس الاسم.",
+    "TLS بيشفّر ويتحقق من الاسم — بشرط تشوف الشهادة صح.",
+    "التقسيم والمراقبة هما دفاع الشبكة الحقيقي."
+   ],
+   "sum": [
+    "مفيش تشفير = مفيش خصوصية.",
+    "ARP مش موثّق، فالثقة فيه بتخليك هدف سهل.",
+    "الشهادة بتحمي الاسم مش الشخص.",
+    "أي تحذير شهادة = توقف.",
+    "اللينكات في الرسايل مش مصدر موثوق."
+   ],
+   "terms": [
+    [
+     "sniffing",
+     "تنصت",
+     "سنيفِنج",
+     "قراءة حزم الشبكة"
+    ],
+    [
+     "ARP spoofing",
+     "انتحال ARP",
+     "إيه آر بي سفوفِنج",
+     "ردود ARP مزيّفة بتوجّه الترافيك للمهاجم"
+    ],
+    [
+     "MITM",
+     "رجل في المنتصف",
+     "مان إن ذا ميدل",
+     "مهاجم بينك وبين الطرف التاني"
+    ],
+    [
+     "DNS poisoning",
+     "تسميم DNS",
+     "دي إن إس بوازِنِنج",
+     "حقن ردود DNS غلط"
+    ],
+    [
+     "TLS",
+     "طبقة النقل الآمنة",
+     "تي إل إس",
+     "تشفير وتحقق من الهوية"
+    ],
+    [
+     "certificate",
+     "شهادة",
+     "سيرتِفِكِت",
+     "بتربط الاسم بمفتاح عام"
+    ],
+    [
+     "segmentation",
+     "تقسيم الشبكة",
+     "سيجمنتَيشِن",
+     "تقسيم الشبكة لمناطق محدودة الوصول"
+    ],
+    [
+     "punycode",
+     "ترميز النطاق",
+     "بيونيكود",
+     "نطاق بحروف مش لاتينية بيتكتب xn--"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "On an open Wi-Fi network, an attacker can:",
+     "o": [
+      "Only see your IP",
+      "Read unencrypted traffic",
+      "Change your password automatically",
+      "Access your contacts"
+     ],
+     "a": 1,
+     "e": "الترافيك غير المشفّر بيبقى مقروء على الشبكة المفتوحة."
+    },
+    {
+     "q": "ARP spoofing is used to:",
+     "o": [
+      "Encrypt traffic",
+      "Position the attacker in the middle",
+      "Speed up the network",
+      "Assign IP addresses"
+     ],
+     "a": 1,
+     "e": "بيرد على ARP بشكل مزيّف عشان الترافيك يمر عليه."
+    },
+    {
+     "q": "A valid certificate protects you against:",
+     "o": [
+      "Phishing emails",
+      "A wrong site behind the same domain name",
+      "Slow connections",
+      "Weak passwords"
+     ],
+     "a": 1,
+     "e": "الشهادة بتأكد إن السيرفر بتاع النطاق ده فعلًا."
+    },
+    {
+     "q": "The browser shows a certificate warning. You should:",
+     "o": [
+      "Click continue, it's usually fine",
+      "Stop and not enter any data",
+      "Switch to HTTP",
+      "Disable JavaScript"
+     ],
+     "a": 1,
+     "e": "تحذير الشهادة معناه ممكن تكون بتتكلم مع طرف مش موثوق."
+    },
+    {
+     "q": "Which is a sign of a phishing domain?",
+     "o": [
+      "example.com",
+      "paypa1-login.com",
+      "github.com",
+      "wikipedia.org"
+     ],
+     "a": 1,
+     "e": "رقم بدل حرف + شرطة = نمط تصيّد شائع."
+    },
+    {
+     "q": "Best defense against DNS spoofing on a public network:",
+     "o": [
+      "Using HTTPS everywhere",
+      "Disabling Wi-Fi",
+      "Using incognito mode",
+      "Deleting cookies"
+     ],
+     "a": 0,
+     "e": "حتى لو التوجيه اتلعب فيه، الشهادة بتمنع الاتصال بسيرفر مزيّف."
+    }
+   ]
   },
   {
    "n": 6,
    "t": "الأنظمة: المستخدمين والصلاحيات والعمليات",
    "d": "Linux · chmod · sudo · العمليات والخدمات",
    "dur": "—",
-   "ready": false
+   "ready": true,
+   "read": [
+    {
+     "h": "العملية إيه",
+     "p": [
+      "البرنامج ملف على القرص. لما تشغّله، بيبقى عملية (process) ليها رقم اسمه PID.",
+      "كل عملية ليها مستخدم مالك، وصلاحيات، وموارد. لما تقفل البرنامج، العملية بتخلص.",
+      "أمر ps aux بيوريك العمليات الشغالة ومين مالكها. لو شفت عملية مش عارفها شغالة بصلاحيات عالية، ده مؤشر يستحق فحص."
+     ],
+     "src": "Arpaci-Dusseau, Operating Systems: Three Easy Pieces (free online edition) — Processes"
+    },
+    {
+     "h": "المستخدم والجذر",
+     "p": [
+      "في لينكس كل حاجة ليها مالك. المستخدم root هو صاحب كل الصلاحيات، ومفيش حاجة تقف في طريقه.",
+      "القاعدة الذهبية: أقل صلاحية. اشتغل بمستخدم عادي، واستخدم sudo للحاجة اللي محتاجة بس.",
+      "لو خدمة اتخترقت وهي شغالة بـroot، المهاجم بياخد الجهاز كله. لو شغالة بمستخدم محدود، الخسارة بتقل."
+     ],
+     "src": "Arpaci-Dusseau, Operating Systems: Three Easy Pieces (free online edition) — Processes + NIST SP 800-123 (least privilege)"
+    },
+    {
+     "h": "الصلاحيات: rwx والأرقام",
+     "p": [
+      "كل ملف ليه صلاحيات لثلاث فئات: المالك، المجموعة، والباقي. وكل فئة ليها قراءة (r=4) وكتابة (w=2) وتنفيذ (x=1).",
+      "chmod 644 معناها: المالك يقرا ويكتب (6)، والباقي يقرا بس (4). chmod 755: المالك كله، والباقي قراية وتنفيذ.",
+      "chmod 777 معناها أي حد يعدّل الملف — وده أشهر غلطة أمنية."
+     ],
+     "src": "Arpaci-Dusseau, Operating Systems: Three Easy Pieces (free online edition) — File Systems + Linux permissions"
+    },
+    {
+     "h": "sudo وليه محتاج حذر",
+     "p": [
+      "sudo بيسمح لمستخدم عادي ينفّذ أمر بصلاحيات الجذر.",
+      "أي أمر بتشغّله بـsudo بياخد صلاحية كاملة — بما فيه سكربت نزّلته من النت.",
+      "قاعدة عملية: اقرأ الأمر قبل sudo، ومتشغّلش سكربت مش فاهمه بصلاحيات جذر."
+     ],
+     "src": "NIST SP 800-123 (Guide to General Server Security)"
+    },
+    {
+     "h": "الخدمات: اللي بيشتغل لوحده",
+     "p": [
+      "الخدمة (service) برنامج بيشتغل في الخلفية باستمرار: ويب سيرفر، قاعدة بيانات، SSH.",
+      "systemctl status بيوريك حالة الخدمة، وsystemctl disable بيقفلها من التشغيل التلقائي.",
+      "كل خدمة شغالة = بورت مفتوح = سطح هجوم. الخدمة اللي مش محتاجها، اقفلها."
+     ],
+     "src": "NIST SP 800-123 + Arpaci-Dusseau, Operating Systems: Three Easy Pieces (free online edition)"
+    },
+    {
+     "h": "مراجعة صلاحيات جهازك",
+     "p": [
+      "ابحث عن الملفات اللي أي حد يقدر يكتب فيها: دي أول حاجة المهاجم بيدور عليها.",
+      "راجع صلاحيات مجلدات الويب والنسخ الاحتياطية — دي الأماكن اللي بتتخترق أكتر.",
+      "سجّل نتيجة الفحص قبل وبعد أي تعديل، عشان تعرف إنت غيّرت إيه."
+     ],
+     "src": "Arpaci-Dusseau, Operating Systems: Three Easy Pieces (free online edition) — File Systems + NIST SP 800-123"
+    }
+   ],
+   "code": [
+    {
+     "lang": "python",
+     "title": "يبحث عن الملفات المفتوحة للكتابة للجميع",
+     "src": "import os\nimport stat\n\nROOT = '/tmp/demo'   # غيّرها للمجلد اللي عايز تفحصه\n\nfor path, dirs, files in os.walk(ROOT):\n    for name in files:\n        full = os.path.join(path, name)\n        try:\n            mode = os.stat(full).st_mode\n        except OSError:\n            continue\n        if mode & stat.S_IWOTH:          # أي حد يقدر يكتب\n            print('خطر:', full, oct(mode & 0o777))\n        elif mode & stat.S_IXOTH:        # أي حد ينفّذ\n            print('راجع:', full, oct(mode & 0o777))\n\n# الإصلاح: chmod o-w <file>  أو  chmod 644 <file>\n"
+    }
+   ],
+   "bullets": [
+    "كل برنامج شغال = عملية ليها PID ومستخدم مالك.",
+    "root بيقدر على كل حاجة — استخدمه بأقل قدر ممكن.",
+    "الصلاحيات أرقام: r=4 وw=2 وx=1 لكل فئة.",
+    "chmod 777 ثغرة، مش حل.",
+    "كل خدمة شغالة هي بورت مفتوح، وكل بورت مفتوح باب."
+   ],
+   "sum": [
+    "مبدأ أقل صلاحية هو أساس أمان النظام.",
+    "sudo لحاجة واحدة، مش لكل أمر.",
+    "صلاحيات الملفات بتتقرأ من الشمال لليمين: مالك، مجموعة، باقي.",
+    "الخدمات اللي مش محتاجها اقفلها.",
+    "افحص الملفات المفتوحة للكتابة دوريًا."
+   ],
+   "terms": [
+    [
+     "process",
+     "عملية",
+     "بروسِس",
+     "برنامج شغال وله PID"
+    ],
+    [
+     "root",
+     "الجذر",
+     "روت",
+     "المستخدم صاحب كل الصلاحيات"
+    ],
+    [
+     "chmod",
+     "تغيير الصلاحيات",
+     "تش مود",
+     "بيغيّر صلاحيات ملف"
+    ],
+    [
+     "sudo",
+     "تنفيذ كمسؤول",
+     "سودو",
+     "بينفّذ أمر بصلاحيات الجذر"
+    ],
+    [
+     "service",
+     "خدمة",
+     "سيرفِس",
+     "برنامج بيشتغل في الخلفية"
+    ],
+    [
+     "systemctl",
+     "مدير الخدمات",
+     "سيستم كي إم دي إل",
+     "بيتحكم في تشغيل الخدمات"
+    ],
+    [
+     "least privilege",
+     "أقل صلاحية",
+     "ليست بريفِلِج",
+     "متدّيش أكتر من اللي محتاجه فعلًا"
+    ],
+    [
+     "umask",
+     "قناع الصلاحيات",
+     "يو ماسك",
+     "بيحدد صلاحيات الملفات الجديدة"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "chmod 644 gives the owner:",
+     "o": [
+      "read only",
+      "read and write",
+      "execute only",
+      "no access"
+     ],
+     "a": 1,
+     "e": "6 = قراءة (4) + كتابة (2)."
+    },
+    {
+     "q": "The principle of least privilege means:",
+     "o": [
+      "Give everyone admin rights",
+      "Grant only the access needed for the task",
+      "Disable all accounts",
+      "Use one shared password"
+     ],
+     "a": 1,
+     "e": "كل مستخدم/خدمة تاخد أقل صلاحية تكفي شغلها."
+    },
+    {
+     "q": "chmod 777 is dangerous because:",
+     "o": [
+      "It encrypts files",
+      "Anyone can modify the file",
+      "It deletes the file",
+      "It hides the file"
+     ],
+     "a": 1,
+     "e": "أي حد يقدر يقرا ويكتب وينفّذ."
+    },
+    {
+     "q": "A process is:",
+     "o": [
+      "A file on disk",
+      "A running program with a PID",
+      "A network port",
+      "A user account"
+     ],
+     "a": 1,
+     "e": "العملية برنامج شغال وله رقم."
+    },
+    {
+     "q": "Which command checks a service status?",
+     "o": [
+      "ls -l",
+      "systemctl status",
+      "chmod +x",
+      "ss -l"
+     ],
+     "a": 1,
+     "e": "systemctl status <service> بيرجع الحالة."
+    },
+    {
+     "q": "Running unknown scripts with sudo is risky because:",
+     "o": [
+      "It slows the machine",
+      "The script runs with full root privileges",
+      "It changes the shell",
+      "It deletes logs"
+     ],
+     "a": 1,
+     "e": "أي أمر تحت sudo بياخد صلاحية كاملة."
+    }
+   ]
   },
   {
    "n": 7,
    "t": "السجلات واكتشاف التسلل",
    "d": "أنواع اللوج · ماذا نسجّل · قراءة الأثر",
    "dur": "—",
-   "ready": false
+   "ready": true,
+   "read": [
+    {
+     "h": "السجل إيه وليه أساسي",
+     "p": [
+      "السجل (log) سطر بيتكتب تلقائيًا كل ما يحصل حدث: دخول، فشل دخول، تشغيل خدمة، طلب ويب.",
+      "من غير سجلات، أي هجوم بيمر ومحدش بيعرف. السجل هو اللي بيحوّل «حاجة غريبة» لـ«حاجة مثبتة».",
+      "القاعدة: السجل لازم يكون مفعّل، محفوظ، ومحمي من التعديل."
+     ],
+     "src": "NIST SP 800-92, Guide to Computer Security Log Management"
+    },
+    {
+     "h": "أنواع السجلات اللي بتهمك",
+     "p": [
+      "سجل المصادقة (auth): مين دخل، ومن فين، ونجح ولا فشل.",
+      "سجل النظام: تشغيل الخدمات وأعطالها. سجل الويب: الطلبات والأخطاء. سجل الجدار الناري: الاتصالات المسموحة والمرفوضة.",
+      "كل نوع بيجاوب سؤال مختلف. التحقيق الحقيقي بيجمعهم مع بعض بالوقت."
+     ],
+     "src": "NIST SP 800-92, Guide to Computer Security Log Management"
+    },
+    {
+     "h": "إيه اللي يتسجل ومدة الاحتفاظ",
+     "p": [
+      "سجّل: نجاح وفشل الدخول، تغيير الصلاحيات، تشغيل الخدمات، والأخطاء الحرجة.",
+      "مدة الاحتفاظ قرار: مدة قصيرة = مش هتلاقي أثر لما تحتاجه. مدة طويلة = مساحة وتكلفة.",
+      "المهم إنك تعرف المدة وتوثّقها، مش إنك تجمع كل حاجة للأبد."
+     ],
+     "src": "NIST SP 800-92, Guide to Computer Security Log Management"
+    },
+    {
+     "h": "علامات في السجل",
+     "p": [
+      "محاولات دخول فاشلة متكررة من نفس العنوان في وقت قصير: تخمين كلمات سر.",
+      "دخول ناجح من بلد أو عنوان غريب بعد محاولات فاشلة: مؤشر خطر عالي.",
+      "تغيير صلاحيات أو إنشاء مستخدم جديد في وقت غريب: لازم يتفسر."
+     ],
+     "src": "NIST SP 800-92, Guide to Computer Security Log Management — intrusion detection indicators"
+    },
+    {
+     "h": "حماية السجلات نفسها",
+     "p": [
+      "مهاجم شاطر بيمسح السجل بعد ما يدخل. لو السجل على نفس الجهاز بس، ممكن يضيع.",
+      "الحل: إرسال السجلات لجهاز تاني (centralized logging) في الوقت الحقيقي.",
+      "كمان: صلاحيات قراءة فقط للسجلات، وتوقيع أو checksum عشان تعرف لو اتعدّلت."
+     ],
+     "src": "NIST SP 800-92, Guide to Computer Security Log Management"
+    },
+    {
+     "h": "قراءة عملية",
+     "p": [
+      "ابدأ بالوقت: حدد الفترة اللي حصل فيها الحدث.",
+      "بعدها فلتر بنوع الحدث (فشل دخول، تغيير صلاحية) وشوف التكرار.",
+      "التحليل مش قراءة كل سطر — ده سؤال بتدوّر على إجابته في الأرقام."
+     ],
+     "src": "NIST SP 800-92, Guide to Computer Security Log Management"
+    }
+   ],
+   "code": [
+    {
+     "lang": "python",
+     "title": "يعدّ محاولات الدخول الفاشلة لكل عنوان",
+     "src": "# نموذج مبسّط لسجل auth\nLOG = '''\nJan 12 03:11:02 sshd: Failed password for root from 45.13.22.9\nJan 12 03:11:09 sshd: Failed password for root from 45.13.22.9\nJan 12 03:11:15 sshd: Failed password for admin from 45.13.22.9\nJan 12 03:12:40 sshd: Accepted password for ahmed from 192.168.1.7\nJan 12 03:13:01 sshd: Failed password for test from 45.13.22.9\n'''\n\nfrom collections import Counter\n\nfails = Counter()\nok = []\nfor line in LOG.strip().splitlines():\n    if 'Failed password' in line:\n        ip = line.split('from')[-1].strip()\n        fails[ip] += 1\n    elif 'Accepted password' in line:\n        ok.append(line)\n\nfor ip, n in fails.most_common():\n    mark = '  <-- مشبوه' if n >= 3 else ''\n    print(f'{ip}: {n} محاولة فاشلة{mark}')\n\nprint('\\nدخول ناجح:')\nfor l in ok:\n    print(' ', l)\n"
+    }
+   ],
+   "bullets": [
+    "السجل هو دليل الحدث — من غيره مفيش تحقيق.",
+    "auth log بيقول مين حاول يدخل ومن فين.",
+    "محاولات فاشلة متكررة من IP واحد = تخمين.",
+    "السجلات لازم تتبعت لجهاز تاني، وإلا المهاجم يمسحها.",
+    "التحليل بالأرقام والتكرار، مش بقراءة كل سطر."
+   ],
+   "sum": [
+    "فعّل السجلات قبل ما تحتاجها.",
+    "حدد مدة احتفاظ واكتبها.",
+    "راقب فشل الدخول المتكرر.",
+    "centralized logging بيحمي الدليل.",
+    "السجل اللي مش محمي مش دليل."
+   ],
+   "terms": [
+    [
+     "log",
+     "سجل",
+     "لوج",
+     "ملف أحداث بيتكتب تلقائيًا"
+    ],
+    [
+     "auth log",
+     "سجل المصادقة",
+     "أوث لوج",
+     "سجل محاولات الدخول"
+    ],
+    [
+     "retention",
+     "مدة الاحتفاظ",
+     "ريتنشِن",
+     "قد إيه السجل بيفضل محفوظ"
+    ],
+    [
+     "centralized logging",
+     "تجميع السجلات",
+     "سينترالايزد لوجِنج",
+     "إرسال السجلات لجهاز مركزي"
+    ],
+    [
+     "indicator",
+     "مؤشر",
+     "إنديكيتَر",
+     "علامة بترجّح حدوث هجوم"
+    ],
+    [
+     "brute force",
+     "تخمين متكرر",
+     "بروت فورس",
+     "محاولات كتير لتخمين كلمة السر"
+    ],
+    [
+     "integrity",
+     "سلامة",
+     "إنتِجرِتي",
+     "ضمان إن السجل ما اتعدّلش"
+    ],
+    [
+     "baseline",
+     "خط الأساس",
+     "بيزلاين",
+     "السلوك الطبيعي اللي بتقارن بيه"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The most useful first filter when investigating an incident is:",
+     "o": [
+      "File names",
+      "Time range",
+      "Colors",
+      "Browser version"
+     ],
+     "a": 1,
+     "e": "الوقت بيضيّق البحث قبل أي حاجة."
+    },
+    {
+     "q": "Many failed logins from one IP in a short time indicates:",
+     "o": [
+      "Normal behavior",
+      "A brute-force attempt",
+      "A DNS failure",
+      "A disk error"
+     ],
+     "a": 1,
+     "e": "التكرار السريع من نفس العنوان = تخمين."
+    },
+    {
+     "q": "Centralized logging protects against:",
+     "o": [
+      "Slow disks",
+      "An attacker deleting local logs",
+      "Weak passwords",
+      "DNS errors"
+     ],
+     "a": 1,
+     "e": "لو السجل متبعت لجهاز تاني، مسحه محليًا مش بيضيّع الدليل."
+    },
+    {
+     "q": "A successful login right after many failures from the same IP suggests:",
+     "o": [
+      "A lucky user",
+      "Possible compromise",
+      "A patch",
+      "A backup"
+     ],
+     "a": 1,
+     "e": "نمط كلاسيكي: تخمين نجح في الآخر."
+    },
+    {
+     "q": "Retention period should be:",
+     "o": [
+      "As short as possible",
+      "Defined and documented",
+      "Random",
+      "Forever for all logs"
+     ],
+     "a": 1,
+     "e": "المهم إنها محددة وموثّقة حسب الحاجة."
+    },
+    {
+     "q": "Which log type records who logged in?",
+     "o": [
+      "Web log",
+      "Auth log",
+      "Firewall log",
+      "Kernel log"
+     ],
+     "a": 1,
+     "e": "auth log هو سجل المصادقة."
+    }
+   ]
   },
   {
    "n": 8,
    "t": "تحصين النظام: تحديثات وخدمات ونسخ احتياطي",
-   "d": "أقل صلاحية · إغلاق الخدمات · النسخ والاختبار",
+   "d": "أقل سطح هجوم · إعداد SSH · نسخ واختبار الاسترجاع",
    "dur": "—",
-   "ready": false
+   "ready": true,
+   "read": [
+    {
+     "h": "أقل سطح هجوم",
+     "p": [
+      "كل برنامج متثبّت، وكل خدمة شغالة، وكل بورت مفتوح — دول أبواب. التحصين معناه تقليل الأبواب لأقل عدد ممكن.",
+      "اسأل عن كل حاجة: محتاجها فعلًا؟ لو لأ، شيلها. الحاجة اللي مش موجودة مش بتتخترق.",
+      "ده أرخص وأقوى إجراء أمني، وقليل اللي بيعمله."
+     ],
+     "src": "NIST SP 800-123, Guide to General Server Security"
+    },
+    {
+     "h": "التحديثات",
+     "p": [
+      "معظم الاختراقات بتستغل ثغرات معروفة وليها تحديث من زمان.",
+      "حدّث النظام والحزم بانتظام، وحدّث التطبيقات كمان — مش بس نظام التشغيل.",
+      "لو التحديث بيكسر حاجة، اعمل اختبار على جهاز تاني الأول بدل ما تأجّله شهر."
+     ],
+     "src": "NIST SP 800-123, Guide to General Server Security"
+    },
+    {
+     "h": "إعداد SSH صح",
+     "p": [
+      "SSH هو أشهر باب إدارة على لينكس. إعداده الغلط بيبقى دعوة مفتوحة.",
+      "استخدم مفاتيح بدل كلمات السر، وامنع دخول root مباشرة.",
+      "غيّر البورت وقلّل عدد المحاولات (MaxAuthTries) بيقللوا الضجيج، بس الأهم هو المفاتيح ومنع root."
+     ],
+     "src": "NIST SP 800-123, Guide to General Server Security — remote administration"
+    },
+    {
+     "h": "النسخ الاحتياطي واختبار الاسترجاع",
+     "p": [
+      "النسخة اللي مش متجرّبة مش نسخة. لازم تجرّب الاسترجاع فعليًا.",
+      "قاعدة 3-2-1: ثلاث نسخ، على وسيطين مختلفين، وواحدة بره الجهاز.",
+      "النسخة لازم تكون محمية كمان — لو المهاجم بيعرف يوصلها، بيمسحها."
+     ],
+     "src": "NIST SP 800-123, Guide to General Server Security — backup and recovery"
+    },
+    {
+     "h": "قائمة تحقق عملية",
+     "p": [
+      "شوف البورتات: ss -tulpn. شوف التحديثات المتاحة. شوف المستخدمين وصلاحياتهم.",
+      "راجع إعداد SSH. راجع صلاحيات المجلدات المهمة. راجع آخر نسخة احتياطية وامتى اتجرّبت.",
+      "سجّل نتيجة كل بند بتاريخ — عشان المرة الجاية تعرف إيه اللي اتغيّر."
+     ],
+     "src": "NIST SP 800-123, Guide to General Server Security"
+    }
+   ],
+   "code": [
+    {
+     "lang": "bash",
+     "title": "فحص سريع لحالة التحصين",
+     "src": "# البورتات السامعة\nsudo ss -tulpn\n\n# التحديثات المتاحة (ديبيان/أوبونتو)\nsudo apt update && apt list --upgradable\n\n# إعداد SSH: هل root مسموح؟ هل المفاتيح مفعّلة؟\nsudo sshd -T | grep -E 'permitrootlogin|passwordauthentication|maxauthtries'\n\n# آخر نسخة احتياطية ووقتها\nls -lt /var/backups | head -5\n"
+    }
+   ],
+   "bullets": [
+    "أقل عدد برامج وخدمات = أقل أبواب.",
+    "الثغرة المعروفة اللي متحدثتهاش هي اللي بتتخترق.",
+    "SSH: مفاتيح، ومنع root، ومحاولات محدودة.",
+    "نسخة مش متجرّبة = مش نسخة.",
+    "قائمة تحقق مكتوبة بتتحسن كل مرة."
+   ],
+   "sum": [
+    "شيل اللي مش محتاجه.",
+    "حدّث النظام والتطبيقات.",
+    "اقفل SSH للجذر واستخدم مفاتيح.",
+    "3-2-1 للنسخ، وجرّب الاسترجاع.",
+    "سجّل الفحص بتاريخه."
+   ],
+   "terms": [
+    [
+     "hardening",
+     "تحصين",
+     "هاردِنِنج",
+     "تقليل نقاط الضعف في النظام"
+    ],
+    [
+     "attack surface",
+     "سطح الهجوم",
+     "أتاك سيرفِس",
+     "مجموع الأبواب المتاحة للمهاجم"
+    ],
+    [
+     "patch",
+     "تحديث أمني",
+     "باتش",
+     "إصلاح لثغرة معروفة"
+    ],
+    [
+     "SSH key",
+     "مفتاح SSH",
+     "إس إس إتش كي",
+     "بديل أقوى لكلمة السر"
+    ],
+    [
+     "backup",
+     "نسخة احتياطية",
+     "باك أب",
+     "نسخة للاسترجاع عند الفقد"
+    ],
+    [
+     "restore test",
+     "اختبار استرجاع",
+     "ريستور تيست",
+     "التأكد إن النسخة بترجع فعلًا"
+    ],
+    [
+     "baseline",
+     "خط أساس",
+     "بيزلاين",
+     "الحالة الطبيعية اللي بتقارن بيها"
+    ],
+    [
+     "root login",
+     "دخول الجذر",
+     "روت لوجِن",
+     "دخول مباشر بصلاحيات كاملة"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The strongest cheap hardening step is:",
+     "o": [
+      "Changing the wallpaper",
+      "Removing unneeded services",
+      "Adding more users",
+      "Longer passwords only"
+     ],
+     "a": 1,
+     "e": "الخدمة اللي مش موجودة مش بتتخترق."
+    },
+    {
+     "q": "Most successful intrusions exploit:",
+     "o": [
+      "Unknown zero-days",
+      "Known unpatched vulnerabilities",
+      "Strong encryption",
+      "Firewalls"
+     ],
+     "a": 1,
+     "e": "ثغرات معروفة وليها تحديث متسطّبش."
+    },
+    {
+     "q": "For SSH you should:",
+     "o": [
+      "Allow root login",
+      "Use keys and disable root login",
+      "Share one password",
+      "Open it to the world"
+     ],
+     "a": 1,
+     "e": "مفاتيح + منع root = إعداد أساسي."
+    },
+    {
+     "q": "The 3-2-1 rule means:",
+     "o": [
+      "3 users, 2 passwords, 1 admin",
+      "3 copies, 2 media, 1 off-site",
+      "3 servers, 2 networks, 1 firewall",
+      "3 logs, 2 days, 1 alert"
+     ],
+     "a": 1,
+     "e": "ثلاث نسخ على وسيطين، واحدة بره الموقع."
+    },
+    {
+     "q": "An untested backup is:",
+     "o": [
+      "Enough",
+      "Not a backup",
+      "Faster",
+      "Encrypted"
+     ],
+     "a": 1,
+     "e": "الاسترجاع هو اللي بيثبت إنها نسخة."
+    },
+    {
+     "q": "Which command shows listening ports?",
+     "o": [
+      "ss -tulpn",
+      "chmod 777",
+      "apt update",
+      "ls -la"
+     ],
+     "a": 0,
+     "e": "ss -tulpn بيعرض البورتات السامعة."
+    }
+   ]
   },
   {
    "n": 9,
    "t": "الجدار الناري والـVPN: حدود الشبكة",
-   "d": "قواعد الفلترة · المناطق · النفق المشفّر",
+   "d": "قواعد الفلترة · deny by default · المناطق · النفق المشفّر",
    "dur": "—",
-   "ready": false
+   "ready": true,
+   "read": [
+    {
+     "h": "الجدار الناري إيه",
+     "p": [
+      "الجدار الناري بيفلتر الترافيك عند حدود الشبكة: يسمح أو يمنع حسب قواعد.",
+      "القرار بيتم على خمسة حاجات: عنوان المصدر، عنوان الوجهة، البورت، البروتوكول، والحالة.",
+      "الجدار الناري مش بديل عن تحصين الأجهزة — هو طبقة واحدة في الدفاع."
+     ],
+     "src": "NIST SP 800-41 Rev.1, Guidelines on Firewalls and Firewall Policy"
+    },
+    {
+     "h": "أنواعه",
+     "p": [
+      "بسيط (stateless): بيفحص كل حزمة لوحدها من غير ذاكرة.",
+      "stateful: بيفتكر حالة الاتصال، فبيرد على الاتصالات الخارجة تلقائيًا من غير قاعدة لكل رد.",
+      "الحديث (NGFW) بيضيف فحص للتطبيقات وكشف تهديدات — لكن الفكرة الأساسية واحدة: قواعد وسياسة."
+     ],
+     "src": "NIST SP 800-41 Rev.1, Guidelines on Firewalls and Firewall Policy"
+    },
+    {
+     "h": "السياسة: امنع الأول",
+     "p": [
+      "القاعدة الأساسية: امنع كل حاجة، واسمح باللي محتاجه بس. العكس (اسمح بالكل وامنع بعضه) بيبقى ثقوب.",
+      "كل قاعدة لازم ليها سبب ومكتوبة: مين محتاج إيه، وليه، ومن إمتى.",
+      "راجع القواعد دوريًا — القاعدة القديمة اللي محدش فاكرها باب مفتوح."
+     ],
+     "src": "NIST SP 800-41 Rev.1, Guidelines on Firewalls and Firewall Policy"
+    },
+    {
+     "h": "قواعد عملية",
+     "p": [
+      "اسمح بـSSH من عناوين محددة بس، مش من الإنترنت كله.",
+      "اسمح بـ٤٤٣ للعالم لو الموقع عام، وامنع الباقي.",
+      "سجّل الترافيك المرفوض — ده أول مكان تدور فيه لما تحس بمشكلة."
+     ],
+     "src": "NIST SP 800-41 Rev.1, Guidelines on Firewalls and Firewall Policy"
+    },
+    {
+     "h": "DMZ والمناطق",
+     "p": [
+      "تقسيم الشبكة لمناطق بيقلل الأثر: منطقة للخدمات العامة (DMZ)، ومنطقة داخلية، ومنطقة إدارة.",
+      "لو خدمة في DMZ اتخترقت، الوصول للداخلية بيفضل مقيّد بقواعد.",
+      "ده نفس مبدأ least privilege، بس على الشبكة."
+     ],
+     "src": "NIST SP 800-41 Rev.1, Guidelines on Firewalls and Firewall Policy — firewall architectures"
+    },
+    {
+     "h": "VPN: النفق المشفّر",
+     "p": [
+      "VPN بيعمل نفق مشفّر بين جهازك وشبكة تانية، فترافيكك يبان كأنه جوه الشبكة.",
+      "نوعين: remote access (جهاز فردي للشبكة) وsite-to-site (بين مكتبين).",
+      "VPN بيحمي من التنصت على الطريق، بس مش بيحميك من موقع مزيّف ولا من جهازك نفسه."
+     ],
+     "src": "NIST SP 800-41 Rev.1, Guidelines on Firewalls and Firewall Policy — VPN and perimeter security"
+    }
+   ],
+   "code": [
+    {
+     "lang": "bash",
+     "title": "قواعد جدار ناري بسيطة (nftables)",
+     "src": "# سياسة: امنع كل حاجة داخلة، اسمح بالخارج\nnft add table inet filter\nnft add chain inet filter input { type filter hook input priority 0 \\; policy drop \\; }\n\n# اسمح بالاتصالات اللي بدأناها\nnft add rule inet filter input ct state established,related accept\nnft add rule inet filter input iif lo accept\n\n# SSH من شبكة الإدارة بس\nnft add rule inet filter input ip saddr 192.168.1.0/24 tcp dport 22 accept\n\n# الويب للعالم\nnft add rule inet filter input tcp dport 443 accept\n\n# سجّل المرفوض\nnft add rule inet filter input log prefix \\\"DROP: \\\" drop\n\nnft list ruleset\n"
+    }
+   ],
+   "bullets": [
+    "الجدار الناري بيفلتر عند الحدود بقواعد.",
+    "stateful بيفتكر الاتصال، stateless لأ.",
+    "السياسة الصح: امنع الكل واسمح باللازم.",
+    "المناطق (DMZ) بتحد من انتشار الاختراق.",
+    "VPN بيشفّر الطريق، مش بيصلّح الثقة."
+   ],
+   "sum": [
+    "القاعدة الافتراضية هي أهم قرار في الجدار الناري.",
+    "كل قاعدة مفتوحة محتاجة سبب مكتوب.",
+    "سجل المرفوض = أداة تشخيص.",
+    "التقسيم بيقلل الأثر.",
+    "VPN طبقة حماية للطريق، مش للطرفين."
+   ],
+   "terms": [
+    [
+     "firewall",
+     "جدار ناري",
+     "فايروول",
+     "بيفلتر الترافيك بقواعد"
+    ],
+    [
+     "rule",
+     "قاعدة",
+     "رول",
+     "شرط ونتيجة للفلترة"
+    ],
+    [
+     "stateful",
+     "بيتابع الحالة",
+     "ستيتفُل",
+     "بيفتكر حالة الاتصال"
+    ],
+    [
+     "default deny",
+     "منع افتراضي",
+     "ديفولت ديناي",
+     "كل حاجة ممنوعة إلا المسموح صراحة"
+    ],
+    [
+     "DMZ",
+     "منطقة معزولة",
+     "دي إم زد",
+     "منطقة للخدمات العامة معزولة عن الداخل"
+    ],
+    [
+     "VPN",
+     "شبكة خاصة افتراضية",
+     "في بي إن",
+     "نفق مشفّر بين جهازك وشبكة"
+    ],
+    [
+     "tunnel",
+     "نفق",
+     "تَناَل",
+     "المسار المشفّر اللي بيمشي فيه الترافيك"
+    ],
+    [
+     "ingress",
+     "داخل",
+     "إن جرس",
+     "الترافيك الداخل للشبكة"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The safest firewall default policy is:",
+     "o": [
+      "Allow all",
+      "Deny all, allow what is needed",
+      "Allow only HTTP",
+      "Block only known bad IPs"
+     ],
+     "a": 1,
+     "e": "deny by default مع استثناءات محددة."
+    },
+    {
+     "q": "A stateful firewall:",
+     "o": [
+      "Forgets connections",
+      "Tracks connection state",
+      "Only counts packets",
+      "Encrypts traffic"
+     ],
+     "a": 1,
+     "e": "بيتابع حالة الاتصال ويسمح بالردود تلقائيًا."
+    },
+    {
+     "q": "A DMZ is used to:",
+     "o": [
+      "Speed up DNS",
+      "Isolate public-facing services",
+      "Store backups",
+      "Replace VPN"
+     ],
+     "a": 1,
+     "e": "عزل الخدمات العامة عن الشبكة الداخلية."
+    },
+    {
+     "q": "A VPN protects:",
+     "o": [
+      "Against phishing",
+      "Traffic on the path from eavesdropping",
+      "Your device from malware",
+      "Against weak passwords"
+     ],
+     "a": 1,
+     "e": "بيشفّر الطريق، مش بيحمي من موقع مزيّف."
+    },
+    {
+     "q": "Logging denied traffic helps with:",
+     "o": [
+      "Faster browsing",
+      "Diagnosis and detection",
+      "Lower CPU",
+      "Better graphics"
+     ],
+     "a": 1,
+     "e": "سجل المرفوض بيكشف محاولات ومشاكل الاتصال."
+    },
+    {
+     "q": "An old firewall rule nobody remembers is:",
+     "o": [
+      "Harmless",
+      "A potential open door",
+      "Required",
+      "Encrypted"
+     ],
+     "a": 1,
+     "e": "قاعدة قديمة = باب مفتوح منسي."
+    }
+   ]
   }
  ]
 }
