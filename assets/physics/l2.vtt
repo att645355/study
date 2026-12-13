@@ -1,115 +1,145 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:09.500
-أشباه موصلات، المحاضرة التانية، بنفس الهيكل: ماشيين على ملف المحاضرة، الفصل التاني، جزء جزء.
+00:00:00.000 --> 00:00:19.333
+المحاضرة التانية في أشباه موصلات: قانون أوم وقوانين كيرشوف وتبسيط المقاومات. ماشيين على ملف المحاضرة، الفصل التاني، فقرة فقرة: أقرا الفقرة زي ما هي، وأترجمها وأشرحها، وأأكد على النقطة، وفي الآخر ملخص بطريقتي وأسئلة امتحان بالإنجليزي.
 
-00:00:09.500 --> 00:00:22.333
-طريقة الشغل زي المحاضرة الأولى: أقولك النص اللي في الملف، وأترجمه وأشرحه، وبعدها نبسطه بمثال من الملف نفسه، وفي الآخر «بطريقتي» وملخص.
+00:00:19.333 --> 00:01:04.333
+الملف بيبدأ بربط الفصل اللي فات باللي جاي: ⁦"Chapter 1 introduced basic concepts such as current, voltage, and power in an electric circuit. To actually determine the values of these variables in a given circuit requires that we understand some fundamental laws that govern electric circuits. These laws, known as Ohm's law and Kirchhoff's laws, form the foundation upon which electric circuit analysis is built."⁩ يعني الفصل الأول عرّفنا التيار والجهد والقدرة، وعشان نعرف قيمهم بالأرقام في دايرة معينة محتاجين قوانين تحكم الدايرة، وهي قانون أوم وقوانين كيرشوف، وعليهم مبني تحليل الدواير كله. النقطة: الفصل ده هو أساس كل اللي جاي.
 
-00:00:22.333 --> 00:00:37.333
-وهدف الفصل ده من كلام الملف نفسه: بعد ما عرفنا الكميات الأساسية زي التيار والجهد والقدرة، محتاجين القوانين اللي بتحكم الدائرة عشان نعرف قيمها بالأرقام.
+00:01:04.333 --> 00:01:40.833
+وبيكمل ويقول إيه اللي هناخده كمان: ⁦"we shall discuss some techniques commonly applied in circuit design and analysis. These techniques include combining resistors in series or parallel, voltage division, current division, and delta-to-wye and wye-to-delta transformations."⁩ يعني هنتكلم عن تقنيات شائعة في التصميم والتحليل: دمج المقاومات على التوالي أو التوازي، وقسمة الجهد، وقسمة التيار، وتحويل دلتا إلى نجم ونجم إلى دلتا. النقطة: القوانين تحليل، والتقنيات دي اختصارات توفر عليك وقت.
 
-00:00:37.333 --> 00:00:52.167
-الملف بيقول: «القانونين اللي الدائرة الكهربية بتتبني عليهم هو قانون أوم وقوانين كيرشوف». يعني هما الأساس اللي أي تحليل جاي بعد كده واقف عليهم.
+00:01:40.833 --> 00:02:16.000
+وبعدين المقاومة: ⁦"the ability to resist current, is known as resistance and is represented by the symbol R. The resistance of any material with a uniform cross-sectional area A depends on A and its length l... where ρ is known as the resistivity of the material in ohm-meters."⁩ يعني خاصية مقاومة التيار اسمها المقاومة ورمزها ⁦R⁩، وبتعتمد على مساحة المقطع ⁦A⁩ والطول ⁦l⁩، والعلاقة فيها ρ وهي المقاومية بوحدة أوم متر. النقطة اللي تثبتها: طول أكتر يعني مقاومة أكتر، ومساحة أكتر يعني مقاومة أقل.
 
-00:00:52.167 --> 00:01:05.000
-وأول حاجة الملف بيعرّفها هي المقاومة. المقاومة خاصية للمادة بتقاوم سريان الشحنة، ورمزها آر.
+00:02:16.000 --> 00:02:38.083
+وبيقولك مين موصل ومين عازل: ⁦"Good conductors, such as copper and aluminum, have low resistivities, while insulators, such as mica and paper, have high resistivities."⁩ يعني الموصلات الكويسة زي النحاس والألومنيوم مقاوميتها النوعية قليلة، والعوازل زي الميكا والورق مقاوميتها النوعية عالية. والملف بيدي جدول ٢.١ فيه قيم المواد.
 
-00:01:05.000 --> 00:01:17.667
-والملف بيديها قانون: مقاومة سلك منتظم المقطع بتساوي مقاومية المادة في الطول على مساحة المقطع.
+00:02:38.083 --> 00:03:02.417
+وبعدها العنصر اللي بيمثل المقاومة: ⁦"The circuit element used to model the current-resisting behavior of a material is the resistor... The resistor is the simplest passive element."⁩ يعني العنصر اللي بنمثل بيه مقاومة المادة هو المقاومة، وأبسط عنصر ⁦passive.⁩ النقطة: المقاومة عنصر ⁦passive⁩، مش مصدر.
 
-00:01:17.667 --> 00:01:32.667
-يعني إيه؟ يعني المقاومة بتزيد لو السلك أطول، وبتقل لو مقطعه أوسع. وكل مادة ليها مقاومية خاصة بيها، ووحدتها أوم في متر.
+00:03:02.417 --> 00:03:22.000
+وقانون أوم نفسه: ⁦"Ohm's law... which is the mathematical form of Ohm's law. R in Eq. (2.3) is measured in the unit of ohms."⁩ يعني قانون أوم بشكل رياضي: الجهد بيساوي التيار في المقاومة، والمقاومة وحدتها الأوم. وده أهم قانون في المادة، وقانون واحد بسيط: ⁦v = i × R.⁩
 
-00:01:32.667 --> 00:01:52.583
-والملف بيحط جدول للمقاومية: الفضة والنحاس والألومنيوم والدهب موصلات مقاوميتها صغيرة جدًا، والكربون والجرمانيوم والسيليكون أشباه موصلات، والورق والميكا والزجاج عوازل مقاوميتها ضخمة.
+00:03:22.000 --> 00:03:53.167
+بس فيه شرط: ⁦"To apply Ohm's law... we must pay careful attention to the current direction and voltage polarity. The direction of current i and the polarity of voltage v must conform with the passive sign convention."⁩ يعني عشان تطبق قانون أوم صح لازم تراعي اتجاه التيار وقطبية الجهد، والاتنين لازم يمشوا على اتفاق الإشارة السلبي اللي خدناه في المحاضرة اللي فاتت. النقطة: نفس اتفاق الإشارة، ومن غيره الإشارة هتقلب.
 
-00:01:52.583 --> 00:02:05.917
-نعيد الفكرة: المقاومة مش اختراع، هي نتيجة شكل المادة ونوعها. لو عايز مقاومة صغيرة، هات مادة موصلة ومقطع كبير وطول قصير.
+00:03:53.167 --> 00:04:25.583
+وبعدين الحالتين الطرفيتين: ⁦"An element with R = 0 is called a short circuit... showing that the voltage is zero but the current could be anything... [and R = ∞ is an open circuit] indicating that the current is zero though the voltage could be anything."⁩ يعني مقاومة صفر اسمها قصر: الجهد صفر والتيار أي حاجة. ومقاومة لانهائية اسمها دايرة مفتوحة: التيار صفر والجهد أي حاجة. النقطة: صفر ولانهائي حالتين خاصتين، وكل واحدة عكس التانية.
 
-00:02:05.917 --> 00:02:15.167
-والعنصر اللي بنمثل بيه المقاومة في الدائرة اسمه المقاوم، والملف بيقول إنه أبسط عنصر سلبي.
+00:04:25.583 --> 00:05:00.083
+وبعدها الفرق بين نوعين مقاومة: ⁦"not all resistors obey Ohm's law. A resistor that obeys Ohm's law is known as a linear resistor... A nonlinear resistor does not obey Ohm's law. Its resistance varies with current... Examples of devices with nonlinear resistance are the lightbulb and the diode."⁩ يعني مش كل المقاومات بتتبع قانون أوم: اللي بيتبعه اسمه خطي، واللي مش بيتبعه اسمه غير خطي ومقاومته بتتغير مع التيار، وأمثلته اللمبة والدايود. والكتاب بيفترض إن كل المقاومات اللي هنشتغل بيها خطية.
 
-00:02:15.167 --> 00:02:25.083
-وبعد كده قانون أوم. الملف بينسبه لجورج سيمون أوم، وصيغته إن الجهد بيساوي التيار في المقاومة.
+00:05:00.083 --> 00:05:32.000
+وبعدها التوصيلية: ⁦"A useful quantity in circuit analysis is the reciprocal of resistance... The conductance is a measure of how well an element will conduct electric current. The unit of conductance is the mho... or reciprocal ohm."⁩ يعني مقلوب المقاومة اسمه التوصيلية ⁦G⁩، وهي مقياس قد إيه العنصر بيوصّل التيار كويس، ووحدتها الموه أو مقلوب الأوم، وبنتعامل بالسيمنز. النقطة: ⁦G = 1 ÷ R⁩، عشرة أوم يعني ٠.١ سيمنز.
 
-00:02:25.083 --> 00:02:40.333
-وبما إن الجهد بيساوي تيار في مقاومة، يبقى التيار بيساوي الجهد على المقاومة، والمقاومة بيساوي الجهد على التيار. تلات صور لنفس القانون.
+00:05:32.000 --> 00:06:00.833
+والقدرة في المقاومة: ⁦"The power dissipated by a resistor can be expressed in terms of R... Since R and G are positive quantities, the power dissipated in a resistor is always positive. Thus, a resistor always absorbs power."⁩ يعني القدرة في المقاومة بتتكتب بأكتر من صيغة، وبما إن المقاومة والتوصيلية موجبين دايمًا، فالقدرة في المقاومة دايمًا موجبة، يعني المقاومة دايمًا بتستهلك. النقطة اللي تثبتها: المقاومة مش بتغذّي، بتستهلك بس.
 
-00:02:40.333 --> 00:02:55.000
-والملف بينبه إن المقاومة خاصية للمادة ممكن تتغير لو تغيرت الظروف، زي تغير درجة الحرارة. يعني القانون بيشتغل، بس القيمة نفسها مش مقدسة.
+00:06:00.833 --> 00:06:19.000
+وأول مثال في الملف: ⁦"An electric iron draws 2 A at 120 V. Find its resistance."⁩ يعني مكواة بتسحب ٢ أمبير على ١٢٠ فولت، هات المقاومة. والحل بقانون أوم: المقاومة ⁦=⁩ الجهد ⁦÷⁩ التيار ⁦= ١٢٠ ÷ ٢ = ٦٠⁩ أوم. راجع الرقم: ١٢٠ على ٢ بيساوي ٦٠.
 
-00:02:55.000 --> 00:03:05.417
-ووحدة المقاومة الأوم. والملف بيعرّف كمان الموصلية، وهي مقلوب المقاومة، ووحدتها السيمنز.
+00:06:19.000 --> 00:06:40.583
+والمثال التاني: ⁦"The essential component of a toaster is an electrical element (a resistor) that converts electrical energy to heat energy. How much current [does it draw]..."⁩ يعني مكوّن التوستر الأساسي مقاومة بتحوّل الكهربا لحرارة، والمطلوب التيار. الحل: التيار ⁦=⁩ الجهد ⁦÷⁩ المقاومة، وبنفس القانون اللي خدناه.
 
-00:03:05.417 --> 00:03:13.333
-يعني لو المقاومة صغيرة، الموصلية كبيرة، والعكس. نفس المعلومة من اتجاهين.
+00:06:40.583 --> 00:07:21.583
+والمثال التالت مهم لأنه بيجمع كل حاجة: ⁦"In the circuit shown in Fig. 2.8, calculate the current i, the conductance G, and the power p... The voltage across the resistor is the same as the source voltage (30 V) because the resistor and the voltage source are connected to the same [terminals]."⁩ يعني في دايرة الشكل ٢.٨ احسب التيار والتوصيلية والقدرة، والجهد على المقاومة هو نفسه جهد المصدر ٣٠ فولت لأنهم متوصلين على نفس الطرفين. تيار ⁦= ٣٠ ÷ ٥٠٠٠ = ٦⁩ مللي أمبير، وتوصيلية ⁦= ١ ÷ ٥٠٠٠ = ٠.٢⁩ مللي سيمنز، وقدرة ⁦= ٣٠ × ٠.٠٠٦ = ٠.١٨⁩ وات. النقطة: الجهد واحد لأنهما على نفس الطرفين.
 
-00:03:13.333 --> 00:03:25.833
-ومن قانون أوم، الملف بيطلع صيغة القدرة في المقاومة: القدرة بتيجي بتربيع التيار في المقاومة، أو بتربيع الجهد على المقاومة.
+00:07:21.583 --> 00:07:58.333
+وبعد قانون أوم، الملف بيدخل على شكل الدايرة: ⁦"Since the elements of an electric circuit can be interconnected in several ways, we need to understand some basic concepts of network topology... we may regard a network as an interconnection of elements or devices, whereas a circuit is a network providing one or more closed paths."⁩ يعني العناصر بتتوصل بطرق كتير، فلازم نفهم طوبولوجيا الشبكة: الشبكة هي عناصر متوصلة، والدايرة شبكة فيها مسار مقفول واحد أو أكتر. النقطة: كل دايرة شبكة، مش كل شبكة دايرة.
 
-00:03:25.833 --> 00:03:38.000
-والفرق بين الاتنين في الاستخدام: لو التيار معروف استخدم تربيع التيار في المقاومة، ولو الجهد معروف استخدم تربيع الجهد على المقاومة.
+00:07:58.333 --> 00:08:27.000
+وبعدين التعريفات: ⁦"a branch represents any two-terminal element... A node is usually indicated by a dot in a circuit. If a short circuit (a connecting wire) connects two nodes, the two nodes constitute a single node."⁩ يعني الفرع هو أي عنصر بطرفين، والعقدة بتتعلم بنقطة، ولو سلك بيوصل عقدتين يبقوا عقدة واحدة. النقطة اللي تثبتها: السلك بيجمع العقد، فمتعدّش العقد بالشكل، عدّها بعد ما تدمج الأسلاك.
 
-00:03:38.000 --> 00:03:46.667
-وبعد قانون أوم، الملف بيعرّف مصطلحات الدائرة: العقدة، والفرع، والمسار.
+00:08:27.000 --> 00:08:52.333
+وبيوضح بمثال: ⁦"The circuit in Fig. 2.10 has three nodes a, b, and c. Notice that the three points that form node b are connected by perfectly conducting wires and therefore constitute a single point."⁩ يعني دايرة الشكل ٢.١٠ فيها تلات عقد بس، لأن التلات نقط اللي بيعملوا العقدة ⁦b⁩ متوصلين بأسلاك مثالية فبيبقوا نقطة واحدة. تاني مرة: السلك المثالي مش عنصر، هو نفس العقدة.
 
-00:03:46.667 --> 00:04:01.083
-العقدة هي نقطة التقاء عنصرين أو أكتر. والفرع هو عنصر واحد بين عقدتين. والمسار هو أي طريق مقفول بيمشي فيه التيار ويرجع لنقطة البداية.
+00:08:52.333 --> 00:09:29.750
+وبعدها الحلقة: ⁦"A loop is a closed path formed by starting at a node, passing through a set of nodes, and returning to the starting node without passing through any node more than once. A loop is said to be independent if it contains at least one branch which is not a part of any other independent loop."⁩ يعني الحلقة مسار مقفول بيبدأ وينتهي عند نفس العقدة من غير ما يعدّي على عقدة أكتر من مرة، ومستقلة لو فيها فرع مش موجود في أي حلقة تانية. النقطة: الحلقات المستقلة هي اللي بتديك معادلات مستقلة.
 
-00:04:01.083 --> 00:04:09.417
-وده مهم لأن قوانين كيرشوف بتتكلم بلغة العقد والمسارات، مش بلغة عناصر متفرقة.
+00:09:29.750 --> 00:09:55.750
+والقاعدة اللي بتحسب بيها: ⁦"A network with b branches, n nodes, and l independent loops will satisfy the fundamental theorem of network topology: b = l + n − 1."⁩ يعني لو عندك ⁦b⁩ فرع و⁦n⁩ عقدة و⁦l⁩ حلقة مستقلة، العلاقة بينهم إن عدد الفروع يساوي عدد الحلقات المستقلة زائد عدد العقد ناقص واحد. النقطة: المعادلة دي بتوريك عدد المعادلات اللي محتاجها، ومنها بتعرف تختار طريقة الحل.
 
-00:04:09.417 --> 00:04:26.083
-وقانون كيرشوف للتيار: مجموع التيارات الداخلة على أي عقدة بيساوي مجموع التيارات الخارجة منها. أو بصيغة تانية: المجموع الجبري للتيارات في العقدة بصفر.
+00:09:55.750 --> 00:10:32.167
+وبعدين التوالي والتوازي: ⁦"Elements are in series when they are chain-connected or connected sequentially, end to end... Elements in parallel are connected to the same pair of terminals. Elements may be connected in a way that they are neither in series nor in parallel."⁩ يعني التوالي لما العناصر متوصلة ورا بعض من الطرف للطرف وبيشتركوا في عقدة واحدة مفيهاش حاجة تانية، والتوازي لما بيتوصلوا على نفس الطرفين فبيبقى عليهم نفس الجهد، وفيه عناصر لا توالي ولا توازي. النقطة: توالي يعني نفس التيار، توازي يعني نفس الجهد.
 
-00:04:26.083 --> 00:04:37.250
-والفكرة الفيزيائية من الملف: الشحنة مش بتختفي ولا بتتولد في العقدة، فاللي داخل لازم يطلع. وده مبني على حفظ الشحنة.
+00:10:32.167 --> 00:11:02.750
+والمثال: ⁦"Determine the number of branches and nodes in the circuit shown in Fig. 2.12... Since there are four elements in the circuit, the circuit has four branches: 10 V, 5 Ω, 6 Ω, and 2 A. The circuit has three nodes."⁩ يعني عدد الفروع ⁦=⁩ عدد العناصر ⁦=⁩ أربعة، والدايرة فيها تلات عقد. وبعدين بيحدد مين توالي ومين توازي: المقاومة موازية لمصدر التيار لأنهم على نفس العقدتين. النقطة: عدّ العناصر الأول، وبعدها ادمج الأسلاك.
 
-00:04:37.250 --> 00:04:47.583
-ومثال من الملف: لو عندك عقدة فيها تيار داخل وتيارين خارج، مجموع الخارجين لازم يساوي الداخل بالظبط.
+00:11:02.750 --> 00:11:29.583
+وبعد الطوبولوجيا، القانون الأول: ⁦"Kirchhoff's current law (KCL)... where N is the number of branches connected to the node... the algebraic sum of currents at the node is zero."⁩ يعني قانون كيرشوف للتيار: مجموع التيارات الداخلة والخارجة من العقدة جبريًا يساوي صفر، وأساسه إن الشحنة محفوظة والعقدة مش بتخزن شحنة. النقطة: اللي داخل لازم يساوي اللي خارج، مش أكتر ولا أقل.
 
-00:04:47.583 --> 00:05:01.167
-وقانون كيرشوف للجهد: مجموع الجهود حوالين أي مسار مقفول بيساوي صفر، أو مجموع الهبوطات بيساوي مجموع الارتفاعات.
+00:11:29.583 --> 00:11:52.250
+وبيديك المثال: ⁦"since currents i1, i3, and i4 are entering the node, while currents i2 and i5 are leaving it... By rearranging the terms, we get i1 + i3 + i4 = i2 + i5."⁩ يعني التيارات الداخلة بنعتبرها موجبة والخارجة سالبة، وبإعادة الترتيب: مجموع الداخل يساوي مجموع الخارج. النقطة اللي تثبتها: اختار إشارة قبل ما تبدأ وامشي عليها.
 
-00:05:01.167 --> 00:05:13.833
-والفكرة: لو مشيت في مسار ورجعت لنفس النقطة، صافي التغير في الطاقة لازم يكون صفر. وإلا يبقى تقدر تولّد طاقة من الهوا.
+00:11:52.250 --> 00:12:23.167
+وملاحظة مهمة: ⁦"KCL also applies to a closed boundary. This may be regarded as a generalized case, because a node may be regarded as a closed surface shrunk to a point... the total current entering the closed surface is equal to the [total current leaving it]."⁩ يعني القانون مش بس على عقدة، ده على أي سطح مقفول كمان: التيار الداخل للسطح كله يساوي التيار الخارج منه. النقطة: تقدر تعتبر أي جزء من الدايرة كأنه عقدة كبيرة.
 
-00:05:13.833 --> 00:05:29.083
-وبعد القوانين، الملف بيبدأ التبسيط. المقاومات على التوالي: التيار واحد فيهم كلهم، والمقاومة الكلية مجموعهم، والجهد بيتقسم بينهم.
+00:12:23.167 --> 00:12:50.750
+وتطبيق عملي: ⁦"A simple application of KCL is combining current sources in parallel. The combined current is the algebraic sum of the current supplied by the individual sources."⁩ يعني المصادر التيار المتوازية بتتجمع جبريًا في مصدر واحد مكافئ. وبيقول كمان إن الدايرة مش ممكن تحتوي على مصدرين تيار مختلفين على التوالي، لأن ده يخالف القانون. النقطة: توازي مصادر التيار بيتجمع، وتواليها ممنوع.
 
-00:05:29.083 --> 00:05:39.667
-وده اسمه قانون تقسيم الجهد: جهد أي مقاومة بيساوي الجهد الكلي في مقاومتها على مجموع المقاومات.
+00:12:50.750 --> 00:13:12.583
+وبعدها القانون التاني: ⁦"Kirchhoff's second law is based on the principle of conservation [of energy]... the algebraic sum of all voltages around a closed path (or loop) is zero."⁩ يعني قانون كيرشوف للجهد مبني على حفظ الطاقة: مجموع الجهود حول أي مسار مقفول جبريًا يساوي صفر. النقطة: الطاقة اللي بتطلع في لفة كاملة لازم ترجع زي ما هي.
 
-00:05:39.667 --> 00:05:51.167
-والمقاومات على التوازي: الجهد واحد عليهم كلهم، والتيار بيتقسم. ومقلوب المقاومة الكلية بيساوي مجموع مقلوباتهم.
+00:13:12.583 --> 00:13:45.250
+وبعدها طريقة الإشارات: ⁦"To illustrate KVL, consider the circuit in Fig. 2.19. The sign on each voltage is the polarity of the terminal encountered first as we travel around the loop. We can start with any branch and go around the loop either clockwise or counterclockwise."⁩ يعني إشارة كل جهد بتتحدد من القطبية اللي تقابلها الأول وإنت ماشي في اللو⁦op⁩، وتقدر تبدأ من أي فرع وتلف مع عقارب الساعة أو عكسها. النقطة: اختار اتجاه اللفة وابدأ، والنتيجة واحدة.
 
-00:05:51.167 --> 00:06:03.083
-والملف بيدي حالتين خاصتين: مقاومتين متساويتين على التوازي، فالمكافئة نص الواحدة. ومقاومة معاها صفر، فالمكافئة صفر.
+00:13:45.250 --> 00:14:14.583
+وتطبيقها على المصادر: ⁦"When voltage sources are connected in series, KVL can be applied to obtain the total voltage. The combined voltage is the algebraic sum of the voltages of the individual sources... a circuit cannot contain two different voltages [in parallel]."⁩ يعني مصادر الجهد على التوالي بتتجمع جبريًا، وممنوع مصدرين جهد مختلفين على التوازي. النقطة: عكس قاعدة التيار بالظبط: الجهد بيتجمع توالي، والتيار بيتجمع توازي.
 
-00:06:03.083 --> 00:06:13.083
-وقانون تقسيم التيار: التيار في أي فرع بيساوي التيار الكلي في مقاومة الفرع التاني على مجموع المقاومتين.
+00:14:14.583 --> 00:14:37.750
+والمثال المحلول في الملف: ⁦"Find currents and voltages in the circuit shown in Fig. 2.27(a). We apply Ohm's law and Kirchhoff's laws."⁩ يعني المطلوب التيارات والجهود في دايرة الشكل ٢.٢٧، وبنحلها بقانون أوم مع قوانين كيرشوف: ⁦Ohm's law⁩ على كل مقاومة، و⁦KVL⁩ على الحلقة، و⁦KCL⁩ على العقدة، وبنطلع التيارات. النقطة: مفيش طريقة جديدة، نفس التلات قوانين بالترتيب.
 
-00:06:13.083 --> 00:06:26.333
-وبعد التوالي والتوازي، الملف بيدخل على تحويلات الدلتا والواي: تحويل شبكة تلات مقاومات مثلثة لشكل نجمة، والعكس، عشان تبسط دواير مش بسيطة.
+00:14:37.750 --> 00:15:13.500
+وبعد كده تبسيط المقاومات: ⁦"The need to combine resistors in series or in parallel occurs so frequently that it warrants special attention. The process of combining the resistors is facilitated by combining two of them at a time... If we apply KVL to the loop... implying that the two resistors can be replaced by an equivalent resistor Req."⁩ يعني دمج المقاومات بيحصل كتير، وبنسهّل العملية بدمج اتنين اتنين، والمقاومتين على التوالي بيتستبدلوا بمقاومة مكافئة واحدة ⁦=⁩ مجموعهم. النقطة: توالي المقاومات بيجمع عادي.
 
-00:06:26.333 --> 00:06:35.250
-والفكرة إن التحويلين بيدوا نفس السلوك من برّه، فبتقدر تستبدل واحد بالتاني وتكمل حل عادي.
+00:15:13.500 --> 00:15:27.667
+وبعدها قسمة الجهد: الملف بيقول إن من نفس الدايرة بتطلع قاعدة قسمة الجهد: ⁦"voltage division"⁩ يعني الجهد على أي مقاومة في التوالي بيتوزع بنسبة مقاومتها للمجموع. النقطة اللي تثبتها: في التوالي الجهد بيتوزع، والتيار واحد للكل.
 
-00:06:35.250 --> 00:06:45.167
-وآخر حاجة في الفصل: تطبيقات. الملف بيذكر الإضاءة الكهربية وتصميم أجهزة القياس للتيار المستمر.
+00:15:27.667 --> 00:15:50.833
+والتوازي: ⁦"Elements in parallel are connected to the same pair of terminals"⁩ يعني المقاومات على التوازي على نفس الطرفين، فالجهد عليهم واحد، والتيار بيتوزع بينهم، والمكافئة بمقلوب مجموع المقلوبات. وللمقاومتين بس: المكافئة ⁦=⁩ حاصل الضرب ⁦÷⁩ المجموع. النقطة: توازي يعني جهد واحد وتيار متقسم.
 
-00:06:45.167 --> 00:07:06.333
-خلصنا الملف. بطريقتي: الفصل ده هو «قاموس القوانين». عرفنا المقاومة من المادة نفسها، وبعدها القانون اللي بيربط الجهد والتيار والمقاومة، وبعدها قوانين كيرشوف اللي بتحكم أي عقدة وأي مسار.
+00:15:50.833 --> 00:16:01.417
+وقسمة التيار: ⁦"current division"⁩ يعني التيار في التوازي بيتقسم بنسبة مقلوب المقاومات، فالفرع اللي مقاومته أقل بياخد تيار أكتر. النقطة اللي تثبتها: الجهد واحد، فالتيار بيمشي في السكة الأسهل.
 
-00:07:06.333 --> 00:07:18.833
-وأهم حاجة تفهمها مش الصيغة، لكن السؤال: العنصرين دول على التوالي ولا على التوازي؟ لأن ده اللي بيحدد تجمع المقاومات إزاي، وبالتالي كل الأرقام اللي بعد كده.
+00:16:01.417 --> 00:16:22.667
+كده الملف خلص. بطريقتي: الفصل ده كله تلات حاجات. قانون أوم بيربط الجهد والتيار والمقاومة في عنصر واحد. وقانون كيرشوف للتيار بيحفظ الشحنة عند العقد. وقانون كيرشوف للجهد بيحفظ الطاقة في اللفة. وأي مسألة في المادة دي بتتحل بالترتيب ده: عرّف الفروع والعقد، اكتب ⁦KCL⁩ على العقد، اكتب ⁦KVL⁩ على الحلقات، وحل.
 
-00:07:18.833 --> 00:07:34.833
-ملخص مرتب: المقاومة تساوي مقاومية في طول على مساحة، والموصلية مقلوب المقاومة. قانون أوم بثلاث صور. القدرة في المقاومة بصيغتين.
+00:16:22.667 --> 00:16:52.500
+ملخص مرتب: المقاومة ⁦R⁩ بوحدة الأوم، و⁦R = ρl ÷ A⁩، والتوصيلية ⁦G = 1 ÷ R⁩ بالسيمنز. قانون أوم ⁦v = iR⁩، والقدرة في المقاومة موجبة دايمًا لأنها بتستهلك. الفرع عنصر بطرفين، والعقدة نقطة بتجمع الأسلاك، والحلقة مسار مقفول، و⁦b = l + n − 1.⁩ توالي: نفس التيار والجهد بيتوزع. توازي: نفس الجهد والتيار بيتقسم⁦. KCL⁩ مجموع التيارات عند العقدة صفر، و⁦KVL⁩ مجموع الجهود حول اللفة صفر.
 
-00:07:34.833 --> 00:07:52.333
-العقدة والفرع والمسار. كيرشوف للتيار من حفظ الشحنة، وكيرشوف للجهد من حفظ الطاقة. التوالي: تيار واحد وجهد بيتقسم. التوازي: جهد واحد وتيار بيتقسم.
+00:16:52.500 --> 00:16:55.833
+وأسئلة الامتحان بالإنجليزي، سؤال وجواب، تحفظهم زي ما هما:
 
-00:07:52.333 --> 00:08:05.083
-وأخيرًا تحويلات الدلتا والواي عشان تبسيط الشبكات المعقدة. وبكده إحنا جاهزين للفصل اللي بعده، اللي هيستخدم القوانين دي في طرق تحليل كاملة.
+00:16:55.833 --> 00:17:02.667
+⁦Q: State Ohm's law. A: v = iR, the voltage across a resistor equals the current through it times its resistance.⁩
+
+00:17:02.667 --> 00:17:16.000
+⁦Q: What is the unit of resistance and of conductance? A: Resistance is in ohms (Ω); conductance is in siemens (S), and G = 1/R.⁩
+
+00:17:16.000 --> 00:17:28.750
+⁦Q: What is a short circuit and what is an open circuit? A: A short circuit has R = 0, so v = 0 and i can be anything. An open circuit has R = ∞, so i = 0 and v can be anything.⁩
+
+00:17:28.750 --> 00:17:44.417
+⁦Q: What is a branch, a node and a loop? A: A branch is any two-terminal element, a node is the junction of two or more branches, and a loop is a closed path that passes no node more than once.⁩
+
+00:17:44.417 --> 00:17:54.250
+⁦Q: State the fundamental theorem of network topology. A: b = l + n − 1, where b is branches, l is independent loops and n is nodes.⁩
+
+00:17:54.250 --> 00:18:04.000
+⁦Q: State Kirchhoff's current law. A: The algebraic sum of currents entering a node is zero, because charge is conserved.⁩
+
+00:18:04.000 --> 00:18:13.917
+⁦Q: State Kirchhoff's voltage law. A: The algebraic sum of all voltages around a closed loop is zero, because energy is conserved.⁩
+
+00:18:13.917 --> 00:18:30.333
+⁦Q: When are two elements in series and when in parallel? A: In series they share one node and carry the same current; in parallel they share the same two terminals and have the same voltage.⁩
+
+00:18:30.333 --> 00:18:40.000
+⁦Q: How do you combine resistors in series and in parallel? A: In series R_eq = R1 + R2 + ...; in parallel 1/R_eq = 1/R1 + 1/R2 + ...⁩
+
+00:18:40.000 --> 00:18:53.417
+⁦Q: What is voltage division and what is current division? A: In series the voltage divides in proportion to resistance; in parallel the current divides in inverse proportion to resistance.⁩
+
+00:18:53.417 --> 00:19:05.833
+⁦Q: Why is the power in a resistor always positive? A: Because R and G are positive, so the resistor always absorbs power and never supplies it.⁩

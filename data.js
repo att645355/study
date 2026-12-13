@@ -1,4 +1,4 @@
-window.STUDY_VER = "v313";
+window.STUDY_VER = "v314";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -1425,7 +1425,7 @@ window.STUDY = {
           {q:"المكثف عنصر إيه؟", o:["عنصر passive", "عنصر active", "مصدر جهد تابع", "مصدر تيار مستقل"], a:0, why:"المكثف مش بيولّد طاقة، فهو passive زي المقاومة والملف."},
           {q:"الطاقة بتتساوي إيه؟", o:["القدرة × الزمن", "الجهد × الزمن", "التيار ÷ الزمن", "الشحنة ÷ الزمن"], a:0, why:"الطاقة = القدرة مضروبة في الزمن اللي اشتغلت فيه، ووحدتها الجول."}
         ]} },
-      { id: 2, title: "قانون أوم وقوانين كيرشوف وتبسيط المقاومات", ytalways: true,
+      { id: 2, title: "قانون أوم وقوانين كيرشوف وتبسيط المقاومات", mine: "assets/physics/l2.mp4", mineVtt: "assets/physics/l2.vtt", minePoster: "assets/physics/l2.jpg", ytalways: true,
         summary: [
           {t:"h", x:"قانون أوم"},
           {t:"p", x:"قانون أوم بيربط الجهد بالتيار والمقاومة: $v = i × R$ المقاومة R وحدتها الأوم (Ω)."},
