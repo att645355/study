@@ -1,4 +1,4 @@
-window.STUDY_VER = "v317";
+window.STUDY_VER = "v318";
 // بيانات المواد والمحاضرات.
 // lecture: { id, title, video, summary:[blocks], quiz:{pass, questions}, soon:true لو لسه مفيش فيديو }
 // block: {t:"h"|"p"|"ul"|"f"|"n"}   question: { q, o:[..], a:index, why }
@@ -1443,7 +1443,7 @@ window.STUDY = {
           {q:"KVL بيتكلم عن إيه؟", o:["مجموع الجهود حول مسار مغلق = صفر", "مجموع التيارات عند عقدة", "القدرة الكلية", "المقاومة المكافئة"], a:0, why:"KVL عن الجهود حول المسارات، وKCL عن التيارات عند العقد."},
           {q:"مقاومتين 4 و4 أوم على التوازي، المقاومة الكلية؟", o:["2 أوم", "4 أوم", "8 أوم", "16 أوم"], a:0, why:"$(4 × 4) ÷ (4 + 4) = 2$ أوم."}
         ]} },
-      { id: 3, title: "تحليل العقد — Nodal Analysis", ytalways: true,
+      { id: 3, title: "تحليل العقد — Nodal Analysis", mine: "assets/physics/l3.mp4", mineVtt: "assets/physics/l3.vtt", minePoster: "assets/physics/l3.jpg", ytalways: true,
         summary: [
           {t:"h", x:"فكرة التحليل العقدي"},
           {t:"p", x:"التحليل العقدي بيحل الدايرة بقانون كيرشوف للتيار على العقد."},
