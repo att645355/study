@@ -808,17 +808,24 @@ L.push({ id: 6, title: "المحاضرة 6: حل المشكلات والخوار
     out.forEach(function (x) { L.push(x); });
   })();
 
-  // العملي — جافا: ٣ مواضيع عملية، نفس تمبليت المحاضرة (فيديو + ملخص PDF + أسئلة)
-  [
-    {id:9, t:"العملي — جافا (١): Loops — الحلقات", d:"while · do-while · for · break و continue", f:"l9"},
-    {id:10, t:"العملي — جافا (٢): Increment & Decrement", d:"++ و -- · قبل وبعد · أخطاء شائعة", f:"l10"},
-    {id:11, t:"العملي — جافا (٣): Arrays — المصفوفات", d:"تعريف · الفهرسة · المرور على العناصر · أمثلة", f:"l11"}
-  ].forEach(function(x){
-    L.push({ id:x.id, title:x.t, video:"", mine:"assets/intro/"+x.f+".mp4", mineVtt:"assets/intro/"+x.f+".vtt", minePoster:"assets/intro/"+x.f+".jpg", summary:null, quiz:null, prac:true, note:x.d });
-  });
-
 window.STUDY.subjects.splice(3, 0, {
   id: "intro", title: "Intro to Computers", ar: "مقدمة في الحاسب",
   active: true, lectures: L
+});
+
+  // كورس «العملي — جافا»: ٣ سكاشن عملية، نفس التمبليت (فيديو + ملخص PDF + أسئلة + MCQ)، مفتوح على طول
+  var JF = [
+    {id:1, t:"العملي — جافا (١): Loops — الحلقات", d:"while · do-while · for · break و continue", f:"l9"},
+    {id:2, t:"العملي — جافا (٢): Increment & Decrement", d:"++ و -- · قبل وبعد · أخطاء شائعة", f:"l10"},
+    {id:3, t:"العملي — جافا (٣): Arrays — المصفوفات", d:"تعريف · الفهرسة · المرور على العناصر · أمثلة", f:"l11"}
+  ].map(function(x){
+    return { id:x.id, title:x.t, video:"", mine:"assets/intro/"+x.f+".mp4", mineVtt:"assets/intro/"+x.f+".vtt",
+             minePoster:"assets/intro/"+x.f+".jpg", notes:"assets/intro/"+x.f+"_notes.pdf",
+             summary:null, quiz:null, prac:true, note:x.d };
+  });
+
+window.STUDY.subjects.splice(4, 0, {
+  id: "java", title: "Java Practical", ar: "العملي — جافا",
+  active: true, lectures: JF
 });
 })();

@@ -512,9 +512,9 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=344"></script>
-<script src="physics-q.js?v=344"></script>
-<script src="java-q.js?v=344"></script>
+<script src="data.js?v=345"></script>
+<script src="physics-q.js?v=345"></script>
+<script src="java-q.js?v=345"></script>
 
 <script src="discrete.js?v=4"></script>
 <script src="discrete4.js?v=1"></script>
@@ -548,7 +548,7 @@ chev:'<svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'};
 function passed(s,l){return !!(P[s]&&P[s][l])}
 var FREE_UNTIL=Date.parse("2026-12-09T23:59:59+02:00");
 function freeNow(){return Date.now()<FREE_UNTIL}
-function unlocked(sub,i){if(sub&&(sub.id==='math0'||sub.id==='report'||sub.id==='discrete'||sub.id==='physics'))return true;if(sub&&sub.id==='intro'&&sub.lectures[i]&&sub.lectures[i].prac)return true;if(freeNow())return true;if(i===0)return true;if(sub&&isForceOpen(sub.id,sub.lectures[i].id))return true;var p=sub.lectures[i-1];return passed(sub.id,p.id)||(!!p.soon&&unlocked(sub,i-1))}
+function unlocked(sub,i){if(sub&&(sub.id==='math0'||sub.id==='report'||sub.id==='discrete'||sub.id==='physics'))return true;if(sub&&sub.id==='java')return true;if(freeNow())return true;if(i===0)return true;if(sub&&isForceOpen(sub.id,sub.lectures[i].id))return true;var p=sub.lectures[i-1];return passed(sub.id,p.id)||(!!p.soon&&unlocked(sub,i-1))}
 function inApp(){return /WhatsApp|FBAN|FBAV|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent)}
 function ytSrc(id,st){return "https://www.youtube.com/embed/"+id+"?rel=0&playsinline=1&modestbranding=1&enablejsapi=1"+(st?"&start="+st:"")+"&origin="+encodeURIComponent(location.origin)}
 function ytId(v){if(!v)return"";var m=String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(v)?v:"")}
@@ -2526,7 +2526,7 @@ Promise.all([remLoad(),planLoad(),mealsLoad(),progLoad(),epiLoad()]).then(functi
 </script>
 <script>
 (function(){try{
-  var tag=document.querySelector('script[src*="data.js?v=344"]');if(!tag)return;
+  var tag=document.querySelector('script[src*="data.js?v=345"]');if(!tag)return;
   var mine=(tag.getAttribute('src').match(/v=(\d+)/)||[])[1];
   fetch('data.js?probe='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/STUDY_VER\s*=\s*"(\d+)"/);if(!m||!mine||m[1]===mine)return;

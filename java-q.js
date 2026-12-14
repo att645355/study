@@ -115,8 +115,10 @@ window.JAVAMCQ = {
 
 };
 
-window.NOTES = window.NOTES || {};
-window.NOTES.intro = [9, 10, 11];
+/* الكورس الجديد «العملي — جافا» (id: java) فيه ٣ محاضرات مرقّمة ١ و٢ و٣،
+   وبنك الأسئلة بيتبني عليها من نفس المحتوى المكتوب لسكاشن ٩ و١٠ و١١. */
+window.JAVAQ_C = { 1: window.JAVAQ[9], 2: window.JAVAQ[10], 3: window.JAVAQ[11] };
+window.JAVAMCQ_C = { 1: window.JAVAMCQ[9], 2: window.JAVAMCQ[10], 3: window.JAVAMCQ[11] };
 
 window.QBANK = window.QBANK || {};
-window.QBANK.intro = { q: window.JAVAQ, mcq: window.JAVAMCQ };
+window.QBANK.java = { q: window.JAVAQ_C, mcq: window.JAVAMCQ_C };
