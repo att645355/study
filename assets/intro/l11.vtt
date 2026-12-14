@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:24.200
+السكشن العملي التالت في جافا عنوانه Arrays، يعني المصفوفات. الملف بيقول: "JAVA PROGRAMMING — ARRAYS — Storing and processing multiple values — Practical Section". يعني إزاي نخزن ونعالج كذا قيمة في متغير واحد. النقطة اللي تمسك فيها: المصفوفة بديل إنك تعمل متغير لكل قيمة لوحدها.
+
+00:00:24.450 --> 00:01:04.450
+الأهداف. الملف بيقول: "By the end of this section, you will be able to: Explain what an array is and why it is useful. Declare and initialize an array. Access and update array elements using indexes. Use the length property. Traverse an array using a for loop. Solve simple problems using arrays." يعني تفهم المصفوفة، وتعرف تعرّفها وتملاها، وتوصل لعناصرها بالاندكس، وتستخدم length، وتلف عليها بحلقة، وتحل مسائل بسيطة بيها. النقطة: السكشن ده كله عن الوصول للعناصر بالاندكس.
+
+00:01:04.700 --> 00:01:51.260
+يعني إيه مصفوفة؟ الملف بيقول: "An array stores multiple values of the same data type in one variable." يعني بتخزن كذا قيمة من نفس النوع في متغير واحد. وفي مثال من غير مصفوفة: "int mark1 = 80; int mark2 = 90;" لحد mark5، وبمصفوفة: "int[] marks = {80, 90, 75, 85, 95};". والملف بيقول: "One variable stores all five marks." و"All elements in an int array must be integers." النقطة: نوع واحد لكل العناصر، ومتغير واحد بدل خمسة.
+
+00:01:51.510 --> 00:02:18.190
+الاندكس. الملف بيقول: "Each element is accessed using its position, called an index." يعني كل عنصر بتوصله برقم مكانه اسمه اندكس. وبيقول: "Array indexes start at 0." و"The first element is at index 0." و"The last valid index is array length - 1." النقطة: العد يبدأ من صفر، فآخر اندكس صح هو الطول ناقص واحد.
+
+00:02:18.440 --> 00:02:47.120
+تعريف مصفوفة. الملف بيقول: "Specify the data type, followed by square brackets and the array name." والشكل: "dataType[] arrayName;" والأمثلة: "int[] numbers; double[] prices; String[] names;". وبيقول: "The array variable is declared, but no array has been created yet." النقطة: التعريف لوحده مش بينشئ مصفوفة، ده بس اسم للنوع.
+
+00:02:47.370 --> 00:03:23.170
+التهيئة. الملف بيقول: "Two common ways to create and fill an array." الطريقة الأولى: "Initialize with values — int[] numbers = {10, 20, 30, 40, 50};". والتانية: "Create with a fixed size — int[] numbers = new int[5];" وبعدها تحط القيم واحدة واحدة زي "numbers[0] = 10;" لحد "numbers[4] = 50;". النقطة: يا إما تحدد القيم على طول، يا إما تحدد الحجم وتملا بعدها.
+
+00:03:23.420 --> 00:03:53.860
+الوصول للعناصر. الملف بيقول: "Use the array name and the required index." والمثال: "int[] numbers = {10, 20, 30, 40, 50};" وبعدها "System.out.println(numbers[1]);" و"System.out.println(numbers[3]);" والخرج "20" و"40". النقطة: numbers[1] هو تاني عنصر مش الأول، لأن العد من صفر.
+
+00:03:54.110 --> 00:04:16.070
+تعديل عنصر. الملف بيقول: "Assign a new value to an element using its index." والمثال: "numbers[2] = 100;" وبعدها "System.out.println(numbers[2]);" والخرج "100". النقطة: التعديل بيتم بنفس طريقة الوصول، اسم المصفوفة والاندكس.
+
+00:04:16.320 --> 00:04:46.920
+خاصية الطول. الملف بيقول: "Use length to get the number of elements in an array." والمثال: "System.out.println(numbers.length);" والخرج "5". وبيقول: "Important: length is a property, not a method. Write numbers.length, not numbers.length()." النقطة: length من غير أقواس، لأنها خاصية مش دالة.
+
+00:04:47.170 --> 00:05:17.850
+الطباعة بحلقة. الملف بيقول: "A loop can visit every element using its index." والكود: "for (int i = 0; i < numbers.length; i++)" وجواه "System.out.println(numbers[i]);" والخرج من ١٠ لـ٥٠. النقطة: الشرط "i < numbers.length" مش أصغر من أو يساوي، عشان ما نتعداش آخر اندكس.
+
+00:05:18.100 --> 00:05:52.980
+تتبّع الكود. الملف بيقول: "Predict the output before running the program." والكود: "int[] arr = {5, 10, 15, 20};" وبعدها "System.out.println(arr[1] + arr[3]);". والملف بيقول: "arr[1] is 10." و"arr[3] is 20." و"10 + 20 = ?". النقطة: arr[1] هو ١٠ وarr[3] هو ٢٠، فالخرج ٣٠.
+
+00:05:53.230 --> 00:06:26.990
+ملخص السكشن. الملف بيقول: "An array stores multiple values of the same data type." و"Array indexes start at 0." و"Use arrayName[index] to access or update an element." و"Use arrayName.length to get the array size." و"Use loops to process all array elements." و"The last valid index is length - 1." النقطة الأخيرة هي اللي بتمنعك من الخطأ الأشهر: الطول ناقص واحد.
+
+00:06:27.240 --> 00:06:33.760
+وآخر حاجة، أسئلة الامتحان بالإنجليزي، سؤال وجواب، احفظهم زي ما هما.
+
+00:06:34.010 --> 00:06:50.130
+Q: What is an array? A: One variable that stores multiple values of the same data type.
+
+00:06:50.380 --> 00:06:59.780
+Q: What is the index of the first element in an array? A: Zero.
+
+00:07:00.030 --> 00:07:12.190
+Q: What is the last valid index of an array? A: The array length minus one.
+
+00:07:12.440 --> 00:07:30.000
+Q: How do you declare an integer array called numbers? A: int[] numbers;
+
+00:07:30.250 --> 00:07:47.370
+Q: How do you get the number of elements in an array? A: With the length property, numbers.length, without parentheses.
+
+00:07:47.620 --> 00:08:09.340
+Q: In int[] arr = {5, 10, 15, 20}; what does arr[1] + arr[3] print? A: 30, because arr[1] is 10 and arr[3] is 20.

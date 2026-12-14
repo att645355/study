@@ -808,8 +808,6 @@ L.push({ id: 6, title: "المحاضرة 6: حل المشكلات والخوار
     out.forEach(function (x) { L.push(x); });
   })();
 
-L.push({ id: 9, title: "العملي — جافا 1: الحلقات (Loops)", video: "none", mine: "assets/java/l1.mp4", mineVtt: "assets/java/l1.vtt", minePoster: "assets/java/l1.jpg", note: "شرح عربي بالكامل من سلايدات السكشن العملي، والكود زي ما هو في الملف.", summary: [], quiz: { pass: 70, questions: [] } });
-
 window.STUDY.subjects.splice(3, 0, {
   id: "intro", title: "Intro to Computers", ar: "مقدمة في الحاسب",
   active: true, lectures: L

@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:32.440
+السكشن العملي التاني في جافا عنوانه Increment and Decrement Operators، يعني معاملي الزيادة والنقصان. الملف بيقول: "PROGRAMMING FUNDAMENTALS — Increment & Decrement Operators — Mastering prefix, postfix, and compound expressions step by step". يعني إحنا هنفهم الفرق بين i++ و++i، وإزاي بيتصرفوا جوه التعبيرات. النقطة اللي تمسك فيها من الأول: نفس الزيادة، لكن مين بيحصل الأول ومين بيرجّع القيمة هو الفرق كله.
+
+00:00:32.690 --> 00:01:03.930
+الأساس. الملف بيقول: "The Foundation: i = i + 1". والخطوات: "1. Evaluate Right Side — Read current value of i and add 1." و"2. Store Result — Overwrite i with the new total." يعني بتقرا قيمة i الحالية، تزوّد عليها واحد، وبعدها تخزّن الناتج فوق i نفسها. النقطة: أي زيادة أو نقصان في الآخر هي العملية دي، قراءة وبعدها تخزين.
+
+00:01:04.180 --> 00:01:44.500
+الاختصار. الملف بيقول: "Shorthand Increment & Decrement" و"i++ / ++i — Increment by 1 — Equivalent to i = i + 1." و"i-- / --i — Decrement by 1 — Equivalent to i = i - 1." يعني i++ و++i بيعملوا نفس الحاجة لـi، وهي زيادة واحد، وi-- و--i نقصان واحد. النقطة: من ناحية تغيير i، الأربعة واضحين؛ الاختلاف الحقيقي هيظهر في التعبيرات.
+
+00:01:44.750 --> 00:02:19.750
+بوستفيكس وبرفيكس. الملف بيقول: "Postfix (i++) vs. Prefix (++i)". وفي i++: "Postfix: Use, Then Add" و"Step 1: Return original value of i." و"Step 2: Increase i by 1 afterward." وفي ++i: "Prefix: Add, Then Use" و"Step 1: Increase i by 1 immediately." و"Step 2: Return updated value of i." النقطة: البوستفيكس بيستخدم القيمة القديمة وبعدها يزوّد، والبرفيكس بيزوّد الأول وبعدها يستخدم الجديدة.
+
+00:02:20.000 --> 00:02:50.040
+نفس الفرق بس مع النقصان. الملف بيعرض جدول: "y = i--" مع "Initial i" يساوي ٥، والقيمة الراجعة "y = 5 (Old)" والنهائي "4". و"y = --i" والقيمة الراجعة "y = 4 (New)" والنهائي "4". النقطة: i-- بيرجّع القديم، --i بيرجّع الجديد، وفي الحالتين i بتقل واحد.
+
+00:02:50.290 --> 00:03:09.930
+التعبيرات المركبة. الملف بيقول: "COMPOUND EXPRESSIONS — Inside Math Operations". يعني هنشوف إيه اللي يحصل لما i++ أو ++i يبقوا جزء من عملية حسابية كبيرة. النقطة: هنا الاختلاف بيبان في الناتج نفسه، مش بس في i.
+
+00:03:10.180 --> 00:03:44.580
+تتبّع. الملف بيقول: "Trace: x = i++ + 6 (Start: i = 3)" و"Postfix uses the original value before incrementing." والخطوات: "STEP 1 — Read i (3) — Substitute 3 into expression." و"STEP 2 — i becomes 4 — Increment i in memory." و"RESULT — x = 3 + 6 = 9 — x = 9, i = 4". النقطة: البوستفيكس حطّ ٣ في التعبير، وبعدها i بقت ٤.
+
+00:03:44.830 --> 00:04:21.750
+نفس التتبّع بالبرفيكس. الملف بيقول: "Trace: x = ++i + 6 (Start: i = 3)" و"Prefix increments first, then supplies the new value." والخطوات: "01 — Increment First: i changes from 3 to 4 immediately." و"02 — Add 6: Evaluate 4 + 6 using updated i." و"03 — Final Output: x = 10, i = 4". النقطة: البرفيكس زوّد الأول فالتعبير شاف ٤.
+
+00:04:22.000 --> 00:04:53.280
+مقارنة مباشرة. الملف بيقول: "Direct Comparison (Initial i = 3)" و"x = i++ + 6 — x = 9 — Final i = 4" و"x = ++i + 6 — x = 10 — Final i = 4". النقطة: i في الحالتين بتبقى ٤، والفرق بس في x: ٩ مع البوستفيكس و١٠ مع البرفيكس.
+
+00:04:53.530 --> 00:05:30.610
+تمرين ١. الملف بيقول: "Exercise 1: Trace the Output" والكود: "int a = 10; int b = a-- + 5; print(a, b);". والحل: "1. a-- evaluates to 10." و"2. a decrements to 9." و"Output: a = 9, b = 15". النقطة: a-- رجّع ١٠ فبقى b يساوي ١٥، وبعدها a نزلت لـ٩.
+
+00:05:30.860 --> 00:06:10.700
+تمرين ٢ بالمعاملات المتسلسلة. الملف بيقول: "Exercise 2: Chained Operators" والكود: "int i = 4; int res = ++i + i++; print(i, res);". والحل: "1. ++i becomes 5." و"2. i++ uses 5, then i becomes 6." و"Output: i = 6, res = 10". النقطة: ++i رجّع ٥ وخلّى i ٥، وبعدها i++ استخدم ٥ وخلّى i ٦، فالمجموع ١٠.
+
+00:06:10.950 --> 00:06:33.310
+القاعدة الذهبية. الملف بيقول: "Golden Rule to Remember" و"Prefix (++i): Change first, use second." و"Postfix (i++): Use first, change second." النقطة: احفظها كده: البرفيكس غيّر بعدين استخدم، والبوستفيكس استخدم بعدين غيّر.
+
+00:06:33.560 --> 00:06:40.120
+وآخر حاجة، أسئلة الامتحان بالإنجليزي، سؤال وجواب، احفظهم زي ما هما.
+
+00:06:40.370 --> 00:06:56.730
+Q: What does i++ do? A: It returns the current value of i, then increases i by one.
+
+00:06:56.980 --> 00:07:10.740
+Q: What does ++i do? A: It increases i by one first, then returns the new value.
+
+00:07:10.990 --> 00:07:38.030
+Q: What is the difference between i = i + 1 and i++? A: Both change i the same way; i++ also produces a value inside an expression.
+
+00:07:38.280 --> 00:07:55.840
+Q: In x = i++ + 6 with i = 3, what are x and i? A: x = 9 and i = 4, because postfix uses the old value first.
+
+00:07:56.090 --> 00:08:12.370
+Q: In x = ++i + 6 with i = 3, what are x and i? A: x = 10 and i = 4, because prefix increments first.
+
+00:08:12.620 --> 00:08:28.980
+Q: In int i = 4; int res = ++i + i++; what are i and res? A: res = 10 and i = 6.
