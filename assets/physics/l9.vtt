@@ -1,103 +1,112 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:10.167
-أشباه موصلات، المحاضرة التاسعة: الدايود ونماذجه. ماشيين على سلايدات المحاضرة، سلايد سلايد.
+00:00:00.000 --> 00:00:14.672
+المحاضرة التاسعة في أشباه موصلات: الدايود ونماذجه. ماشيين على سلايدات المحاضرة، سلايد سلايد: أقرا النص الإنجليزي زي ما هو، وأترجمه وأشرحه، وأأكد على النقطة، وفي الآخر ملخص بطريقي وأسئلة امتحان بالإنجليزي.
 
-00:00:10.167 --> 00:00:18.583
-نفس الهيكل: نص السلايد، وشرحه، وتبسيطه، وفي الآخر «بطريقتي» وملخص.
+00:00:14.952 --> 00:00:32.878
+الملف بيبدأ بتشبيه عملي: "Examples of One-Way Valves: Air Check Valve, Leg Vein Valves, Heart Valves." يعني السلايد بتشبه الدايود بصمام اتجاه واحد، زي صمام الهوا أو صمامات الوريد أو صمامات القلب. النقطة اللي تثبتها: الدايود مش مقاومة، الدايود بوابة اتجاه واحد.
 
-00:00:18.583 --> 00:00:30.083
-السلايد الأولى بتقول: «الدايود صمام اتجاه واحد للتيار». يعني بيسهّل المرور في اتجاه، وبيمنعه في الاتجاه التاني.
+00:00:33.158 --> 00:00:50.375
+وبيوضح الشكل الحقيقي: "Typical diode packages and terminal identification. A is anode and K is cathode." يعني فيه أشكال تركيب مختلفة، والطرفين اسمهم الأنود A والكاثود K. النقطة: لازم تعرف مين الأنود ومين الكاثود من الرسمة قبل أي حساب.
 
-00:00:30.083 --> 00:00:41.000
-والسلايد بتدي أمثلة من الحياة على الصمامات: صمام هواء، وصمامات الأوردة، وصمامات القلب. كلهم بيمشوا في اتجاه واحد بس.
+00:00:50.655 --> 00:01:05.984
+وبعد كده المادة نفسها: "Two types of semiconductive materials are silicon [and germanium]" يعني فيه نوعين من المواد شبه الموصلة: السيليكون والجرمانيوم، والسيليكون هو الشائع. النقطة: المادة هي اللي بتحدد جهد الحاجز.
 
-00:00:41.000 --> 00:00:49.250
-وده أفضل تشبيه للدايود: مش مقاومة، ده بواب بيفتح في اتجاه ويقفل في التاني.
+00:01:06.264 --> 00:01:35.544
+وبيشرح التركيب: "When silicon and germanium atoms combine into molecules to form a solid material, they arrange themselves in a fixed pattern called a crystal... atoms within the crystal structure are held together by covalent bonds (atoms share valence electrons)." يعني الذرات بترتب نفسها في شكل بلوري، ومترابطة بروابط تساهمية، يعني بتشارك إلكترونات التكافؤ. النقطة: البلورة هي اللي بتخلي الإلكترون يتحرك بطريقة منظمة.
 
-00:00:49.250 --> 00:01:01.083
-والسلايد اللي بعدها بتتكلم عن الشكل الخارجي: في العلبة الحقيقية فيه طرفين، الأنود والكاثود، وبيتعرفوا من الشَرطة اللي على العلبة.
+00:01:35.824 --> 00:01:55.760
+وبعدها النقي: "An intrinsic crystal is one that has no impurities... pure semiconductive materials are neither good conductors nor good insulators." يعني البلورة النقية مفيهاش شوائب، ومش موصل كويس ولا عازل كويس. النقطة: عشان كده لازم نضيف شوائب، وإلا المادة مش هتوصل.
 
-00:01:01.083 --> 00:01:10.333
-وفي الرمز، الخط اللي عند طرف الدايود هو الكاثود، والسهم بيشاور من الأنود للكاثود.
+00:01:56.040 --> 00:02:17.429
+والإضافة دي اسمها التشويب: "Doping is the process of adding impurities to intrinsic semiconductive materials to increase and control conductivity within the material." يعني التشويب إضافة شوائب محسوبة عشان نزود ونضبط التوصيلية. النقطة اللي تثبتها: مش أي شوائب، شوائب محسوبة بتركيز معين.
 
-00:01:10.333 --> 00:01:21.083
-والسلايد بتتكلم بعدها عن مواد شبه الموصل: السيليكون والجرمانيوم، وكل واحد فيهم ليه أربع إلكترونات تكافؤ.
+00:02:17.709 --> 00:02:40.317
+والنوع الأول: "n-type material is formed by adding pentavalent (5 [valence electrons])... electrons are called majority carriers in n-type material, holes are called minority carriers." يعني مادة نوع n بتتعمل بإضافة ذرات خماسية التكافؤ، والإلكترونات هي الحاملات الأغلبية، والفجوات الأقلية. النقطة: نوع n يعني إلكترونات أكتر.
 
-00:01:21.083 --> 00:01:31.750
-يعني إيه أربع إلكترونات تكافؤ؟ يعني في المدار الأخير أربع إلكترونات، وده اللي بيحدد إزاي المادة بتوصّل.
+00:02:40.597 --> 00:03:02.829
+والنوع التاني: "p-type material is formed by adding trivalent (3 [valence electrons])... holes are called majority carriers in p-type material, electrons are called minority carriers." يعني مادة نوع p بإضافة ذرات ثلاثية التكافؤ، والفجوات هي الأغلبية. النقطة: p فجوات، n إلكترونات، والاسم بيقول الحاملة الأغلبية.
 
-00:01:31.750 --> 00:01:40.917
-ولما ذرات السيليكون بتتجمع في مادة صلبة، بتترتب في شكل منظم وبتشارك الإلكترونات مع جيرانها.
+00:03:03.109 --> 00:03:19.924
+وبعد المواد، الدايود نفسه: "A Semiconductor diode consists of an n material region and a p material region separated by a pn junction." يعني الدايود منطقة n ومنطقة p بينهم وصلة pn. النقطة: الدايود مش مادة واحدة، ده مادتين ملزوقين.
 
-00:01:40.917 --> 00:01:51.750
-والسلايد بتشرح إن المادة النقية مش موصلة كويس، عشان كل الإلكترونات مشغولة في الروابط. فمحتاجين إضافة شوائب.
+00:03:20.204 --> 00:03:52.280
+والنتيجة عند الوصلة: "As a result of recombination, a large number of positive (in the n region) and negative (in the p region) ions builds up near the pn junction, essentially depleting the region of any conduction electrons or holes — termed the depletion region." يعني عند الوصلة الإلكترونات والفجوات بتتعادل، فبتتبقى أيونات، والمنطقة بتفضى من الحاملات الحرة، واسمها منطقة النضوب. النقطة اللي تثبتها: المنطقة دي هي اللي بتعمل الحاجز.
 
-00:01:51.750 --> 00:02:02.750
-وبعد كده الوصلة: السلايد بتشرح إن الدايود بيتبني من منطقة فيها فجوات أكتر، ومنطقة فيها إلكترونات حرة أكتر.
+00:03:52.560 --> 00:04:21.279
+وجهد الحاجز: "The barrier potential VB is the amount of voltage required to move electrons through [the junction]... At 25°C, it is approximately 0.7 V for silicon. As the junction temperature increases, the barrier potential decreases." يعني الحاجز محتاج جهد يعديه، وقيمته ٠.٧ فولت للسيليكون عند ٢٥ درجة، وبيقل لما الحرارة تزيد. النقطة: ٠.٧ فولت رقم لازم تحفظه، وهو حساس للحرارة.
 
-00:02:02.750 --> 00:02:14.417
-والمنطقة اللي فيها فجوات اسمها نوع بي، والمنطقة اللي فيها إلكترونات اسمها نوع إن. ووصلهم مع بعض هو قلب الدايود.
+00:04:21.559 --> 00:04:44.537
+والانحياز الأمامي: "Forward bias is the condition that permits current... the negative terminal of the VBIAS source is connected to the n region, and the positive terminal is connected to [the p region]." يعني الانحياز الأمامي بيسمح بمرور التيار، وبيبقى الطرف السالب للمصدر على منطقة n والموجب على p. النقطة: لو عكست التوصيل، مفيش تيار.
 
-00:02:14.417 --> 00:02:25.500
-وعند الوصلة، الإلكترونات والفجوات بتتقابل وبتتعادل، فبتتكوّن منطقة في النص مفيش فيها حوامل شحنة متحركة كتير.
+00:04:44.817 --> 00:05:11.709
+وبيكمل إزاي بيعدي الحاجز: "When it overcomes the barrier potential (VB), the external voltage source provides the n region electrons with enough energy to penetrate the depletion region and move through the junction." يعني لما المصدر يتغلب على الحاجز، الإلكترونات بتاخد طاقة كفاية وتعدي منطقة النضوب. النقطة: لازم المصدر يبقى أكبر من ٠.٧ فولت عشان يبدأ التوصيل.
 
-00:02:25.500 --> 00:02:34.083
-والمنطقة دي اسمها منطقة الاستنزاف، ومعاها بيتكوّن حاجز جهد بيصعّب مرور التيار.
+00:05:11.989 --> 00:05:33.015
+والانحياز العكسي: "Reverse bias is the condition that prevents current... the negative terminal of the VBIAS source is connected to the p region, and the positive terminal is connected to [the n region]." يعني الانحياز العكسي بيمنع التيار، والتوصيل بيبقى معكوس. النقطة: عكس التوصيل بيقفل البوابة.
 
-00:02:34.083 --> 00:02:43.000
-نعيد الفكرة: الوصلة بتبني حاجز من نفسها. الدايود مش بيوصّل غير لما تغلب الحاجز ده.
+00:05:33.295 --> 00:05:50.960
+وفيه حد للعكسي: "If the external reverse-bias voltage is increased to a large enough value, reverse breakdown occurs." يعني لو زودت الجهد العكسي كتير، بيحصل انهيار عكسي والتيار بيمر بالعافية. النقطة اللي تثبتها: العكسي مش آمن بلا نهاية، ليه حد.
 
-00:02:43.000 --> 00:02:54.417
-وبعد كده الانحياز الأمامي: لما الأنود يبقى أعلى في الجهد من الكاثود، الحاجز بيقل، والتيار بيزيد مع زيادة الجهد.
+00:05:51.240 --> 00:06:15.026
+والنموذج المثالي: "The simplest way to visualize diode operation is to think of it as a switch: when forward-biased, the diode ideally acts as [a closed switch]; when reverse-biased, it acts as an open (off) [switch]." يعني أبسط نموذج: مفتاح. أمامي يعني مقفول، عكسي يعني مفتوح. النقطة: النموذج ده بيستخدم لما الحساب مش محتاج دقة عالية.
 
-00:02:54.417 --> 00:03:04.333
-والانحياز العكسي: لما الكاثود يبقى أعلى، منطقة الاستنزاف بتتوسع، والتيار بيبقى صغير جدًا.
+00:06:15.306 --> 00:06:36.387
+والرمز: "The 'arrowhead' in the diode symbol points in the direction opposite the electron flow. The anode (A) is the p region, and the cathode (K) is the n region." يعني السهم في الرمز بيشاور عكس حركة الإلكترونات، والأنود منطقة p والكاثود منطقة n. النقطة: السهم بيشاور على اتجاه التيار الاصطلاحي.
 
-00:03:04.333 --> 00:03:14.333
-والسلايد بتحذر: لو الجهد العكسي كبر زيادة عن اللزوم، ممكن يحصل انهيار عكسي، والدايود يسلك بطرق مش عادية.
+00:06:36.667 --> 00:07:05.534
+والنموذج العملي: "When the diode barrier potential is taken into account, as in the practical model, the input voltage must overcome the barrier potential before [current flows]... This results in a half-wave output voltage with a peak value that is 0.7 V less than the peak value of the input." يعني في النموذج العملي بنطرح ٠.٧ فولت من قمة الخرج. النقطة اللي تثبتها: النموذج العملي = مفتاح زائد ٠.٧ فولت.
 
-00:03:14.333 --> 00:03:22.667
-وده اللي بيفرق بين دايود عادي ودايود زينر اللي بيشتغل في منطقة الانهيار عن قصد.
+00:07:05.814 --> 00:07:24.071
+وامتى نتجاهل الحاجز: "It is often practical to neglect the effect of barrier potential when the peak value of the applied voltage is much greater (10X) than the barrier potential." يعني لو الجهد أكبر من ٠.٧ بعشر مرات أو أكتر، ممكن تتجاهله. النقطة: التقريب مسموح لما الفرق صغير نسبيًا.
 
-00:03:22.667 --> 00:03:34.083
-وبعد الشرح، السلايد بتتكلم عن منحنى الخصائص: علاقة التيار بالجهد مش خط مستقيم، فيها كوع عند جهد معين.
+00:07:24.351 --> 00:07:41.600
+والقيمة المتوسطة: "The output of a half-wave rectifier before filtering is determined by its average voltage: Vavg = VP(out) ÷ π." يعني متوسط خرج موحد نصف الموجة = القمة على باي. النقطة: الفولتميتر بيقيس المتوسط ده، مش القمة.
 
-00:03:34.083 --> 00:03:43.667
-والكوع ده اسمه جهد العتبة، والدايود مبيبدأش يوصّل قبل ما الجهد عليه يعديه.
+00:07:41.880 --> 00:08:03.052
+والجهد العكسي الأقصى: "The Peak Inverse Voltage (PIV) occurs at the peak of each half-cycle of the input voltage when the [diode is reverse-biased]." يعني فيه جهد عكسي أقصى على الدايود لازم تختار دايود يستحمله. النقطة: اختيار الدايود مش بالتيار بس، بالـPIV كمان.
 
-00:03:43.667 --> 00:03:56.417
-وبعدها نماذج الدايود: السلايد بتقول إننا بنختار نموذج على قد الدقة اللي السؤال طالبها، مش لازم نحل العلاقة الدقيقة كل مرة.
+00:08:03.332 --> 00:08:24.018
+والموحد الكامل: "The full-wave bridge rectifier uses four diodes... When the input cycle is positive, diodes D1 and D2 are forward-biased." يعني موحد الجسر بيستخدم أربع دايودات، وفي كل نصف دورة اتنين بيشتغلوا. النقطة: عشان كده بيحول الموجة السالبة لموجبة.
 
-00:03:56.417 --> 00:04:09.000
-النموذج الأول: الدايود المثالي. لو بيوصّل، نبدله بسلك وجهد صفر. ولو مش بيوصّل، نبدله بقطع والتيار صفر.
+00:08:24.298 --> 00:08:42.421
+وفيه كمان الموحد بنقطة المنتصف: "A center-tapped (CT) full-wave rectifier" يعني موحد كامل بمحوّل ذو نقطة وسط، بيستخدم دايودين ومحوّل بنقطة في المنتصف. النقطة: كل نصف ملف بيدي نص الجهد، والاتنين بيشتغلوا بالتناوب.
 
-00:04:09.000 --> 00:04:19.083
-النموذج التاني: نموذج الجهد الثابت، وفيه بنحط جهد عتبة صغير على الدايود وقت التوصيل.
+00:08:42.701 --> 00:09:03.250
+كده السلايدات خلصت. بطريقتي: الدايود حكايته كلها في الوصلة. مادتين، منطقة نضوب، وحاجز ٠.٧ فولت. أمامي بيفتح، عكسي بيقفل، ولو زودت العكسي بينهار. والنماذج تلاتة: مفتاح، مفتاح مع ٠.٧، أو نموذج كامل. اختار النموذج على حسب الدقة اللي محتاجها.
 
-00:04:19.083 --> 00:04:30.333
-النموذج التالت: نموذج الخط المستقيم، وفيه بنمثل الجزء الأمامي بخط مائل، يعني فيه جهد عتبة ومقاومة صغيرة معاه.
+00:09:03.530 --> 00:09:25.820
+ملخص مرتب: السيليكون والجرمانيوم مواد شبه موصلة. التشويب بيعمل n (إلكترونات) وp (فجوات). الوصلة pn فيها منطقة نضوب وحاجز ٠.٧ فولت للسيليكون. أمامي بيوصّل، عكسي بيمنع، والانهيار العكسي عند جهد كبير. النماذج: مفتاح، عملي، أو كامل. والموحدات: نصف موجة، كامل بنقطة وسط، وكامل بجسر.
 
-00:04:30.333 --> 00:04:40.333
-والطريقة في الحل: افترض حالة، احسب، وبعدين راجع الافتراض. لو الافتراض غلط، جرّب الحالة التانية.
+00:09:26.100 --> 00:09:29.420
+وأسئلة الامتحان بالإنجليزي، سؤال وجواب، تحفظهم زي ما هما:
 
-00:04:40.333 --> 00:04:52.417
-خلصنا السلايدات. بطريقتي: الدايود قرار — بيوصّل ولا لأ؟ عشان تاخد القرار، بص على الجهد بين الأنود والكاثود.
+00:09:29.700 --> 00:09:39.844
+Q: What is a diode? A: A semiconductor device with a pn junction that allows current mainly in one direction.
 
-00:04:52.417 --> 00:05:05.083
-لو الأنود أعلى بفرق أكبر من جهد العتبة، فهو موصّل، والتيار يزيد. لو الكاثود أعلى، فهو قافل، والتيار تقريبًا صفر.
+00:09:40.124 --> 00:09:54.760
+Q: Which terminal is the anode and which is the cathode? A: The anode is the p region and the cathode is the n region; the arrow points in the direction of conventional current.
 
-00:05:05.083 --> 00:05:18.083
-وتذكّر إن النماذج مش تخمين، دي اختيار على حسب السؤال: مثالي لو مش محتاج دقة، وجهد ثابت لو محتاج تقريب، وخط مستقيم لو محتاج دقة أكتر.
+00:09:55.040 --> 00:10:03.437
+Q: What is doping? A: Adding impurities to an intrinsic semiconductor to increase and control its conductivity.
 
-00:05:18.083 --> 00:05:35.000
-ملخص مرتب: الدايود صمام اتجاه واحد. طرفين: أنود وكاثود. بيتبني من وصلة بين نوع بي ونوع إن، وبينهم منطقة استنزاف وحاجز جهد.
+00:10:03.717 --> 00:10:16.448
+Q: What are the majority carriers in n-type and p-type material? A: Electrons in n-type and holes in p-type.
 
-00:05:35.000 --> 00:05:47.333
-الانحياز الأمامي بيقلل الحاجز والدايود بيوصّل، والعكسي بيوسّعها والتيار صغير. والانهيار العكسي حالة متطرفة.
+00:10:16.728 --> 00:10:25.574
+Q: What is the barrier potential of a silicon diode at 25°C? A: About 0.7 V; it decreases as temperature increases.
 
-00:05:47.333 --> 00:05:57.583
-النماذج تلاتة: مثالي، وجهد ثابت، وخط مستقيم. والحل دايمًا: افترض، احسب، راجع.
+00:10:25.854 --> 00:10:43.592
+Q: What is forward bias and what is reverse bias? A: Forward bias connects the positive terminal to the p region and allows current; reverse bias connects it to the n region and blocks current.
 
-00:05:57.583 --> 00:06:06.750
-والسلايدات الجاية هتستخدم النماذج دي في دواير المقومات، يعني تحويل التيار المتردد لتيار مستمر.
+00:10:43.872 --> 00:10:59.890
+Q: What is the depletion region? A: The region near the junction emptied of free carriers by recombination, which creates the barrier potential.
+
+00:11:00.170 --> 00:11:09.311
+Q: What is the average value of a half-wave rectified output? A: Vavg = VP(out)/π.
+
+00:11:09.591 --> 00:11:17.682
+Q: What is PIV? A: The peak inverse voltage a diode must withstand when it is reverse-biased.
+
+00:11:17.962 --> 00:11:25.560
+Q: How many diodes are in a bridge rectifier? A: Four, with two conducting in each half-cycle.
