@@ -512,8 +512,9 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=342"></script>
-<script src="physics-q.js?v=338"></script>
+<script src="data.js?v=343"></script>
+<script src="physics-q.js?v=343"></script>
+<script src="java-q.js?v=343"></script>
 
 <script src="discrete.js?v=4"></script>
 <script src="discrete4.js?v=1"></script>
@@ -530,6 +531,13 @@ var D=window.STUDY,K="study.progress.v1",app=document.getElementById("app"),back
 function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
 var P=load();
 function save(){try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
+function notesUrl(sid,l){
+  if(!l||l.id==null||l.id==='')return '';
+  if(l.notes)return l.notes;
+  if(sid==='physics')return 'assets/physics/l'+l.id+'_notes.pdf';
+  if(window.NOTES&&window.NOTES[sid]&&window.NOTES[sid].indexOf(+l.id)>=0)return 'assets/'+sid+'/l'+l.id+'_notes.pdf';
+  return '';
+}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var IC={lock:'<svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
 check:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -1992,7 +2000,7 @@ function lecture(sid,lid){
   l.__k=s.id+':'+l.id;
   CUR.s=s.id;CUR.l=l;
   var notesCard=function(){
-    var u=l.notes||((s.id==='physics'&&l.id)?('assets/physics/l'+l.id+'_notes.pdf'):'');
+    var u=notesUrl(s.id,l);
     if(!u) return '';
     return '<div class="card notecard" data-notes="'+esc(u)+'"><h2>'+IC.book+'ملخص المحاضرة PDF</h2>'
       +'<div style="font-size:13px;color:#7b8172;margin:0 0 10px">ملخص مكتوب لنفس المحاضرة — تقدر تفتحه أو تحمله.</div>'
@@ -2389,21 +2397,25 @@ function subjPage(sid,n){
     }).join('')+'</div>';
   }
   h+='<div id="sbVid">'+sbPlayerBox(players[0])+'</div>';
-  var ntU=(l&&(l.notes||((sid==='physics'&&l.id)?('assets/physics/l'+l.id+'_notes.pdf'):'')))||'';
+  var ntU=notesUrl(sid,l);
   if(ntU)h+='<div class="card notecard" data-notes="'+esc(ntU)+'" style="margin-top:10px"><h3 style="margin:0 0 6px">ملخص المحاضرة PDF</h3><div style="font-size:13px;color:#9aa38c;margin:0 0 10px">ملخص مكتوب لنفس المحاضرة — افتحه أو حمّله.</div><a class="btn wide" href="'+esc(ntU)+'" target="_blank" rel="noopener">افتح ملخص المحاضرة PDF</a></div>';
 
-  var bq=(l&&l.bookq)||((sid==='physics'&&window.PHYSQ&&PHYSQ[l.id])||[]);
+  var bank=(window.QBANK&&window.QBANK[sid])||{};
+  var bq=(l&&l.bookq)||(bank.q&&bank.q[l.id])||[];
   if(bq.length){
-    h+='<div class="card bqcard" style="margin-top:10px"><h3 style="margin:0 0 4px">أسئلة الكتاب + أسئلة مشابهة</h3><div style="font-size:12.5px;color:#9aa38c;margin:0 0 10px">السؤال بالإنجليزي زي ما هو، وتحتيه الترجمة، والإجابة والشرح في الآخر.</div>';
+    var hasBook=bq.some(function(q){return q&&q.src&&q.src.indexOf('الكتاب')===0;});
+    var bqTitle=hasBook?'أسئلة الكتاب + أسئلة مشابهة':'أسئلة السكشن + أسئلة مشابهة';
+    h+='<div class="card bqcard" style="margin-top:10px"><h3 style="margin:0 0 4px">'+bqTitle+'</h3><div style="font-size:12.5px;color:#9aa38c;margin:0 0 10px">السؤال بالإنجليزي زي ما هو، وتحتيه الترجمة، والإجابة والشرح في الآخر.</div>';
+    var nl=function(t){return esc(t||'').replace(/\n/g,'<br>');};
     bq.forEach(function(q,ix){
       h+='<div class="bqi"><div class="bqt"><span class="bqn">'+(ix+1)+'</span>'+(q.src?'<span class="bqsrc">'+esc(q.src)+'</span>':'<span class="bqsrc sim">مشابه</span>')+'</div>'
-        +'<div class="bqen" dir="ltr">'+esc(q.en)+'</div>'
-        +'<div class="bqar">'+esc(q.ar)+'</div>'
-        +'<details class="bqans"><summary>الإجابة والشرح</summary><div>'+esc(q.a)+'</div></details></div>';
+        +'<div class="bqen" dir="ltr">'+nl(q.en)+'</div>'
+        +'<div class="bqar">'+nl(q.ar)+'</div>'
+        +'<details class="bqans"><summary>الإجابة والشرح</summary><div>'+nl(q.a)+'</div></details></div>';
     });
     h+='</div>';
   }
-  var mq=(sid==='physics'&&window.PHYSMCQ&&PHYSMCQ[l.id])||[];
+  var mq=(bank.mcq&&bank.mcq[l.id])||[];
   if(mq.length){
     h+='<div class="card m0q mcqcard" style="margin-top:10px"><b>تدريب على شكل الكويز (اختيار من متعدد)</b><div style="font-size:12.5px;color:#9aa38c;margin:4px 0 8px">نفس الأسئلة بشكل الكويز — اختار إجابة واحدة صح.</div>';
     mq.forEach(function(q,ix){
@@ -2513,7 +2525,7 @@ Promise.all([remLoad(),planLoad(),mealsLoad(),progLoad(),epiLoad()]).then(functi
 </script>
 <script>
 (function(){try{
-  var tag=document.querySelector('script[src*="data.js?v=342"]');if(!tag)return;
+  var tag=document.querySelector('script[src*="data.js?v=343"]');if(!tag)return;
   var mine=(tag.getAttribute('src').match(/v=(\d+)/)||[])[1];
   fetch('data.js?probe='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/STUDY_VER\s*=\s*"(\d+)"/);if(!m||!mine||m[1]===mine)return;

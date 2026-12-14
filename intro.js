@@ -808,6 +808,15 @@ L.push({ id: 6, title: "المحاضرة 6: حل المشكلات والخوار
     out.forEach(function (x) { L.push(x); });
   })();
 
+  // العملي — جافا: ٣ مواضيع عملية، نفس تمبليت المحاضرة (فيديو + ملخص PDF + أسئلة)
+  [
+    {id:9, t:"العملي — جافا (١): Loops — الحلقات", d:"while · do-while · for · break و continue", f:"l9"},
+    {id:10, t:"العملي — جافا (٢): Increment & Decrement", d:"++ و -- · قبل وبعد · أخطاء شائعة", f:"l10"},
+    {id:11, t:"العملي — جافا (٣): Arrays — المصفوفات", d:"تعريف · الفهرسة · المرور على العناصر · أمثلة", f:"l11"}
+  ].forEach(function(x){
+    L.push({ id:x.id, title:x.t, video:"", mine:"assets/intro/"+x.f+".mp4", mineVtt:"assets/intro/"+x.f+".vtt", minePoster:"assets/intro/"+x.f+".jpg", summary:null, quiz:null, prac:true, note:x.d });
+  });
+
 window.STUDY.subjects.splice(3, 0, {
   id: "intro", title: "Intro to Computers", ar: "مقدمة في الحاسب",
   active: true, lectures: L

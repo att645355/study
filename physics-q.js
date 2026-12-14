@@ -208,3 +208,7 @@ window.PHYSMCQ = {
  {q:"An RC circuit with R = 10 kΩ and C = 10 μF has a time constant of:", ar:"دايرة RC فيها R = 10 كيلو وC = 10 ميكرو. الثابت الزمني:", o:["0.01 s","0.1 s","1 s","10 s"], a:1, e:"τ = R·C = 10⁴ × 10⁻⁵ = 0.1 ثانية."}
 ]
 };
+
+/* سجل بنوك الأسئلة لكل مادة: QBANK[subjectId] = {q:{lectureId:[...]}, mcq:{...}} */
+window.QBANK = window.QBANK || {};
+window.QBANK.physics = { q: window.PHYSQ, mcq: window.PHYSMCQ };
