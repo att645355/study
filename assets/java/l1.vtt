@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:26.040
+السكشن العملي بتاع النهاردة في جافا عنوانه LOOPS، يعني الحلقات أو التكرار. الملف بيقول: "JAVA PROGRAMMING — LOOPS — Repeating statements in Java — Practical Section". يعني إحنا هنتكلم عن إزاي البرنامج يعيد نفس الأوامر من غير ما نكتبها بإيدينا كل مرة. النقطة اللي تمسك فيها: الحلقة Loop هي أداة التكرار في البرمجة، وكل حاجة بعد كده مبنية عليها.
+
+00:00:26.290 --> 00:00:57.370
+الملف بيحط أهداف السكشن: "Explain why loops are used in programming. Identify the three loop statements in Java. Write simple programs using for, while, and do-while. Trace a loop and predict its output." يعني: تفهم ليه بنستخدم الحلقات، وتتعرف على أدوات التكرار التلاتة، وتكتب برامج بسيطة بيهم، وتتبع الحلقة وتتوقع الخرج. النقطة المهمة: التلاتة أدوات لحاجة واحدة، والفرق بينهم في إمتى الشرط بيتفحص.
+
+00:00:57.620 --> 00:01:28.780
+ليه محتاجين الحلقات؟ الملف بيقول: "A loop repeats a block of code while a condition allows it to continue." يعني الحلقة بتعيد بلوك كود طول ما الشرط بيسمح بكده. وفي مثال: من غير حلقة هتكتب الأمر "System.out.println(\"Hello\");" تلات مرات، وبحلقة "for (int i = 1; i <= 3; i++)" تكتبه مرة واحدة. النقطة: التكرار بيقلل الكود، والكود الأقل أسهل في المراجعة والتصحيح.
+
+00:01:29.030 --> 00:02:21.510
+حلقة for. الملف بيقول: "Use a for loop when the number of repetitions is known." يعني استخدم for لما تكون عارف عدد التكرارات مقدماً. والكود: "for (int i = 1; i <= 5; i++)" وبعدها البلوك اللي فيه "System.out.println(i);". والملف بيفسّر التلات أجزاء: "Initialization: int i = 1"، و"Condition: i <= 5"، و"Update: i++ (increase i by 1)"، وبيقول: "The loop stops when the condition becomes false." النقطة: تلات حاجات في سطر واحد، ابتداء وشرط وتحديث.
+
+00:02:21.760 --> 00:02:48.720
+مثال: "Print the numbers from 1 to 5." يعني اطبع الأرقام من ١ لـ٥، بنفس كود for اللي فات، والخرج "1 2 3 4 5". النقطة اللي تتأكد منها: الشرط "i <= 5" معناه إن ٥ نفسها بتتطبع، وأول ما i تبقى ٦ الشرط يبقى غلط فالحلقة تقف.
+
+00:02:48.970 --> 00:03:38.930
+حلقة while. الملف بيقول: "Use while when repetition depends on a condition." يعني استخدم while لما التكرار معتمد على شرط مش على عدد معروف. الكود: "int i = 1;" وبعدها "while (i <= 5)" وجوا البلوك "System.out.println(i);" و"i++;". والملف بيقول: "The condition is checked before the loop body." و"If the condition is false at the beginning, the body does not execute." و"Remember to update the counter inside the loop." النقطة: الشرط بيتفحص قبل الجسم، ولو نسيت "i++" الحلقة ممكن ماتقفش.
+
+00:03:39.180 --> 00:04:12.940
+حلقة do-while. الملف بيقول: "The condition is checked after the loop body." يعني الشرط بيتفحص بعد الجسم. الكود: "do" وبعدها البلوك، وفي الآخر "while (i <= 5);". والملف بيقول: "The body executes before the condition is checked." و"It always executes at least once." و"Notice the semicolon after while (condition)." النقطة: do-while بتنفّذ مرة على الأقل، وماتنساش الفاصلة المنقوطة بعد الشرط.
+
+00:04:13.190 --> 00:04:55.510
+مقارنة التلاتة. الملف بيقول: "All three examples can print numbers from 1 to 5." يعني التلاتة يقدروا يطبعوا نفس الحاجة. وفي for: "Initialization, condition, and update are in one line." و"Often used when repetitions are known." وفي while: "Condition is checked before execution." و"Useful for condition-controlled repetition." وفي do-while: "Condition is checked after execution." و"Always executes at least once." والنقطة اللي تحت: "for and while may execute zero times. do-while executes at least once." النقطة: الاختيار بينهم بسبب الشرط، مش بسبب الشكل.
+
+00:04:55.760 --> 00:05:29.400
+أهم فرق. الملف بيسأل: "What happens if the condition is false at the beginning?" يعني إيه اللي يحصل لو الشرط غلط من الأول. في while: "int i = 10;" و"while (i < 5)" والخرج "Output: No output" يعني مفيش أي طباعة. وفي do-while بنفس الكود الخرج "Output: 10". النقطة: while ممكن ماتنفّذش ولا مرة، do-while بتنفّذ مرة على الأقل.
+
+00:05:29.650 --> 00:06:15.530
+المثال التاني: الأرقام الزوجية. الملف بيقول: "Print even numbers from 2 to 10." والكود: "for (int i = 1; i <= 10; i++)" وجواه "if (i % 2 == 0)" وبعدها "System.out.println(i);". والملف بيقول: "The % operator returns the remainder." و"If i % 2 == 0, the number is even." والخرج "2 4 6 8 10". النقطة: العلامة "%" بترجّع باقي القسمة، وبها بنعرف الزوجي من الفردي.
+
+00:06:15.780 --> 00:07:02.660
+تتبّع الكود. الملف بيقول: "Predict the output before running the program." يعني توقّع الخرج قبل ما تشغّل. الكود: "for (int i = 1; i <= 4; i++)" وجواه "System.out.println(i * 2);". والملف بيمشي خطوة خطوة: "i = 1 → 2"، "i = 2 → 4"، "i = 3 → 6"، "i = 4 → 8"، والخرج "2 4 6 8". النقطة: لو عرفت تمشي الحلقة بإيدك، هتعرف تلاقي الخطأ قبل الكمبيوتر.
+
+00:07:02.910 --> 00:07:28.390
+دورك انت. الملف بيقول: "Write and run each program in Java." والتمارين: "Print numbers from 1 to 20." و"Print numbers from 10 down to 1." و"Print odd numbers from 1 to 15." و"Print the multiplication table of a given number." النقطة: التمرين اللي بينزل من ١٠ لـ١ بيحتاج تعديل في التحديث أو الشرط، وجرّبه بنفسك.
+
+00:07:28.640 --> 00:07:56.560
+ملخص السكشن. الملف بيقول: "Loops repeat statements while a condition is true." و"Java provides for, while, and do-while loops." و"for and while check the condition before execution." و"do-while checks the condition after execution." و"Always make sure your loop can eventually stop." النقطة الأخيرة هي الأهم: أي حلقة لازم يكون ليها طريق تخلص بيه.
+
+00:07:56.810 --> 00:08:03.570
+وآخر حاجة، أسئلة الامتحان بالإنجليزي، سؤال وجواب، احفظهم زي ما هما.
+
+00:08:03.820 --> 00:08:19.020
+Q: What is a loop? A: A statement that repeats a block of code while a condition allows it to continue.
+
+00:08:19.270 --> 00:08:31.310
+Q: What are the three loop statements in Java? A: for, while, and do-while.
+
+00:08:31.560 --> 00:08:44.000
+Q: When do you use a for loop? A: When the number of repetitions is known.
+
+00:08:44.250 --> 00:08:59.730
+Q: What are the three parts of a for loop header? A: Initialization, condition, and update.
+
+00:08:59.980 --> 00:09:19.420
+Q: When is the condition checked in a while loop? A: Before the loop body, so the body may execute zero times.
+
+00:09:19.670 --> 00:09:36.350
+Q: Why does a do-while loop always execute at least once? A: Because the condition is checked after the body.
+
+00:09:36.600 --> 00:09:53.840
+Q: What happens if you forget to update the counter inside a loop? A: The condition may never become false, so the loop does not stop.
