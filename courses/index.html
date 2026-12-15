@@ -176,6 +176,31 @@ table.terms td.pr{color:var(--mut);font-size:11.5px;direction:ltr;text-align:lef
 .badge-lock{display:flex;gap:10px;align-items:center;background:#fff7ed;border:1px solid #fed7aa;
   color:#9a3412;border-radius:14px;padding:12px 14px;font-size:13px;margin-top:10px}
 
+/* ---------- Spanish course: flat, no shadows, no borders ---------- */
+.src{overflow-wrap:anywhere}
+body.es .card,body.es .rsec{min-width:0}
+body.es .card,body.es .q,body.es .opt,body.es .m0code{box-shadow:none;border:0}
+body.es .card{background:#fff}
+body.es .q{background:#f8faf2}
+body.es .opt{background:#f1f3ea}
+body.es .opt.pick{background:#e9f3d6}
+body.es .opt.right{background:#e9faf0}
+body.es .opt.wrong{background:#fdeeee}
+body.es .tabs{background:#eef0e8}
+body.es .tabs button.on{background:#14170f;color:#b6e23a;box-shadow:none}
+body.es .card.rsec .src{border-top:0;padding-top:0;margin-top:4px}
+body.es .exp{border:0;background:#f7fbee}
+body.es .pcover,body.es .vidbox{box-shadow:none}
+body.es .plist .thumb{background:linear-gradient(135deg,#1d2a0c,#0b0b0b);display:flex;align-items:center;justify-content:center}
+body.es .plist .thumb img{display:none}
+body.es .plist .thumb .idx{position:static;background:transparent;color:#b6e23a;font-size:20px;padding:0}
+body.es .plist .thumb .dur{display:none}
+.exlist{display:flex;flex-direction:column;gap:8px}
+.exrow{display:flex;align-items:center;gap:10px;background:#f7f9f2;border-radius:12px;padding:9px 11px}
+.exrow .extx{flex:1;min-width:0}
+.exrow .extx b{display:block;font-size:15.5px;color:#1d2a0c;direction:ltr;text-align:right;unicode-bidi:isolate}
+.exrow .extx span{display:block;font-size:13px;color:#2a2f22;margin-top:2px;text-align:right}
+
 /* ---------- hub ---------- */
 .hub{padding:14px}
 .chub{display:grid;gap:14px;grid-template-columns:1fr}
@@ -522,6 +547,9 @@ const COURSES = {
   en: {id:"en", title:"كورس الإنجليزي — المستوى ١", desc:"مفردات بالعافية + نطق واستماع + جمل حقيقية، والشرح كله بالمصري.",
        cover:"media/en/cover.jpg", logo:"media/en/logo.png", views:"—",
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
+  es: {id:"es", title:"الإسباني · مستوى ١ (A1)", desc:"من الحروف والنطق لحد محادثة كاملة في مقهى — شرح بالعربي من الصفر، وكل كلمة إسبانية جنبها نطقها بالعربي، وبمصدر مسمّى في كل درس.",
+       cover:"media/es/cover.jpg", logo:"media/es/logo.png", views:"—", speakLang:"es-ES",
+       terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, read:{}, code:{}, ex:{}, ready:false, lessons_count:10},
   cy: {id:"cy", title:"السايبر سيكيورتي · مستوى ١", desc:"من أول مبدأ في الأمن لحد أول تحليل حقيقي، بأمثلة من مواقع بتستخدمها كل يوم.",
        cover:"media/cy/cover.jpg", logo:"media/cy/logo.png", views:"—", done_no_quiz:true,
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
@@ -585,6 +613,7 @@ function render(){
   const h=location.hash||'#/';
   const m=h.match(/^#\/([a-z0-9_-]+)(?:\/(\d+))?/i);
   document.body.classList.remove('playing');
+  document.body.classList.toggle('es', !!(m && m[1]==='es'));
   if(m && COURSES[m[1]]) course(m[2]?+m[2]:1);
   else hub();
   window.scrollTo(0,0);
@@ -636,14 +665,15 @@ function applyCourseData(id, j){
     if(l.terms){ c.terms=c.terms.concat(l.terms); c.termsByLesson=c.termsByLesson||{}; c.termsByLesson[l.n]=l.terms; }
     if(l.read){ c.read=c.read||{}; c.read[l.n]=l.read; }
     if(l.code){ c.code=c.code||{}; c.code[l.n]=l.code; }
+    if(l.ex){ c.ex=c.ex||{}; c.ex[l.n]=l.ex; }
   });
   c.lessons.sort((a,b)=>a.n-b.n);
   c.ready=c.lessons.some(l=>l.ready);
   const h=location.hash||'#/';
   if(h.startsWith('#/'+id) || h==='#/' || h==='') render();
 }
-const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',cap:'captain',tr:'tr'};
-['en','cy','cy2','cap','tr'].forEach(id=>{
+const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',cap:'captain',tr:'tr',es:'spanish'};
+['en','cy','cy2','cap','tr','es'].forEach(id=>{
   fetch('content/'+CONTENT_FILE[id]+'-l1.json',{cache:'no-store'})
     .then(r=>r.ok?r.json():null).then(j=>{ if(j) applyCourseData(id,j); }).catch(()=>{});
 });
@@ -730,10 +760,12 @@ document.addEventListener('click',function(e){
   if(!('speechSynthesis' in window)){ toast('المتصفح ده مش بيدعم النطق'); return; }
   try{
     window.speechSynthesis.cancel();
+    const lang=(CUR&&CUR.speakLang)||'en-US';
     const u=new SpeechSynthesisUtterance(word);
-    u.lang='en-US'; u.rate=0.9; u.pitch=1;
+    u.lang=lang; u.rate=0.9; u.pitch=1;
     const vs=window.speechSynthesis.getVoices()||[];
-    const v=vs.find(x=>/^en[-_]US/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));
+    const pre=lang.slice(0,2);
+    const v=vs.find(x=>String(x.lang).replace('_','-').toLowerCase()===lang.toLowerCase())||vs.find(x=>new RegExp('^'+pre,'i').test(x.lang));
     if(v) u.voice=v;
     u.onstart=function(){ b.classList.add('on'); };
     u.onend=function(){ b.classList.remove('on'); };
@@ -915,25 +947,29 @@ function course(sel){
   </div>`;
 
   if(L.ready){
+    const hasRead=((CUR.read||{})[L.n]||[]).length>0;
     app.innerHTML = topbar + head + `
     <div class="cols">
       <div class="playcol">
         <div class="player">
           ${L.v?`<div class="vidbox"><video id="v" controls playsinline preload="metadata" poster="${L.poster||''}" src="${L.v||''}"></video></div>`
-                :`<div class="soonbox">فيديو الدرس هيتسجل قريب — الشرح الكامل تحت</div>`}
+                :(hasRead
+                  ?`<div class="soonbox" style="min-height:auto;padding:14px;text-align:center;line-height:1.9">الدرس ده مكتوب على شكل كتاب — الشرح تحت، وبعده أمثلة وتمارين وأسئلة.</div>`
+                  :`<div class="soonbox">فيديو الدرس هيتسجل قريب — الشرح الكامل تحت</div>`)}
         </div>
         <div class="tabs">
           <button class="on" data-tab="vid">الشرح</button>
           <button data-tab="terms">المصطلحات</button>
           <button data-tab="sum">الخلاصة</button>
           <button data-tab="quiz">الاختبار</button>
-          ${CUR.id==="en"?`<button data-tab="vocab">الكلمات</button>`:''}
+          ${(CUR.id==="en"||CUR.id==="es")?`<button data-tab="vocab">النطق</button>`:''}
         </div>
         <div class="pane on" id="p-vid">
           <div class="card"><h2><span class="dot"></span>إيه اللي هتفهمه في الدرس ده</h2>
             <ul class="sum">${((CUR.text[L.n]||{}).bullets||[]).map(b=>`<li>${b}</li>`).join('')}</ul>
           </div>
           ${((CUR.read||{})[L.n]||[]).length?((CUR.read||{})[L.n]).map(sc=>`<div class="card rsec"><h2><span class="dot"></span>${sc.h}</h2>${(sc.p||[]).map(x=>`<p>${x}</p>`).join('')}${sc.src?`<div class="src">المصدر: ${sc.src}</div>`:''}</div>`).join(''):''}
+          ${((CUR.ex||{})[L.n]||[]).length?`<div class="card rsec"><h2><span class="dot"></span>أمثلة من الدرس</h2><div class="exlist">${((CUR.ex||{})[L.n]).map(x=>`<div class="exrow"><button class="vspk" type="button" data-say="${String(x.es).replace(/"/g,'&quot;')}" aria-label="اسمع النطق"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><div class="extx"><b>${x.es}</b><span>${x.ar||''}</span></div></div>`).join('')}</div></div>`:''}
           ${((CUR.code||{})[L.n]||[]).length?((CUR.code||{})[L.n]).map(cd=>`<div class="m0code"><div class="bar"><b>${cd.title||cd.lang||'code'}</b><button type="button" data-copy>نسخ</button></div><pre><code>${hl(cd.src||'')}</code></pre></div>`).join(''):''}
           ${((CUR.chapters||{})[L.n]||[]).length?`<div class="card"><h2><span class="dot"></span>محطات الفيديو</h2><div class="chips" id="chapters"></div></div>`:''}
           <div class="card"><h2><span class="dot"></span>المصطلحات اللي هتسمعها</h2>
@@ -944,7 +980,7 @@ function course(sel){
         <div class="pane" id="p-terms"><div class="card"><h2><span class="dot"></span>جدول المصطلحات</h2>
           <div style="overflow-x:auto"><table class="terms">
             <tr><th>English</th><th>عربي</th><th>النطق</th><th>معناها ببساطة</th></tr>
-            ${CUR.terms.map(t=>`<tr><td class="en">${t[0]}</td><td>${t[1]}</td><td class="pr">${t[2]}</td><td>${t[3]}</td></tr>`).join('')}
+            ${(((CUR.termsByLesson||{})[L.n])||CUR.terms).map(t=>`<tr><td class="en">${t[0]}</td><td>${t[1]}</td><td class="pr">${t[2]}</td><td>${t[3]}</td></tr>`).join('')}
           </table></div></div></div>
         <div class="pane" id="p-sum"><div class="card"><h2><span class="dot"></span>خلاصة الدرس</h2>
           <ul class="sum">${((CUR.text[L.n]||{}).sum||CUR.summary).map(s=>`<li>${s}</li>`).join('')}</ul></div></div>
@@ -954,7 +990,7 @@ function course(sel){
           <div class="qres"><button class="btn" id="check">صحّح الإجابات</button>
             <button class="btn ghost" id="reset">إعادة</button><div class="score" id="score"></div></div>
           <div id="lockmsg"></div></div></div>
-        ${CUR.id==="en"?(()=>{
+        ${(CUR.id==="en"||CUR.id==="es")?(()=>{
           const V=(((CUR.termsByLesson||{})[L.n])||CUR.terms||[]).filter(t=>t&&t[0]);
           return `<div class="pane" id="p-vocab"><div class="card">
             <h2><span class="dot"></span>كلمات الدرس</h2>
