@@ -191,6 +191,7 @@ body.es .tabs button.on{background:#14170f;color:#b6e23a;box-shadow:none}
 body.es .card.rsec .src{border-top:0;padding-top:0;margin-top:4px}
 body.es .exp{border:0;background:#f7fbee}
 body.es .pcover,body.es .vidbox{box-shadow:none}
+body.es .pcover .cnt{inset-inline-end:auto;inset-inline-start:12px}
 body.es .plist .thumb{background:linear-gradient(135deg,#1d2a0c,#0b0b0b);display:flex;align-items:center;justify-content:center}
 body.es .plist .thumb img{display:none}
 body.es .plist .thumb .idx{position:static;background:transparent;color:#b6e23a;font-size:20px;padding:0}
@@ -1034,7 +1035,7 @@ function course(sel){
     if(v0 && +b.dataset.n===sel){ e.preventDefault(); v0.play(); }
   }));
   const more=document.getElementById('more');
-  if(more) more.onclick=()=>{document.getElementById('pdesc').innerHTML=COURSE.desc;};
+  if(more) more.onclick=()=>{document.getElementById('pdesc').innerHTML=CUR.desc;};
   const v=document.getElementById('v');
   if(v){
     v.addEventListener('play',()=>{ document.body.classList.add('playing'); window.scrollTo(0,0); });
