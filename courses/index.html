@@ -551,6 +551,9 @@ const COURSES = {
   es: {id:"es", title:"الإسباني · مستوى ١ (A1)", desc:"من الحروف والنطق لحد محادثة كاملة في مقهى — شرح بالعربي من الصفر، وكل كلمة إسبانية جنبها نطقها بالعربي، وبمصدر مسمّى في كل درس.",
        cover:"media/es/cover.jpg", logo:"media/es/logo.png", views:"—", speakLang:"es-ES",
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, read:{}, code:{}, ex:{}, ready:false, lessons_count:10},
+  dh: {id:"dh", title:"الدومين والاستضافة · من الصفر", desc:"من شراء الدومين لحد HTTPS شغال: امتدادات وأسعار حقيقية، DNS وريكوردات بأمثلة، أنواع الاستضافة، والربط بجيت هاب خطوة بخطوة — وحصة عملي تنفّذها بإيدك.",
+       cover:"media/dh/cover.svg", logo:"media/dh/logo.svg", views:"—",
+       terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, read:{}, code:{}, ready:false, lessons_count:15},
   cy: {id:"cy", title:"السايبر سيكيورتي · مستوى ١", desc:"من أول مبدأ في الأمن لحد أول تحليل حقيقي، بأمثلة من مواقع بتستخدمها كل يوم.",
        cover:"media/cy/cover.jpg", logo:"media/cy/logo.png", views:"—", done_no_quiz:true,
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
@@ -673,8 +676,8 @@ function applyCourseData(id, j){
   const h=location.hash||'#/';
   if(h.startsWith('#/'+id) || h==='#/' || h==='') render();
 }
-const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',cap:'captain',tr:'tr',es:'spanish'};
-['en','cy','cy2','cap','tr','es'].forEach(id=>{
+const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',cap:'captain',tr:'tr',es:'spanish',dh:'domain'};
+['en','cy','cy2','cap','tr','es','dh'].forEach(id=>{
   fetch('content/'+CONTENT_FILE[id]+'-l1.json',{cache:'no-store'})
     .then(r=>r.ok?r.json():null).then(j=>{ if(j) applyCourseData(id,j); }).catch(()=>{});
 });
