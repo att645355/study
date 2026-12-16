@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1000" width="1260" height="1000" font-family="Noto Sans Arabic, Tahoma, system-ui, sans-serif">
+<rect width="1260" height="1000" fill="#ffffff"/>
+<defs><style>.ar{font-size:17px;font-weight:700;fill:#14170f}.en{font-size:12px;fill:#5b6350}.lt{font-size:15px;font-weight:700;fill:#14170f}.le{font-size:11.5px;fill:#6b7260}.bl{font-size:16px;font-weight:700;fill:#ffffff}</style></defs>
+<path d="M1000,500.0 C910,500.0 690,105.75 650,105.75" fill="none" stroke="#b6e23a" stroke-width="4"/>
+<path d="M540,105.75 C480,105.75 520,69.0 460,69.0" fill="none" stroke="#cfe39e" stroke-width="2.5"/>
+<path d="M540,105.75 C480,105.75 520,142.5 460,142.5" fill="none" stroke="#cfe39e" stroke-width="2.5"/>
+<path d="M1000,500.0 C910,500.0 690,326.25 650,326.25" fill="none" stroke="#b6e23a" stroke-width="4"/>
+<path d="M540,326.25 C480,326.25 520,216.0 460,216.0" fill="none" stroke="#cfe39e" stroke-width="2.5"/>
+<path d="M540,326.25 C480,326.25 520,289.5 460,289.5" fill="none" stroke="#cfe39e" stroke-width="2.5"/>
+<path d="M540,326.25 C480,326.25 520,363.0 460,363.0" fill="none" stroke="#cfe39e" stroke-width="2.5"/>
+<path d="M540,326.25 C480,326.25 520,436.5 460,436.5" fill="none" stroke="#cfe39e" stroke-width="2.5"/>
+<path d="M1000,500.0 C910,500.0 690,583.5 650,583.5" fill="none" stroke="#b6e23a" stroke-width="4"/>
+<path d="M540,583.5 C480,583.5 520,510.0 460,510.0" fill="none" stroke="#cfe39e" stroke-width="2.5"/>
+<path d="M540,583.5 C480,583.5 520,583.5 460,583.5" fill="none" stroke="#cfe39e" stroke-width="2.5"/>
+<path d="M540,583.5 C480,583.5 520,657.0 460,657.0" fill="none" stroke="#cfe39e" stroke-width="2.5"/>
+<path d="M1000,500.0 C910,500.0 690,840.75 650,840.75" fill="none" stroke="#b6e23a" stroke-width="4"/>
+<path d="M540,840.75 C480,840.75 520,730.5 460,730.5" fill="none" stroke="#cfe39e" stroke-width="2.5"/>
+<path d="M540,840.75 C480,840.75 520,804.0 460,804.0" fill="none" stroke="#cfe39e" stroke-width="2.5"/>
+<path d="M540,840.75 C480,840.75 520,877.5 460,877.5" fill="none" stroke="#cfe39e" stroke-width="2.5"/>
+<path d="M540,840.75 C480,840.75 520,951.0 460,951.0" fill="none" stroke="#cfe39e" stroke-width="2.5"/>
+<rect x="40" y="40.0" width="420" height="58" rx="14" fill="#f4f8ec" stroke="#dbe8c2" stroke-width="2"/>
+<text class="lt" x="442" y="65.0" text-anchor="end">منخفضة Low-level</text>
+<text class="le" x="442" y="85.0" text-anchor="end" direction="ltr">Assembly, Machine Code, C</text>
+<rect x="40" y="113.5" width="420" height="58" rx="14" fill="#f4f8ec" stroke="#dbe8c2" stroke-width="2"/>
+<text class="lt" x="442" y="138.5" text-anchor="end">عالية High-level</text>
+<text class="le" x="442" y="158.5" text-anchor="end" direction="ltr">Python, Java, C++, JS</text>
+<rect x="40" y="187.0" width="420" height="58" rx="14" fill="#f4f8ec" stroke="#dbe8c2" stroke-width="2"/>
+<text class="lt" x="442" y="212.0" text-anchor="end">إجرائي Procedural</text>
+<text class="le" x="442" y="232.0" text-anchor="end" direction="ltr">C, Pascal</text>
+<rect x="40" y="260.5" width="420" height="58" rx="14" fill="#f4f8ec" stroke="#dbe8c2" stroke-width="2"/>
+<text class="lt" x="442" y="285.5" text-anchor="end">كائني OOP</text>
+<text class="le" x="442" y="305.5" text-anchor="end" direction="ltr">Java, C++, Python</text>
+<rect x="40" y="334.0" width="420" height="58" rx="14" fill="#f4f8ec" stroke="#dbe8c2" stroke-width="2"/>
+<text class="lt" x="442" y="359.0" text-anchor="end">وظيفي Functional</text>
+<text class="le" x="442" y="379.0" text-anchor="end" direction="ltr">Haskell, Lisp</text>
+<rect x="40" y="407.5" width="420" height="58" rx="14" fill="#f4f8ec" stroke="#dbe8c2" stroke-width="2"/>
+<text class="lt" x="442" y="432.5" text-anchor="end">منطقي Logic</text>
+<text class="le" x="442" y="452.5" text-anchor="end" direction="ltr">Prolog</text>
+<rect x="40" y="481.0" width="420" height="58" rx="14" fill="#f4f8ec" stroke="#dbe8c2" stroke-width="2"/>
+<text class="lt" x="442" y="506.0" text-anchor="end">مترجمة Compiled</text>
+<text class="le" x="442" y="526.0" text-anchor="end" direction="ltr">C, C++, Go</text>
+<rect x="40" y="554.5" width="420" height="58" rx="14" fill="#f4f8ec" stroke="#dbe8c2" stroke-width="2"/>
+<text class="lt" x="442" y="579.5" text-anchor="end">مفسّرة Interpreted</text>
+<text class="le" x="442" y="599.5" text-anchor="end" direction="ltr">Python, JavaScript</text>
+<rect x="40" y="628.0" width="420" height="58" rx="14" fill="#f4f8ec" stroke="#dbe8c2" stroke-width="2"/>
+<text class="lt" x="442" y="653.0" text-anchor="end">هجينة Hybrid / JIT</text>
+<text class="le" x="442" y="673.0" text-anchor="end" direction="ltr">Java, C#</text>
+<rect x="40" y="701.5" width="420" height="58" rx="14" fill="#f4f8ec" stroke="#dbe8c2" stroke-width="2"/>
+<text class="lt" x="442" y="726.5" text-anchor="end">ويب Web</text>
+<text class="le" x="442" y="746.5" text-anchor="end" direction="ltr">JavaScript, PHP</text>
+<rect x="40" y="775.0" width="420" height="58" rx="14" fill="#f4f8ec" stroke="#dbe8c2" stroke-width="2"/>
+<text class="lt" x="442" y="800.0" text-anchor="end">موبايل Mobile</text>
+<text class="le" x="442" y="820.0" text-anchor="end" direction="ltr">Kotlin, Swift</text>
+<rect x="40" y="848.5" width="420" height="58" rx="14" fill="#f4f8ec" stroke="#dbe8c2" stroke-width="2"/>
+<text class="lt" x="442" y="873.5" text-anchor="end">بيانات وذكاء اصطناعي</text>
+<text class="le" x="442" y="893.5" text-anchor="end" direction="ltr">Python, R</text>
+<rect x="40" y="922.0" width="420" height="58" rx="14" fill="#f4f8ec" stroke="#dbe8c2" stroke-width="2"/>
+<text class="lt" x="442" y="947.0" text-anchor="end">ألعاب Games</text>
+<text class="le" x="442" y="967.0" text-anchor="end" direction="ltr">C++, C#</text>
+<rect x="540" y="73.75" width="215" height="64" rx="16" fill="#5f9f00"/>
+<text class="bl" x="647.5" y="111.75" text-anchor="middle">المستوى (Level)</text>
+<rect x="540" y="294.25" width="215" height="64" rx="16" fill="#5f9f00"/>
+<text class="bl" x="647.5" y="332.25" text-anchor="middle">النمط (Paradigm)</text>
+<rect x="540" y="551.5" width="215" height="64" rx="16" fill="#5f9f00"/>
+<text class="bl" x="647.5" y="589.5" text-anchor="middle">التنفيذ (Execution)</text>
+<rect x="540" y="808.75" width="215" height="64" rx="16" fill="#5f9f00"/>
+<text class="bl" x="647.5" y="846.75" text-anchor="middle">الاستخدام (Use)</text>
+<rect x="1000" y="430" width="220" height="140" rx="22" fill="#0b0b0b" stroke="#b6e23a" stroke-width="3"/>
+<text x="1110.0" y="488" text-anchor="middle" font-size="26" font-weight="700" fill="#b6e23a">لغات البرمجة</text>
+<text x="1110.0" y="522" text-anchor="middle" font-size="15" fill="#d6d6d6" direction="ltr">Programming Languages</text>
+</svg>

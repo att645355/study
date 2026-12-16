@@ -524,6 +524,7 @@ body.nohead main{padding-top:14px}
 <script src="exams.js?v=5"></script>
 <script src="bank.js?v=1"></script>
 <script src="exams-q.js?v=1"></script>
+<script src="hatem.js?v=1"></script>
 <script>window.addEventListener("load",function(){try{route()}catch(e){}});</script>
 <script>
 (function(){
@@ -2501,6 +2502,7 @@ function route(){
   else if(p[0]==="meals")mealsPage();
   else if(p[0]==="progress")progPage();
   else if(p[0]==="series")seriesPage();
+  else if(p[0]==="hatem"){if(window.hatemPage)window.hatemPage();else home()}
   else home();
 }
 window.addEventListener("hashchange",route);route();
