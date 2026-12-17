@@ -3018,22 +3018,34 @@
    "n": 6,
    "t": "مبدأ التراكب — Superposition",
    "d": "محاضرة 5 · دايرة فيها أكتر من مصدر مستقل: تحلها مصدر مصدر وتجمع.",
-   "dur": "4:07",
+   "dur": "4:45",
    "ready": true,
    "v": "media/uni/semi/l5.mp4",
    "poster": "media/uni/semi/l5.jpg",
    "cc": "media/uni/semi/l5.vtt",
    "thumb": "media/uni/semi/l5.jpg",
    "bullets": [
-    "خطية الدايرة شرط التراكب.",
-    "قفل مصدر جهد = سلك · قفل مصدر تيار = قطع.",
-    "المصادر التابعة تفضل شغالة.",
-    "الجمع بالإشارات مش بالأرقام.",
-    "القدرة مش بتتراكب (p = i²R مش خطية)."
+    "Superposition: in a linear circuit, v or i in any element = algebraic sum of the contributions of each independent source acting alone.",
+    "Turn off independent voltage sources by 0 V = short circuit; independent current sources by 0 A = open circuit.",
+    "Dependent sources are never turned off — they stay in every step.",
+    "Apply it: one source active, solve with nodal or mesh, repeat for each source, then add algebraically.",
+    "Superposition works for linear circuits only.",
+    "Superposition applies to voltage and current, never to power (P = i²R is not linear).",
+    "Fig. 4.9 example: i₀ = i₀′ + i₀″ with the dependent source left intact.",
+    "i₀′ = 4 A (20 V source off, 4 A source active).",
+    "i₀″ = −0.4706 A (4 A source off, 20 V source active).",
+    "i₀ = 4 − 0.4706 = 3.53 A.",
+    "A negative contribution means that source opposes the other one.",
+    "Adding contributions is algebraic: signs matter, not just magnitudes.",
+    "Superposition is a method of adding results, not a method of circuit analysis.",
+    "The chapter order: superposition → Thevenin → Norton → maximum power transfer."
    ],
    "sum": [
-    "التراكب: تحل الدايرة مصدر مصدر (الجهد يتقفل سلك والتيار يتقفل قطع) وتجمع النتايج.",
-    "بس المصادر التابعة متتقفلش، والمبدأ ما ينفعش على القدرة لأنها مش خطية."
+    "التراكب معناه: مصدر واحد شغال والباقي مقفول، وبعدين نجمع.",
+    "قفل مصدر الجهد = قصر، وقفل مصدر التيار = مفتوح.",
+    "المصدر التابع بيفضل شغال في كل خطوة.",
+    "الجمع جبري بالإشارات، والإشارة السالبة معناها معارضة.",
+    "مينفعش نجمع قدرات، القدرة فيها مربع التيار."
    ],
    "terms": [
     [
@@ -3099,86 +3111,208 @@
    ],
    "quiz": [
     {
-     "q": "عشان تطبق التراكب تقفل مصدر الجهد المستقل إزاي؟",
+     "q": "Superposition applies to circuits that are:",
+     "q_ar": "التراكب بيشتغل في دواير إيه؟",
      "o": [
-      "تحوله سلك (0 فولت)",
-      "تحوله قطع",
-      "تسيبه شغال",
-      "تحوله مصدر تيار"
+      "linear",
+      "nonlinear",
+      "only resistive",
+      "only with one source"
      ],
      "a": 0,
-     "why": "جهد صفر بين طرفين = سلك."
+     "e": "It is stated for linear circuits.",
+     "e_ar": "النظرية للدواير الخطية بس.",
+     "q_en": "Superposition applies to circuits that are:",
+     "o_en": [
+      "linear",
+      "nonlinear",
+      "only resistive",
+      "only with one source"
+     ],
+     "e_en": "It is stated for linear circuits.",
+     "why": "It is stated for linear circuits."
     },
     {
-     "q": "ينفع تطبق التراكب على القدرة؟",
+     "q": "An independent voltage source is turned off by replacing it with:",
+     "q_ar": "مصدر الجهد بيتقفل بإيه؟",
      "o": [
-      "لأ، لأن القدرة مش خطية",
-      "أيوه عادي",
-      "أيوه بس في المقاومات",
-      "لأ، لأن القدرة متغيرة"
+      "a short circuit (0 V)",
+      "an open circuit",
+      "a 1 V source",
+      "a resistor"
      ],
      "a": 0,
-     "why": "p = i²R؛ مجموع القدرتين مش قدرة المجموع."
+     "e": "0 V is a short circuit.",
+     "e_ar": "صفر فولت = قصر.",
+     "q_en": "An independent voltage source is turned off by replacing it with:",
+     "o_en": [
+      "a short circuit (0 V)",
+      "an open circuit",
+      "a 1 V source",
+      "a resistor"
+     ],
+     "e_en": "0 V is a short circuit.",
+     "why": "0 V is a short circuit."
     },
     {
-     "q": "المصدر التابع بيتقفل في التراكب؟",
+     "q": "An independent current source is turned off by replacing it with:",
+     "q_ar": "مصدر التيار بيتقفل بإيه؟",
      "o": [
-      "لأ، بيفضل زي ما هو",
-      "أيوه يتقفل سلك",
-      "أيوه يتقفل قطع",
-      "بيتحول لمصدر مستقل"
+      "an open circuit (0 A)",
+      "a short circuit",
+      "a 1 A source",
+      "a voltage source"
      ],
      "a": 0,
-     "why": "التابع بيتحكم بكمية في الدايرة، فمينفعش يتشال."
+     "e": "0 A is an open circuit.",
+     "e_ar": "صفر أمبير = دايرة مفتوحة.",
+     "q_en": "An independent current source is turned off by replacing it with:",
+     "o_en": [
+      "an open circuit (0 A)",
+      "a short circuit",
+      "a 1 A source",
+      "a voltage source"
+     ],
+     "e_en": "0 A is an open circuit.",
+     "why": "0 A is an open circuit."
     },
     {
-     "q": "التراكب ينفع في دايرة فيها عناصر غير خطية؟",
+     "q": "Dependent sources in superposition are:",
+     "q_ar": "المصادر التابعة بتتعمل فيها إيه؟",
      "o": [
-      "لأ، لازم الدايرة تبقى خطية",
-      "أيوه دايمًا",
-      "أيوه لو المصادر مستقلة",
-      "أيوه لو مفيش مكثفات"
+      "left intact in every step",
+      "turned off like the others",
+      "replaced by 0 A",
+      "removed from the circuit"
      ],
      "a": 0,
-     "why": "المبدأ كله مبني على الخطية."
+     "e": "They are controlled by circuit variables, so they stay.",
+     "e_ar": "متحكم فيها بمتغيرات الدايرة فبتفضل.",
+     "q_en": "Dependent sources in superposition are:",
+     "o_en": [
+      "left intact in every step",
+      "turned off like the others",
+      "replaced by 0 A",
+      "removed from the circuit"
+     ],
+     "e_en": "They are controlled by circuit variables, so they stay.",
+     "why": "They are controlled by circuit variables, so they stay."
     },
     {
-     "q": "استخدمت مصدرين، استجابة الأول 3A والتاني −1A، التيار الكلي؟",
+     "q": "In the Fig. 4.9 example, i₀ equals:",
+     "q_ar": "في مثال شكل ٤٫٩، i₀ بتساوي؟",
      "o": [
-      "2A",
-      "4A",
-      "−3A",
-      "1A"
+      "3.53 A",
+      "4 A",
+      "0.4706 A",
+      "4.47 A"
      ],
      "a": 0,
-     "why": "3 + (−1) = 2A — الجمع بالإشارة."
+     "e": "i₀ = 4 − 0.4706 = 3.53 A.",
+     "e_ar": "٤ ناقص ٠٫٤٧٠٦ = ٣٫٥٣.",
+     "q_en": "In the Fig. 4.9 example, i₀ equals:",
+     "o_en": [
+      "3.53 A",
+      "4 A",
+      "0.4706 A",
+      "4.47 A"
+     ],
+     "e_en": "i₀ = 4 − 0.4706 = 3.53 A.",
+     "why": "i₀ = 4 − 0.4706 = 3.53 A."
+    },
+    {
+     "q": "Superposition cannot be used to add:",
+     "q_ar": "التراكب مينفعش يجمّع إيه؟",
+     "o": [
+      "power",
+      "current",
+      "voltage",
+      "mesh currents"
+     ],
+     "a": 0,
+     "e": "Power is not linear: P = i²R.",
+     "e_ar": "القدرة مش خطية.",
+     "q_en": "Superposition cannot be used to add:",
+     "o_en": [
+      "power",
+      "current",
+      "voltage",
+      "mesh currents"
+     ],
+     "e_en": "Power is not linear: P = i²R.",
+     "why": "Power is not linear: P = i²R."
     }
    ],
    "chapters": [
     {
      "t": 0,
      "time": "0:00",
-     "title": "مكان التراكب بين النظريات"
+     "title": "مكان التراكب"
     },
     {
-     "t": 46.4,
-     "time": "0:46",
-     "title": "نص مبدأ التراكب وخطواته"
+     "t": 24.4,
+     "time": "0:24",
+     "title": "نص النظرية"
     },
     {
-     "t": 105.1,
-     "time": "1:45",
+     "t": 48.0,
+     "time": "0:48",
+     "title": "خطوات التطبيق"
+    },
+    {
+     "t": 71.7,
+     "time": "1:11",
      "title": "إزاي تقفل مصدر"
     },
     {
-     "t": 161.8,
-     "time": "2:41",
-     "title": "المثال المحلول في الملف"
+     "t": 92.3,
+     "time": "1:32",
+     "title": "المصدر التابع"
     },
     {
-     "t": 212.7,
-     "time": "3:32",
-     "title": "أسئلة نهاية المحاضرة (من الملف)"
+     "t": 111.2,
+     "time": "1:51",
+     "title": "مثال الملف"
+    },
+    {
+     "t": 134.3,
+     "time": "2:14",
+     "title": "المساهمة الأولى"
+    },
+    {
+     "t": 152.1,
+     "time": "2:32",
+     "title": "المساهمة التانية والجمع"
+    },
+    {
+     "t": 181.3,
+     "time": "3:01",
+     "title": "اللي مينفعش"
+    },
+    {
+     "t": 207.7,
+     "time": "3:27",
+     "title": "أهم النقاط (1/4)"
+    },
+    {
+     "t": 224.5,
+     "time": "3:44",
+     "title": "أهم النقاط (2/4)"
+    },
+    {
+     "t": 241.3,
+     "time": "4:01",
+     "title": "أهم النقاط (3/4)"
+    },
+    {
+     "t": 258.1,
+     "time": "4:18",
+     "title": "أهم النقاط (4/4)"
+    },
+    {
+     "t": 270.1,
+     "time": "4:30",
+     "title": "الخلاصة"
     }
    ],
    "read": [

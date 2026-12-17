@@ -1671,5 +1671,70 @@ u11_inddc:()=>wrap(`
  ${R(350,100,240,120,C.ok,2.4,'#0f2016',12)}${T(470,150,'short',C.ok,24)}${T(470,186,'v = 0',C.gr,14)}
  ${T(320,290,'series:  L\u2091\u2090 = L\u2081 + L\u2082 + \u2026',C.wh,20)}
  ${T(320,336,'parallel: 1/L\u2091\u2090 = 1/L\u2081 + 1/L\u2082 + \u2026',C.wh,20)}
- ${T(320,430,'v = L di/dt',C.wh,24)}`,640,540)
+ ${T(320,430,'v = L di/dt',C.wh,24)}`,640,540),
+u6_map:()=>wrap(`
+ ${T(320,44,'Four theorems',C.am,26)}
+ ${[['1','superposition'],['2','Thevenin'],['3','Norton'],['4','max power']].map((r,i)=>{
+   const x=70+(i%2)*280, y=100+Math.floor(i/2)*170;
+   return R(x,y,240,120,C.cy,2.2,'#0b1a26',12)+T(x+120,y+50,r[0],C.am,26)+T(x+120,y+92,r[1],C.cy,17);}).join('')}
+ ${T(320,470,'simplify a circuit',C.gr,17)}`,640,540),
+u6_thm:()=>wrap(`
+ ${T(320,44,'Superposition',C.am,26)}
+ ${[0,1,2].map(i=>{const y=110+i*100;
+   return R(60,y,150,70,C.cy,2.2,'#0b1a26',10)+T(135,y+44,'source '+(i+1),C.cy,16)+AR(212,y+35,300,y+35,C.ok,2.4);}).join('')}
+ ${R(310,110,150,270,C.am,2.4,'#20180a',10)}${T(385,258,'element',C.am,16)}
+ ${T(320,430,'v = v\u2081 + v\u2082 + v\u2083',C.wh,28)}
+ ${T(320,490,'one source at a time',C.dim,16)}`,640,540),
+u6_steps:()=>wrap(`
+ ${T(320,44,'Steps',C.am,26)}
+ ${[['1','turn off','all but one'],['2','nodal / mesh','find the output'],['3','repeat + add','algebraically']].map((r,i)=>{
+   const y=100+i*135;
+   return R(70,y,500,110,C.cy,2.2,'#0b1a26',12)+T(120,y+46,r[0],C.am,26)+T(320,y+44,r[1],C.wh,20)+T(320,y+80,r[2],C.gr,15);}).join('')}`,640,540),
+u6_off:()=>wrap(`
+ ${T(320,44,'Turning a source off',C.am,24)}
+ ${R(50,100,250,150,C.cy,2.2,'#0b1a26',12)}${T(175,140,'0 V',C.cy,26)}${T(175,180,'short',C.ok,18)}
+ ${L(90,215,260,215,C.ok,4)}
+ ${R(340,100,250,150,C.cy,2.2,'#0b1a26',12)}${T(465,140,'0 A',C.cy,26)}${T(465,180,'open',C.ok,18)}
+ ${L(380,215,425,215,C.ok,4)}${L(505,215,550,215,C.ok,4)}
+ ${T(320,330,'voltage \u2192 short',C.wh,20)}
+ ${T(320,378,'current \u2192 open',C.wh,20)}
+ ${T(320,450,'swap them and it is wrong',C.dim,16)}`,640,540),
+u6_dep:()=>wrap(`
+ ${T(320,44,'Dependent source',C.am,24)}
+ <polygon points="320,120 420,190 320,260 220,190" fill="#20180a" stroke="${C.am}" stroke-width="2.6"/>
+ ${T(320,196,'dep',C.am,22)}
+ ${AR(120,190,205,190,C.ok,2.4)}${T(150,168,'control',C.gr,14)}
+ ${T(320,320,'stays in every step',C.ok,22)}
+ ${T(320,380,'not turned off',C.wh,18)}
+ ${T(320,450,'controlled by circuit variables',C.dim,15)}`,640,540),
+u6_fig49:()=>wrap(`
+ ${T(320,44,'Fig. 4.9',C.am,24)}
+ ${L(120,120,520,120,C.cy,3)}${L(120,120,120,320,C.cy,3)}${L(520,120,520,320,C.cy,3)}${L(120,320,520,320,C.cy,3)}
+ ${R(100,220,40,80,C.cy,2.4,'#0b1a26',6)}${T(170,206,'20 V',C.cy,15)}
+ ${L(320,320,320,270,C.cy,3)}<polygon points="320,270 360,235 320,200 280,235" fill="#20180a" stroke="${C.am}" stroke-width="2.4"/>
+ ${T(320,238,'dep',C.am,14)}
+ <circle cx="520" cy="225" r="26" fill="none" stroke="${C.cy}" stroke-width="3"/>${T(568,232,'4 A',C.cy,15)}
+ ${AR(400,120,470,120,C.am,2.4)}${T(320,380,'i\u2080',C.am,24)}
+ ${T(320,470,'i\u2080 = i\u2080\u2032 + i\u2080\u2033',C.wh,24)}`,640,540),
+u6_i1:()=>wrap(`
+ ${T(320,44,'i\u2080\u2032 : 20 V off',C.am,22)}
+ ${L(120,120,520,120,C.cy,3)}${L(120,120,120,320,C.cy,3)}${L(520,120,520,320,C.cy,3)}${L(120,320,520,320,C.cy,3)}
+ ${L(120,120,120,320,C.ok,6)}${T(120,390,'short',C.ok,16)}
+ <polygon points="320,270 360,235 320,200 280,235" fill="#20180a" stroke="${C.am}" stroke-width="2.4"/>${T(320,238,'dep',C.am,14)}
+ <circle cx="520" cy="225" r="26" fill="none" stroke="${C.cy}" stroke-width="3"/>${T(568,232,'4 A',C.cy,15)}
+ ${T(320,450,'i\u2080\u2032 = 4 A',C.wh,26)}`,640,540),
+u6_i2:()=>wrap(`
+ ${T(320,44,'i\u2080\u2033 : 4 A off',C.am,22)}
+ ${L(120,120,520,120,C.cy,3)}${L(120,120,120,320,C.cy,3)}${L(520,120,520,320,C.cy,3)}${L(120,320,520,320,C.cy,3)}
+ ${R(100,220,40,80,C.cy,2.4,'#0b1a26',6)}${T(170,206,'20 V',C.cy,15)}
+ <polygon points="320,270 360,235 320,200 280,235" fill="#20180a" stroke="${C.am}" stroke-width="2.4"/>${T(320,238,'dep',C.am,14)}
+ ${L(494,196,494,254,C.ok,3)}${L(546,196,546,254,C.ok,3)}${T(520,180,'open',C.ok,15)}
+ ${T(320,450,'i\u2080\u2033 = \u22120.4706 A',C.wh,24)}`,640,540),
+u6_pow:()=>wrap(`
+ ${T(320,44,'Power is not linear',C.am,24)}
+ ${T(320,150,'P = i\u00b2 R',C.wh,40)}
+ ${R(70,240,500,110,C.rd,2.4,'#1a0b0b',14)}
+ ${T(320,296,'P \u2260 P\u2081 + P\u2082',C.rd,26)}
+ ${T(320,400,'add currents, then square',C.ok,20)}
+ ${T(320,470,'superposition: v and i only',C.dim,16)}`,640,540)
 });
