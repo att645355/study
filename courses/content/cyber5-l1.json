@@ -1187,6 +1187,395 @@
      "e_ar": "المدخل الحلو مابيوضّحش الثغرة."
     }
    ]
+  },
+  {
+   "n": 4,
+   "t": "تنفيذ الأوامر والملفات",
+   "d": "command injection · path traversal · basename · realpath",
+   "dur": "2:36",
+   "ready": true,
+   "v": "media/cy5/l4.mp4",
+   "poster": "media/cy5/l4-poster.jpg",
+   "cc": "media/cy5/l4.vtt",
+   "thumb": "media/cy5/l4-thumb.jpg",
+   "read": [
+    {
+     "h": "بابين لنفس الغلط",
+     "p": [
+      "باب الأمر: بتبني أمر بجمع نصوص، والشل بيقرا المدخل كأنه syntax.",
+      "باب المسار: بتجمع فولدر أساس مع اسم من المستخدم، والاسم بيحدد مكان الملف.",
+      "وفي الحالتين السبب واحد: بيانات اتحطت في المكان اللي فيه كود أو بنية."
+     ],
+     "src": "OWASP Top 10 A03:2021 + CWE-78 (OS Command Injection) + CWE-22 (Path Traversal)"
+    },
+    {
+     "h": "الشل بيقرا syntax",
+     "p": [
+      "مع shell=True الشل بيقرا المدخل كأنه جزء من الأمر.",
+      "الفاصلة المنقوطة ; بتقفل الأمر الأول وتبدأ أمر تاني، والشرطة العمودية | بتوصل الأوامر، و && بتنفذ التاني لو الأول نجح.",
+      "والشل بينفذ، مش بيسأل — والأمر التاني بيتنفذ بصلاحية البرنامج نفسه."
+     ],
+     "src": "CWE-78 + Python docs — subprocess security considerations"
+    },
+    {
+     "h": "الحل: قايمة بدون شل",
+     "p": [
+      "الأمر يتكتب كقايمة: البرنامج يتسمى، والمدخل يفضل argument.",
+      "من غير shell=True مفيش شل يفسر حاجة، فالفاصلة المنقوطة بقت جزء من اسم الملف.",
+      "وقاعدة: never build one string, and never pass user text to shell=True."
+     ],
+     "src": "Python docs — subprocess + OWASP OS Command Injection Defense Cheat Sheet"
+    },
+    {
+     "h": "المسار بنية مش نص",
+     "p": [
+      "الفولدر الأساس مش حيطة، هو بداية نص. نقطتين .. بيطلعوا فولدر لفوق، واتنين بيطلعوا بره الأساس.",
+      "وفيه أشكال تانية: المشفّر (%2e%2e%2f)، والمكرر، والمسار المطلق.",
+      "النتيجة: حد يقرا أو يكتب ملف بره المكان اللي انت سامح بيه."
+     ],
+     "src": "CWE-22 + OWASP Path Traversal"
+    },
+    {
+     "h": "الحل: الاسم، المسار الحقيقي، ثم القارن",
+     "p": [
+      "basename: خد الاسم بس، عشان أي مسار يتشال.",
+      "realpath: احسب المسار الحقيقي، عشان أي .. أو رمز مشفّر يتفك.",
+      "startswith: لازم المسار يبدأ بمسار الأساس — وإلا ارفض. والرفض جزء من التصميم."
+     ],
+     "src": "Python docs — os.path + OWASP File Upload Cheat Sheet"
+    },
+    {
+     "h": "التجربة الحقيقية",
+     "p": [
+      "الأمر المتجمع نفّذ حاجتين: الأول ls، والتاني echo INJECTED اللي ظهر في الناتج.",
+      "القايمة من غير شل رجّعت خطأ واضح (rc=2): الملف مش موجود، لأن الفاصلة المنقوطة بقت جزء من الاسم.",
+      "والمسار المتجمع طلع بره الفولدر إلى /etc/hostname، والمسار اللي عدّى على basename و realpath فضل جوه الأساس.",
+      "كله على الجهاز ده، وعلى ملفات أنا عملتها."
+     ],
+     "src": "run on this machine — cap/c5l4_cmd.py"
+    }
+   ],
+   "code": [
+    {
+     "lang": "python",
+     "title": "c5l4_cmd.py — الأمر والمسار",
+     "src": "# c5l4_cmd.py - commands and paths, two doors\nimport subprocess, os, tempfile\n\nbase = tempfile.mkdtemp(prefix=\"c5l4_\")\nfor n in (\"a.txt\", \"b.txt\"):\n    open(os.path.join(base, n), \"w\").write(\"demo\\n\")\n\ndef run_unsafe(name):\n    return subprocess.run(\"ls \" + name, shell=True,\n                          capture_output=True, text=True).stdout\n\ndef run_safe(name):\n    return subprocess.run([\"ls\", name], capture_output=True, text=True)\n\nprint(\"unsafe last line:\", run_unsafe(base + \"; echo INJECTED\").strip().splitlines()[-1])\nr = run_safe(base + \"; echo INJECTED\")\nprint(\"safe rc:\", r.returncode, \"|\", r.stderr.strip().splitlines()[0][:52])\n\ndef path_unsafe(name):\n    return os.path.join(base, name)\n\ndef path_safe(name):\n    p = os.path.realpath(os.path.join(base, os.path.basename(name)))\n    return p if p.startswith(os.path.realpath(base) + os.sep) else None\n\nprint(\"unsafe path:\", os.path.realpath(path_unsafe(\"../../etc/hostname\")))\nprint(\"safe path  :\", path_safe(\"../../etc/hostname\"))\nprint(\"safe normal:\", path_safe(\"a.txt\").split(\"/\")[-1])"
+    },
+    {
+     "lang": "terminal",
+     "title": "الناتج — تشغيل حقيقي",
+     "src": "$ python3 c5l4_cmd.py\nunsafe last line: INJECTED\nsafe rc: 2 | ls: cannot access '/tmp/c5l4_8c2fjf65; echo INJECTED\nunsafe path: /etc/hostname\nsafe path  : /tmp/c5l4_8c2fjf65/hostname\nsafe normal: a.txt"
+    }
+   ],
+   "bullets": [
+    "بابين: أمر ومسار · ونفس السبب: بيانات في مكان الكود",
+    "{{shell=True}} بيخلي الشل يقرا المدخل كـsyntax",
+    "{{;}} و{{|}} و{{&&}} بيفصلوا أوامر",
+    "الأمر التاني بيتنفذ بصلاحية البرنامج نفسه",
+    "الحل: {{subprocess.run([\"ls\", name])}} · قايمة بدون شل",
+    "الأمر بيتسمى · والمدخل يفضل argument",
+    "مفيش نص أمر واحد متجمع · أبدًا",
+    "المسار بنية · و{{..}} بيطلع من الفولدر",
+    "{{../}} مش الشكل الوحيد · فيه مشفّر ومكرر ومطلق",
+    "الحل: {{basename}} بعدين {{realpath}} بعدين {{startswith}}",
+    "لازم يبدأ بمسار الأساس · وإلا ارفض",
+    "الرفض جزء من التصميم · مش استثناء",
+    "نفس المدخل الغريب يفضل يترفض"
+   ],
+   "sum": [
+    "أمر ومسار بابين",
+    "{{shell=True}} الباب",
+    "قايمة بدون شل",
+    "{{..}} بيطلع بره",
+    "{{realpath}} وبعدها قارن",
+    "ارفض اللي بره الأساس"
+   ],
+   "terms": [
+    [
+     "command injection",
+     "حقن أوامر",
+     "كوماند إنجيكشِن",
+     "مدخل بيتحول لأمر في الشل"
+    ],
+    [
+     "path traversal",
+     "تسلل مسار",
+     "باث ترافيرسال",
+     "مسار بيطلع بره الفولدر المسموح"
+    ],
+    [
+     "shell",
+     "مفسر الأوامر",
+     "شل",
+     "البرنامج اللي بيقرا الأمر وينفذه"
+    ],
+    [
+     "subprocess",
+     "تشغيل برنامج فرعي",
+     "سَب بروسيس",
+     "تشغيل برنامج تاني من بايثون"
+    ],
+    [
+     "argument",
+     "وسيط",
+     "أرجيومِنت",
+     "قيمة بتتبعت للبرنامج كجزء منفصل"
+    ],
+    [
+     "basename",
+     "اسم الملف فقط",
+     "بيز نيم",
+     "بيلغي أي مسار ويسيب الاسم"
+    ],
+    [
+     "realpath",
+     "المسار الحقيقي",
+     "ريال باث",
+     "بيحل الرموز والنقط لمسار فعلي"
+    ],
+    [
+     "startswith",
+     "يبدأ بـ",
+     "ستارتس ويث",
+     "مقارنة بداية النص"
+    ],
+    [
+     "allow base",
+     "الفولدر المسموح",
+     "ألو بيز",
+     "المكان الوحيد اللي الملفات تتقرا منه"
+    ],
+    [
+     "sanitise",
+     "تنقية",
+     "سانيتايز",
+     "إزالة أجزاء خطرة — مش بديل عن التحقق"
+    ],
+    [
+     "privilege",
+     "صلاحية",
+     "بريفيلِج",
+     "اللي البرنامج يقدر يعمله على النظام"
+    ],
+    [
+     "refuse",
+     "رفض",
+     "ريف يوز",
+     "منع العملية لما التحقق يفشل"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What do command injection and path traversal share?",
+     "q_en": "What do command injection and path traversal share?",
+     "q_ar": "الأمر والمسار بيتشاركوا في إيه؟",
+     "o": [
+      "Both need a database",
+      "Data placed where code or structure lives",
+      "Both need HTTPS",
+      "Both are network attacks"
+     ],
+     "o_en": [
+      "Both need a database",
+      "Data placed where code or structure lives",
+      "Both need HTTPS",
+      "Both are network attacks"
+     ],
+     "a": 1,
+     "e": "Same root cause as the previous lesson.",
+     "e_en": "Same root cause as the previous lesson.",
+     "e_ar": "نفس سبب الدرس اللي فات."
+    },
+    {
+     "q": "What does shell=True do?",
+     "q_en": "What does shell=True do?",
+     "q_ar": "الـshell=True بيعمل إيه؟",
+     "o": [
+      "It speeds the call",
+      "It lets the shell read the input as syntax",
+      "It encrypts the command",
+      "It logs the command"
+     ],
+     "o_en": [
+      "It speeds the call",
+      "It lets the shell read the input as syntax",
+      "It encrypts the command",
+      "It logs the command"
+     ],
+     "a": 1,
+     "e": "The shell interprets ; and | .",
+     "e_en": "The shell interprets ; and | .",
+     "e_ar": "الشل بيفسر الفاصلة والشرطة العمودية."
+    },
+    {
+     "q": "Which characters start a second command?",
+     "q_en": "Which characters start a second command?",
+     "q_ar": "أنهي حروف بتبدأ أمر تاني؟",
+     "o": [
+      "; and | and &&",
+      "+ and -",
+      "@ and #",
+      "% and &"
+     ],
+     "o_en": [
+      "; and | and &&",
+      "+ and -",
+      "@ and #",
+      "% and &"
+     ],
+     "a": 0,
+     "e": "They separate or chain commands.",
+     "e_en": "They separate or chain commands.",
+     "e_ar": "بيفصلوا أو يربطوا أوامر."
+    },
+    {
+     "q": "What is the safe way to run a program?",
+     "q_en": "What is the safe way to run a program?",
+     "q_ar": "إيه الطريقة الآمنة لتشغيل برنامج؟",
+     "o": [
+      "One string with shell=True",
+      "A list of arguments with no shell",
+      "A longer string",
+      "A regex"
+     ],
+     "o_en": [
+      "One string with shell=True",
+      "A list of arguments with no shell",
+      "A longer string",
+      "A regex"
+     ],
+     "a": 1,
+     "e": "Nothing interprets the argument.",
+     "e_en": "Nothing interprets the argument.",
+     "e_ar": "مفيش حاجة بتفسر الوسيط."
+    },
+    {
+     "q": "What does .. do in a path?",
+     "q_en": "What does .. do in a path?",
+     "q_ar": "الـ.. بتعمل إيه في المسار؟",
+     "o": [
+      "Nothing",
+      "Moves one folder up",
+      "Deletes a file",
+      "Encrypts a file"
+     ],
+     "o_en": [
+      "Nothing",
+      "Moves one folder up",
+      "Deletes a file",
+      "Encrypts a file"
+     ],
+     "a": 1,
+     "e": "Enough of them leave the base.",
+     "e_en": "Enough of them leave the base.",
+     "e_ar": "لو زادت بتطلع بره الأساس."
+    },
+    {
+     "q": "Is ../ the only traversal form?",
+     "q_en": "Is ../ the only traversal form?",
+     "q_ar": "هل ../ هي الشكل الوحيد؟",
+     "o": [
+      "Yes",
+      "No, encoded, doubled and absolute paths exist too",
+      "Only on Windows",
+      "Only with symlinks"
+     ],
+     "o_en": [
+      "Yes",
+      "No, encoded, doubled and absolute paths exist too",
+      "Only on Windows",
+      "Only with symlinks"
+     ],
+     "a": 1,
+     "e": "Encoded forms decode back to the same thing.",
+     "e_en": "Encoded forms decode back to the same thing.",
+     "e_ar": "الأشكال المشفرة بتتفك لنفس الحاجة."
+    },
+    {
+     "q": "What does basename give you?",
+     "q_en": "What does basename give you?",
+     "q_ar": "الـbasename بيديك إيه؟",
+     "o": [
+      "The full path",
+      "The file name only",
+      "The folder",
+      "The file size"
+     ],
+     "o_en": [
+      "The full path",
+      "The file name only",
+      "The folder",
+      "The file size"
+     ],
+     "a": 1,
+     "e": "Any path in front is dropped.",
+     "e_en": "Any path in front is dropped.",
+     "e_ar": "أي مسار قدامه بيتشال."
+    },
+    {
+     "q": "Why resolve with realpath before comparing?",
+     "q_en": "Why resolve with realpath before comparing?",
+     "q_ar": "ليه realpath قبل المقارنة؟",
+     "o": [
+      "It is faster",
+      "It expands .. and encoded parts to the real path",
+      "It renames the file",
+      "It deletes the file"
+     ],
+     "o_en": [
+      "It is faster",
+      "It expands .. and encoded parts to the real path",
+      "It renames the file",
+      "It deletes the file"
+     ],
+     "a": 1,
+     "e": "Compare the truth, not the string.",
+     "e_en": "Compare the truth, not the string.",
+     "e_ar": "قارن الحقيقة مش النص."
+    },
+    {
+     "q": "What should happen when the check fails?",
+     "q_en": "What should happen when the check fails?",
+     "q_ar": "لما التحقق يفشل يحصل إيه؟",
+     "o": [
+      "Continue quietly",
+      "Refuse the operation",
+      "Retry twice",
+      "Log and continue"
+     ],
+     "o_en": [
+      "Continue quietly",
+      "Refuse the operation",
+      "Retry twice",
+      "Log and continue"
+     ],
+     "a": 1,
+     "e": "Refusal is part of the design.",
+     "e_en": "Refusal is part of the design.",
+     "e_ar": "الرفض جزء من التصميم."
+    },
+    {
+     "q": "Which test shows the hole?",
+     "q_en": "Which test shows the hole?",
+     "q_ar": "أنهي اختبار بيوضّح الثغرة؟",
+     "o": [
+      "A normal file name",
+      "An input with ; or .. on purpose",
+      "A longer timeout",
+      "A second user"
+     ],
+     "o_en": [
+      "A normal file name",
+      "An input with ; or .. on purpose",
+      "A longer timeout",
+      "A second user"
+     ],
+     "a": 1,
+     "e": "Normal input never exercises the path.",
+     "e_en": "Normal input never exercises the path.",
+     "e_ar": "المدخل العادي مابيوضّحش المسار."
+    }
+   ]
   }
  ]
 }
