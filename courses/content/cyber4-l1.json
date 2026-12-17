@@ -2869,6 +2869,422 @@
      "e_ar": "البيئات الصغيرة أفضل بتنبيهات مضبوطة ومراجعة."
     }
    ]
+  },
+  {
+   "n": 8,
+   "t": "الاستجابة للحادث",
+   "d": "خطة · احتواء · استئصال · استرجاع · أدلة",
+   "dur": "2:33",
+   "ready": true,
+   "v": "media/cy4/l8.mp4",
+   "poster": "media/cy4/l8-poster.jpg",
+   "cc": "media/cy4/l8.vtt",
+   "thumb": "media/cy4/l8-thumb.jpg",
+   "read": [
+    {
+     "h": "الحادث بيحصل — اللي بيفرق الخطة",
+     "p": [
+      "افترض إن الهجوم نجح. السؤال مش «إزاي نمنع» — ده اتغطى في الدروس اللي فاتت. السؤال: إيه اللي بيحصل في أول ساعة؟",
+      "الفرق بين جهة بتعدّي وجهة بتغرق مش الأدوات — الخطة المكتوبة والتدريب عليها.",
+      "وقت الحادث مفيش وقت للتفكير: فيه وقت للتنفيذ. عشان كده القرارات بتتكتب قبل، مش وقتها."
+     ],
+     "src": "NIST SP 800-61 Rev 2 (Computer Security Incident Handling Guide) + CISA — Incident and Vulnerability Response"
+    },
+    {
+     "h": "الست خطوات",
+     "p": [
+      "prepare: فريق، وأدوات، وقنوات اتصال، وصلاحية العزل، وقائمة أرقام.",
+      "detect & analyze: إيه اللي حصل بالظبط، وإمتى بدأ، وأنهي أجهزة اتأثرت.",
+      "contain: نوقف الانتشار قبل ما يكبر.",
+      "eradicate: نشيل السبب اللي دخل منه.",
+      "recover: نرجع للشغل بأمان.",
+      "lessons learned: نكتب إيه اللي حصل وإيه اللي بيتغير."
+     ],
+     "src": "NIST SP 800-61 Rev 2 — Incident Response Life Cycle"
+    },
+    {
+     "h": "الاحتواء: أصعب قرار",
+     "p": [
+      "عزل فورًا = الانتشار بيقف، بس بتضيّع الأدلة الحية: العمليات الشغالة والاتصالات المفتوحة والذاكرة.",
+      "مراقبة أطول = بتجمع أدلة، بس المهاجم بيكمل حركة وأجهزة تانية بتدخل الخطر.",
+      "القرار بيتوقف على خطورة الحادث وسرعة انتشاره وأهمية الجهاز نفسه.",
+      "وصاحب القرار لازم يكون معروف قبل الحادث، ومكتوب. الاختيارين مقبولين — التردد هو المشكلة."
+     ],
+     "src": "NIST SP 800-61 Rev 2 + RFC 3227 (Guidelines for Evidence Collection)"
+    },
+    {
+     "h": "الاستئصال: شيل السبب مش الملف",
+     "p": [
+      "الملف اللي اتحط، والحساب اللي اتفتح، والمفتاح اللي اتضاف، والخدمة اللي اتعملت، والثغرة اللي دخل منها.",
+      "لو مسحت الملف وسيبت الحساب، الهجوم بيرجع في نفس اليوم — لأن باب الدخول لسه موجود.",
+      "والثغرة نفسها بتتقفل بالترقيع أو بتغيير الإعداد، مش بمسح ملف.",
+      "والأهم: الاستئصال بيتم بعد ما تجمع الأدلة، مش قبلها."
+     ],
+     "src": "MITRE ATT&CK — Persistence + CISA — Remediation"
+    },
+    {
+     "h": "الاسترجاع من نسخة نظيفة",
+     "p": [
+      "نسخة احتياطية متأكد إنها مش متأثرة، ومتجرَّب استرجاعها قبل كده — النسخة اللي محدش جربها مش نسخة.",
+      "رجوع مرحلة مرحلة: أهم خدمة الأول، مع تأكيد إنها نظيفة قبل التالية.",
+      "تغيير كل كلمات السر والمفاتيح والرموز — مش بس اللي اتأكدت إنه اتسرب.",
+      "ومراقبة مكثفة بعد الرجوع: المهاجم بيعرف إنك هترجع، فبيراقب طريق الرجوع."
+     ],
+     "src": "NIST SP 800-61 Rev 2 + NIST SP 800-34 (Contingency Planning)"
+    },
+    {
+     "h": "الأدلة والتوثيق والإبلاغ",
+     "p": [
+      "سجل كل خطوة بالتوقيت الموحد (date -u) ومين عملها وإيه اللي اتغير.",
+      "خد بصمة sha256sum لأي دليل قبل ما تلمسه — عشان تثبت إنه ماتغيرش.",
+      "chain of custody: مين لمس الدليل وامتى وفين اتحفظ.",
+      "ولو فيه بيانات شخصية، فيه إبلاغ قانوني — وده جزء من الخطة من الأول مش بعدين."
+     ],
+     "src": "RFC 3227 + ISO/IEC 27035 (Incident Management)"
+    },
+    {
+     "h": "الدفاع كله: طبقات",
+     "p": [
+      "مفيش طبقة واحدة بتكفي: التصيّد بيتكشف بتدريب، والمالوير بالفحص، والحركة الجانبية بالشبكة، والثبات بالسجلات.",
+      "الافتراض الصح إن طبقة هتنكسر، والسؤال: اللي بعدها هيمسك؟",
+      "والاستجابة هي الطبقة الأخيرة — اللي بتمسك لما كل اللي قبلها فشل."
+     ],
+     "src": "NIST Cybersecurity Framework — Respond + Defense in Depth"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "توقيت كل خطوة",
+     "src": "$ date -u +%FT%TZ\n2026-12-17T05:03:44Z\n\n# كل خطوة في الاستجابة بتتسجل بالتوقيت ده"
+    },
+    {
+     "lang": "terminal",
+     "title": "بصمة الدليل قبل ما تلمسه",
+     "src": "$ sha256sum ev.txt\ncbb4bf0f4229eeff06726d27ba33d0b24c560499ab096fc5f34dfac612c13fc9  ev.txt\n\n# بصمة الملف · أي تغيير = بصمة مختلفة"
+    },
+    {
+     "lang": "terminal",
+     "title": "صورة الاتصالات لحظة الحادث",
+     "src": "$ ss -tnp | head -4\nState Recv-Q Send-Q         Local Address:Port          Pe\nESTAB 0      0      [::ffff:169.254.0.21]:8080 [::ffff:10.\n\n# صورة سريعة للاتصالات لحظة الحادث"
+    }
+   ],
+   "bullets": [
+    "الحادث بيحصل · الفرق في {{plan}}",
+    "{{prepare}} = فريق · أدوات · قنوات اتصال · صلاحية العزل",
+    "{{detect & analyze}} = إيه اللي حصل · إمتى · أنهي أجهزة",
+    "{{contain}} = وقف الانتشار",
+    "{{eradicate}} = شيل السبب",
+    "{{recover}} = رجوع آمن",
+    "{{lessons learned}} = يتكتب ويتنفذ",
+    "{{contain}} قرار: عزل فوري vs مراقبة أطول",
+    "العزل بيفقد الأدلة الحية: العمليات · الاتصالات · الذاكرة",
+    "صاحب قرار العزل معروف قبل الحادث",
+    "{{eradicate}} = ملف + حساب + مفتاح + خدمة + ثغرة",
+    "الاستئصال بعد جمع الأدلة مش قبلها",
+    "{{recover}} من نسخة متجرَّبة · ورجوع مرحلة مرحلة",
+    "غيّر كل كلمات السر والمفاتيح · مش المتسرب بس",
+    "راقب مكثف بعد الرجوع · المهاجم بيتوقع الرجوع",
+    "{{date -u}} لتوقيت موحد لكل خطوة",
+    "{{sha256sum}} لبصمة الدليل · {{chain of custody}} لمين لمسه",
+    "الإبلاغ القانوني لو فيه بيانات شخصية",
+    "الدفاع طبقات · وافترض إن طبقة هتنكسر"
+   ],
+   "sum": [
+    "الحادث حادث · الخطة تفرق",
+    "ست خطوات معروفة",
+    "{{contain}} قرار متسجل",
+    "{{eradicate}} بيشيل السبب",
+    "{{recover}} مرحلة مرحلة",
+    "وثّق · {{sha256sum}}",
+    "الدفاع طبقات"
+   ],
+   "terms": [
+    [
+     "incident response",
+     "الاستجابة للحادث",
+     "إنسيدنت ريسبونس",
+     "الخطة اللي بتتنفذ لما الهجوم ينجح"
+    ],
+    [
+     "containment",
+     "احتواء",
+     "كونتينمِنت",
+     "وقف انتشار الهجوم"
+    ],
+    [
+     "eradication",
+     "استئصال",
+     "إيراديكيشن",
+     "إزالة سبب الاختراق من جذوره"
+    ],
+    [
+     "recovery",
+     "استرجاع",
+     "ريكافري",
+     "رجوع الأنظمة للشغل بأمان"
+    ],
+    [
+     "lessons learned",
+     "الدروس المستفادة",
+     "ليسِنز ليرند",
+     "مراجعة بعد الحادث وتغيير الخطة"
+    ],
+    [
+     "chain of custody",
+     "سلسلة الحيازة",
+     "تشين أوف كاستودي",
+     "توثيق مين لمس الدليل وامتى"
+    ],
+    [
+     "hash",
+     "بصمة رقمية",
+     "هاش",
+     "قيمة ثابتة بتتغير لو الملف اتغير"
+    ],
+    [
+     "evidence",
+     "دليل",
+     "إيفيدنس",
+     "أي حاجة تثبت إيه اللي حصل"
+    ],
+    [
+     "playbook",
+     "دليل التنفيذ",
+     "بلايبوك",
+     "خطوات مكتوبة لكل نوع حادث"
+    ],
+    [
+     "triage",
+     "فرز الأولويات",
+     "ترياج",
+     "ترتيب الحوادث حسب الخطورة"
+    ],
+    [
+     "root cause",
+     "السبب الجذري",
+     "روت كوز",
+     "الثغرة أو الباب اللي دخل منه"
+    ],
+    [
+     "isolation",
+     "عزل",
+     "أيزوليشِن",
+     "فصل الجهاز عن الشبكة"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What separates two teams in an incident?",
+     "q_en": "What separates two teams in an incident?",
+     "q_ar": "إيه اللي بيفرق فريقين في الحادث؟",
+     "o": [
+      "Better tools",
+      "A written, rehearsed plan",
+      "Faster internet",
+      "More staff"
+     ],
+     "o_en": [
+      "Better tools",
+      "A written, rehearsed plan",
+      "Faster internet",
+      "More staff"
+     ],
+     "a": 1,
+     "e": "The plan and the practice decide, not the tools.",
+     "e_en": "The plan and the practice decide, not the tools.",
+     "e_ar": "الخطة والتدريب هما اللي بيحسموا، مش الأدوات."
+    },
+    {
+     "q": "Which step stops the spread?",
+     "q_en": "Which step stops the spread?",
+     "q_ar": "أنهي خطوة بتوقف الانتشار؟",
+     "o": [
+      "Containment",
+      "Recovery",
+      "Lessons learned",
+      "Preparation"
+     ],
+     "o_en": [
+      "Containment",
+      "Recovery",
+      "Lessons learned",
+      "Preparation"
+     ],
+     "a": 0,
+     "e": "Containment is about stopping the spread now.",
+     "e_en": "Containment is about stopping the spread now.",
+     "e_ar": "الاحتواء هدفه وقف الانتشار فورًا."
+    },
+    {
+     "q": "What is lost when you isolate immediately?",
+     "q_en": "What is lost when you isolate immediately?",
+     "q_ar": "إيه اللي بيضيع لو عزلت فورًا؟",
+     "o": [
+      "The backup",
+      "Live evidence: memory and connections",
+      "The firewall",
+      "The logs"
+     ],
+     "o_en": [
+      "The backup",
+      "Live evidence: memory and connections",
+      "The firewall",
+      "The logs"
+     ],
+     "a": 1,
+     "e": "Live state disappears when the host is cut off.",
+     "e_en": "Live state disappears when the host is cut off.",
+     "e_ar": "الحالة الحية بتضيع لما الجهاز يتفصل."
+    },
+    {
+     "q": "When must the containment decider be named?",
+     "q_en": "When must the containment decider be named?",
+     "q_ar": "امتى صاحب قرار العزل يتحدد؟",
+     "o": [
+      "During the incident",
+      "Before the incident",
+      "After recovery",
+      "Never"
+     ],
+     "o_en": [
+      "During the incident",
+      "Before the incident",
+      "After recovery",
+      "Never"
+     ],
+     "a": 1,
+     "e": "Hesitation during the incident is the real risk.",
+     "e_en": "Hesitation during the incident is the real risk.",
+     "e_ar": "التردد وقت الحادث هو الخطر الحقيقي."
+    },
+    {
+     "q": "What does eradicate really remove?",
+     "q_en": "What does eradicate really remove?",
+     "q_ar": "الاستئصال بيشيل إيه بالظبط؟",
+     "o": [
+      "Only the file",
+      "The file, account, key, service and the vulnerability",
+      "Only the account",
+      "Only the logs"
+     ],
+     "o_en": [
+      "Only the file",
+      "The file, account, key, service and the vulnerability",
+      "Only the account",
+      "Only the logs"
+     ],
+     "a": 1,
+     "e": "Removing one piece lets the attack return.",
+     "e_en": "Removing one piece lets the attack return.",
+     "e_ar": "إزالة جزء واحد بتخلي الهجوم يرجع."
+    },
+    {
+     "q": "Why rotate every secret, not just the leaked one?",
+     "q_en": "Why rotate every secret, not just the leaked one?",
+     "q_ar": "ليه تغيّر كل المفاتيح مش المتسرب بس؟",
+     "o": [
+      "It is faster",
+      "You cannot prove which ones were read",
+      "It looks better",
+      "The vendor asks"
+     ],
+     "o_en": [
+      "It is faster",
+      "You cannot prove which ones were read",
+      "It looks better",
+      "The vendor asks"
+     ],
+     "a": 1,
+     "e": "Assume the attacker had access to more than you saw.",
+     "e_en": "Assume the attacker had access to more than you saw.",
+     "e_ar": "افترض إن المهاجم وصل لأكتر من اللي شفته."
+    },
+    {
+     "q": "What makes a backup usable in recovery?",
+     "q_en": "What makes a backup usable in recovery?",
+     "q_ar": "إيه اللي يخلي النسخة الاحتياطية صالحة للاسترجاع؟",
+     "o": [
+      "It exists",
+      "It was restored in a test and is not infected",
+      "It is offsite",
+      "It is encrypted"
+     ],
+     "o_en": [
+      "It exists",
+      "It was restored in a test and is not infected",
+      "It is offsite",
+      "It is encrypted"
+     ],
+     "a": 1,
+     "e": "An untested backup is not a backup.",
+     "e_en": "An untested backup is not a backup.",
+     "e_ar": "النسخة اللي محدش جربها مش نسخة."
+    },
+    {
+     "q": "Why watch closely after recovery?",
+     "q_en": "Why watch closely after recovery?",
+     "q_ar": "ليه نراقب مكثف بعد الرجوع؟",
+     "o": [
+      "To collect statistics",
+      "The attacker expects the return and may come back in",
+      "To save logs",
+      "To speed things up"
+     ],
+     "o_en": [
+      "To collect statistics",
+      "The attacker expects the return and may come back in",
+      "To save logs",
+      "To speed things up"
+     ],
+     "a": 1,
+     "e": "The way back in is a known path for the attacker.",
+     "e_en": "The way back in is a known path for the attacker.",
+     "e_ar": "طريق الرجوع معروف للمهاجم."
+    },
+    {
+     "q": "What does sha256sum on evidence prove?",
+     "q_en": "What does sha256sum on evidence prove?",
+     "q_ar": "الـsha256sum على الدليل بيثبت إيه؟",
+     "o": [
+      "The file is safe",
+      "The file did not change after hashing",
+      "The file is encrypted",
+      "The file is deleted"
+     ],
+     "o_en": [
+      "The file is safe",
+      "The file did not change after hashing",
+      "The file is encrypted",
+      "The file is deleted"
+     ],
+     "a": 1,
+     "e": "A different hash means different content.",
+     "e_en": "A different hash means different content.",
+     "e_ar": "بصمة مختلفة معناها محتوى مختلف."
+    },
+    {
+     "q": "When does legal reporting belong in the plan?",
+     "q_en": "When does legal reporting belong in the plan?",
+     "q_ar": "الإبلاغ القانوني مكانه فين في الخطة؟",
+     "o": [
+      "After the incident",
+      "From the start, if personal data is involved",
+      "Only for banks",
+      "Never"
+     ],
+     "o_en": [
+      "After the incident",
+      "From the start, if personal data is involved",
+      "Only for banks",
+      "Never"
+     ],
+     "a": 1,
+     "e": "Reporting duties are part of preparation, not an afterthought.",
+     "e_en": "Reporting duties are part of preparation, not an afterthought.",
+     "e_ar": "واجب الإبلاغ جزء من التحضير مش حاجة بعدية."
+    }
+   ]
   }
  ]
 }
