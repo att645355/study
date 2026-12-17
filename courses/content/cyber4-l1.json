@@ -1251,6 +1251,415 @@
      "e_ar": "مسح غيرك من غير تصريح هجوم."
     }
    ]
+  },
+  {
+   "n": 4,
+   "t": "الترافيك",
+   "d": "إيه اللي بيعدي · HTTP مقابل HTTPS · traffic analysis · الكوكي على السلك",
+   "dur": "2:30",
+   "ready": true,
+   "v": "media/cy4/l4.mp4",
+   "poster": "media/cy4/l4-poster.jpg",
+   "cc": "media/cy4/l4.vtt",
+   "thumb": "media/cy4/l4-thumb.jpg",
+   "read": [
+    {
+     "h": "إيه اللي بيعدي على الشبكة",
+     "p": [
+      "أي حد على نفس الشبكة، أو في نقطة في الطريق، بيشوف حزم بتمر. السؤال مش «بيشوف ولا لأ» — السؤال «بيشوف منها إيه».",
+      "الهيدرز مكشوفة غالبًا: المصدر، والوجهة، والبورت، واسم الموقع. اللي بيتغير هو المحتوى.",
+      "وعلى HTTP، المحتوى نص كامل: الهيدرز، والكوكي، وكلمة السر من أي فورم."
+     ],
+     "src": "RFC 9110 + OWASP — Transport Layer Security Cheat Sheet"
+    },
+    {
+     "h": "HTTP مقابل HTTPS على السلك",
+     "p": [
+      "HTTP: كل حاجة مقروءة. لو حد سجّل الحزم، عنده الطلب والرد بالكامل.",
+      "HTTPS: المحتوى متشفّر — محدش يقراه ولا يعدّله في الطريق.",
+      "بس حتى مع HTTPS، فيه حاجات بتفضل ظاهرة: اسم الدومين (SNI)، وحجم البيانات، وتوقيت الاتصال. والاستنتاج من دول اسمه traffic analysis.",
+      "يعني التشفير بيحمي المحتوى، مش بيخفي إن فيه اتصال ولا مين بيكلم مين في الغالب."
+     ],
+     "src": "RFC 8446 (SNI, record layer) + NIST SP 800-52"
+    },
+    {
+     "h": "المهاجم بيعمل إيه بالترافيك",
+     "p": [
+      "يقرا: كوكي، أو توكن، أو كلمة سر على اتصال غير مشفّر — وبعدها يدخل بالهوية دي.",
+      "يعدّل: يحقن أو يغيّر في الطلب لو مش محمي بشكل كامل (ده اللي بيسمّوه man-in-the-middle).",
+      "يرسم خريطة: مين بيكلم مين، وامتى، وقد إيه — استعداد لخطوة الحركة الجانبية."
+     ],
+     "src": "OWASP — MITM + NIST SP 800-115"
+    },
+    {
+     "h": "الكوكي على السلك = هوية",
+     "p": [
+      "زي ما شفنا في المستوى اللي فات: الكوكي هي الهوية. اللي يشوفها على الشبكة يبقى إنت، من غير كلمة سر.",
+      "عشان كده Secure على الكوكي (HTTPS بس)، وHttpOnly ضد السكريبت، حاجتين مختلفتين بيحموا من هجومين مختلفين.",
+      "وكمان: الكوكي بتتسجل في سيرفرات وproxies لو الإعداد غلط — فمتحطهاش في URL."
+     ],
+     "src": "RFC 6265 + OWASP — Session Management Cheat Sheet"
+    },
+    {
+     "h": "الدفاع",
+     "p": [
+      "HTTPS على كل حاجة، حتى الصفحات الداخلية والـ APIs بين الخدمات.",
+      "الشبكات المفتوحة: متستخدمهاش لحاجة حساسة، أو استخدم VPN موثوق.",
+      "راقب الـ egress: اتصال خارج لوجهة غريبة، أو في وقت غريب، أو بحجم كبير — ده مؤشر قوي.",
+      "والقاعدة: خلي اللي بيتشاف بلا قيمة — تشفير، وتوكن قصير العمر، ومفيش بيانات حساسة في العناوين."
+     ],
+     "src": "NIST SP 800-41 (Firewalls/Egress) + CISA — Network Monitoring"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "capture حقيقي على 127.0.0.1: الطلب كنص",
+     "src": "$ python3 cap.py\n--- what the wire carries (request) ---\n > GET / HTTP/1.1\n > Host: 127.0.0.1:8099\n > Cookie: session=abc123\n >\n--- response head ---\n < HTTP/1.0 200 OK\n < Server: SimpleHTTP/0.6 Python/3.10.12\n\n# HTTP = الكوكي مكشوفة · على HTTPS كانت هتبقى مشفرة"
+    },
+    {
+     "lang": "terminal",
+     "title": "الاتصالات المفتوحة على الجهاز",
+     "src": "$ ss -tnp state established | head -5\nRecv-Q Send-Q   Local Address:Port        Peer Address:Port\n0      0    [::ffff:169.254.0.21]:8080 [::ffff:10.98.242\n\n# كل اتصال خارج = سطر في خريطة الشبكة"
+    },
+    {
+     "lang": "terminal",
+     "title": "ملاحظة على الأدوات",
+     "src": "# tcpdump مش متاح على الجهاز ده\n# البدائل الحقيقية المستخدمة في الدرس:\n#   ss        = الاتصالات الحالية\n#   cap.py    = capture على loopback بـPython\n# الاسم مش مهم · الفهم هو المهم"
+    }
+   ],
+   "bullets": [
+    "الهيدرز مكشوفة غالبًا · والمحتوى هو اللي بيتغير.",
+    "{{HTTP}} = نص كامل · {{HTTPS}} = مشفّر.",
+    "حتى مع {{HTTPS}} بيبان: {{SNI}} · الحجم · التوقيت.",
+    "{{traffic analysis}} بيستنتج من غير فك تشفير.",
+    "المهاجم: {{read}} · {{modify}} · {{map}}.",
+    "الكوكي على {{HTTP}} = هوية مكشوفة.",
+    "{{cookie}} مسروقة = دخول من غير كلمة سر.",
+    "{{Secure}} = الكوكي على {{HTTPS}} بس.",
+    "{{HttpOnly}} ضد السكريبت · {{Secure}} ضد الشبكة.",
+    "الدفاع: {{HTTPS}} على كل حاجة · حتى الصفحات الداخلية.",
+    "شبكات مفتوحة = مفيش أسرار · أو {{VPN}} موثوق.",
+    "راقب {{egress}}: وجهة غريبة · وقت غريب · حجم كبير.",
+    "{{tcpdump}} مش متاح هنا · البديل {{ss}} + capture بـ{{python socket}}.",
+    "اللي بيتشاف لازم يبقى بلا قيمة."
+   ],
+   "sum": [
+    "اللي مش مشفّر مكشوف",
+    "{{HTTPS}} بيحمي المحتوى",
+    "الشكل والحجم والتوقيت لسه بيبانوا",
+    "{{cookie}} على {{HTTP}} = هوية",
+    "{{Secure}} و{{HttpOnly}} لحاجتين مختلفتين",
+    "راقب {{egress}}",
+    "الدرس الجاي: {{malware}}"
+   ],
+   "terms": [
+    [
+     "traffic",
+     "ترافيك",
+     "ترافيك",
+     "البيانات اللي بتعدي على الشبكة"
+    ],
+    [
+     "plaintext",
+     "نص مكشوف",
+     "بلين تيكست",
+     "بيانات مفيش عليها تشفير"
+    ],
+    [
+     "ciphertext",
+     "نص مشفّر",
+     "سايفر تيكست",
+     "بيانات مشفّرة"
+    ],
+    [
+     "SNI",
+     "اسم الدومين في الاتصال",
+     "إس إن آي",
+     "اسم الموقع بيتبعت في بداية TLS"
+    ],
+    [
+     "traffic analysis",
+     "تحليل الترافيك",
+     "ترافيك أناليسِس",
+     "استنتاج من الحجم والتوقيت"
+    ],
+    [
+     "MITM",
+     "رجل في النص",
+     "إم آي تي إم",
+     "مهاجم في نص الاتصال بيقرا أو يعدّل"
+    ],
+    [
+     "egress",
+     "الترافيك الخارج",
+     "إجريس",
+     "البيانات الخارجة من شبكتك"
+    ],
+    [
+     "sniffing",
+     "تنصت",
+     "سنيفينج",
+     "قراءة حزم الشبكة"
+    ],
+    [
+     "loopback",
+     "الواجهة المحلية",
+     "لوپ باك",
+     "اتصال الجهاز بنفسه 127.0.0.1"
+    ],
+    [
+     "pcap",
+     "ملف حزم",
+     "بي كاب",
+     "ملف فيه حزم مسجلة"
+    ],
+    [
+     "proxy",
+     "وسيط",
+     "بروكسي",
+     "سيرفر بيمر عليه الترافيك"
+    ],
+    [
+     "VPN",
+     "شبكة خاصة",
+     "في بي إن",
+     "نفق مشفّر بينك وبين الشبكة"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What stays readable on an HTTP connection?",
+     "q_en": "What stays readable on an HTTP connection?",
+     "q_ar": "إيه اللي بيفضل مقروء على اتصال HTTP؟",
+     "o": [
+      "Nothing",
+      "Headers, cookies and body",
+      "Only the IP",
+      "Only the DNS name"
+     ],
+     "o_en": [
+      "Nothing",
+      "Headers, cookies and body",
+      "Only the IP",
+      "Only the DNS name"
+     ],
+     "a": 1,
+     "e": "HTTP is plaintext end to end.",
+     "e_en": "HTTP is plaintext end to end.",
+     "e_ar": "HTTP نص من أوله لآخره."
+    },
+    {
+     "q": "What does HTTPS protect?",
+     "q_en": "What does HTTPS protect?",
+     "q_ar": "الـHTTPS بيحمي إيه؟",
+     "o": [
+      "The content in transit",
+      "The server from bugs",
+      "The password policy",
+      "The DNS record"
+     ],
+     "o_en": [
+      "The content in transit",
+      "The server from bugs",
+      "The password policy",
+      "The DNS record"
+     ],
+     "a": 0,
+     "e": "It seals the content between client and server.",
+     "e_en": "It seals the content between client and server.",
+     "e_ar": "بيختم المحتوى بين العميل والسيرفر."
+    },
+    {
+     "q": "Which still leaks with HTTPS?",
+     "q_en": "Which still leaks with HTTPS?",
+     "q_ar": "إيه اللي لسه بيبان مع HTTPS؟",
+     "o": [
+      "The body",
+      "SNI, size and timing",
+      "The cookie value",
+      "The password"
+     ],
+     "o_en": [
+      "The body",
+      "SNI, size and timing",
+      "The cookie value",
+      "The password"
+     ],
+     "a": 1,
+     "e": "Traffic analysis uses exactly those.",
+     "e_en": "Traffic analysis uses exactly those.",
+     "e_ar": "تحليل الترافيك بيستخدم الحاجات دي."
+    },
+    {
+     "q": "What is traffic analysis?",
+     "q_en": "What is traffic analysis?",
+     "q_ar": "تحليل الترافيك إيه؟",
+     "o": [
+      "Decrypting TLS",
+      "Inferring from size and timing",
+      "Breaking passwords",
+      "Reading logs"
+     ],
+     "o_en": [
+      "Decrypting TLS",
+      "Inferring from size and timing",
+      "Breaking passwords",
+      "Reading logs"
+     ],
+     "a": 1,
+     "e": "You learn patterns without decrypting anything.",
+     "e_en": "You learn patterns without decrypting anything.",
+     "e_ar": "بتعرف أنماط من غير فك تشفير."
+    },
+    {
+     "q": "Why is a cookie on HTTP dangerous?",
+     "q_en": "Why is a cookie on HTTP dangerous?",
+     "q_ar": "ليه الكوكي على HTTP خطر؟",
+     "o": [
+      "It expires fast",
+      "Anyone on the path can reuse it as your identity",
+      "It breaks the browser",
+      "It is encrypted twice"
+     ],
+     "o_en": [
+      "It expires fast",
+      "Anyone on the path can reuse it as your identity",
+      "It breaks the browser",
+      "It is encrypted twice"
+     ],
+     "a": 1,
+     "e": "The session is the identity, and it is in the clear.",
+     "e_en": "The session is the identity, and it is in the clear.",
+     "e_ar": "الجلسة هي الهوية وهي مكشوفة."
+    },
+    {
+     "q": "What does the Secure flag do?",
+     "q_en": "What does the Secure flag do?",
+     "q_ar": "صفة Secure بتعمل إيه؟",
+     "o": [
+      "Encrypts the cookie",
+      "Sends it only over HTTPS",
+      "Hides it from scripts",
+      "Deletes it on logout"
+     ],
+     "o_en": [
+      "Encrypts the cookie",
+      "Sends it only over HTTPS",
+      "Hides it from scripts",
+      "Deletes it on logout"
+     ],
+     "a": 1,
+     "e": "It restricts transport; HttpOnly is the script protection.",
+     "e_en": "It restricts transport; HttpOnly is the script protection.",
+     "e_ar": "بتحدد النقل، وHttpOnly بتحمي من السكريبت."
+    },
+    {
+     "q": "What is a MITM attack?",
+     "q_en": "What is a MITM attack?",
+     "q_ar": "هجوم MITM إيه؟",
+     "o": [
+      "A virus on the server",
+      "An attacker in the path reading or modifying traffic",
+      "A stolen backup",
+      "A DNS zone transfer"
+     ],
+     "o_en": [
+      "A virus on the server",
+      "An attacker in the path reading or modifying traffic",
+      "A stolen backup",
+      "A DNS zone transfer"
+     ],
+     "a": 1,
+     "e": "The attacker sits between client and server.",
+     "e_en": "The attacker sits between client and server.",
+     "e_ar": "المهاجم بيقعد بين العميل والسيرفر."
+    },
+    {
+     "q": "What egress pattern is suspicious?",
+     "q_en": "What egress pattern is suspicious?",
+     "q_ar": "أنهي نمط خروج مشبوه؟",
+     "o": [
+      "Regular updates",
+      "Unknown destination at an odd hour with large volume",
+      "HTTPS to your CDN",
+      "DNS to your resolver"
+     ],
+     "o_en": [
+      "Regular updates",
+      "Unknown destination at an odd hour with large volume",
+      "HTTPS to your CDN",
+      "DNS to your resolver"
+     ],
+     "a": 1,
+     "e": "That combination is a classic exfiltration signal.",
+     "e_en": "That combination is a classic exfiltration signal.",
+     "e_ar": "التوليفة دي إشارة تسريب كلاسيكية."
+    },
+    {
+     "q": "Why HTTPS on internal pages too?",
+     "q_en": "Why HTTPS on internal pages too?",
+     "q_ar": "ليه HTTPS على الصفحات الداخلية كمان؟",
+     "o": [
+      "For SEO",
+      "Because the internal network is not automatically safe",
+      "To speed it up",
+      "To avoid cookies"
+     ],
+     "o_en": [
+      "For SEO",
+      "Because the internal network is not automatically safe",
+      "To speed it up",
+      "To avoid cookies"
+     ],
+     "a": 1,
+     "e": "Flat internal networks are where lateral movement lives.",
+     "e_en": "Flat internal networks are where lateral movement lives.",
+     "e_ar": "الشبكات الداخلية المسطحة هي بيئة الحركة الجانبية."
+    },
+    {
+     "q": "Why keep sensitive data out of URLs?",
+     "q_en": "Why keep sensitive data out of URLs?",
+     "q_ar": "ليه نخلي البيانات الحساسة بره الـURL؟",
+     "o": [
+      "URLs are longer",
+      "URLs get logged in proxies and histories",
+      "URLs are encrypted",
+      "URLs are slower"
+     ],
+     "o_en": [
+      "URLs are longer",
+      "URLs get logged in proxies and histories",
+      "URLs are encrypted",
+      "URLs are slower"
+     ],
+     "a": 1,
+     "e": "Anything in the URL tends to end up in logs.",
+     "e_en": "Anything in the URL tends to end up in logs.",
+     "e_ar": "أي حاجة في الURL بتتسجل في اللوجات."
+    },
+    {
+     "q": "Is a private browser window a network protection?",
+     "q_en": "Is a private browser window a network protection?",
+     "q_ar": "النافذة الخاصة في المتصفح حماية شبكة؟",
+     "o": [
+      "Yes",
+      "No, it does not encrypt traffic",
+      "Yes, on wifi",
+      "Only on mobile"
+     ],
+     "o_en": [
+      "Yes",
+      "No, it does not encrypt traffic",
+      "Yes, on wifi",
+      "Only on mobile"
+     ],
+     "a": 1,
+     "e": "It clears local state; the wire is unchanged.",
+     "e_en": "It clears local state; the wire is unchanged.",
+     "e_ar": "بتمسح الحالة المحلية، والسلك زي ما هو."
+    }
+   ]
   }
  ]
 }
