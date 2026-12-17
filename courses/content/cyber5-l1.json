@@ -1965,6 +1965,398 @@
      "e_ar": "لازم تعرف مين معاه المفتاح التاني."
     }
    ]
+  },
+  {
+   "n": 6,
+   "t": "الأتمتة الأمنية",
+   "d": "re · count · baseline · flag · checklist",
+   "dur": "2:38",
+   "ready": true,
+   "v": "media/cy5/l6.mp4",
+   "poster": "media/cy5/l6-poster.jpg",
+   "cc": "media/cy5/l6.vtt",
+   "thumb": "media/cy5/l6-thumb.jpg",
+   "read": [
+    {
+     "h": "أداة صغيرة بخمس خطوات",
+     "p": [
+      "اقرا الملف سطور، طبّق قاعدة على كل سطر، عدّ اللي طابق، قارن بالطبيعي، واطبع تقرير.",
+      "الأداة صغيرة عشان تقدر تقراها كلها وتفهمها — مش سحر في صندوق مقفول.",
+      "والأداة اللي مش مفهومة مش أداة أمان."
+     ],
+     "src": "NIST SP 800-92 (Log Management) + CWE-117 (Log Injection)"
+    },
+    {
+     "h": "قاعدة، مش تقسيم",
+     "p": [
+      "التقسيم بمسافات بيتكسر بأي تغيير في المسافات أو علامات التنصيص.",
+      "التعبير النمطي (re) بيوصف الشكل وبيطلع الحقول بالأسماء.",
+      "والسطر اللي مش مطابق مش بيتعد — سلوك مقصود عشان الأداة متخرفش."
+     ],
+     "src": "Python docs — re + NIST SP 800-92"
+    },
+    {
+     "h": "الرقم لوحده مابيقولش حاجة",
+     "p": [
+      "1414 تثبيت على 4 أيام = متوسط 353 في اليوم.",
+      "ويوم فيه 1059 = تلات أضعاف المتوسط — ده اللي بيحوّل الرقم لإشارة.",
+      "نفس فكرة خط الأساس (baseline) من المستوى الرابع: من غير مرجع مفيش معنى."
+     ],
+     "src": "NIST SP 800-137 (Continuous Monitoring)"
+    },
+    {
+     "h": "علّم، ماتصرفش",
+     "p": [
+      "أداة قراءة: تقرا وتطبع قايمة، والقرار لإنسان.",
+      "أداة تصرف: بتحجب عناوين أو تقتل جلسات أو تمسح ملفات — وأول إنذار كاذب فيها بيوقف شغل حقيقي.",
+      "ابدأ بأداة قراءة، وبعد ما تكتسب ثقة وسّعها، ومع إنسان في الطريق."
+     ],
+     "src": "NIST SP 800-61 Rev 2 + CISA — Automation guidance"
+    },
+    {
+     "h": "قايمة التمن بنود",
+     "p": [
+      "المدخل: allow-list على السيرفر.",
+      "الأسرار: env، ومش في الكود.",
+      "الاستعلامات: parameters بس.",
+      "الأوامر: قايمة بدون shell.",
+      "المسارات: basename ثم realpath ثم القارن.",
+      "التشفير: secrets و compare_digest.",
+      "TLS: الفحص شغال.",
+      "السجلات: ماطلّعش أسرار."
+     ],
+     "src": "OWASP ASVS + OWASP Proactive Controls"
+    },
+    {
+     "h": "التجربة الحقيقية",
+     "p": [
+      "الأداة اشتغلت على سجل حقيقي على الجهاز: /var/log/dpkg.log.",
+      "1414 تثبيت على 4 أيام، متوسط 353.5 في اليوم، وأعلى يوم 2026-03-23 فيه 1059، فعلمت عليه.",
+      "وماغيّرتش حاجة — قرأت وطبعت بس."
+     ],
+     "src": "run on this machine — cap/c5l6_report.py"
+    }
+   ],
+   "code": [
+    {
+     "lang": "python",
+     "title": "c5l6_report.py — أداة قراءة وعلّم",
+     "src": "# c5l6_report.py - read, count, flag, report\nimport re, sys, collections\n\npath = sys.argv[1] if len(sys.argv) > 1 else \"/var/log/dpkg.log\"\nrule = re.compile(r\"^(\\d{4}-\\d\\d-\\d\\d) \\S+ install (\\S+)\")\n\ndays = collections.Counter()\ntotal = 0\nfor line in open(path, errors=\"replace\"):\n    m = rule.match(line)\n    if m:\n        days[m.group(1)] += 1\n        total += 1\n\nprint(\"file    :\", path)\nprint(\"installs:\", total)\navg = total / len(days) if days else 0\nprint(\"days    :\", len(days), \"| avg per day: %.1f\" % avg)\nfor d, c in days.most_common(3):\n    print(\"  %s  %d\" % (d, c))\nflag = sorted(d for d, c in days.items() if c > 2 * avg)\nprint(\"flagged :\", flag or \"none\")"
+    },
+    {
+     "lang": "terminal",
+     "title": "الناتج — تشغيل حقيقي",
+     "src": "$ python3 c5l6_report.py /var/log/dpkg.log\nfile    : /var/log/dpkg.log\ninstalls: 1414\ndays    : 4 | avg per day: 353.5\n  2026-03-23  1059\n  2026-12-12  240\n  2026-02-17  100\nflagged : ['2026-03-23']"
+    }
+   ],
+   "bullets": [
+    "أداة صغيرة: اقرا · قاعدة · عد · علّم · اطبع",
+    "القاعدة {{re}} · مش {{split}}",
+    "السطر اللي مش مطابق مش بيتعد · عشان الأداة متخرفش",
+    "الرقم لوحده مابيقولش حاجة · قارنه بالمتوسط",
+    "{{baseline}} تاني · المتوسط هو المرجع",
+    "علّم · ماتصرفش لوحدك",
+    "أداة قراءة الأول · وبعدين ثقة",
+    "{{false positive}} في أداة بتصرف = ضرر حقيقي",
+    "قايمة المراجعة: مدخل · أسرار · استعلامات · أوامر",
+    "ومعاها: مسارات · تشفير · {{tls}} · سجلات",
+    "السجلات نفسها ماتطلعش أسرار",
+    "القايمة بتتمشي قبل كل {{push}}"
+   ],
+   "sum": [
+    "اقرا · عد · علّم · اطبع",
+    "{{re}} مش {{split}}",
+    "قارن بالمتوسط",
+    "علّم ماتصرفش",
+    "قايمة تمن بنود",
+    "المستوى خلص"
+   ],
+   "terms": [
+    [
+     "automation",
+     "أتمتة",
+     "أوتوميشِن",
+     "تشغيل خطوات ببرنامج بدل اليد"
+    ],
+    [
+     "regex",
+     "تعبير نمطي",
+     "ريدجيكس",
+     "نمط بيوصف شكل النص"
+    ],
+    [
+     "baseline",
+     "خط أساس",
+     "بيزلاين",
+     "السلوك الطبيعي اللي بتقارن بيه"
+    ],
+    [
+     "threshold",
+     "حد",
+     "ثيرشولد",
+     "الرقم اللي بعده تعتبره شاذ"
+    ],
+    [
+     "false positive",
+     "إنذار كاذب",
+     "فولس بوزيتيف",
+     "تنبيه بيطلع مش حقيقي"
+    ],
+    [
+     "read-only",
+     "قراءة فقط",
+     "ريد أونلي",
+     "أداة مابتغيّرش حاجة"
+    ],
+    [
+     "report",
+     "تقرير",
+     "ريبورت",
+     "ملخص مقروء للنتيجة"
+    ],
+    [
+     "checklist",
+     "قايمة مراجعة",
+     "تشيك ليست",
+     "بنود بتمشي عليها قبل التسليم"
+    ],
+    [
+     "log parsing",
+     "تحليل السجلات",
+     "لوج بارسِنغ",
+     "قراءة السجل وتحويله لبيانات"
+    ],
+    [
+     "triage",
+     "فرز الأولويات",
+     "ترياج",
+     "ترتيب النتائج حسب الأهمية"
+    ],
+    [
+     "audit",
+     "مراجعة",
+     "أوديت",
+     "فحص منظم للسجلات والإعدادات"
+    ],
+    [
+     "ship",
+     "تسليم",
+     "شيب",
+     "نشر التغيير للمستخدمين"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What are the five steps of the tool?",
+     "q_en": "What are the five steps of the tool?",
+     "q_ar": "إيه الخمس خطوات بتوع الأداة؟",
+     "o": [
+      "Read, rule, count, flag, report",
+      "Login, scan, block, delete, log",
+      "Buy, install, run, stop, remove",
+      "Open, save, close, print, share"
+     ],
+     "o_en": [
+      "Read, rule, count, flag, report",
+      "Login, scan, block, delete, log",
+      "Buy, install, run, stop, remove",
+      "Open, save, close, print, share"
+     ],
+     "a": 0,
+     "e": "Every step stays visible in the code.",
+     "e_en": "Every step stays visible in the code.",
+     "e_ar": "كل خطوة ظاهرة في الكود."
+    },
+    {
+     "q": "Why use re instead of split?",
+     "q_en": "Why use re instead of split?",
+     "q_ar": "ليه نستخدم re مش split؟",
+     "o": [
+      "re is faster",
+      "split breaks on spacing and quoting",
+      "re is shorter",
+      "split needs a licence"
+     ],
+     "o_en": [
+      "re is faster",
+      "split breaks on spacing and quoting",
+      "re is shorter",
+      "split needs a licence"
+     ],
+     "a": 1,
+     "e": "The shape is the contract, not the whitespace.",
+     "e_en": "The shape is the contract, not the whitespace.",
+     "e_ar": "الشكل هو العقد، مش المسافات."
+    },
+    {
+     "q": "What happens to a line that does not match?",
+     "q_en": "What happens to a line that does not match?",
+     "q_ar": "السطر اللي مش مطابق بيحصل فيه إيه؟",
+     "o": [
+      "It raises an error",
+      "It is simply not counted",
+      "It is deleted",
+      "It stops the run"
+     ],
+     "o_en": [
+      "It raises an error",
+      "It is simply not counted",
+      "It is deleted",
+      "It stops the run"
+     ],
+     "a": 1,
+     "e": "Skipping unknown lines keeps the tool honest.",
+     "e_en": "Skipping unknown lines keeps the tool honest.",
+     "e_ar": "تخطي السطور المجهولة بيخلي الأداة أمينة."
+    },
+    {
+     "q": "Why compare a count to an average?",
+     "q_en": "Why compare a count to an average?",
+     "q_ar": "ليه نقارن العدد بالمتوسط؟",
+     "o": [
+      "To make it bigger",
+      "A number alone has no meaning",
+      "To save memory",
+      "To sort the list"
+     ],
+     "o_en": [
+      "To make it bigger",
+      "A number alone has no meaning",
+      "To save memory",
+      "To sort the list"
+     ],
+     "a": 1,
+     "e": "The baseline gives the number meaning.",
+     "e_en": "The baseline gives the number meaning.",
+     "e_ar": "خط الأساس هو اللي بيدي الرقم معنى."
+    },
+    {
+     "q": "What should an automation tool do first?",
+     "q_en": "What should an automation tool do first?",
+     "q_ar": "أداة الأتمتة تعمل إيه في الأول؟",
+     "o": [
+      "Block traffic",
+      "Read and report only",
+      "Delete files",
+      "Kill sessions"
+     ],
+     "o_en": [
+      "Block traffic",
+      "Read and report only",
+      "Delete files",
+      "Kill sessions"
+     ],
+     "a": 1,
+     "e": "Read-only first, then earn trust.",
+     "e_en": "Read-only first, then earn trust.",
+     "e_ar": "قراءة الأول، وبعدين ثقة."
+    },
+    {
+     "q": "Why is an auto-blocking tool risky?",
+     "q_en": "Why is an auto-blocking tool risky?",
+     "q_ar": "ليه أداة الحجب التلقائي خطر؟",
+     "o": [
+      "It is slow",
+      "One false positive stops real work",
+      "It needs a server",
+      "It costs money"
+     ],
+     "o_en": [
+      "It is slow",
+      "One false positive stops real work",
+      "It needs a server",
+      "It costs money"
+     ],
+     "a": 1,
+     "e": "A wrong block is real damage.",
+     "e_en": "A wrong block is real damage.",
+     "e_ar": "الحجب الغلط ضرر حقيقي."
+    },
+    {
+     "q": "Which log did the tool read here?",
+     "q_en": "Which log did the tool read here?",
+     "q_ar": "الأداة قرات أنهي سجل هنا؟",
+     "o": [
+      "An auth log",
+      "/var/log/dpkg.log",
+      "A web server log",
+      "A firewall log"
+     ],
+     "o_en": [
+      "An auth log",
+      "/var/log/dpkg.log",
+      "A web server log",
+      "A firewall log"
+     ],
+     "a": 1,
+     "e": "A real log already on the machine.",
+     "e_en": "A real log already on the machine.",
+     "e_ar": "سجل حقيقي موجود على الجهاز."
+    },
+    {
+     "q": "What was flagged?",
+     "q_en": "What was flagged?",
+     "q_ar": "إيه اللي اتعلم عليه؟",
+     "o": [
+      "2026-12-12",
+      "2026-03-23",
+      "2026-02-17",
+      "Nothing"
+     ],
+     "o_en": [
+      "2026-12-12",
+      "2026-03-23",
+      "2026-02-17",
+      "Nothing"
+     ],
+     "a": 1,
+     "e": "1059 installs against a 353.5 average.",
+     "e_en": "1059 installs against a 353.5 average.",
+     "e_ar": "1059 تثبيت مقابل متوسط 353.5."
+    },
+    {
+     "q": "Which item belongs on the checklist?",
+     "q_en": "Which item belongs on the checklist?",
+     "q_ar": "أنهي بند مكانه في القايمة؟",
+     "o": [
+      "Queries built by concatenation",
+      "Parameters for every query",
+      "Secrets in the source file",
+      "verify=False for speed"
+     ],
+     "o_en": [
+      "Queries built by concatenation",
+      "Parameters for every query",
+      "Secrets in the source file",
+      "verify=False for speed"
+     ],
+     "a": 1,
+     "e": "The eight checks cover the whole level.",
+     "e_en": "The eight checks cover the whole level.",
+     "e_ar": "التمن بنود بيغطوا المستوى كله."
+    },
+    {
+     "q": "When do you run the checklist?",
+     "q_en": "When do you run the checklist?",
+     "q_ar": "القايمة بتتمشي امتى؟",
+     "o": [
+      "After the incident",
+      "Before every push",
+      "Once a year",
+      "Only for big projects"
+     ],
+     "o_en": [
+      "After the incident",
+      "Before every push",
+      "Once a year",
+      "Only for big projects"
+     ],
+     "a": 1,
+     "e": "It turns the lessons into a habit.",
+     "e_en": "It turns the lessons into a habit.",
+     "e_ar": "بتحوّل الدروس لعادة."
+    }
+   ]
   }
  ]
 }
