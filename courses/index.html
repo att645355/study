@@ -345,7 +345,7 @@ body.playing .cols{padding-top:10px}
 
 <script>
 /* نسخة البناء — بتتغير مع كل نشر عشان الكاش */
-var BUILD='20261217M';
+var BUILD='20261217N';
 function asset(x){ if(!x) return ''; return x.indexOf('?')<0 ? x+'?v='+BUILD : x; }
 /* ================= data ================= */
 const COURSE = {
@@ -958,7 +958,7 @@ function renderUnified(sel){
 
   const v=document.getElementById('v')||app.querySelector('video');
   if(v){ v.addEventListener('timeupdate',()=>{ if(v.duration&&v.currentTime/v.duration>.92) markWatched(L.n); }); }
-  if(/^cy/.test(CUR.id) && L && L.ready){
+  if((/^cy/.test(CUR.id)||CUR.uni) && L && L.ready){
     const pc=app.querySelector('.playcol');
     const panes=['p-vid','p-sum','p-quiz'].map(id=>document.getElementById(id)).filter(Boolean);
     if(pc && panes.length){
@@ -1150,7 +1150,7 @@ function course(sel){
       <div class="plist">${rows}${CUR.id==="db"?bookCard():""}</div>`;
   }
 
-  if(/^cy/.test(CUR.id) && L && L.ready){
+  if((/^cy/.test(CUR.id)||CUR.uni) && L && L.ready){
     const pc=app.querySelector('.playcol');
     const panes=['p-vid','p-sum','p-quiz'].map(id=>document.getElementById(id)).filter(Boolean);
     if(pc && panes.length){
