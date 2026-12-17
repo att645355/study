@@ -345,7 +345,7 @@ body.playing .cols{padding-top:10px}
 
 <script>
 /* نسخة البناء — بتتغير مع كل نشر عشان الكاش */
-var BUILD='20261217Z2';
+var BUILD='20261217Z3';
 function asset(x){ if(!x) return ''; return x.indexOf('?')<0 ? x+'?v='+BUILD : x; }
 /* ================= data ================= */
 const COURSE = {
@@ -714,7 +714,7 @@ function courseCard(c){
   const st=cstate(c.id), done=ls.filter(l=>((st.lessons[l.n]||{}).passed||preDone(c,l.n))).length;
   const pct=(c.done_no_quiz||c.completed)?100:(ls.length?Math.round(done/ls.length*100):0);
   const first=rd.find(l=>!((st.lessons[l.n]||{}).passed||preDone(c,l.n)))||rd[0];
-  const img=c.cover?`<img src="${c.cover}" alt="" onerror="this.style.display='none'">`
+  const img=c.cover?`<img src="${asset(c.cover)}" alt="" onerror="this.style.display='none'">`
     :`<div style="text-align:center;color:#fff"><div style="font-size:44px">${c.emoji||"📘"}</div>
        <div style="color:#b6e23a;font-weight:800">${c.short||""}</div></div>`;
   const hasVid=ls.some(l=>l.v);
@@ -1070,8 +1070,8 @@ function course(sel){
   const head=`
   <div class="phero">
     <div class="pcover">
-      <img src="${CUR.uni?(CUR.logo||CUR.cover):CUR.cover}" alt="">
-      ${CUR.uni?'':`<div class="veil"></div><div class="mini"><img src="${CUR.logo}" alt=""></div>`}
+      <img src="${asset(CUR.uni?(CUR.logo||CUR.cover):CUR.cover)}" alt="">
+      ${CUR.uni?'':`<div class="veil"></div><div class="mini"><img src="${asset(CUR.logo)}" alt=""></div>`}
       <span class="cnt">${ic.list}${ar(LS.length)} ${LS.some(l=>l.v)?'فيديو':'دروس'}</span>
     </div>
     <h1 class="pt">${CUR.title}</h1>
