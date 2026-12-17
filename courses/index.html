@@ -284,9 +284,9 @@ body.playing .cols{padding-top:10px}
   .prow{gap:9px}
   .cols .playcol{display:contents}
   .cols .player{order:1}
-  .cols .plist.side{order:2}
-  .cols .tabs{order:3}
-  .cols .pane{order:4}
+  .cols .tabs{order:2}
+  .cols .pane,.cols .tabrow{order:3}
+  .cols .plist.side{order:4}
   .plist.side{margin:0 12px}
 }
 @media(min-width:760px){
@@ -345,7 +345,7 @@ body.playing .cols{padding-top:10px}
 
 <script>
 /* نسخة البناء — بتتغير مع كل نشر عشان الكاش */
-var BUILD='20261217Y';
+var BUILD='20261217Z';
 function asset(x){ if(!x) return ''; return x.indexOf('?')<0 ? x+'?v='+BUILD : x; }
 /* ================= data ================= */
 const COURSE = {
@@ -646,7 +646,7 @@ const COURSES = {
        cover:"media/tr/cover.jpg", logo:"media/tr/logo.png", views:"—",
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
   tr2: {id:"tr2", title:"التداول من الصفر · مستوى ٢", desc:"المستوى التاني: الأوامر والتنفيذ، بنية السوق، المناطق، المؤشرات، الجلسات والأخبار، خطة التداول، ورياضيات الحجم. تعليم بس — مفيش نصايح مالية ولا وعود ربح.",
-       cover:"media/tr2/cover.jpg", logo:"media/tr2/logo.png", views:"—", prewatched:[7], completed:true,
+       cover:"media/tr2/cover.jpg", logo:"media/tr2/logo.png", views:"—",
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
   trp: {id:"trp", title:"إزاي بيشتغل تطبيق التداول من جوه", desc:"وحدة من كورس التداول: مين مين في المنظومة، رحلة الأوردر، المنصة بتكسب منين، بروكر حقيقي ولا CFD، شغل المالك، ومخاطر ومصايد. تعليم بس — مش نصيحة استثمارية.",
        cover:"media/trp/cover.jpg", logo:"media/trp/logo.png", views:"—",
@@ -1035,6 +1035,8 @@ function course(sel){
   const LS=CUR.lessons;
   sel=Math.min(Math.max(sel||1,1),LS.length);
   if(CUR.id==="db" && CUR.ready){ renderUnified(sel); return; }
+  /* كورسات التداول الداخلية والمستوى ٢ بنفس شكل تبويبات السايبر */
+  const TABROW = /^cy/.test(CUR.id) || !!CUR.uni || CUR.id==="trp" || CUR.id==="tr2";
   const L=LS.find(x=>x.n===sel), st=lstate(L.n), p=prog(), nx=nextLesson();
   const fav=!!cstate().fav;
   const wl=(CUR.termsByLesson&&CUR.termsByLesson[L.n])||[];
@@ -1100,7 +1102,7 @@ function course(sel){
                   ?`<div class="soonbox" style="min-height:auto;padding:14px;text-align:center;line-height:1.9">الدرس ده مكتوب على شكل كتاب — الشرح تحت، وبعده أمثلة وتمارين وأسئلة.</div>`
                   :`<div class="soonbox">فيديو الدرس هيتسجل قريب — الشرح الكامل تحت</div>`)}
         </div>
-        ${CUR.id==="semi"?"":wordsHtml}
+        ${(CUR.id==="semi"||TABROW)?"":wordsHtml}
         ${stepsHtml}
         <div class="tabs">
           <button class="on" data-tab="vid">الشرح</button>
@@ -1150,7 +1152,7 @@ function course(sel){
       <div class="plist">${rows}${CUR.id==="db"?bookCard():""}</div>`;
   }
 
-  if((/^cy/.test(CUR.id)||CUR.uni) && L && L.ready){
+  if(TABROW && L && L.ready){
     const pc=app.querySelector('.playcol');
     const panes=['p-vid','p-sum','p-quiz'].map(id=>document.getElementById(id)).filter(Boolean);
     if(pc && panes.length){
