@@ -1,6 +1,6 @@
 /* كورسات الكلية: تسجيل المادة + صفحة قائمة المواد + محتوى الشرح (ملف المحاضرة + السبورة) */
 (function(){
-  var BUILD='20261217N'; /* نفس رقم نسخة index.html */
+  var BUILD='20261218A'; /* نفس رقم نسخة index.html */
   var DATA=null, pending=false;
 
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
