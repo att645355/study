@@ -290,59 +290,114 @@
   ],
   "quiz": [
    {
-    "q": "السيليكون عنده كام إلكترون تكافؤ؟",
+    "q": "How many valence electrons does silicon have?",
+    "q_en": "How many valence electrons does silicon have?",
+    "q_ar": "السيليكون عنده كام إلكترون تكافؤ؟",
     "o": [
      "4",
      "5",
      "3",
      "8"
     ],
-    "a": 0,
-    "why": "٤ إلكترونات — وده اللي بيخليه في النص بين الموصل والعازل."
-   },
-   {
-    "q": "تطعيم نوع n بيضيف إيه؟",
-    "o": [
-     "إلكترونات حرة",
-     "فجوات",
-     "بروتونات",
-     "عازل"
+    "o_en": [
+     "4",
+     "5",
+     "3",
+     "8"
     ],
     "a": 0,
-    "why": "ذرة بخمسة إلكترونات تكافؤ بتسيب إلكترون حر."
+    "e": "Four valence electrons — that puts it between a conductor and an insulator.",
+    "e_en": "Four valence electrons — that puts it between a conductor and an insulator.",
+    "e_ar": "٤ إلكترونات — وده اللي بيخليه بين الموصل والعازل.",
+    "why": "Four valence electrons — that puts it between a conductor and an insulator."
    },
    {
-    "q": "منطقة الاستنزاف بتعمل إيه؟",
+    "q": "What does n-type doping add?",
+    "q_en": "What does n-type doping add?",
+    "q_ar": "تطعيم نوع n بيضيف إيه؟",
     "o": [
-     "حاجز جهد عند الوصلة",
-     "توصيل دائم",
-     "تكبير الإشارة",
-     "تخزين شحنة كبيرة"
+     "Free electrons",
+     "Holes",
+     "Protons",
+     "An insulator"
+    ],
+    "o_en": [
+     "Free electrons",
+     "Holes",
+     "Protons",
+     "An insulator"
     ],
     "a": 0,
-    "why": "الإلكترونات والفجوات بتتعادل وتترك منطقة فيها حاجز جهد."
+    "e": "A pentavalent atom leaves one free electron.",
+    "e_en": "A pentavalent atom leaves one free electron.",
+    "e_ar": "ذرة بخمسة إلكترونات تكافؤ بتسيب إلكترون حر.",
+    "why": "A pentavalent atom leaves one free electron."
    },
    {
-    "q": "جهد العتبة للدايود السيليكون تقريبًا كام؟",
+    "q": "What does the depletion region create?",
+    "q_en": "What does the depletion region create?",
+    "q_ar": "منطقة الاستنزاف بتعمل إيه؟",
     "o": [
-     "0.7 فولت",
-     "0.2 فولت",
-     "3 فولت",
-     "12 فولت"
+     "A potential barrier at the junction",
+     "Permanent conduction",
+     "Signal amplification",
+     "Large charge storage"
+    ],
+    "o_en": [
+     "A potential barrier at the junction",
+     "Permanent conduction",
+     "Signal amplification",
+     "Large charge storage"
     ],
     "a": 0,
-    "why": "حوالي 0.7V."
+    "e": "Electrons and holes recombine and leave a potential barrier.",
+    "e_en": "Electrons and holes recombine and leave a potential barrier.",
+    "e_ar": "الإلكترونات والفجوات بتتعادل وتترك حاجز voltage.",
+    "why": "Electrons and holes recombine and leave a potential barrier."
    },
    {
-    "q": "لو سخّنا شبه موصل نقي، موصليته بتعمل إيه؟",
+    "q": "What is the barrier voltage of a silicon diode?",
+    "q_en": "What is the barrier voltage of a silicon diode?",
+    "q_ar": "جهد العتبة للدايود السيليكون تقريبًا كام؟",
     "o": [
-     "تزيد",
-     "تقل",
-     "تفضل ثابتة",
-     "تبقى صفر"
+     "0.7 V",
+     "0.2 V",
+     "3 V",
+     "12 V"
+    ],
+    "o_en": [
+     "0.7 V",
+     "0.2 V",
+     "3 V",
+     "12 V"
     ],
     "a": 0,
-    "why": "الحرارة بتكسر روابط وتحرر إلكترونات — عكس المعادن."
+    "e": "About 0.7 V for silicon.",
+    "e_en": "About 0.7 V for silicon.",
+    "e_ar": "حوالي 0.7 V للسيليكون.",
+    "why": "About 0.7 V for silicon."
+   },
+   {
+    "q": "If a pure semiconductor is heated, what happens to its conductivity?",
+    "q_en": "If a pure semiconductor is heated, what happens to its conductivity?",
+    "q_ar": "لو سخّنا شبه موصل نقي، موصليته بتعمل إيه؟",
+    "o": [
+     "It increases",
+     "It decreases",
+     "It stays the same",
+     "It becomes zero"
+    ],
+    "o_en": [
+     "It increases",
+     "It decreases",
+     "It stays the same",
+     "It becomes zero"
+    ],
+    "a": 0,
+    "e": "Heat breaks bonds and frees electrons — the opposite of metals.",
+    "e_en": "Heat breaks bonds and frees electrons — the opposite of metals.",
+    "e_ar": "الحرارة بتكسر روابط وتحرر إلكترونات — عكس المعادن.",
+    "why": "Heat breaks bonds and frees electrons — the opposite of metals."
    }
   ],
   "video": null,
