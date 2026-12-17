@@ -1884,6 +1884,425 @@
      "e_ar": "الـrate limiting بتبطّئ التخمين، وMFA بتمنع الدخول حتى لو الكلمة صح."
     }
    ]
+  },
+  {
+   "n": 5,
+   "t": "SQL injection",
+   "d": "بيانات بقت كود · استعلام محلي حقيقي · parameterized queries",
+   "dur": "2:40",
+   "ready": true,
+   "v": "media/cy3/l5.mp4",
+   "poster": "media/cy3/l5-poster.jpg",
+   "cc": "media/cy3/l5.vtt",
+   "thumb": "media/cy3/l5-thumb.jpg",
+   "read": [
+    {
+     "h": "الفكرة: البيانات لما تبقى كود",
+     "p": [
+      "التطبيق بيبني استعلام SQL من نص. لو النص ده اتبني بلزق (concatenation) مع مدخل المستخدم، المدخل بيبقى جزء من الكود اللي بيتنفذ.",
+      "اسم الفكرة: injection. البيانات المفروض تفضل بيانات؛ لما بتتحول لكود، التطبيق بقى بيشغّل كلام المستخدم.",
+      "نفس الفكرة موجودة بره SQL: command injection في الأوامر، template injection في القوالب، وحتى في استعلامات واجهات API. الشكل بيتغير والمبدأ واحد.",
+      "والمدخل مش لازم يكون فورم: ممكن يكون URL parameter، أو هيدر، أو قيمة جوّه JSON."
+     ],
+     "src": "OWASP Top 10 (2021) — A03:2021 Injection + OWASP WSTG — WSTG-INPV-05 (SQL Injection)"
+    },
+    {
+     "h": "المثال المحلي: صف واحد مقابل كل الصفوف",
+     "p": [
+      "عملت داتابيز sqlite محلية للدرس فيها جدول users بتلات مستخدمين وهميين. الاستعلام العادي select id,name,role from users where name='ahmed' بيرجّع صف واحد.",
+      "لما القيمة تتبني باللزق، والمدخل فيه شرط صحيح دايمًا، الفلترة بتلغي نفسها والاستعلام بيرجّع كل الصفوف — ومنها حساب admin.",
+      "ده مش سحر: الـ SQL شاف نص، وعلامة التنصيص اللي في المدخل قفلت النص، والجزء اللي بعدها بقى شرط في الاستعلام.",
+      "خد بالك: دي داتابيز محلية عملتها بنفسي — مفيش أي موقع حقيقي في المثال."
+     ],
+     "src": "OWASP WSTG — WSTG-INPV-05 + SQLite documentation (parameter binding)"
+    },
+    {
+     "h": "فين بتظهر الثغرة",
+     "p": [
+      "أي مكان بيتلزق فيه نص: WHERE في فورم الدخول أو البحث، ORDER BY في ترتيب النتائج، LIKE في البحث، اسم الجدول أو العمود في لوحات التحكم، وLIMIT في رقم الصفحة.",
+      "والضرر مش قراية بس. الحقنة اللي بتغيّر البيانات (UPDATE / DELETE) أخطر، لأنها بتضيّع بيانات أو بتغيّرها من غير ما حد يحس.",
+      "وفي حالات، الحقنة بتتجاوز تسجيل الدخول بالكامل — الاستعلام بيرجّع صف، والتطبيق بيفتكر إن ده المستخدم.",
+      "وممكن كمان تسريب بنية الداتابيز من رسائل الخطأ، وده اللي بيخلي المهاجم يعرف يبني الحقنة الجاية."
+     ],
+     "src": "OWASP WSTG — WSTG-INPV-05 (Testing for SQL Injection)"
+    },
+    {
+     "h": "الدفاع الأول: parameterized queries",
+     "p": [
+      "الفكرة: الاستعلام نفسه ثابت، والقيمة بتوصل كـ parameter منفصل. الداتابيز بتفهم إن دي قيمة، مش جزء من النص.",
+      "بكده مهما كتب المستخدم، مستحيل يتحول لكود — حتى لو فيه علامات تنصيص أو or أو أي حاجة.",
+      "في sqlite: select id,name,role from users where name = :name مع .parameter set. وفي Python: cursor.execute(\"... where name = ?\", (name,)). وفي أي لغة تانية نفس الفكرة: placeholders، مش لزق.",
+      "وخد بالك: الـ ORM بيحمي لو استخدمت الـ bindings بتاعته. لو بنيت الاستعلام بنص ولزقته، الحماية اتكسرت."
+     ],
+     "src": "OWASP — SQL Injection Prevention Cheat Sheet (Query Parameterization)"
+    },
+    {
+     "h": "الدفاع التاني والتالت: صلاحيات وأخطاء",
+     "p": [
+      "حساب الداتابيز اللي التطبيق بيستخدمه لازم يكون بأقل صلاحية: قراية الجداول اللي محتاجها بس، ومش root ولا db_owner. لو الحقنة حصلت، الضرر بيبقى محدود.",
+      "رسائل الخطأ لازم تكون عامة. رسالة فيها نص الـ SQL أو اسم الجدول أو مسار الملف = خريطة مجانية للمهاجم.",
+      "التحقق من المدخلات (نوعه، طوله، شكله) بيقلل السطح، بس مش بديل عن parameterized queries — لأن التحقق ممكن يغفل حالة.",
+      "والـ WAF طبقة زيادة بتصعّب الهجوم، بس مش إصلاح للثغرة: الثغرة في الكود، والحل في الكود."
+     ],
+     "src": "OWASP — SQL Injection Prevention Cheat Sheet (Least Privilege, Error Handling)"
+    },
+    {
+     "h": "إزاي تختبر تطبيقك إنت",
+     "p": [
+      "ابحث في الكود عن أي مكان بيبني SQL بنص: string concatenation، أو f-string، أو + بين نص وقيمة. ده المكان اللي تبدأ منه.",
+      "جرّب على نسخة تجريبية من عندك: قيمة فيها علامة تنصيص، وشوف هل بترجع نتيجة غريبة أو خطأ SQL. (على تطبيقك إنت، مش على موقع غيرك.)",
+      "بعد الإصلاح، أعد نفس الاختبار: القيمة لازم تتعامل كبيانات، والنتيجة تكون «مفيش صفوف» زي ما شفت في الدرس.",
+      "وسجّل الفحص في checklist المشروع — الدرس التاسع بيجمع الـ checklist كلها في مكان واحد."
+     ],
+     "src": "OWASP WSTG — WSTG-INPV-05 + OWASP ASVS v4 §5.3 (Input Validation)"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "الداتابيز المحلية: الجدول والعدد",
+     "src": "$ sqlite3 demo.db \".schema users\"\nCREATE TABLE users(id integer primary key, name text, role text);\n\n$ sqlite3 demo.db \"select count(*) from users;\"\n3\n\n# داتابيز محلية للدرس · 3 مستخدمين وهميين"
+    },
+    {
+     "lang": "terminal",
+     "title": "الاستعلام العادي: صف واحد",
+     "src": "$ sqlite3 demo.db \"select id,name,role from users where name='ahmed';\"\n1|ahmed|student\n\n# القيمة جزء من النص · النتيجة صف واحد"
+    },
+    {
+     "lang": "terminal",
+     "title": "لما القيمة تتبني باللزق",
+     "src": "# نفس الاستعلام، بس القيمة جاية من المستخدم:\n# input = ahmed' or '1'='1\n$ sqlite3 demo.db \"select ... where name='ahmed' or '1'='1';\"\n1|ahmed|student\n2|sara|admin\n3|omar|student\n\n# الشرط صحيح دايمًا · الفلترة اتلغت"
+    },
+    {
+     "lang": "terminal",
+     "title": "نفس المدخل بالطريقة الآمنة",
+     "src": "$ sqlite3 demo.db\nsqlite> .parameter set :name \"ahmed' or '1'='1\"\nsqlite> select id,name,role from users where name = :name;\n\n# مفيش صفوف — القيمة اتعاملت كبيانات مش كود"
+    }
+   ],
+   "bullets": [
+    "{{injection}} = البيانات بتتحول لكود · وده اسم العيلة كلها.",
+    "الاستعلام المبني بـ{{string concatenation}} = ثغرة محتملة.",
+    "المدخل بيفتح {{string}} ويضيف {{condition}} · والفلترة بتلغي نفسها.",
+    "{{' or '1'='1}} = شرط صحيح دايمًا = كل الصفوف.",
+    "الضرر: قراية · تعديل · حذف · تجاوز تسجيل الدخول.",
+    "المكان: {{WHERE}} · {{ORDER BY}} · {{LIKE}} · {{table name}} · {{LIMIT}}.",
+    "الدفاع الأول: {{parameterized queries}} · الاستعلام ثابت والقيمة parameter.",
+    "{{parameterized}} = القيمة مستحيل تتحول لـ{{SQL}}.",
+    "{{ORM}} بيحمي لو استخدمت {{bindings}} · واللزق بيكسر الحماية.",
+    "الدفاع التاني: حساب داتابيز {{least privilege}} · مش {{root}}.",
+    "الدفاع التالت: رسائل خطأ من غير {{SQL}} ولا أسماء جداول.",
+    "{{input validation}} بتقلل السطح · مش بديل عن {{parameterized}}.",
+    "{{WAF}} طبقة زيادة · مش إصلاح للثغرة.",
+    "القاعدة: البيانات تفضل بيانات · والكود يفضل كود."
+   ],
+   "sum": [
+    "{{injection}} = بيانات بقت كود",
+    "اللزق في الاستعلام = ثغرة",
+    "{{' or '1'='1}} = كل الصفوف",
+    "الضرر مش قراية بس · تعديل وحذف",
+    "{{parameterized queries}} هي الحل",
+    "حساب داتابيز {{least privilege}}",
+    "رسائل خطأ من غير تفاصيل",
+    "الدرس الجاي: {{XSS}}"
+   ],
+   "terms": [
+    [
+     "SQL injection",
+     "حقن استعلامات",
+     "إس كيو إل إنجكشن",
+     "مدخل مستخدم بيتحول لكود SQL"
+    ],
+    [
+     "injection",
+     "حقن",
+     "إنجكشن",
+     "فكرة عامة: البيانات بقت كود"
+    ],
+    [
+     "string concatenation",
+     "لزق نصوص",
+     "سترينج كونكاتينيشِن",
+     "بناء الاستعلام بلزق النص مع القيمة"
+    ],
+    [
+     "parameterized query",
+     "استعلام بمعاملات",
+     "باراميتَرايزد كويري",
+     "استعلام ثابت والقيمة بتوصل منفصلة"
+    ],
+    [
+     "placeholder",
+     "عنصر بديل",
+     "بليس هولدر",
+     "علامة زي ? أو :name مكان القيمة"
+    ],
+    [
+     "bindings",
+     "ربط القيم",
+     "بايندينجز",
+     "ربط القيمة بالـplaceholder"
+    ],
+    [
+     "ORM",
+     "طبقة كائنات",
+     "أو آر إم",
+     "طبقة بتتعامل مع الداتابيز بكود"
+    ],
+    [
+     "least privilege",
+     "أقل صلاحية",
+     "ليست بريفيلِج",
+     "الحساب ياخد أقل صلاحيات ممكنة"
+    ],
+    [
+     "input validation",
+     "تحقق من المدخل",
+     "إنپوت فالديشِن",
+     "فحص شكل وقيمة المدخل"
+    ],
+    [
+     "WAF",
+     "جدار حماية تطبيقات",
+     "دبليو إيه إف",
+     "فلتر HTTP قدام التطبيق"
+    ],
+    [
+     "schema",
+     "بنية الداتابيز",
+     "سكيما",
+     "الجداول والأعمدة وأنواعها"
+    ],
+    [
+     "sqlite",
+     "داتابيز ملف",
+     "إس كيو لايت",
+     "داتابيز صغيرة في ملف واحد"
+    ],
+    [
+     "boolean condition",
+     "شرط منطقي",
+     "بولين كونديشِن",
+     "شرط بيرجع صح أو غلط"
+    ],
+    [
+     "error message",
+     "رسالة خطأ",
+     "إيرور ميسيج",
+     "اللي السيرفر بيرجعه عند الفشل — ممكن تسرّب معلومات"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What makes SQL injection possible?",
+     "q_en": "What makes SQL injection possible?",
+     "q_ar": "إيه اللي بيخلي الـSQL injection ممكن؟",
+     "o": [
+      "Using a database at all",
+      "Building the query by concatenating user input",
+      "Using HTTPS",
+      "Storing passwords hashed"
+     ],
+     "o_en": [
+      "Using a database at all",
+      "Building the query by concatenating user input",
+      "Using HTTPS",
+      "Storing passwords hashed"
+     ],
+     "a": 1,
+     "e": "When user input is pasted into the query text, it can become code.",
+     "e_en": "When user input is pasted into the query text, it can become code.",
+     "e_ar": "لما مدخل المستخدم بيتلزق في نص الاستعلام، ممكن يتحول لكود."
+    },
+    {
+     "q": "What does the condition ' or '1'='1 do?",
+     "q_en": "What does the condition ' or '1'='1 do?",
+     "q_ar": "الشرط ' or '1'='1 بيعمل إيه؟",
+     "o": [
+      "Deletes the table",
+      "Makes the filter always true",
+      "Encrypts the query",
+      "Limits the rows to one"
+     ],
+     "o_en": [
+      "Deletes the table",
+      "Makes the filter always true",
+      "Encrypts the query",
+      "Limits the rows to one"
+     ],
+     "a": 1,
+     "e": "An always-true condition returns every row, as the local demo shows.",
+     "e_en": "An always-true condition returns every row, as the local demo shows.",
+     "e_ar": "شرط صحيح دايمًا بيرجّع كل الصفوف، زي ما المثال المحلي وضّح."
+    },
+    {
+     "q": "Which is the correct defence against SQL injection?",
+     "q_en": "Which is the correct defence against SQL injection?",
+     "q_ar": "الدفاع الصح ضد الـSQL injection إيه؟",
+     "o": [
+      "Hiding the error page",
+      "Parameterized queries",
+      "Longer passwords",
+      "A bigger WAF rule set"
+     ],
+     "o_en": [
+      "Hiding the error page",
+      "Parameterized queries",
+      "Longer passwords",
+      "A bigger WAF rule set"
+     ],
+     "a": 1,
+     "e": "The query stays fixed and the value travels as a parameter, so it can never become SQL.",
+     "e_en": "The query stays fixed and the value travels as a parameter, so it can never become SQL.",
+     "e_ar": "الاستعلام يفضل ثابت والقيمة توصل parameter، فمستحيل تبقى SQL."
+    },
+    {
+     "q": "Does a WAF fix the vulnerability?",
+     "q_en": "Does a WAF fix the vulnerability?",
+     "q_ar": "الـWAF بتصلّح الثغرة؟",
+     "o": [
+      "Yes, completely",
+      "No, it only adds a layer",
+      "Yes, if it is cloud based",
+      "Yes, with HTTPS"
+     ],
+     "o_en": [
+      "Yes, completely",
+      "No, it only adds a layer",
+      "Yes, if it is cloud based",
+      "Yes, with HTTPS"
+     ],
+     "a": 1,
+     "e": "The bug is in the code; a WAF only makes exploitation harder.",
+     "e_en": "The bug is in the code; a WAF only makes exploitation harder.",
+     "e_ar": "الثغرة في الكود، والـWAF بتصعّب الاستغلال بس."
+    },
+    {
+     "q": "Why should the database user have least privilege?",
+     "q_en": "Why should the database user have least privilege?",
+     "q_ar": "ليه حساب الداتابيز يبقى بأقل صلاحية؟",
+     "o": [
+      "To make queries faster",
+      "To limit the damage if injection happens",
+      "To save disk space",
+      "To avoid backups"
+     ],
+     "o_en": [
+      "To make queries faster",
+      "To limit the damage if injection happens",
+      "To save disk space",
+      "To avoid backups"
+     ],
+     "a": 1,
+     "e": "A limited account cannot drop or read tables it never needed.",
+     "e_en": "A limited account cannot drop or read tables it never needed.",
+     "e_ar": "الحساب المحدود مش هيقدر يحذف أو يقرا جداول مش محتاجها."
+    },
+    {
+     "q": "What is a placeholder in a parameterized query?",
+     "q_en": "What is a placeholder in a parameterized query?",
+     "q_ar": "الـplaceholder في الاستعلام الآمن إيه؟",
+     "o": [
+      "A comment in the SQL",
+      "A marker like ? or :name where the value goes",
+      "A copy of the query",
+      "A cache key"
+     ],
+     "o_en": [
+      "A comment in the SQL",
+      "A marker like ? or :name where the value goes",
+      "A copy of the query",
+      "A cache key"
+     ],
+     "a": 1,
+     "e": "The value is bound to the marker and sent separately from the query text.",
+     "e_en": "The value is bound to the marker and sent separately from the query text.",
+     "e_ar": "القيمة بتتربط بالعلامة وبتتبعت منفصلة عن نص الاستعلام."
+    },
+    {
+     "q": "Which places can be injectable?",
+     "q_en": "Which places can be injectable?",
+     "q_ar": "أنهي أماكن ممكن تكون قابلة للحقن؟",
+     "o": [
+      "Only the login form",
+      "Only search boxes",
+      "WHERE, ORDER BY, LIKE, table names, LIMIT",
+      "Only POST bodies"
+     ],
+     "o_en": [
+      "Only the login form",
+      "Only search boxes",
+      "WHERE, ORDER BY, LIKE, table names, LIMIT",
+      "Only POST bodies"
+     ],
+     "a": 2,
+     "e": "Any value pasted into SQL is a candidate, not just the login form.",
+     "e_en": "Any value pasted into SQL is a candidate, not just the login form.",
+     "e_ar": "أي قيمة بتتلزق في SQL ممكن تكون ثغرة، مش فورم الدخول بس."
+    },
+    {
+     "q": "Does input validation replace parameterized queries?",
+     "q_en": "Does input validation replace parameterized queries?",
+     "q_ar": "التحقق من المدخلات بيغني عن parameterized queries؟",
+     "o": [
+      "Yes",
+      "No, it only reduces the surface",
+      "Yes, if it uses regex",
+      "Only in sqlite"
+     ],
+     "o_en": [
+      "Yes",
+      "No, it only reduces the surface",
+      "Yes, if it uses regex",
+      "Only in sqlite"
+     ],
+     "a": 1,
+     "e": "Validation helps, but the query must still separate code from data.",
+     "e_en": "Validation helps, but the query must still separate code from data.",
+     "e_ar": "التحقق بيساعد، لكن الاستعلام لازم يفضل فاصل بين الكود والبيانات."
+    },
+    {
+     "q": "Why are detailed SQL error messages dangerous?",
+     "q_en": "Why are detailed SQL error messages dangerous?",
+     "q_ar": "ليه رسائل خطأ SQL المفصّلة خطر؟",
+     "o": [
+      "They slow the server",
+      "They leak schema and query structure",
+      "They break cookies",
+      "They change the status code"
+     ],
+     "o_en": [
+      "They slow the server",
+      "They leak schema and query structure",
+      "They break cookies",
+      "They change the status code"
+     ],
+     "a": 1,
+     "e": "They hand the attacker a map of your tables and query shapes.",
+     "e_en": "They hand the attacker a map of your tables and query shapes.",
+     "e_ar": "بتدّي المهاجم خريطة للجداول وشكل الاستعلامات."
+    },
+    {
+     "q": "In the safe run in the lesson, what did the same input return?",
+     "q_en": "In the safe run in the lesson, what did the same input return?",
+     "q_ar": "في التشغيل الآمن في الدرس، نفس المدخل رجّع إيه؟",
+     "o": [
+      "Every row",
+      "No rows",
+      "An error",
+      "The admin row"
+     ],
+     "o_en": [
+      "Every row",
+      "No rows",
+      "An error",
+      "The admin row"
+     ],
+     "a": 1,
+     "e": "Bound as a parameter it is just a string, so nothing matches — zero rows.",
+     "e_en": "Bound as a parameter it is just a string, so nothing matches — zero rows.",
+     "e_ar": "اتعامل كنص عادي، فمفيش صفوف اتطابقت."
+    }
+   ]
   }
  ]
 }
