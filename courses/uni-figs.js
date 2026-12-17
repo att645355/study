@@ -1071,7 +1071,7 @@ u3c_resist:()=>wrap(`
 u3c_ohm:()=>wrap(`
  ${T(320,40,'Ohm\u2019s law — the current enters the + terminal',C.am,18)}
  ${R(210,90,220,120,C.wh,2.8,'#0b1a26',12)}
- ${T(240,80,'+',C.wh,22)}${T(400,80,'\u2212',C.wh,22)}
+ ${T(240,80,'+',C.wh,22)}${T(400,80,'−',C.wh,22)}
  ${AR(110,150,204,150,C.cy,3)}${T(110,124,'i',C.cy,19)}
  ${T(320,170,'v = i R',C.wh,26)}
  ${T(320,250,'R = v / i   ·   i = v / R',C.cy,17)}
@@ -1117,8 +1117,8 @@ u3c_kcl:()=>wrap(`
 u3c_kvl:()=>wrap(`
  ${T(320,40,'KVL — the voltages around a loop add to zero',C.am,18)}
  ${L(120,120,520,120,C.wh)}${L(120,120,120,340,C.wh)}${L(520,120,520,340,C.wh)}${L(120,340,520,340,C.wh)}
- ${T(200,110,'+',C.ok,20)}${T(280,110,'\u2212',C.rd,20)}
- ${T(200,360,'\u2212',C.rd,20)}${T(280,360,'+',C.ok,20)}
+ ${T(200,110,'+',C.ok,20)}${T(280,110,'−',C.rd,20)}
+ ${T(200,360,'−',C.rd,20)}${T(280,360,'+',C.ok,20)}
  ${P('M170,150 q150,40 300,0',C.cy,2.6)}
  ${AR(470,150,500,150,C.cy,2.4)}
  ${T(320,250,'− v₁ + v₂ − v₃ + v₄ = 0',C.wh,22)}
@@ -1182,8 +1182,8 @@ function renderFig(vis){
 Object.assign(FIG,{
 u5_steps:()=>wrap(`
  ${T(320,40,'How to start any exercise',C.am,19)}
- ${[['1','pick a reference node \u2192 0 V'],['2','label the rest v\u2081, v\u2082, v\u2083 \u2026'],
-    ['3','write KCL at every unknown node'],['4','number of equations = n \u2212 1']]
+ ${[['1','pick a reference node → 0 V'],['2','label the rest v₁, v₂, v\u2083 …'],
+    ['3','write KCL at every unknown node'],['4','number of equations = n − 1']]
    .map((r,i)=>{const y=82+i*84;
      return R(70,y,500,66,i===3?C.ok:C.dim,2.4,i===3?'#0f2016':'#0b1420',12)+
             Ci(108,y+33,19,i===3?C.ok:C.cy,2.2)+T(108,y+40,r[0],i===3?C.ok:C.cy,19)+
@@ -1194,26 +1194,26 @@ u5_supernode:()=>wrap(`
  ${T(320,40,'Supernode \u2014 a voltage source between two nodes',C.am,18)}
  ${R(110,110,420,150,'#22344a',2.4,'#0c1622',14)}
  ${Ci(190,200,10,C.cy)}${Ci(450,200,10,C.cy)}
- ${T(190,180,'v\u2081',C.cy,18)}${T(450,180,'v\u2082',C.cy,18)}
+ ${T(190,180,'v₁',C.cy,18)}${T(450,180,'v₂',C.cy,18)}
  ${R(300,180,60,40,C.am,2.6,'#20180a',6)}${T(330,206,'V\u209b',C.am,15)}
  ${L(200,200,296,200,C.wh)}${L(364,200,440,200,C.wh)}
- ${AR(190,240,190,300,C.ok,2.6)}${T(160,282,'i\u2081',C.ok,16)}
- ${AR(450,240,450,300,C.ok,2.6)}${T(480,282,'i\u2082',C.ok,16)}
+ ${AR(190,240,190,300,C.ok,2.6)}${T(160,282,'i₁',C.ok,16)}
+ ${AR(450,240,450,300,C.ok,2.6)}${T(480,282,'i₂',C.ok,16)}
  ${T(320,330,'KCL on the whole box as ONE node',C.wh,17)}
- ${T(320,372,'v\u2081 \u2212 v\u2082 = V\u209b',C.cy,20)}
+ ${T(320,372,'v₁ − v₂ = V\u209b',C.cy,20)}
  ${T(320,424,'two equations, not one unsolvable node',C.gr,15)}
- ${T(320,462,'dependent source \u2192 its own relation, e.g. v\u2082 = 3v\u2081',C.ok,15)}`,640,540),
+ ${T(320,462,'dependent source → its own relation, e.g. v₂ = 3v₁',C.ok,15)}`,640,540),
 u5_mesh:()=>wrap(`
  ${T(320,40,'Mesh analysis \u2014 one current per mesh, all clockwise',C.am,18)}
  ${R(90,110,210,180,C.wh,2.6)}${R(340,110,210,180,C.wh,2.6)}
  ${L(300,110,340,110,C.wh)}${L(300,290,340,290,C.wh)}
  ${RESV(300,170,80,C.cy)}${T(268,220,'R\u209b',C.cy,15)}
- ${Ci(195,200,44,C.ok,2.2)}${AR(190,156,220,156,C.ok,2.6)}${T(150,140,'i\u2081',C.ok,17)}
- ${Ci(445,200,44,C.ok,2.2)}${AR(440,156,470,156,C.ok,2.6)}${T(400,140,'i\u2082',C.ok,17)}
+ ${Ci(195,200,44,C.ok,2.2)}${AR(190,156,220,156,C.ok,2.6)}${T(150,140,'i₁',C.ok,17)}
+ ${Ci(445,200,44,C.ok,2.2)}${AR(440,156,470,156,C.ok,2.6)}${T(400,140,'i₂',C.ok,17)}
  ${T(320,340,'KVL around each mesh = 0',C.wh,17)}
- ${T(320,382,'shared branch:  i = i\u2081 \u2212 i\u2082',C.cy,18)}
+ ${T(320,382,'shared branch:  i = i₁ − i₂',C.cy,18)}
  ${T(320,430,'number of equations = number of meshes',C.gr,15)}
- ${T(320,474,'against the current \u2192 the voltage rises',C.dim,14)}`,640,540),
+ ${T(320,474,'against the current → the voltage rises',C.dim,14)}`,640,540),
 u5_supermesh:()=>wrap(`
  ${T(320,40,'Supermesh \u2014 a current source between two meshes',C.am,18)}
  ${R(90,110,210,180,C.wh,2.6)}${R(340,110,210,180,C.wh,2.6)}
@@ -1221,18 +1221,18 @@ u5_supermesh:()=>wrap(`
  ${T(320,240,'I\u209b',C.rd,15)}
  ${L(70,80,560,80,C.ok,2.2,'8 6')}${L(560,80,560,330,C.ok,2.2,'8 6')}${L(560,330,70,330,C.ok,2.2,'8 6')}${L(70,330,70,80,C.ok,2.2,'8 6')}
  ${T(320,368,'KVL around the OUTSIDE path \u2014 skip the source',C.wh,16)}
- ${T(320,410,'i\u2081 \u2212 i\u2082 = I\u209b',C.cy,20)}
+ ${T(320,410,'i₁ − i₂ = I\u209b',C.cy,20)}
  ${T(320,458,'its voltage is unknown, so it cannot enter KVL',C.gr,15)}`,640,540),
 u5_inspect:()=>wrap(`
  ${T(320,40,'Write the equations by inspection',C.am,19)}
  ${T(320,86,'G v = i',C.wh,24)}
  ${[0,1,2].map(r=>[0,1,2].map(c=>{const x=150+c*80,y=120+r*74,on=(r===c);
    return R(x,y,78,72,on?C.cy:C.dim,2.4,on?'#0c2a30':'#0b1420',8)+
-     T(x+39,y+44,on?'\u03a3G':'\u2212G',on?C.cy:C.gr,17);}).join('')).join('')}
+     T(x+39,y+44,on?'\u03a3G':'−G',on?C.cy:C.gr,17);}).join('')).join('')}
  ${R(410,120,80,220,C.am,2.4,'#20180a',8)}${T(450,200,'i',C.am,20)}${T(450,236,'sources',C.am,13)}
  ${T(450,270,'entering',C.am,13)}
  ${T(140,370,'diagonal = conductances at the node',C.cy,15,'start')}
- ${T(140,406,'off-diagonal = \u2212 conductance between nodes',C.gr,15,'start')}
+ ${T(140,406,'off-diagonal = − conductance between nodes',C.gr,15,'start')}
  ${T(140,442,'right side = current sources entering',C.am,15,'start')}
  ${T(320,496,'the matrix comes out symmetric \u2014 that is your check',C.dim,14)}`,640,540),
 u5_choose:()=>wrap(`
@@ -1271,7 +1271,7 @@ u5_problems:()=>wrap(`
  ${T(320,40,'End-of-chapter practice',C.am,19)}
  ${[['review questions','3.1 \u2013 3.8   true / false'],
     ['problems','3.1 \u2013 3.20'],
-    ['solve by hand','nodal \u00b7 supernode \u00b7 mesh with a current source'],
+    ['solve by hand','nodal · supernode · mesh with a current source'],
     ['check every answer','with KVL around the loop']]
    .map((r,i)=>{const y=86+i*92;
      return R(60,y,520,74,C.dim,2.2,'#0b1420',12)+T(90,y+32,r[0],C.cy,17,'start')+
@@ -1284,7 +1284,7 @@ Object.assign(FIG,{
 u8_intro:()=>wrap(`
  ${T(320,40,'Operational amplifier — an active element',C.am,19)}
  ${P('M170,120 L170,300 L320,210 Z',C.cy,3)}
- ${T(205,196,'\u2212',C.wh,26)}${T(205,250,'+',C.wh,26)}
+ ${T(205,196,'−',C.wh,26)}${T(205,250,'+',C.wh,26)}
  ${L(120,160,170,160,C.wh)}${L(120,260,170,260,C.wh)}${L(320,210,380,210,C.wh)}
  ${T(430,206,'v_o = A v_d',C.wh,22)}
  ${T(320,352,'a voltage-controlled voltage source (VCVS)',C.ok,18)}
@@ -1295,19 +1295,19 @@ u8_pins:()=>wrap(`
  ${T(320,40,'The symbol and its five terminals',C.am,19)}
  ${P('M180,110 L180,310 L330,210 Z',C.cy,3)}
  ${L(110,150,180,150,C.wh)}${L(110,270,180,270,C.wh)}${L(330,210,400,210,C.wh)}
- ${T(214,146,'\u2212',C.wh,26)}${T(214,266,'+',C.wh,26)}
- ${T(120,136,'v\u2081',C.cy,17)}${T(120,306,'v\u2082',C.cy,17)}${T(424,204,'v_o',C.ok,18)}
+ ${T(214,146,'−',C.wh,26)}${T(214,266,'+',C.wh,26)}
+ ${T(120,136,'v₁',C.cy,17)}${T(120,306,'v₂',C.cy,17)}${T(424,204,'v_o',C.ok,18)}
  ${L(258,166,258,104,C.rd,2.4)}${T(258,90,'V+',C.rd,16)}
- ${L(258,256,258,318,C.rd,2.4)}${T(258,336,'V\u2212',C.rd,16)}
- ${T(320,386,'inverting input (\u2212)  \u00b7  noninverting input (+)',C.wh,17)}
- ${T(320,424,'output  \u00b7  positive supply  \u00b7  negative supply',C.wh,17)}
- ${T(320,464,'741 pinout: 2 inverting, 3 noninverting, 6 output, 7 V+, 4 V\u2212',C.gr,14)}
+ ${L(258,256,258,318,C.rd,2.4)}${T(258,336,'V−',C.rd,16)}
+ ${T(320,386,'inverting input (−)  ·  noninverting input (+)',C.wh,17)}
+ ${T(320,424,'output  ·  positive supply  ·  negative supply',C.wh,17)}
+ ${T(320,464,'741 pinout: 2 inverting, 3 noninverting, 6 output, 7 V+, 4 V−',C.gr,14)}
  ${T(320,504,'the supplies set the ceiling of the output',C.dim,14)}`,640,540),
 u8_sat:()=>wrap(`
  ${T(320,40,'Saturation — the output has a ceiling',C.am,19)}
  ${L(90,270,550,270,C.dim,2)}${L(320,90,320,450,C.dim,2)}
  ${P('M110,110 L260,110 L320,270 L380,430 L530,430',C.ok,3.2)}
- ${T(150,96,'+V_CC',C.rd,15)}${T(490,470,'\u2212V_CC',C.rd,15)}
+ ${T(150,96,'+V_CC',C.rd,15)}${T(490,470,'−V_CC',C.rd,15)}
  ${T(190,300,'linear',C.cy,16)}${T(320,470,'v_d',C.gr,15)}${T(72,270,'v_o',C.gr,15)}
  ${T(320,352,'',C.wh,10)}
  ${T(320,500,'inside the linear range: v_o = A v_d',C.wh,15)}
@@ -1318,50 +1318,50 @@ u8_ideal:()=>wrap(`
    .map((r,i)=>{const y=90+i*96;
      return R(70,y,500,80,C.cy,2.4,'#0b1a26',12)+T(120,y+48,r[0],C.wh,17,'start')+
             T(500,y+50,r[1],C.cy,22,'end');}).join('')}
- ${T(320,392,'infinite gain \u2192 the inputs must stay at the same voltage',C.gr,15)}
- ${T(320,430,'infinite input resistance \u2192 no current into the inputs',C.gr,15)}
- ${T(320,478,'zero output resistance \u2192 the load does not change v_o',C.dim,14)}`,640,540),
+ ${T(320,392,'infinite gain → the inputs must stay at the same voltage',C.gr,15)}
+ ${T(320,430,'infinite input resistance → no current into the inputs',C.gr,15)}
+ ${T(320,478,'zero output resistance → the load does not change v_o',C.dim,14)}`,640,540),
 u8_rules:()=>wrap(`
  ${T(320,40,'The two golden rules (with negative feedback)',C.am,18)}
  ${R(60,80,520,150,C.ok,2.6,'#0f2016',14)}
- ${T(320,130,'1.   i\u2081 = i\u2082 = 0',C.ok,26)}
+ ${T(320,130,'1.   i₁ = i₂ = 0',C.ok,26)}
  ${T(320,180,'no current flows into the input terminals',C.wh,15)}
  ${R(60,270,520,150,C.cy,2.6,'#0b1a26',14)}
- ${T(320,320,'2.   v\u2081 = v\u2082',C.cy,26)}
+ ${T(320,320,'2.   v₁ = v₂',C.cy,26)}
  ${T(320,370,'no voltage between the two input terminals',C.wh,15)}
  ${T(320,462,'every op amp problem starts from these two lines',C.gr,15)}
  ${T(320,500,'then nodal analysis does the rest',C.dim,14)}`,640,540),
 u8_inv:()=>wrap(`
  ${T(320,40,'Inverting amplifier',C.am,19)}
  ${P('M250,120 L250,300 L380,210 Z',C.cy,3)}
- ${T(282,196,'\u2212',C.wh,24)}${T(282,256,'+',C.wh,24)}
- ${L(140,160,250,160,C.wh)}${RES(160,160,60,C.wh)}${T(190,140,'R\u2081',C.wh,16)}
+ ${T(282,196,'−',C.wh,24)}${T(282,256,'+',C.wh,24)}
+ ${L(140,160,250,160,C.wh)}${RES(160,160,60,C.wh)}${T(190,140,'R₁',C.wh,16)}
  ${L(380,210,470,210,C.wh)}${L(470,210,470,160,C.wh)}${RES(390,160,60,C.wh)}${T(420,140,'R_f',C.wh,16)}
  ${L(470,160,250,160,C.wh,2.6)}${Ci(470,210,7,C.wh)}
  ${T(120,196,'v_i',C.cy,17)}${T(500,196,'v_o',C.ok,17)}
  ${L(250,300,250,340,C.wh)}${L(240,340,260,340,C.wh,3)}${L(232,352,268,352,C.wh,3)}${L(224,364,276,364,C.wh,3)}
- ${T(320,420,'v_o = \u2212 (R_f / R\u2081) v_i',C.wh,22)}
- ${T(320,462,'gain A_v = \u2212 R_f / R_in',C.cy,18)}
- ${T(320,500,'the input feeds the inverting terminal \u2192 the minus sign',C.dim,14)}`,640,540),
+ ${T(320,420,'v_o = − (R_f / R₁) v_i',C.wh,22)}
+ ${T(320,462,'gain A_v = − R_f / R_in',C.cy,18)}
+ ${T(320,500,'the input feeds the inverting terminal → the minus sign',C.dim,14)}`,640,540),
 u8_noninv:()=>wrap(`
  ${T(320,40,'Noninverting amplifier',C.am,19)}
  ${P('M250,120 L250,300 L380,210 Z',C.cy,3)}
- ${T(282,196,'\u2212',C.wh,24)}${T(282,256,'+',C.wh,24)}
+ ${T(282,196,'−',C.wh,24)}${T(282,256,'+',C.wh,24)}
  ${L(200,160,250,160,C.wh)}
  ${L(200,160,330,160,C.wh)}${RES(330,160,60,C.wh)}${L(390,160,470,160,C.wh)}
  ${L(470,160,470,210,C.wh)}${L(380,210,470,210,C.wh)}${Ci(470,210,7,C.wh)}
  ${T(358,138,'R_f',C.wh,16)}${T(496,196,'v_o',C.ok,17)}
  ${L(200,160,200,220,C.wh)}${RESV(200,220,56,C.wh)}${L(200,276,200,318,C.wh)}
  ${L(188,318,212,318,C.wh,3)}${L(180,330,220,330,C.wh,3)}${L(172,342,228,342,C.wh,3)}
- ${T(168,246,'R\u2081',C.wh,16)}
+ ${T(168,246,'R₁',C.wh,16)}
  ${L(120,260,250,260,C.wh)}${T(96,300,'v_i',C.cy,17)}
- ${T(320,420,'v_o = (1 + R_f / R\u2081) v_i',C.wh,22)}
+ ${T(320,420,'v_o = (1 + R_f / R₁) v_i',C.wh,22)}
  ${T(320,462,'gain A_v = 1 + R_f / R_in',C.cy,18)}
- ${T(320,502,'the input feeds the noninverting terminal \u2192 positive gain',C.dim,14)}`,640,540),
+ ${T(320,502,'the input feeds the noninverting terminal → positive gain',C.dim,14)}`,640,540),
 u8_follower:()=>wrap(`
  ${T(320,40,'Voltage follower — gain 1, used to isolate',C.am,18)}
  ${P('M200,110 L200,290 L330,200 Z',C.cy,3)}
- ${T(232,186,'\u2212',C.wh,24)}${T(232,246,'+',C.wh,24)}
+ ${T(232,186,'−',C.wh,24)}${T(232,246,'+',C.wh,24)}
  ${L(120,150,200,150,C.wh)}${T(96,190,'v_i',C.cy,17)}
  ${L(120,250,200,250,C.wh)}${L(120,250,120,150,C.wh)}
  ${L(330,200,420,200,C.wh)}${T(450,190,'v_o',C.ok,17)}
@@ -1370,11 +1370,11 @@ u8_follower:()=>wrap(`
  ${R(90,380,180,90,C.gr,2.2,'#0b1420',10)}${T(180,416,'first stage',C.gr,14)}${T(180,442,'high output R',C.dim,12)}
  ${AR(280,425,330,425,C.ok,2.6)}
  ${R(340,380,200,90,C.ok,2.2,'#0f2016',10)}${T(440,416,'second stage',C.ok,14)}${T(440,442,'sees no load',C.dim,12)}
- ${T(320,504,'infinite input resistance \u2192 no loading between stages',C.dim,14)}`,640,540),
+ ${T(320,504,'infinite input resistance → no loading between stages',C.dim,14)}`,640,540),
 u8_example:()=>wrap(`
  ${T(320,40,'Example \u2014 solve with nodal analysis',C.am,19)}
  ${P('M250,120 L250,300 L380,210 Z',C.cy,3)}
- ${T(282,196,'\u2212',C.wh,24)}${T(282,256,'+',C.wh,24)}
+ ${T(282,196,'−',C.wh,24)}${T(282,256,'+',C.wh,24)}
  ${L(200,160,250,160,C.wh)}${L(140,160,200,160,C.wh)}${RES(140,160,52,C.wh)}
  ${T(166,138,'20 k\u03a9',C.wh,15)}${T(108,196,'6 V',C.cy,17)}
  ${L(200,160,330,160,C.wh)}${RES(330,160,60,C.wh)}${L(390,160,470,160,C.wh)}
@@ -1383,9 +1383,9 @@ u8_example:()=>wrap(`
  ${L(200,260,250,260,C.wh)}${L(200,260,200,320,C.wh)}${RESV(200,320,56,C.wh)}
  ${L(200,376,200,400,C.wh)}${L(188,400,212,400,C.wh,3)}${L(180,412,220,412,C.wh,3)}
  ${T(166,346,'40 k\u03a9',C.wh,15)}${T(150,300,'v_b',C.cy,15)}
- ${T(320,448,'KCL at node a, with v_a = v_b  \u00b7  v_b = 2 V',C.wh,16)}
- ${T(320,486,'(v_a \u2212 6)/20k + (v_a \u2212 v_o)/40k = 0',C.wh,16)}
- ${T(320,506,'v_o = \u2212 12 V',C.ok,20)}`,640,540)
+ ${T(320,448,'KCL at node a, with v_a = v_b  ·  v_b = 2 V',C.wh,16)}
+ ${T(320,486,'(v_a − 6)/20k + (v_a − v_o)/40k = 0',C.wh,16)}
+ ${T(320,506,'v_o = − 12 V',C.ok,20)}`,640,540)
 });
 
 /* ===== Ch.5 — Op-amp circuits: summing, difference, instrumentation, cascaded ===== */
@@ -1393,75 +1393,75 @@ Object.assign(FIG,{
 u9_sum:()=>wrap(`
  ${T(320,40,'Summing amplifier — a weighted sum',C.am,19)}
  ${P('M250,130 L250,310 L380,220 Z',C.cy,3)}
- ${T(282,206,'\u2212',C.wh,24)}${T(282,266,'+',C.wh,24)}
+ ${T(282,206,'−',C.wh,24)}${T(282,266,'+',C.wh,24)}
  ${L(200,170,250,170,C.wh)}${L(200,290,250,290,C.wh)}
- ${L(120,170,200,170,C.wh)}${RES(140,170,52,C.wh)}${T(166,148,'R\u2081',C.wh,15)}${T(100,206,'v\u2081',C.cy,16)}
- ${L(120,290,200,290,C.wh)}${RES(140,290,52,C.wh)}${T(166,268,'R\u2082',C.wh,15)}${T(100,326,'v\u2082',C.cy,16)}
+ ${L(120,170,200,170,C.wh)}${RES(140,170,52,C.wh)}${T(166,148,'R₁',C.wh,15)}${T(100,206,'v₁',C.cy,16)}
+ ${L(120,290,200,290,C.wh)}${RES(140,290,52,C.wh)}${T(166,268,'R₂',C.wh,15)}${T(100,326,'v₂',C.cy,16)}
  ${L(200,170,200,290,C.wh)}
  ${L(200,170,330,170,C.wh)}${RES(330,170,60,C.wh)}${L(390,170,470,170,C.wh)}
  ${L(470,170,470,220,C.wh)}${L(380,220,470,220,C.wh)}${Ci(470,220,7,C.wh)}
  ${T(358,148,'R_f',C.wh,15)}${T(498,206,'v_o',C.ok,17)}
- ${T(320,378,'v_o = \u2212 R_f ( v\u2081/R\u2081 + v\u2082/R\u2082 + \u2026 )',C.wh,19)}
+ ${T(320,378,'v_o = − R_f ( v₁/R₁ + v₂/R₂ + … )',C.wh,19)}
  ${T(320,422,'one input resistor per input',C.gr,15)}
  ${T(320,462,'the inverting input is a virtual ground (0 V)',C.cy,15)}
- ${T(320,504,'more inputs \u2192 more resistors, same two rules',C.dim,14)}`,640,540),
+ ${T(320,504,'more inputs → more resistors, same two rules',C.dim,14)}`,640,540),
 u9_super:()=>wrap(`
  ${T(320,40,'Superposition solves it: one source at a time',C.am,18)}
- ${R(50,80,240,120,C.cy,2.4,'#0b1a26',12)}${T(170,120,'v\u2081 on',C.cy,17)}${T(170,150,'v\u2082 = 0',C.gr,14)}
- ${R(350,80,240,120,C.vi,2.4,'#150f26',12)}${T(470,120,'v\u2082 on',C.wh,17)}${T(470,150,'v\u2081 = 0',C.gr,14)}
+ ${R(50,80,240,120,C.cy,2.4,'#0b1a26',12)}${T(170,120,'v₁ on',C.cy,17)}${T(170,150,'v₂ = 0',C.gr,14)}
+ ${R(350,80,240,120,C.vi,2.4,'#150f26',12)}${T(470,120,'v₂ on',C.wh,17)}${T(470,150,'v₁ = 0',C.gr,14)}
  ${AR(170,215,170,255,C.ok,2.6)}${AR(470,215,470,255,C.ok,2.6)}
- ${R(50,270,240,100,C.ok,2.4,'#0f2016',12)}${T(170,308,'v_o\u2032',C.ok,18)}${T(170,340,'due to v\u2081',C.gr,13)}
- ${R(350,270,240,100,C.ok,2.4,'#0f2016',12)}${T(470,308,'v_o\u2033',C.ok,18)}${T(470,340,'due to v\u2082',C.gr,13)}
+ ${R(50,270,240,100,C.ok,2.4,'#0f2016',12)}${T(170,308,'v_o\u2032',C.ok,18)}${T(170,340,'due to v₁',C.gr,13)}
+ ${R(350,270,240,100,C.ok,2.4,'#0f2016',12)}${T(470,308,'v_o\u2033',C.ok,18)}${T(470,340,'due to v₂',C.gr,13)}
  ${T(320,420,'v_o = v_o\u2032 + v_o\u2033',C.wh,22)}
- ${T(320,466,'turn a source off: voltage \u2192 short, current \u2192 open',C.gr,15)}
+ ${T(320,466,'turn a source off: voltage → short, current → open',C.gr,15)}
  ${T(320,504,'the dependent sources stay on',C.dim,14)}`,640,540),
 u9_kcl:()=>wrap(`
  ${T(320,40,'KCL at node a — the current into the inputs is zero',C.am,17)}
  ${Ci(320,150,10,C.am)}${T(320,124,'a',C.am,17)}
- ${AR(200,150,280,150,C.cy,2.8)}${T(180,138,'i\u2081',C.cy,16)}
- ${AR(200,230,280,230,C.vi,2.8)}${T(180,218,'i\u2082',C.vi,16)}
+ ${AR(200,150,280,150,C.cy,2.8)}${T(180,138,'i₁',C.cy,16)}
+ ${AR(200,230,280,230,C.vi,2.8)}${T(180,218,'i₂',C.vi,16)}
  ${AR(360,150,440,150,C.ok,2.8)}${T(470,138,'i_f',C.ok,16)}
  ${L(320,160,320,240,C.wh)}
- ${T(320,300,'i\u2081 + i\u2082 = i_f',C.wh,22)}
- ${T(320,346,'(v\u2081 \u2212 0)/R\u2081 + (v\u2082 \u2212 0)/R\u2082 = (0 \u2212 v_o)/R_f',C.cy,16)}
+ ${T(320,300,'i₁ + i₂ = i_f',C.wh,22)}
+ ${T(320,346,'(v₁ − 0)/R₁ + (v₂ − 0)/R₂ = (0 − v_o)/R_f',C.cy,16)}
  ${T(320,404,'v_a = 0 because the inverting input is at virtual ground',C.gr,15)}
  ${T(320,446,'no new tool: the same two golden rules',C.wh,15)}
  ${T(320,492,'solve for v_o and you get the summing formula',C.dim,14)}`,640,540),
 u9_diff:()=>wrap(`
  ${T(320,40,'Difference amplifier — amplifies only the difference',C.am,17)}
  ${P('M250,120 L250,300 L380,210 Z',C.cy,3)}
- ${T(282,196,'\u2212',C.wh,24)}${T(282,256,'+',C.wh,24)}
- ${L(200,160,250,160,C.wh)}${L(130,160,200,160,C.wh)}${RES(140,160,50,C.wh)}${T(165,138,'R\u2081',C.wh,14)}
- ${T(108,196,'v\u2081',C.cy,16)}
+ ${T(282,196,'−',C.wh,24)}${T(282,256,'+',C.wh,24)}
+ ${L(200,160,250,160,C.wh)}${L(130,160,200,160,C.wh)}${RES(140,160,50,C.wh)}${T(165,138,'R₁',C.wh,14)}
+ ${T(108,196,'v₁',C.cy,16)}
  ${L(200,160,330,160,C.wh)}${RES(330,160,58,C.wh)}${L(388,160,470,160,C.wh)}
  ${L(470,160,470,210,C.wh)}${L(380,210,470,210,C.wh)}${Ci(470,210,7,C.wh)}
- ${T(358,138,'R\u2082',C.wh,14)}${T(498,196,'v_o',C.ok,17)}
+ ${T(358,138,'R₂',C.wh,14)}${T(498,196,'v_o',C.ok,17)}
  ${L(200,260,250,260,C.wh)}${L(200,260,200,320,C.wh)}${RESV(200,320,52,C.wh)}
  ${L(200,372,200,396,C.wh)}${L(188,396,212,396,C.wh,3)}${L(180,408,220,408,C.wh,3)}
- ${T(166,346,'R\u2083',C.wh,14)}${T(120,300,'v\u2082',C.cy,16)}
+ ${T(166,346,'R\u2083',C.wh,14)}${T(120,300,'v₂',C.cy,16)}
  ${L(200,260,140,260,C.wh)}${RES(80,260,50,C.wh)}${T(105,238,'R\u2084',C.wh,14)}
- ${T(320,440,'v_o = (R\u2082/R\u2081)(v\u2082 \u2212 v\u2081)',C.wh,20)}
+ ${T(320,440,'v_o = (R₂/R₁)(v₂ − v₁)',C.wh,20)}
  ${T(320,482,'the common signal cancels out',C.ok,16)}
  ${T(320,516,'used for small signals riding on noise',C.dim,14)}`,640,540),
 u9_cond:()=>wrap(`
  ${T(320,40,'The design condition: reject the common signal',C.am,18)}
  ${R(60,80,520,110,C.cy,2.4,'#0b1a26',12)}
- ${T(320,122,'v_o = 0   when   v\u2081 = v\u2082',C.cy,22)}
+ ${T(320,122,'v_o = 0   when   v₁ = v₂',C.cy,22)}
  ${T(320,164,'that is what "reject common" means',C.gr,14)}
  ${R(60,220,520,110,C.ok,2.4,'#0f2016',12)}
- ${T(320,262,'R\u2081 / R\u2082  =  R\u2083 / R\u2084',C.ok,24)}
+ ${T(320,262,'R₁ / R₂  =  R\u2083 / R\u2084',C.ok,24)}
  ${T(320,304,'the resistor ratio, not the values',C.gr,14)}
- ${T(320,380,'pick R\u2081 and R\u2082 \u2192 the ratio fixes R\u2083 and R\u2084',C.wh,17)}
- ${T(320,422,'equal ratios with R\u2081 = R\u2082 \u2192 v_o = v\u2082 \u2212 v\u2081',C.wh,17)}
+ ${T(320,380,'pick R₁ and R₂ → the ratio fixes R\u2083 and R\u2084',C.wh,17)}
+ ${T(320,422,'equal ratios with R₁ = R₂ → v_o = v₂ − v₁',C.wh,17)}
  ${T(320,470,'any four resistors will not do',C.dim,14)}
  ${T(320,508,'the ratio is the design',C.dim,14)}`,640,540),
 u9_ex:()=>wrap(`
  ${T(320,40,'Example — difference amplifier with numbers',C.am,18)}
- ${T(320,110,'v\u2081 = 1.5 V',C.cy,20)}${T(320,158,'v\u2082 = 1.2 V',C.cy,20)}
- ${T(320,222,'R\u2082/R\u2081 = 40k / 20k = 2',C.wh,19)}
- ${T(320,272,'v_o = 2 (1.2 \u2212 1.5) = \u2212 0.6 V',C.wh,19)}
+ ${T(320,110,'v₁ = 1.5 V',C.cy,20)}${T(320,158,'v₂ = 1.2 V',C.cy,20)}
+ ${T(320,222,'R₂/R₁ = 40k / 20k = 2',C.wh,19)}
+ ${T(320,272,'v_o = 2 (1.2 − 1.5) = − 0.6 V',C.wh,19)}
  ${R(60,310,520,90,C.ok,2.4,'#0f2016',12)}
- ${T(320,352,'answer in the file:  \u2212 3.8 V  and  \u2212 1.425 mA',C.ok,19)}
+ ${T(320,352,'answer in the file:  − 3.8 V  and  − 1.425 mA',C.ok,19)}
  ${T(320,380,'',C.wh,10)}
  ${T(320,440,'the minus sign is the direction you assumed wrong',C.wh,16)}
  ${T(320,482,'it is part of the answer, not a mistake',C.gr,15)}
@@ -1470,9 +1470,9 @@ u9_inst:()=>wrap(`
  ${T(320,40,'Instrumentation amplifier — three op amps',C.am,18)}
  ${[0,1,2].map(i=>{const x=110+i*210;
    return P(`M${x-40},100 L${x-40},220 L${x+40},160 Z`,C.cy,2.6)}).join('')}
- ${T(110,246,'A\u2081',C.cy,15)}${T(320,246,'A\u2082',C.cy,15)}${T(530,246,'A\u2083',C.cy,15)}
+ ${T(110,246,'A₁',C.cy,15)}${T(320,246,'A₂',C.cy,15)}${T(530,246,'A\u2083',C.cy,15)}
  ${L(70,160,150,160,C.wh)}${L(280,160,490,160,C.wh)}${L(570,160,610,160,C.ok)}
- ${T(60,120,'v\u2081',C.wh,15)}${T(590,120,'v_o',C.ok,15)}
+ ${T(60,120,'v₁',C.wh,15)}${T(590,120,'v_o',C.ok,15)}
  ${T(320,300,'R_G sets the gain',C.wh,18)}
  ${T(320,342,'very high input impedance',C.ok,16)}
  ${T(320,382,'strong common-mode rejection',C.ok,16)}
@@ -1487,17 +1487,17 @@ u9_casc:()=>wrap(`
  ${L(40,170,60,170,C.wh)}${T(36,206,'v_i',C.wh,14)}${L(540,170,580,170,C.wh)}${T(596,176,'v_o',C.ok,16)}
  ${T(320,300,'v_o = A_v1 \u00d7 A_v2 \u00d7 v_i',C.wh,22)}
  ${T(320,352,'multiply the gains \u2014 never add them',C.ok,17)}
- ${T(320,404,'solve stage by stage: v\u2081 out, then v\u2082 out',C.gr,15)}
+ ${T(320,404,'solve stage by stage: v₁ out, then v₂ out',C.gr,15)}
  ${T(320,446,'check every stage against its supply limits',C.wh,15)}
  ${T(320,492,'a stage that saturates ruins the total gain',C.dim,14)}`,640,540),
 u9_cex:()=>wrap(`
  ${T(320,40,'Example — two stages, one gain',C.am,19)}
- ${R(60,100,220,110,C.cy,2.4,'#0b1a26',12)}${T(170,146,'v\u2081 = 1 V',C.cy,17)}${T(170,180,'A_v1 = \u2212 2',C.gr,14)}
- ${R(340,100,220,110,C.ok,2.4,'#0f2016',12)}${T(450,146,'v\u2082 = 2 V',C.ok,17)}${T(450,180,'A_v2 = \u2212 3',C.gr,14)}
+ ${R(60,100,220,110,C.cy,2.4,'#0b1a26',12)}${T(170,146,'v₁ = 1 V',C.cy,17)}${T(170,180,'A_v1 = − 2',C.gr,14)}
+ ${R(340,100,220,110,C.ok,2.4,'#0f2016',12)}${T(450,146,'v₂ = 2 V',C.ok,17)}${T(450,180,'A_v2 = − 3',C.gr,14)}
  ${AR(295,155,325,155,C.wh,2.4)}
- ${T(320,262,'v_o = A_v1 v\u2081 + A_v2 v\u2082',C.wh,20)}
- ${T(320,312,'= (\u2212 2)(1) + (\u2212 3)(2)',C.wh,18)}
- ${T(320,362,'= \u2212 8 V',C.ok,22)}
+ ${T(320,262,'v_o = A_v1 v₁ + A_v2 v₂',C.wh,20)}
+ ${T(320,312,'= (− 2)(1) + (− 3)(2)',C.wh,18)}
+ ${T(320,362,'= − 8 V',C.ok,22)}
  ${T(320,420,'simulation (PSpice) confirms the arithmetic',C.gr,15)}
  ${T(320,462,'it confirms, it does not replace the hand solution',C.wh,15)}
  ${T(320,506,'check the sign and the supply range at the end',C.dim,14)}`,640,540)
@@ -1507,14 +1507,14 @@ u9_cex:()=>wrap(`
 Object.assign(FIG,{
 u10_valve:()=>wrap(`
  ${T(320,40,'A diode is a one-way valve for current',C.am,19)}
- ${Ci(180,180,60,C.cy,3)}${T(180,190,'\u2192',C.cy,44)}
+ ${Ci(180,180,60,C.cy,3)}${T(180,190,'→',C.cy,44)}
  ${AR(250,180,320,180,C.ok,3)}
  ${Ci(420,180,60,C.rd,3)}${L(380,150,460,210,C.rd,3.4)}${L(460,150,380,210,C.rd,3.4)}
  ${T(180,270,'forward',C.ok,16)}${T(420,270,'reverse',C.rd,16)}
- ${T(320,340,'air check valve \u00b7 leg vein valves \u00b7 heart valves',C.gr,15)}
+ ${T(320,340,'air check valve · leg vein valves · heart valves',C.gr,15)}
  ${T(320,382,'all of them pass flow in one direction only',C.gr,15)}
  ${T(320,436,'the diode does the same thing with current',C.wh,17)}
- ${T(320,484,'forward: it conducts \u00b7 reverse: it blocks',C.cy,16)}`,640,540),
+ ${T(320,484,'forward: it conducts · reverse: it blocks',C.cy,16)}`,640,540),
 u10_pkg:()=>wrap(`
  ${T(320,40,'The symbol, the terminals and the marking',C.am,18)}
  ${P('M200,150 L200,270 L320,210 Z',C.cy,3)}
@@ -1550,8 +1550,8 @@ u10_doping:()=>wrap(`
  ${AR(250,170,390,170,C.ok,3)}
  ${T(180,252,'intrinsic',C.gr,15)}${T(460,252,'doped',C.am,15)}
  ${T(320,330,'doping raises and controls the conductivity',C.wh,17)}
- ${T(320,372,'pentavalent (5) \u2192 n-type',C.ok,17)}
- ${T(320,412,'trivalent (3) \u2192 p-type',C.vi,17)}
+ ${T(320,372,'pentavalent (5) → n-type',C.ok,17)}
+ ${T(320,412,'trivalent (3) → p-type',C.vi,17)}
  ${T(320,462,'the impurity is the design, not a defect',C.gr,15)}
  ${T(320,504,'two types, two majority carriers',C.dim,14)}`,640,540),
 u10_ntype:()=>wrap(`
@@ -1560,7 +1560,7 @@ u10_ntype:()=>wrap(`
  ${T(200,246,'pentavalent atom',C.gr,14)}
  ${R(360,100,220,150,C.ok,2.4,'#0f2016',12)}
  ${T(470,140,'majority: electrons',C.ok,15)}${T(470,176,'minority: holes',C.gr,14)}${T(470,212,'donor impurity',C.wh,14)}
- ${T(320,320,'five valence electrons \u2192 one is free',C.wh,17)}
+ ${T(320,320,'five valence electrons → one is free',C.wh,17)}
  ${T(320,362,'the free electron carries the current',C.gr,15)}
  ${T(320,408,'n means negative carriers dominate',C.cy,16)}
  ${T(320,452,'the material itself is still neutral',C.dim,14)}`,640,540),
@@ -1570,7 +1570,7 @@ u10_ptype:()=>wrap(`
  ${T(200,246,'trivalent atom',C.gr,14)}
  ${R(360,100,220,150,C.vi,2.4,'#150f26',12)}
  ${T(470,140,'majority: holes',C.vi,15)}${T(470,176,'minority: electrons',C.gr,14)}${T(470,212,'acceptor impurity',C.wh,14)}
- ${T(320,320,'three valence electrons \u2192 one hole is left',C.wh,17)}
+ ${T(320,320,'three valence electrons → one hole is left',C.wh,17)}
  ${T(320,362,'a hole is a missing electron, not empty space',C.gr,15)}
  ${T(320,408,'it behaves as a moving positive charge',C.cy,16)}
  ${T(320,452,'p means positive carriers dominate',C.dim,14)}`,640,540),
@@ -1591,8 +1591,8 @@ u10_barrier:()=>wrap(`
  ${R(60,100,520,110,C.cy,2.4,'#0b1a26',12)}
  ${T(320,150,'V_B \u2248 0.7 V   for silicon',C.cy,24)}
  ${T(320,182,'at 25 \u00b0C',C.gr,14)}
- ${T(320,250,'forward bias: the p side is positive \u2192 the barrier drops',C.wh,16)}
- ${T(320,292,'reverse bias: the p side is negative \u2192 the barrier widens',C.wh,16)}
+ ${T(320,250,'forward bias: the p side is positive → the barrier drops',C.wh,16)}
+ ${T(320,292,'reverse bias: the p side is negative → the barrier widens',C.wh,16)}
  ${T(320,348,'the barrier falls about 2 mV for every 1 \u00b0C rise',C.gr,15)}
  ${T(320,398,'germanium is about 0.3 V, silicon 0.7 V',C.ok,16)}
  ${T(320,448,'conducts only after the voltage passes V_B',C.wh,16)}
@@ -1608,7 +1608,7 @@ u11_cap:()=>wrap(`
  ${T(320,222,'dielectric',C.am,16)}
  ${[0,1,2].map(i=>AR(212,160+i*55,428,160+i*55,C.ok,2)).join('')}
  ${T(320,104,'plate',C.cy,15)}${T(320,352,'plate',C.cy,15)}
- ${T(152,120,'+',C.rd,26)}${T(152,320,'\u2212',C.cy,26)}
+ ${T(152,120,'+',C.rd,26)}${T(152,320,'−',C.cy,26)}
  ${T(320,410,'C = Q / V',C.wh,30)}
  ${T(320,470,'electric field',C.ok,20)}`,640,540),
 u11_capval:()=>wrap(`
@@ -1617,7 +1617,7 @@ u11_capval:()=>wrap(`
  ${T(320,152,'C = Q / V',C.cy,34)}
  ${T(320,196,'farad (F)',C.gr,16)}
  ${T(320,270,'q = C v',C.wh,28)}
- ${[['pF','picofarad','10\u207b\u00b9\u00b2'],['nF','nanofarad','10\u207b\u2079'],['\u00b5F','microfarad','10\u207b\u2076']]
+ ${[['pF','picofarad','10⁻\u00b9²'],['nF','nanofarad','10⁻⁹'],['µF','microfarad','10⁻⁶']]
    .map((r,i)=>{const x=170+i*150;
      return T(x,350,r[0],C.cy,24)+T(x,382,r[1],C.gr,14)+T(x,410,r[2],C.dim,14);}).join('')}
  ${T(320,480,'1 F = 1 C / V',C.dim,16)}`,640,540),
@@ -1626,8 +1626,8 @@ u11_geom:()=>wrap(`
  ${R(90,120,200,34,C.cy,3,'#0b1a26',4)}${R(90,330,200,34,C.cy,3,'#0b1a26',4)}
  ${T(190,104,'A',C.cy,20)}${T(190,392,'A',C.cy,20)}
  ${AR(330,140,330,330,C.am,2.6)}${T(362,240,'d',C.am,24)}
- ${T(320,430,'C = \u03b5 A / d',C.wh,30)}
- ${T(320,492,'\u03b5 : permittivity',C.gr,15)}`,640,540),
+ ${T(320,430,'C = ε A / d',C.wh,30)}
+ ${T(320,492,'ε : permittivity',C.gr,15)}`,640,540),
 u11_icur:()=>wrap(`
  ${T(320,44,'Capacitor current',C.am,24)}
  ${T(320,140,'i = C dv/dt',C.wh,38)}
@@ -1638,25 +1638,25 @@ u11_icur:()=>wrap(`
  `,640,540),
 u11_vint:()=>wrap(`
  ${T(320,44,'Capacitor voltage',C.am,24)}
- ${T(320,130,'v = (1/C) \u222b i dt + v(t\u2080)',C.wh,30)}
+ ${T(320,130,'v = (1/C) ∫ i dt + v(t₀)',C.wh,30)}
  ${R(70,210,500,110,C.ok,2.4,'#0f2016',14)}
- ${T(320,252,'v(t\u2080)',C.ok,22)}
+ ${T(320,252,'v(t₀)',C.ok,22)}
  ${T(320,290,'initial voltage',C.gr,14)}
 `,640,540),
 u11_energy:()=>wrap(`
  ${T(320,44,'Energy in a capacitor',C.am,24)}
- ${T(320,150,'w = \u00bd C v\u00b2',C.wh,40)}
+ ${T(320,150,'w = ½ C v²',C.wh,40)}
  ${T(320,215,'joules',C.gr,16)}
  ${R(70,270,500,110,C.cy,2.4,'#0b1a26',14)}
- ${T(320,312,'v \u2192 2v',C.cy,22)}
- ${T(320,350,'w \u2192 4w',C.ok,22)}
+ ${T(320,312,'v → 2v',C.cy,22)}
+ ${T(320,350,'w → 4w',C.ok,22)}
 `,640,540),
 u11_dc:()=>wrap(`
  ${T(320,44,'Capacitor on dc',C.am,24)}
  ${R(60,100,240,120,C.cy,2.4,'#0b1a26',12)}${T(180,150,'dc',C.cy,24)}${T(180,186,'charged',C.gr,14)}
  ${R(350,100,240,120,C.ok,2.4,'#0f2016',12)}${T(470,150,'open',C.ok,24)}${T(470,186,'i = 0',C.gr,14)}
- ${T(320,290,'parallel: C\u2091\u2090 = C\u2081 + C\u2082 + \u2026',C.wh,20)}
- ${T(320,336,'series: 1/C\u2091\u2090 = 1/C\u2081 + 1/C\u2082 + \u2026',C.wh,20)}
+ ${T(320,290,'parallel: Cₑₐ = C₁ + C₂ + …',C.wh,20)}
+ ${T(320,336,'series: 1/Cₑₐ = 1/C₁ + 1/C₂ + …',C.wh,20)}
 `,640,540),
 u11_ind:()=>wrap(`
  ${T(320,44,'Inductor',C.am,26)}
@@ -1669,8 +1669,8 @@ u11_inddc:()=>wrap(`
  ${T(320,44,'Inductor on dc',C.am,24)}
  ${R(60,100,240,120,C.cy,2.4,'#0b1a26',12)}${T(180,150,'dc',C.cy,24)}${T(180,186,'steady',C.gr,14)}
  ${R(350,100,240,120,C.ok,2.4,'#0f2016',12)}${T(470,150,'short',C.ok,24)}${T(470,186,'v = 0',C.gr,14)}
- ${T(320,290,'series:  L\u2091\u2090 = L\u2081 + L\u2082 + \u2026',C.wh,20)}
- ${T(320,336,'parallel: 1/L\u2091\u2090 = 1/L\u2081 + 1/L\u2082 + \u2026',C.wh,20)}
+ ${T(320,290,'series:  Lₑₐ = L₁ + L₂ + …',C.wh,20)}
+ ${T(320,336,'parallel: 1/Lₑₐ = 1/L₁ + 1/L₂ + …',C.wh,20)}
  ${T(320,430,'v = L di/dt',C.wh,24)}`,640,540),
 u6_map:()=>wrap(`
  ${T(320,44,'Four theorems',C.am,26)}
@@ -1683,7 +1683,7 @@ u6_thm:()=>wrap(`
  ${[0,1,2].map(i=>{const y=110+i*100;
    return R(60,y,150,70,C.cy,2.2,'#0b1a26',10)+T(135,y+44,'source '+(i+1),C.cy,16)+AR(212,y+35,300,y+35,C.ok,2.4);}).join('')}
  ${R(310,110,150,270,C.am,2.4,'#20180a',10)}${T(385,258,'element',C.am,16)}
- ${T(320,430,'v = v\u2081 + v\u2082 + v\u2083',C.wh,28)}
+ ${T(320,430,'v = v₁ + v₂ + v\u2083',C.wh,28)}
  ${T(320,490,'one source at a time',C.dim,16)}`,640,540),
 u6_steps:()=>wrap(`
  ${T(320,44,'Steps',C.am,26)}
@@ -1696,8 +1696,8 @@ u6_off:()=>wrap(`
  ${L(90,215,260,215,C.ok,4)}
  ${R(340,100,250,150,C.cy,2.2,'#0b1a26',12)}${T(465,140,'0 A',C.cy,26)}${T(465,180,'open',C.ok,18)}
  ${L(380,215,425,215,C.ok,4)}${L(505,215,550,215,C.ok,4)}
- ${T(320,330,'voltage \u2192 short',C.wh,20)}
- ${T(320,378,'current \u2192 open',C.wh,20)}
+ ${T(320,330,'voltage → short',C.wh,20)}
+ ${T(320,378,'current → open',C.wh,20)}
  ${T(320,450,'swap them and it is wrong',C.dim,16)}`,640,540),
 u6_dep:()=>wrap(`
  ${T(320,44,'Dependent source',C.am,24)}
@@ -1714,27 +1714,99 @@ u6_fig49:()=>wrap(`
  ${L(320,320,320,270,C.cy,3)}<polygon points="320,270 360,235 320,200 280,235" fill="#20180a" stroke="${C.am}" stroke-width="2.4"/>
  ${T(320,238,'dep',C.am,14)}
  <circle cx="520" cy="225" r="26" fill="none" stroke="${C.cy}" stroke-width="3"/>${T(568,232,'4 A',C.cy,15)}
- ${AR(400,120,470,120,C.am,2.4)}${T(320,380,'i\u2080',C.am,24)}
- ${T(320,470,'i\u2080 = i\u2080\u2032 + i\u2080\u2033',C.wh,24)}`,640,540),
+ ${AR(400,120,470,120,C.am,2.4)}${T(320,380,'i₀',C.am,24)}
+ ${T(320,470,'i₀ = i₀\u2032 + i₀\u2033',C.wh,24)}`,640,540),
 u6_i1:()=>wrap(`
- ${T(320,44,'i\u2080\u2032 : 20 V off',C.am,22)}
+ ${T(320,44,'i₀\u2032 : 20 V off',C.am,22)}
  ${L(120,120,520,120,C.cy,3)}${L(120,120,120,320,C.cy,3)}${L(520,120,520,320,C.cy,3)}${L(120,320,520,320,C.cy,3)}
  ${L(120,120,120,320,C.ok,6)}${T(120,390,'short',C.ok,16)}
  <polygon points="320,270 360,235 320,200 280,235" fill="#20180a" stroke="${C.am}" stroke-width="2.4"/>${T(320,238,'dep',C.am,14)}
  <circle cx="520" cy="225" r="26" fill="none" stroke="${C.cy}" stroke-width="3"/>${T(568,232,'4 A',C.cy,15)}
- ${T(320,450,'i\u2080\u2032 = 4 A',C.wh,26)}`,640,540),
+ ${T(320,450,'i₀\u2032 = 4 A',C.wh,26)}`,640,540),
 u6_i2:()=>wrap(`
- ${T(320,44,'i\u2080\u2033 : 4 A off',C.am,22)}
+ ${T(320,44,'i₀\u2033 : 4 A off',C.am,22)}
  ${L(120,120,520,120,C.cy,3)}${L(120,120,120,320,C.cy,3)}${L(520,120,520,320,C.cy,3)}${L(120,320,520,320,C.cy,3)}
  ${R(100,220,40,80,C.cy,2.4,'#0b1a26',6)}${T(170,206,'20 V',C.cy,15)}
  <polygon points="320,270 360,235 320,200 280,235" fill="#20180a" stroke="${C.am}" stroke-width="2.4"/>${T(320,238,'dep',C.am,14)}
  ${L(494,196,494,254,C.ok,3)}${L(546,196,546,254,C.ok,3)}${T(520,180,'open',C.ok,15)}
- ${T(320,450,'i\u2080\u2033 = \u22120.4706 A',C.wh,24)}`,640,540),
+ ${T(320,450,'i₀\u2033 = −0.4706 A',C.wh,24)}`,640,540),
 u6_pow:()=>wrap(`
  ${T(320,44,'Power is not linear',C.am,24)}
- ${T(320,150,'P = i\u00b2 R',C.wh,40)}
+ ${T(320,150,'P = i² R',C.wh,40)}
  ${R(70,240,500,110,C.rd,2.4,'#1a0b0b',14)}
- ${T(320,296,'P \u2260 P\u2081 + P\u2082',C.rd,26)}
+ ${T(320,296,'P \u2260 P₁ + P₂',C.rd,26)}
  ${T(320,400,'add currents, then square',C.ok,20)}
  ${T(320,470,'superposition: v and i only',C.dim,16)}`,640,540)
+,
+u7_map:()=>wrap(`
+ ${T(320,44,'Three tools',C.am,26)}
+ ${[['1','Thevenin'],['2','Norton'],['3','max power']].map((r,i)=>{
+   const y=100+i*130;
+   return R(70,y,500,100,C.cy,2.2,'#0b1a26',12)+T(120,y+60,r[0],C.am,26)+T(340,y+58,r[1],C.cy,22);}).join('')}
+ ${T(320,500,'same rules: sources off, dependent on',C.dim,15)}`,640,540),
+u7_thm:()=>wrap(`
+ ${T(320,44,'Thevenin',C.am,26)}
+ ${R(60,120,180,220,C.cy,2.2,'#0b1a26',10)}${T(150,235,'linear',C.cy,17)}${T(150,265,'two-terminal',C.cy,15)}
+ ${AR(258,230,320,230,C.ok,2.6)}
+ ${R(330,120,230,220,C.am,2.4,'#20180a',10)}
+ ${T(445,200,'VTH',C.wh,22)}${R(415,235,60,26,C.cy,2.2,'#0b1a26',4)}${T(445,300,'RTH',C.wh,22)}
+ ${T(320,410,'VTH + RTH in series',C.ok,20)}
+ `,640,540),
+u7_def:()=>wrap(`
+ ${T(320,44,'VTH and RTH',C.am,24)}
+ ${R(70,100,200,140,C.cy,2.2,'#0b1a26',10)}${T(170,180,'circuit',C.cy,16)}
+ ${L(300,140,360,140,C.cy,3)}${L(420,140,470,140,C.cy,3)}
+ ${T(390,120,'a  b',C.am,18)}${T(390,90,'open',C.ok,15)}
+ ${T(320,300,'VTH = v(open)',C.wh,24)}
+ ${T(320,360,'RTH = R with sources off',C.wh,24)}
+ ${T(320,440,'two different states',C.dim,16)}`,640,540),
+u7_case1:()=>wrap(`
+ ${T(320,44,'Case 1: no dependent sources',C.am,22)}
+ ${R(70,110,180,180,C.cy,2.2,'#0b1a26',10)}${T(160,205,'R network',C.cy,16)}
+ ${L(270,200,330,200,C.cy,3)}${T(300,175,'a  b',C.am,16)}
+ ${T(320,360,'sources off',C.ok,22)}
+ ${T(320,415,'RTH = Rab',C.wh,26)}
+ ${T(320,480,'read it from the drawing',C.dim,15)}`,640,540),
+u7_case2:()=>wrap(`
+ ${T(320,44,'Case 2: dependent sources',C.am,22)}
+ ${R(70,100,200,190,C.cy,2.2,'#0b1a26',10)}${T(170,200,'dep stays on',C.cy,15)}
+ ${R(330,120,60,150,C.am,2.4,'#20180a',8)}${T(360,205,'v₀',C.am,20)}
+ ${L(270,190,330,190,C.cy,3)}${T(300,165,'a  b',C.am,16)}
+ <circle cx="430" cy="195" r="24" fill="none" stroke="${C.ok}" stroke-width="3"/>${T(430,203,'i₀',C.ok,15)}
+ ${T(320,360,'RTH = v₀ / i₀',C.wh,28)}
+ ${T(320,440,'apply a test source',C.ok,18)}
+ ${T(320,495,'or apply i₀ and read v₀',C.dim,15)}`,640,540),
+u7_fig427:()=>wrap(`
+ ${T(320,44,'Fig. 4.27',C.am,24)}
+ ${R(70,110,200,180,C.cy,2.2,'#0b1a26',10)}${T(170,205,'32 V \· 2 A',C.cy,15)}
+ ${L(270,200,330,200,C.cy,3)}${T(300,175,'a  b',C.am,16)}
+ ${R(340,150,60,100,C.am,2.4,'#20180a',6)}${T(370,285,'RL',C.am,18)}
+ ${T(320,380,'VTH = 12(0.5 + 2) = 30 V',C.wh,22)}
+ ${T(320,435,'IL = VTH / (RTH + RL)',C.wh,22)}
+ ${T(320,492,'1.5 A \· 0.75 A \· 0.5 A',C.ok,18)}`,640,540),
+u7_norton:()=>wrap(`
+ ${T(320,44,'Norton',C.am,26)}
+ ${R(60,120,180,220,C.cy,2.2,'#0b1a26',10)}${T(150,235,'linear',C.cy,17)}${T(150,265,'two-terminal',C.cy,15)}
+ ${AR(258,230,320,230,C.ok,2.6)}
+ ${R(330,120,230,220,C.am,2.4,'#20180a',10)}
+ <circle cx="390" cy="230" r="26" fill="none" stroke="${C.cy}" stroke-width="3"/>${T(390,290,'IN',C.wh,20)}
+ ${R(430,200,60,26,C.cy,2.2,'#0b1a26',4)}${T(460,260,'RN',C.wh,20)}
+ ${T(320,410,'IN \∥ RN',C.ok,22)}
+ ${T(320,470,'VTH = IN RN',C.wh,22)}`,640,540),
+u7_fig439:()=>wrap(`
+ ${T(320,44,'Fig. 4.39',C.am,24)}
+ ${R(70,110,200,180,C.cy,2.2,'#0b1a26',10)}${T(170,205,'network',C.cy,16)}
+ ${L(270,200,330,200,C.cy,3)}${T(300,175,'a  b',C.am,16)}
+ ${L(330,200,330,240,C.ok,3)}${L(330,240,270,240,C.ok,3)}
+ ${AR(300,240,270,240,C.ok,2.4)}${T(300,265,'short',C.ok,15)}
+ ${T(320,360,'IN = i(short)',C.wh,24)}
+ ${T(320,425,'RN = RTH',C.wh,24)}
+ ${T(320,490,'IN = VTH / RN',C.dim,16)}`,640,540),
+u7_maxp:()=>wrap(`
+ ${T(320,44,'Maximum power transfer',C.am,24)}
+ ${L(80,400,560,400,C.gr,2)}${L(80,400,80,120,C.gr,2)}
+ <polyline points="80,390 160,300 240,230 300,205 360,230 440,300 540,380" fill="none" stroke="${C.cy}" stroke-width="3"/>
+ <line x1="300" y1="205" x2="300" y2="400" stroke="${C.am}" stroke-width="2" stroke-dasharray="6 5"/>
+ ${T(300,430,'RL = RTH',C.am,18)}${T(120,430,'RL',C.gr,16)}${T(90,150,'P',C.gr,16)}
+ ${T(320,470,'Pmax = VTH\² / 4RTH',C.wh,22)}`,640,540)
 });
