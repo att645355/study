@@ -774,8 +774,8 @@ function applyCourseData(id, j){
   const h=location.hash||'#/';
   if(h.startsWith('#/'+id) || h==='#/' || h==='') render();
 }
-const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',cy3:'cyber3',cy4:'cyber4',cap:'captain',tr:'tr',tr2:'tr2',trp:'trp',es:'spanish',dh:'domain'};
-['en','cy','cy2','cy3','cy4','cap','tr','tr2','trp','es','dh'].forEach(id=>{
+const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',cy3:'cyber3',cy4:'cyber4',cy5:'cyber5',cap:'captain',tr:'tr',tr2:'tr2',trp:'trp',es:'spanish',dh:'domain'};
+['en','cy','cy2','cy3','cy4','cy5','cap','tr','tr2','trp','es','dh'].forEach(id=>{
   fetch('content/'+CONTENT_FILE[id]+'-l1.json?v='+BUILD,{cache:'no-store'})
     .then(r=>r.ok?r.json():null).then(j=>{ if(j) applyCourseData(id,j); }).catch(()=>{});
 });

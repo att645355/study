@@ -1,0 +1,408 @@
+{
+ "course": {
+  "title": "السايبر · البرمجة الأمنية ببايثون",
+  "desc": "المستوى ٥: تكتب كود آمن بنفسك — المدخلات، الأسرار، قواعد البيانات، الأوامر، والتشفير — بكود بايثون حقيقي بتشغله على جهازك.",
+  "cover": "media/cy5/cover.jpg",
+  "logo": "../images/cyber-level5.png",
+  "views": "—"
+ },
+ "lessons": [
+  {
+   "n": 1,
+   "t": "المدخل هو العدو",
+   "d": "trust boundary · allow-list · validate in · encode out",
+   "dur": "2:36",
+   "ready": true,
+   "v": "media/cy5/l1.mp4",
+   "poster": "media/cy5/l1-poster.jpg",
+   "cc": "media/cy5/l1.vtt",
+   "thumb": "media/cy5/l1-thumb.jpg",
+   "read": [
+    {
+     "h": "المدخل مش موثوق",
+     "p": [
+      "أي حاجة جاية من بره البرنامج — مستخدم، API، ملف، header — هي نص مكتوب، ومش مضمون.",
+      "البرنامج اللي بيثق في المدخل بيسلّم مفاتيحه للي بيبعته. الخط الفاصل بين بره وجوه اسمه trust boundary.",
+      "والقاعدة الأولى في الأمان كله: المدخل هو العدو — مش لأن اللي بيبعته شرير دايمًا، لكن لأنك مش تقدر تعرف."
+     ],
+     "src": "OWASP ASVS v4 — Validation + CWE-20 (Improper Input Validation)"
+    },
+    {
+     "h": "أربع أسئلة لكل مدخل",
+     "p": [
+      "النوع (type): بستنى رقم فيوصلني نص.",
+      "الطول (length): بستنى اسم فيوصلني ملف كبير أو سلسلة طويلة.",
+      "الصيغة (format): بستنى إيميل فيوصلني حاجة تانية خالص.",
+      "الترميز (encoding): نفس الحروف بترميز مختلف (%2e%2e%2f) بتتحول لحاجة تانية.",
+      "التحقق مش خطوة واحدة، ده أربع أسئلة بتسألها لكل مدخل."
+     ],
+     "src": "OWASP Input Validation Cheat Sheet + CWE-20"
+    },
+    {
+     "h": "allow-list مش deny-list",
+     "p": [
+      "deny-list: تمنع كلمات معروفة إنها وحشة — ودي دايمًا ناقصة، لأن اللي بيهاجم بيغيّر الشكل (حالة الحروف، ترميز، مسافات).",
+      "allow-list: تسمح بس باللي متوقع بالظبط، وأي حاجة تانية مرفوضة افتراضيًا.",
+      "لو مش قادر توصف الشكل الصح، مش هتعرف تمنع الشكل الغلط."
+     ],
+     "src": "OWASP ASVS 5.1 + CWE-183 (Permissive List of Allowed Inputs)"
+    },
+    {
+     "h": "المتصفح نصيحة · السيرفر الحكم",
+     "p": [
+      "التحقق في المتصفح (client-side) تسهيل للمستخدم، مش حماية: أدوات المطوّر أو طلب مكتوب بإيدك بيتخطاه.",
+      "التحقق الحقيقي بيحصل على السيرفر (server-side) عندك، على كل طلب.",
+      "أي حد يقدر يبعت الطلب من غير الصفحة خالص."
+     ],
+     "src": "OWASP ASVS 5.1 + CWE-602 (Client-Side Enforcement of Server-Side Security)"
+    },
+    {
+     "h": "تحقق داخل · ترميز خارج",
+     "p": [
+      "وقت الدخول: اتأكد إن المدخل مطابق للشكل المتوقع (allow-list).",
+      "وقت الخروج: عالج القيمة بالطريقة الصح للمكان اللي رايحة له — ترميز في HTML، وparameterised query في قاعدة البيانات.",
+      "التحقق لوحده مش كفاية لو التعامل بعد كده غلط: التحقق مش بديل عن الترميز."
+     ],
+     "src": "OWASP Proactive Controls C4/C5 + CWE-79"
+    },
+    {
+     "h": "الأداة: دالة تحقق واحدة",
+     "p": [
+      "دالة واحدة بتاخد المدخل، تعمل strip، وتشوف الطول (2 إلى 32)، وتشوف الشكل بـre.fullmatch مع نمط محدد.",
+      "وترجّع قرار واضح: مقبول، أو مرفوض وليه (length / format).",
+      "وكل مدخل في البرنامج بيعدي من نفس الدالة — مكان واحد للتحقق، مش نسخة في كل صفحة."
+     ],
+     "src": "Python docs — re + CWE-20"
+    }
+   ],
+   "code": [
+    {
+     "lang": "python",
+     "title": "c5l1_validate.py — أول أداة في المستوى",
+     "src": "# c5l1_validate.py — the first tool of the level\nimport re\n\n# 1. the naive version: trusts whatever arrives\ndef bad_name(v):\n    return True\n\n# 2. the validator: allow-list, on the server\ndef valid_name(v):\n    v = v.strip()\n    if not (2 <= len(v) <= 32):\n        return False, \"length\"\n    if not re.fullmatch(r\"[A-Za-z][A-Za-z0-9_]*\", v):\n        return False, \"format\"\n    return True, v\n\n# 3. real inputs, real answers\nfor raw in [\"ahmed\", \"Ahmed Shawky\", \"a\"*40, \"admin;--\", \"9lives\", \"\"]:\n    print(repr(raw)[:26], \"->\", valid_name(raw))"
+    },
+    {
+     "lang": "terminal",
+     "title": "الناتج — تشغيل حقيقي",
+     "src": "$ python3 c5l1_validate.py\n'ahmed' -> (True, 'ahmed')\n'Ahmed Shawky' -> (False, 'format')\n'aaaaaaaaaaaaaaaaaaaaaaaaa -> (False, 'length')\n'admin;--' -> (False, 'format')\n'9lives' -> (False, 'format')\n'' -> (False, 'length')"
+    }
+   ],
+   "bullets": [
+    "المدخل هو العدو · أي حاجة من بره نص مش مضمون",
+    "{{trust boundary}} = الخط بين بره وجوه",
+    "أربع أسئلة لكل مدخل: {{type}} · {{length}} · {{format}} · {{encoding}}",
+    "{{allow-list}} تسمح بالمتوقع · {{deny-list}} بتجري ورا اللي بيهاجم",
+    "لو مش قادر توصف الشكل الصح · مش هتمنع الغلط",
+    "التحقق في المتصفح تسهيل · والتحقق على السيرفر هو الحماية",
+    "{{devtools}} و{{curl}} بيتخطوا أي تحقق في الصفحة",
+    "تحقّق وقت الدخول · ورمّز وقت الخروج",
+    "{{parameterised query}} مش نص متجمّع",
+    "{{strip}} قبل أي مقارنة",
+    "{{len}} للطول · {{re.fullmatch}} للشكل",
+    "الدالة بترجّع قرار واضح: مقبول أو مرفوض وليه",
+    "المرفوض يترفض على السيرفر مش في الصفحة",
+    "مكان واحد للتحقق · مش نسخة في كل صفحة"
+   ],
+   "sum": [
+    "المدخل مش موثوق",
+    "أربع أسئلة",
+    "{{allow-list}} مش {{deny-list}}",
+    "السيرفر هو الحكم",
+    "تحقق داخل · ترميز خارج",
+    "دالة واحدة لكل مدخل"
+   ],
+   "terms": [
+    [
+     "trust boundary",
+     "حد الثقة",
+     "تراست باوندري",
+     "الخط الفاصل بين بره البرنامج وجواه"
+    ],
+    [
+     "input validation",
+     "التحقق من المدخل",
+     "إنبوت فاليديشن",
+     "التأكد إن المدخل مطابق للمتوقع"
+    ],
+    [
+     "allow-list",
+     "قائمة بيضاء",
+     "ألو ليست",
+     "تسمح بالمتوقع بس والباقي مرفوض"
+    ],
+    [
+     "deny-list",
+     "قائمة سوداء",
+     "ديناي ليست",
+     "تمنع المعروف الوحش والباقي بيمر"
+    ],
+    [
+     "sanitisation",
+     "تنقية",
+     "سانيتايزيشِن",
+     "إزالة أو تعديل الأجزاء الخطرة"
+    ],
+    [
+     "encoding",
+     "ترميز",
+     "إنكودينج",
+     "تحويل الحروف لشكل آمن للعرض"
+    ],
+    [
+     "parameterised query",
+     "استعلام بمعاملات",
+     "بارامِتَرايزد كويري",
+     "استعلام بقيم منفصلة عن نصه"
+    ],
+    [
+     "devtools",
+     "أدوات المطوّر",
+     "ديف تولز",
+     "أدوات المتصفح اللي بتتخطى تحقق الصفحة"
+    ],
+    [
+     "client-side",
+     "جهة العميل",
+     "كلاينت سايد",
+     "اللي بيحصل في المتصفح"
+    ],
+    [
+     "server-side",
+     "جهة السيرفر",
+     "سيرفر سايد",
+     "اللي بيحصل على السيرفر"
+    ],
+    [
+     "strip",
+     "تقليم المسافات",
+     "ستريب",
+     "إزالة المسافات من الأطراف"
+    ],
+    [
+     "fullmatch",
+     "مطابقة كاملة",
+     "فول ماتش",
+     "تطابق النمط مع النص كله"
+    ],
+    [
+     "injection",
+     "حقن",
+     "إنجيكشِن",
+     "إدخال بيانات بتتنفذ كأمر أو كود"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why is every input treated as hostile?",
+     "q_en": "Why is every input treated as hostile?",
+     "q_ar": "ليه كل مدخل بنتعامل معاه كعدو؟",
+     "o": [
+      "Because users are always attackers",
+      "Because you cannot prove who sent it or what it contains",
+      "Because strings are slow",
+      "Because HTTPS is optional"
+     ],
+     "o_en": [
+      "Because users are always attackers",
+      "Because you cannot prove who sent it or what it contains",
+      "Because strings are slow",
+      "Because HTTPS is optional"
+     ],
+     "a": 1,
+     "e": "You cannot know the sender or the content, so you verify.",
+     "e_en": "You cannot know the sender or the content, so you verify.",
+     "e_ar": "مش تقدر تعرف مين بعته ولا إيه محتواه، فبتتحقق."
+    },
+    {
+     "q": "What is a trust boundary?",
+     "q_en": "What is a trust boundary?",
+     "q_ar": "إيه هو الـtrust boundary؟",
+     "o": [
+      "A firewall port",
+      "The line between outside data and your program",
+      "A password policy",
+      "A log file"
+     ],
+     "o_en": [
+      "A firewall port",
+      "The line between outside data and your program",
+      "A password policy",
+      "A log file"
+     ],
+     "a": 1,
+     "e": "Everything crossing it must be validated.",
+     "e_en": "Everything crossing it must be validated.",
+     "e_ar": "كل حاجة بتعديه لازم تتحقق."
+    },
+    {
+     "q": "Which four questions does validation ask?",
+     "q_en": "Which four questions does validation ask?",
+     "q_ar": "التحقق بيسأل أنهي أربع أسئلة؟",
+     "o": [
+      "Type, length, format, encoding",
+      "User, role, time, place",
+      "Speed, size, cost, load",
+      "Colour, name, id, date"
+     ],
+     "o_en": [
+      "Type, length, format, encoding",
+      "User, role, time, place",
+      "Speed, size, cost, load",
+      "Colour, name, id, date"
+     ],
+     "a": 0,
+     "e": "Every field needs all four.",
+     "e_en": "Every field needs all four.",
+     "e_ar": "كل حقل محتاج الأربعة."
+    },
+    {
+     "q": "Why does an allow-list beat a deny-list?",
+     "q_en": "Why does an allow-list beat a deny-list?",
+     "q_ar": "ليه الـallow-list أقوى من الـdeny-list؟",
+     "o": [
+      "It is faster to write",
+      "It only accepts the expected shape and rejects the rest",
+      "It needs no server",
+      "It blocks all traffic"
+     ],
+     "o_en": [
+      "It is faster to write",
+      "It only accepts the expected shape and rejects the rest",
+      "It needs no server",
+      "It blocks all traffic"
+     ],
+     "a": 1,
+     "e": "Deny-lists miss the variants an attacker invents.",
+     "e_en": "Deny-lists miss the variants an attacker invents.",
+     "e_ar": "الـdeny-list بتفوت الأشكال اللي المهاجم بيبتكرها."
+    },
+    {
+     "q": "What does client-side validation give you?",
+     "q_en": "What does client-side validation give you?",
+     "q_ar": "التحقق في المتصفح بيديك إيه؟",
+     "o": [
+      "Real protection",
+      "Convenience only",
+      "Server logs",
+      "Encryption"
+     ],
+     "o_en": [
+      "Real protection",
+      "Convenience only",
+      "Server logs",
+      "Encryption"
+     ],
+     "a": 1,
+     "e": "Devtools and raw requests skip it.",
+     "e_en": "Devtools and raw requests skip it.",
+     "e_ar": "أدوات المطوّر والطلبات المباشرة بتتخطاه."
+    },
+    {
+     "q": "Where must the real check happen?",
+     "q_en": "Where must the real check happen?",
+     "q_ar": "التحقق الحقيقي لازم يحصل فين؟",
+     "o": [
+      "In the browser",
+      "On the server, on every request",
+      "In the database",
+      "In the CSS"
+     ],
+     "o_en": [
+      "In the browser",
+      "On the server, on every request",
+      "In the database",
+      "In the CSS"
+     ],
+     "a": 1,
+     "e": "The server is the only place that can refuse.",
+     "e_en": "The server is the only place that can refuse.",
+     "e_ar": "السيرفر هو المكان الوحيد اللي يقدر يرفض."
+    },
+    {
+     "q": "What does validate in, encode out mean?",
+     "q_en": "What does validate in, encode out mean?",
+     "q_ar": "يعني إيه تحقق داخل وترميز خارج؟",
+     "o": [
+      "Check on the way in, encode for where it goes out",
+      "Encode on the way in, check on the way out",
+      "Check twice",
+      "Encrypt everything"
+     ],
+     "o_en": [
+      "Check on the way in, encode for where it goes out",
+      "Encode on the way in, check on the way out",
+      "Check twice",
+      "Encrypt everything"
+     ],
+     "a": 0,
+     "e": "Validation is not a substitute for output handling.",
+     "e_en": "Validation is not a substitute for output handling.",
+     "e_ar": "التحقق مش بديل عن معالجة الخرج."
+    },
+    {
+     "q": "What replaces a query built by string concatenation?",
+     "q_en": "What replaces a query built by string concatenation?",
+     "q_ar": "إيه اللي بيحل محل استعلام متجمّع كنص؟",
+     "o": [
+      "A longer string",
+      "A parameterised query",
+      "A faster server",
+      "A regex"
+     ],
+     "o_en": [
+      "A longer string",
+      "A parameterised query",
+      "A faster server",
+      "A regex"
+     ],
+     "a": 1,
+     "e": "Values stay separate from the query text.",
+     "e_en": "Values stay separate from the query text.",
+     "e_ar": "القيم بتفضل منفصلة عن نص الاستعلام."
+    },
+    {
+     "q": "What does re.fullmatch check?",
+     "q_en": "What does re.fullmatch check?",
+     "q_ar": "الـre.fullmatch بيتأكد من إيه؟",
+     "o": [
+      "Part of the string",
+      "The whole string matches the pattern",
+      "The string length only",
+      "The string type"
+     ],
+     "o_en": [
+      "Part of the string",
+      "The whole string matches the pattern",
+      "The string length only",
+      "The string type"
+     ],
+     "a": 1,
+     "e": "It must match from start to end.",
+     "e_en": "It must match from start to end.",
+     "e_ar": "لازم يطابق من الأول للآخر."
+    },
+    {
+     "q": "Why return a reason with the rejection?",
+     "q_en": "Why return a reason with the rejection?",
+     "q_ar": "ليه نرجّع سبب الرفض؟",
+     "o": [
+      "For logs only",
+      "So the caller can act correctly and you can debug",
+      "To slow the app",
+      "To hide the rule"
+     ],
+     "o_en": [
+      "For logs only",
+      "So the caller can act correctly and you can debug",
+      "To slow the app",
+      "To hide the rule"
+     ],
+     "a": 1,
+     "e": "length and format lead to different fixes.",
+     "e_en": "length and format lead to different fixes.",
+     "e_ar": "الطول والشكل ليهم حلول مختلفة."
+    }
+   ]
+  }
+ ]
+}
