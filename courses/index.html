@@ -298,6 +298,22 @@ body.playing .cols{padding-top:10px}
 .unicard .ucbar i{display:block;height:100%;background:linear-gradient(90deg,#b6e23a,#4fd1e0)}
 .unicard .ucgo{width:32px;height:32px;border-radius:50%;background:#ffffff1a;display:flex;align-items:center;
   justify-content:center;font-size:20px;color:#b6e23a;flex:none}
+.fquote{display:block;direction:ltr;text-align:left;font-family:"Segoe UI",system-ui,sans-serif;
+  font-size:13px;line-height:1.75;color:#2a3140;background:#f7f8fb;border-inline-start:3px solid #cfd6e2;
+  border-radius:10px;padding:9px 11px;margin:0 0 10px}
+.bfig{display:block;background:#0a111c;border-radius:14px;padding:6px;margin:0 0 10px}
+.bfig svg{display:block;width:100%;height:auto}
+.bnote{display:block;font-size:13.5px;line-height:1.9;color:#333a47;margin:0 0 8px;padding-inline-start:16px;position:relative}
+.bnote:before{content:'•';position:absolute;inset-inline-start:0;color:#5f9f00;font-weight:800}
+.bformula{display:inline-block;background:#0e1622;color:#9ef0ff;border-radius:10px;padding:6px 11px;
+  font-family:ui-monospace,Menlo,monospace;font-size:13px;margin:4px 0 10px}
+.bphoto{display:block;margin:6px 0 10px}
+.bphoto img{width:100%;border-radius:12px;border:1.5px solid var(--line);display:block}
+.bphoto small{display:block;font-size:10.5px;color:#7b8172;margin-top:4px}
+.bclip{display:flex;align-items:center;gap:10px;background:#0e1622;color:#fff;border-radius:12px;padding:10px 12px;margin:4px 0 10px;cursor:pointer}
+.bclip b{font-size:12.5px}
+.bclip small{font-size:10.5px;color:#9fb0c7;margin-inline-start:6px}
+.bclip iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:8px}
 </style>
 <link rel="stylesheet" href="../assets/unified.css?v=2">
 </head>
@@ -1024,13 +1040,13 @@ function course(sel){
                   ?`<div class="soonbox" style="min-height:auto;padding:14px;text-align:center;line-height:1.9">الدرس ده مكتوب على شكل كتاب — الشرح تحت، وبعده أمثلة وتمارين وأسئلة.</div>`
                   :`<div class="soonbox">فيديو الدرس هيتسجل قريب — الشرح الكامل تحت</div>`)}
         </div>
-        ${wordsHtml}
+        ${CUR.id==="semi"?"":wordsHtml}
         ${stepsHtml}
         <div class="tabs">
           <button class="on" data-tab="vid">الشرح</button>
           <button data-tab="sum">الخلاصة</button>
           <button data-tab="quiz">الاختبار</button>
-          ${(CUR.id==="en"||CUR.id==="es")?`<button data-tab="vocab">النطق</button>`:''}
+          ${(CUR.id==="en"||CUR.id==="es"||(CUR.id==="semi"&&wl.length))?`<button data-tab="vocab">${CUR.id==="semi"?"أهم الكلمات":"النطق"}</button>`:''}
         </div>
         <div class="pane on" id="p-vid">
           <div class="card"><h2><span class="dot"></span>إيه اللي هتفهمه في الدرس ده</h2>
@@ -1105,6 +1121,13 @@ function course(sel){
     if(/[?&]theater/.test(location.hash)) document.body.classList.add('playing');
     if(/[?&]play/.test(location.hash)){ v.play().catch(()=>{}); }
   }
+  app.querySelectorAll('.bclip').forEach(c=>c.onclick=function(){
+    if(c.dataset.on)return; c.dataset.on='1';
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+c.dataset.yt+'?autoplay=1&rel=0';
+    f.allow='accelerometer;autoplay;encrypted-media;picture-in-picture'; f.allowFullscreen=true;
+    c.appendChild(f);
+  });
   app.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
     app.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
     app.querySelectorAll('.pane').forEach(x=>x.classList.remove('on'));

@@ -1,28 +1,54 @@
-/* شاشة مقسومة لمادة أشباه الموصلات: ملف المحاضرة في نص، والشرح + السبورة في النص التاني.
-   بيتحقن بعد كل رندر جوّه تبويب «الشرح» من غير ما نلمس قالب الكورسات. */
+/* كورسات الكلية: تسجيل المادة + صفحة قائمة المواد + محتوى الشرح (ملف المحاضرة + السبورة) */
 (function(){
   var DATA=null, pending=false;
-  /* تسجيل المادة في قائمة الكورسات لو مش موجودة */
+
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function fig(vis){ try{ return window.renderFig?renderFig(vis):''; }catch(e){ return ''; } }
+
   function register(){
     if(typeof COURSES==='undefined') return false;
     if(!COURSES.semi){
-      COURSES.semi={id:'semi',title:'أشباه الموصلات',desc:'مادة الجامعة من ملفات محاضراتك.',cover:'media/uni/semi/cover.jpg',
+      COURSES.semi={id:'semi',title:'أشباه الموصلات',desc:'',cover:'media/uni/semi/cover.jpg',
         logo:'media/uni/semi/logo.webp',views:'—',hidden:true,terms:[],summary:[],lessons:[],quiz:{},
         chapters:{},text:{},read:{},board:{},file:{},termsByLesson:{},ready:false};
     }
     return true;
   }
+
+  function buildRead(L){
+    var out=[];
+    (L.file||[]).forEach(function(f,i){
+      var b=(L.board||[])[i]||{};
+      var rd=((L.read||[])[i]||{}).p||[];
+      var p=[];
+      if((f.en||[]).length){
+        p.push('<span class="fquote" dir="ltr">'+(f.en||[]).map(esc).join('<br>')+'</span>');
+      }
+      if(b.vis){ p.push('<span class="bfig">'+fig(b.vis)+'</span>'); }
+      (b.notes||[]).forEach(function(n){ p.push('<span class="bnote">'+n+'</span>'); });
+      rd.forEach(function(x){ p.push(x); });
+      if(b.formula){ p.push('<span class="bformula" dir="ltr">'+esc(b.formula)+'</span>'); }
+      if(b.photo){ p.push('<span class="bphoto"><img src="'+b.photo.src+'" alt="" loading="lazy"><small>'+esc(b.photo.cap||'')+'</small></span>'); }
+      if(b.clip){ p.push('<span class="bclip" data-yt="'+b.clip.id+'"><b>▶ '+esc(b.clip.title)+'</b><small>مقطع حقيقي من يوتيوب — دوس يتشغّل</small></span>'); }
+      out.push({h:f.h,p:p,src:'ملف المحاضرة — '+(L.chapter||'')});
+    });
+    return out;
+  }
+
   function populate(j){
     if(!register()) return;
     var c=COURSES.semi;
     c.title=j.course.title; c.desc=j.course.desc; c.cover=j.course.cover; c.logo=j.course.logo;
     c.lessons=(j.lessons||[]).map(function(l){return {n:l.n,t:l.t,d:l.d||'',dur:l.dur||'—',ready:true,
       v:l.v||'',poster:l.poster||'',cc:l.cc||'',thumb:l.thumb||''}});
-    c.text={};c.quiz={};c.chapters={};c.read={};c.board={};c.file={};c.termsByLesson={};
+    c.text={};c.quiz={};c.chapters={};c.read={};c.termsByLesson={};
     (j.lessons||[]).forEach(function(l){
-      c.text[l.n]={bullets:l.bullets||[],sum:l.sum||[]}; c.quiz[l.n]=l.quiz||[];
-      c.chapters[l.n]=l.chapters||[]; c.read[l.n]=l.read||[]; c.board[l.n]=l.board||[];
-      c.file[l.n]=l.file||[]; c.termsByLesson[l.n]=l.terms||[];
+      c.text[l.n]={bullets:l.bullets||[],sum:l.sum||[]};
+      c.quiz[l.n]=l.quiz||[];
+      c.chapters[l.n]=l.chapters||[];
+      c.read[l.n]=buildRead(l);
+      c.termsByLesson[l.n]=l.terms||[];
     });
     c.terms=(j.lessons||[]).reduce(function(a,l){return a.concat(l.terms||[])},[]);
     c.ready=true;
@@ -37,70 +63,34 @@
       .then(function(j){DATA=j;pending=false;populate(j);cb(j)})
       .catch(function(){pending=false});
   }
-  function curLesson(){
-    var m=(location.hash||'').match(/^#\/semi\/(\d+)/);
-    return m?+m[1]:null;
+
+  /* صفحة قائمة مواد الكلية */
+  function uniHub(){
+    if((location.hash||'')!=='#/uni') return;
+    var app=document.getElementById('app'); if(!app) return;
+    if(app.querySelector('#unihub')) return;
+    var done=0,tot=0;
+    try{ var st=JSON.parse(localStorage.getItem('study_courses_v1')||'{}').semi||{lessons:{}};
+      tot=(COURSES.semi&&COURSES.semi.lessons||[]).length;
+      done=Object.keys(st.lessons||{}).length; }catch(e){}
+    app.innerHTML='<div class="hub" id="unihub">'+
+      '<div style="display:flex;align-items:center;gap:12px;margin:6px 4px 14px">'+
+        '<img src="media/uni/uni-logo.webp" alt="" style="width:74px;height:auto;flex:none">'+
+        '<div><b style="display:block;font-size:17px">كورسات الكلية</b>'+
+        '<span style="display:block;font-size:12px;color:#7b8172">مواد الجامعة من ملفات محاضراتك — اختر المادة</span></div></div>'+
+      '<div class="chub">'+
+        '<a class="cc" href="#/semi"><div class="cimg" style="display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#1d2a0c,#0b0b0b 70%)">'+
+          '<img src="media/uni/semi/logo.webp" alt=""></div>'+
+          '<div class="cbody"><h3>أشباه الموصلات</h3><p>'+ar(tot||11)+' فيديو · ملف المحاضرة + السبورة</p>'+
+          '<div class="cbar"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div>'+
+          '<div style="font-size:11.5px;color:#7b8172">'+ar(done)+' من '+ar(tot)+' دروس مكتملة</div>'+
+          '<div class="cfoot"><span class="btn wide">افتح المادة</span></div></div></a>'+
+      '</div></div>';
+    var hdr=document.querySelector('header.top'); if(hdr) hdr.style.display='none';
   }
-  function fig(vis){
-    try{ return (window.renderFig?renderFig(vis):''); }catch(e){ return ''; }
-  }
-  function build(j,n){
-    var L=null;
-    (j.lessons||[]).forEach(function(x){ if(x.n===n) L=x; });
-    if(!L||!L.file) return null;
-    var box=document.createElement('div');
-    box.className='split2'; box.id='semi-split';
-    var left='<div class="sp-file"><div class="sp-lab">ملف المحاضرة</div>';
-    (L.file||[]).forEach(function(f,i){
-      left+='<div class="fsec" data-i="'+i+'"><h4><span class="n">'+ar(i+1)+'</span>'+f.h+'</h4>'+
-        (f.en||[]).map(function(x){return '<p class="en">'+x+'</p>'}).join('')+'</div>';
-    });
-    left+='</div>';
-    var right='<div class="sp-board"><div class="sp-lab">الشرح والسبورة</div>';
-    (L.board||[]).forEach(function(b,i){
-      var rd=((L.read||[])[i]||{}).p||[];
-      right+='<div class="bsec" data-i="'+i+'"><h4><span class="n">'+ar(i+1)+'</span>'+b.h+'</h4>'+
-        '<div class="bfig">'+fig(b.vis)+'</div>'+
-        (b.notes||[]).map(function(x){return '<p class="bnote">'+x+'</p>'}).join('')+
-        rd.map(function(x){return '<p class="bar2">'+x+'</p>'}).join('')+
-        (b.formula?'<div class="bformula">'+b.formula+'</div>':'')+
-        (b.photo?'<figure class="bphoto"><img src="'+b.photo.src+'" alt="" loading="lazy"><figcaption>'+(b.photo.cap||'')+'</figcaption></figure>':'')+
-        (b.clip?'<div class="bclip" data-yt="'+b.clip.id+'"><span class="bplay">▶</span><div><b>'+b.clip.title+'</b><small>مقطع حقيقي من يوتيوب — دوس يتشغّل</small></div></div>':'')+
-        '</div>';
-    });
-    right+='</div>';
-    box.innerHTML=left+right;
-    return box;
-  }
-  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
-  function wire(box){
-    var fs=box.querySelectorAll('.fsec'), bs=box.querySelectorAll('.bsec');
-    fs.forEach(function(x){x.onclick=function(){
-      var i=x.getAttribute('data-i');
-      fs.forEach(function(y){y.classList.toggle('on',y.getAttribute('data-i')===i)});
-      bs.forEach(function(y){y.classList.toggle('on',y.getAttribute('data-i')===i)});
-      var t=box.querySelector('.bsec[data-i="'+i+'"]'); if(t)t.scrollIntoView({block:'start',behavior:'smooth'});
-    }});
-    box.querySelectorAll('.bclip').forEach(function(c){c.onclick=function(){
-      if(c.getAttribute('data-on'))return; c.setAttribute('data-on','1');
-      var f=document.createElement('iframe');
-      f.src='https://www.youtube-nocookie.com/embed/'+c.getAttribute('data-yt')+'?autoplay=1&rel=0';
-      f.allow='accelerometer;autoplay;encrypted-media;picture-in-picture'; f.allowFullscreen=true;
-      c.appendChild(f);
-    }});
-  }
-  function inject(){
-    var n=curLesson(); if(n===null) return;
-    var pane=document.getElementById('p-vid'); if(!pane) return;
-    if(pane.querySelector('#semi-split')) return;
-    load(function(j){
-      var box=build(j,n); if(!box) return;
-      pane.insertBefore(box,pane.firstChild);
-      wire(box);
-    });
-  }
+
   var t=null;
-  function schedule(){ clearTimeout(t); t=setTimeout(inject,120); }
+  function schedule(){ clearTimeout(t); t=setTimeout(function(){ uniHub(); },120); }
   document.addEventListener('DOMContentLoaded',function(){load(function(){});schedule();});
   load(function(){});
   window.addEventListener('hashchange',schedule);
