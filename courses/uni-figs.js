@@ -1502,3 +1502,99 @@ u9_cex:()=>wrap(`
  ${T(320,462,'it confirms, it does not replace the hand solution',C.wh,15)}
  ${T(320,506,'check the sign and the supply range at the end',C.dim,14)}`,640,540)
 });
+
+/* ===== Ch.16 — Diodes: material, junction, barrier ===== */
+Object.assign(FIG,{
+u10_valve:()=>wrap(`
+ ${T(320,40,'A diode is a one-way valve for current',C.am,19)}
+ ${Ci(180,180,60,C.cy,3)}${T(180,190,'\u2192',C.cy,44)}
+ ${AR(250,180,320,180,C.ok,3)}
+ ${Ci(420,180,60,C.rd,3)}${L(380,150,460,210,C.rd,3.4)}${L(460,150,380,210,C.rd,3.4)}
+ ${T(180,270,'forward',C.ok,16)}${T(420,270,'reverse',C.rd,16)}
+ ${T(320,340,'air check valve \u00b7 leg vein valves \u00b7 heart valves',C.gr,15)}
+ ${T(320,382,'all of them pass flow in one direction only',C.gr,15)}
+ ${T(320,436,'the diode does the same thing with current',C.wh,17)}
+ ${T(320,484,'forward: it conducts \u00b7 reverse: it blocks',C.cy,16)}`,640,540),
+u10_pkg:()=>wrap(`
+ ${T(320,40,'The symbol, the terminals and the marking',C.am,18)}
+ ${P('M200,150 L200,270 L320,210 Z',C.cy,3)}
+ ${L(120,150,200,150,C.wh)}${L(320,210,400,210,C.wh)}
+ ${L(290,160,290,260,C.wh,4)}
+ ${T(150,132,'A',C.ok,18)}${T(430,204,'K',C.rd,18)}
+ ${T(150,300,'anode  (p region)',C.ok,15)}${T(410,300,'cathode  (n region)',C.rd,15)}
+ ${T(320,352,'the band on the body marks the cathode',C.wh,17)}
+ ${T(320,394,'the triangle points from anode to cathode',C.gr,15)}
+ ${T(320,440,'swap the two and the diode blocks the current',C.wh,15)}
+ ${T(320,486,'check the marking before you wire anything',C.dim,14)}`,640,540),
+u10_atoms:()=>wrap(`
+ ${T(320,40,'Silicon and germanium atoms',C.am,19)}
+ ${Ci(170,200,70,C.cy,2.6)}${Ci(170,200,12,C.cy)}
+ ${Ci(460,200,70,C.vi,2.6)}${Ci(460,200,12,C.vi)}
+ ${T(170,296,'silicon',C.cy,17)}${T(460,296,'germanium',C.vi,17)}
+ ${T(170,330,'4 valence electrons',C.gr,14)}${T(460,330,'4 valence electrons',C.gr,14)}
+ ${T(320,400,'both have four electrons in the outer shell',C.wh,17)}
+ ${T(320,442,'that is why they bond in a regular pattern',C.gr,15)}
+ ${T(320,486,'semiconductors sit between conductors and insulators',C.dim,14)}`,640,540),
+u10_crystal:()=>wrap(`
+ ${T(320,40,'The crystal — atoms in a fixed pattern',C.am,19)}
+ ${[0,1,2].map(r=>[0,1,2].map(c=>{const x=170+c*80,y=100+r*80;
+   return Ci(x,y,14,C.cy,2.2)+L(x-14,y,x+14,y,C.gr,1.4)+L(x,y-14,x,y+14,C.gr,1.4);}).join('')).join('')}
+ ${T(320,380,'intrinsic crystal = pure, no impurities',C.wh,17)}
+ ${T(320,422,'neither a good conductor nor a good insulator',C.gr,15)}
+ ${T(320,468,'its conductivity is too low to control anything',C.gr,15)}
+ ${T(320,510,'so we add impurities on purpose — doping',C.cy,16)}`,640,540),
+u10_doping:()=>wrap(`
+ ${T(320,40,'Doping — adding impurities on purpose',C.am,19)}
+ ${Ci(180,170,58,C.cy,2.6)}${Ci(180,170,11,C.cy)}
+ ${Ci(460,170,58,C.am,2.6)}${Ci(460,170,11,C.am)}
+ ${AR(250,170,390,170,C.ok,3)}
+ ${T(180,252,'intrinsic',C.gr,15)}${T(460,252,'doped',C.am,15)}
+ ${T(320,330,'doping raises and controls the conductivity',C.wh,17)}
+ ${T(320,372,'pentavalent (5) \u2192 n-type',C.ok,17)}
+ ${T(320,412,'trivalent (3) \u2192 p-type',C.vi,17)}
+ ${T(320,462,'the impurity is the design, not a defect',C.gr,15)}
+ ${T(320,504,'two types, two majority carriers',C.dim,14)}`,640,540),
+u10_ntype:()=>wrap(`
+ ${T(320,40,'n-type — electrons are the majority',C.am,18)}
+ ${Ci(200,160,56,C.cy,2.6)}${Ci(200,160,11,C.cy)}
+ ${T(200,246,'pentavalent atom',C.gr,14)}
+ ${R(360,100,220,150,C.ok,2.4,'#0f2016',12)}
+ ${T(470,140,'majority: electrons',C.ok,15)}${T(470,176,'minority: holes',C.gr,14)}${T(470,212,'donor impurity',C.wh,14)}
+ ${T(320,320,'five valence electrons \u2192 one is free',C.wh,17)}
+ ${T(320,362,'the free electron carries the current',C.gr,15)}
+ ${T(320,408,'n means negative carriers dominate',C.cy,16)}
+ ${T(320,452,'the material itself is still neutral',C.dim,14)}`,640,540),
+u10_ptype:()=>wrap(`
+ ${T(320,40,'p-type — holes are the majority',C.am,18)}
+ ${Ci(200,160,56,C.vi,2.6)}${Ci(200,160,11,C.vi)}
+ ${T(200,246,'trivalent atom',C.gr,14)}
+ ${R(360,100,220,150,C.vi,2.4,'#150f26',12)}
+ ${T(470,140,'majority: holes',C.vi,15)}${T(470,176,'minority: electrons',C.gr,14)}${T(470,212,'acceptor impurity',C.wh,14)}
+ ${T(320,320,'three valence electrons \u2192 one hole is left',C.wh,17)}
+ ${T(320,362,'a hole is a missing electron, not empty space',C.gr,15)}
+ ${T(320,408,'it behaves as a moving positive charge',C.cy,16)}
+ ${T(320,452,'p means positive carriers dominate',C.dim,14)}`,640,540),
+u10_junction:()=>wrap(`
+ ${T(320,40,'The pn junction — where the diode is made',C.am,18)}
+ ${R(60,110,230,160,C.vi,2.6,'#150f26',10)}${R(310,110,230,160,C.cy,2.6,'#0b1a26',10)}
+ ${T(175,150,'p region',C.vi,18)}${T(425,150,'n region',C.cy,18)}
+ ${L(290,110,290,270,C.am,3)}
+ ${T(290,300,'junction',C.am,15)}
+ ${T(150,220,'holes \u2295',C.vi,15)}${T(450,220,'electrons \u2296',C.cy,15)}
+ ${AR(250,220,270,220,C.ok,2.4)}${AR(330,220,310,220,C.ok,2.4)}
+ ${T(320,360,'recombination leaves positive ions in n and negative ions in p',C.wh,15)}
+ ${T(320,404,'that strip is the depletion region',C.ok,17)}
+ ${T(320,446,'it is the barrier that stops the current',C.gr,15)}
+ ${T(320,488,'no junction, no diode',C.dim,14)}`,640,540),
+u10_barrier:()=>wrap(`
+ ${T(320,40,'The barrier potential V_B',C.am,19)}
+ ${R(60,100,520,110,C.cy,2.4,'#0b1a26',12)}
+ ${T(320,150,'V_B \u2248 0.7 V   for silicon',C.cy,24)}
+ ${T(320,182,'at 25 \u00b0C',C.gr,14)}
+ ${T(320,250,'forward bias: the p side is positive \u2192 the barrier drops',C.wh,16)}
+ ${T(320,292,'reverse bias: the p side is negative \u2192 the barrier widens',C.wh,16)}
+ ${T(320,348,'the barrier falls about 2 mV for every 1 \u00b0C rise',C.gr,15)}
+ ${T(320,398,'germanium is about 0.3 V, silicon 0.7 V',C.ok,16)}
+ ${T(320,448,'conducts only after the voltage passes V_B',C.wh,16)}
+ ${T(320,492,'that is the whole on/off behaviour of the diode',C.dim,14)}`,640,540)
+});

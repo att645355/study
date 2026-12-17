@@ -4891,22 +4891,34 @@
    "n": 10,
    "t": "الدايود ونماذجه",
    "d": "محاضرة 9 · صمام اتجاه واحد: من مادة شبه الموصل ووصلة PN لحد منحنى التيار والنماذج.",
-   "dur": "4:24",
+   "dur": "4:14",
    "ready": true,
    "v": "media/uni/semi/l9.mp4",
    "poster": "media/uni/semi/l9.jpg",
    "cc": "media/uni/semi/l9.vtt",
    "thumb": "media/uni/semi/l9.jpg",
    "bullets": [
-    "الأنود للكاثود = الاتجاه المسموح.",
-    "منطقة الاستنزاف هي الحاجز عند الوصلة.",
-    "أمامي: الحاجز يقل · عكسي: الحاجز يزيد.",
-    "Vk ≈ 0.7V للسيليكون.",
-    "اختار أبسط نموذج يكفي."
+    "Diode = a one-way valve for current: forward biased it conducts, reverse biased it blocks.",
+    "Terminals: anode (A) is the p region, cathode (K) is the n region; the band marks the cathode.",
+    "Two semiconductor materials: silicon and germanium; atoms form a fixed crystal pattern.",
+    "Intrinsic crystal = pure, no impurities; it is neither a good conductor nor a good insulator.",
+    "Doping = adding impurities to control the conductivity of the material.",
+    "n-type: pentavalent impurity (5 valence electrons) → electrons are majority carriers, holes minority.",
+    "p-type: trivalent impurity (3 valence electrons) → holes are majority carriers, electrons minority.",
+    "The diode is an n region and a p region separated by the pn junction.",
+    "At the junction, recombination builds positive ions in n and negative ions in p → the depletion region.",
+    "The depletion region is a barrier that stops current until the voltage overcomes it.",
+    "Barrier potential V_B: about 0.7 V for silicon at 25 °C; it falls about 2 mV per °C rise.",
+    "Forward bias: the p side is positive, the barrier is reduced and current flows.",
+    "Reverse bias: the p side is negative, the depletion region widens and only leakage flows.",
+    "Diode symbol: the triangle points from anode to cathode — the arrow shows the allowed direction."
    ],
    "sum": [
-    "الدايود وصلة PN بيسمح بالتيار في اتجاه واحد، وجهد العتبة للسيليكون حوالي 0.7 فولت.",
-    "وبتختار نموذجه حسب دقة السؤال: مثالي، جهد عتبة، مقاومة، أو كامل."
+    "الدايود صمام اتجاه واحد: بيوصل في الاتجاه الأمامي ويقفل في العكسي.",
+    "المادة: سيليكون أو جرمانيوم، والنقي مش نافع — بنضيف شوائب بالـ doping.",
+    "n-type الإلكترونات أكثريتها، وp-type الفجوات أكثريتها.",
+    "الوصلة pn بتعمل منطقة فاضية وأيونات، ودي الحاجز.",
+    "الحاجز للسيليكون ٠٫٧ فولت عند ٢٥ درجة، وبيقل مع الحرارة."
    ],
    "terms": [
     [
@@ -4978,105 +4990,282 @@
      "N-type",
      "نوع فيه إلكترونات حرة أكتر، فبيتصرف كأنه سالب",
      "إن تايب"
+    ],
+    [
+     "Anode (A)",
+     "طرف الدايود اللي بيدخل منه التيار (منطقة p)",
+     "أنود"
+    ],
+    [
+     "Cathode (K)",
+     "الطرف اللي بيخرج منه التيار (منطقة n)، وعليه علامة",
+     "كاثود"
+    ],
+    [
+     "Intrinsic crystal",
+     "بلورة نقية من غير شوائب",
+     "إنترينسيك كريستال"
+    ],
+    [
+     "Doping",
+     "إضافة شوائب عشان نتحكم في التوصيل",
+     "دووبينج"
+    ],
+    [
+     "Pentavalent impurity",
+     "شائبة بخمسة إلكترونات تكافؤ → نوع سالب",
+     "بنتافالنت"
+    ],
+    [
+     "Trivalent impurity",
+     "شائبة بتلاتة إلكترونات تكافؤ → نوع موجب",
+     "ترايفالنت"
+    ],
+    [
+     "Majority carriers",
+     "حاملات الشحنة الأكثرية في المادة",
+     "ماجوريتي كاريَرز"
+    ],
+    [
+     "Minority carriers",
+     "حاملات الشحنة الأقلية",
+     "ماينوريتي كاريَرز"
+    ],
+    [
+     "Hole",
+     "مكان ناقص إلكترون بيتصرف كشحنة موجبة",
+     "هول"
+    ],
+    [
+     "pn junction",
+     "الوصلة بين منطقة p ومنطقة n",
+     "بي إن جنكشن"
+    ],
+    [
+     "Depletion region",
+     "المنطقة الفاضية عند الوصلة اللي فيها أيونات",
+     "ديبليشن ريجن"
+    ],
+    [
+     "Barrier potential (V_B)",
+     "الجهد اللازم لعدّي الحاجز — ٠٫٧ فولت للسيليكون",
+     "باريَر بوتنشيال"
+    ],
+    [
+     "Forward bias",
+     "التغذية الأمامية: p موجب، الحاجز بيقل والتيار بيعدي",
+     "فوروورد بايس"
+    ],
+    [
+     "Reverse bias",
+     "التغذية العكسية: p سالب، الحاجز بيزيد والدايود بيقفل",
+     "ريفيرس بايس"
     ]
    ],
    "quiz": [
     {
-     "q": "جهد الحاجز للسيليكون عند 25 درجة؟",
+     "q": "A diode conducts when it is:",
+     "q_ar": "الدايود بيوصل امتى؟",
      "o": [
-      "0.7 فولت",
-      "0.3 فولت",
-      "1.5 فولت",
-      "صفر"
+      "Forward biased",
+      "Reverse biased",
+      "Always",
+      "Never"
      ],
      "a": 0,
-     "why": "السيليكون 0.7 والجرمانيوم 0.3."
+     "e": "Forward bias lowers the barrier so current flows.",
+     "e_ar": "التغذية الأمامية بتقلل الحاجز فالتيار بيعدي.",
+     "q_en": "A diode conducts when it is:",
+     "o_en": [
+      "Forward biased",
+      "Reverse biased",
+      "Always",
+      "Never"
+     ],
+     "e_en": "Forward bias lowers the barrier so current flows.",
+     "why": "Forward bias lowers the barrier so current flows."
     },
     {
-     "q": "الدايود المثالي في الانحياز الأمامي؟",
+     "q": "In an n-type material the majority carriers are:",
+     "q_ar": "في النوع السالب الأكثريتها إيه؟",
      "o": [
-      "قصر وجهد صفر",
-      "مفتوح وتيار صفر",
-      "مقاومة كبيرة",
-      "مصدر 0.7 فولت"
+      "Electrons",
+      "Holes",
+      "Ions",
+      "Protons"
      ],
      "a": 0,
-     "why": "المثالي قصر في الأمامي ومفتوح في الخلفي."
+     "e": "Pentavalent doping adds free electrons, so they carry most of the current.",
+     "e_ar": "الشوائب الخماسية بتضيف إلكترونات حرة.",
+     "q_en": "In an n-type material the majority carriers are:",
+     "o_en": [
+      "Electrons",
+      "Holes",
+      "Ions",
+      "Protons"
+     ],
+     "e_en": "Pentavalent doping adds free electrons, so they carry most of the current.",
+     "why": "Pentavalent doping adds free electrons, so they carry most of the current."
     },
     {
-     "q": "منطقة النضوب بتتكوّن إزاي؟",
+     "q": "In a p-type material the majority carriers are:",
+     "q_ar": "وفي النوع الموجب؟",
      "o": [
-      "بإعادة اتحاد الإلكترونات بالفتحات",
-      "بالتسخين",
-      "بإضافة شوائب خماسية",
-      "بالانحياز الخلفي"
+      "Holes",
+      "Electrons",
+      "Neutrons",
+      "Ions"
      ],
      "a": 0,
-     "why": "إعادة الاتحاد بتفرغ المنطقة من الشحنات الحرة."
+     "e": "Trivalent doping leaves holes, which act as moving positive charge.",
+     "e_ar": "الشوائب الثلاثية بتسيب فجوات، ودي الشحنة الموجبة المتحركة.",
+     "q_en": "In a p-type material the majority carriers are:",
+     "o_en": [
+      "Holes",
+      "Electrons",
+      "Neutrons",
+      "Ions"
+     ],
+     "e_en": "Trivalent doping leaves holes, which act as moving positive charge.",
+     "why": "Trivalent doping leaves holes, which act as moving positive charge."
     },
     {
-     "q": "جهد العتبة للدايود السيليكون تقريبًا كام؟",
+     "q": "The barrier potential of a silicon diode at 25 °C is about:",
+     "q_ar": "جهد الحاجز للسيليكون عند ٢٥ درجة؟",
      "o": [
-      "0.7 فولت",
-      "0.3 فولت",
-      "5 فولت",
-      "1.5 فولت"
+      "0.7 V",
+      "0.3 V",
+      "1.5 V",
+      "5 V"
      ],
      "a": 0,
-     "why": "حوالي 0.7V للسيليكون."
+     "e": "About 0.7 V for silicon (0.3 V for germanium), and it drops as temperature rises.",
+     "e_ar": "حوالي ٠٫٧ فولت للسيليكون، وبيقل لما الحرارة تزيد.",
+     "q_en": "The barrier potential of a silicon diode at 25 °C is about:",
+     "o_en": [
+      "0.7 V",
+      "0.3 V",
+      "1.5 V",
+      "5 V"
+     ],
+     "e_en": "About 0.7 V for silicon (0.3 V for germanium), and it drops as temperature rises.",
+     "why": "About 0.7 V for silicon (0.3 V for germanium), and it drops as temperature rises."
     },
     {
-     "q": "في الانحياز العكسي، الحاجز بيتصرف إزاي؟",
+     "q": "Doping is:",
+     "q_ar": "التشويب إيه؟",
      "o": [
-      "بيزيد والتيار يكاد يكون صفر",
-      "بيقل والتيار يزيد",
-      "بيفضل ثابت",
-      "بيختفي"
+      "Adding impurities to control conductivity",
+      "Removing all impurities",
+      "Heating the crystal",
+      "Breaking the crystal"
      ],
      "a": 0,
-     "why": "العكسي بيوسّع منطقة الاستنزاف ويزود الحاجز."
+     "e": "Doping raises and controls conductivity, and it is what makes n and p materials.",
+     "e_ar": "إضافة شوائب عشان نتحكم في التوصيل.",
+     "q_en": "Doping is:",
+     "o_en": [
+      "Adding impurities to control conductivity",
+      "Removing all impurities",
+      "Heating the crystal",
+      "Breaking the crystal"
+     ],
+     "e_en": "Doping raises and controls conductivity, and it is what makes n and p materials.",
+     "why": "Doping raises and controls conductivity, and it is what makes n and p materials."
+    },
+    {
+     "q": "The depletion region is formed by:",
+     "q_ar": "المنطقة الفاضية بتتكون إزاي؟",
+     "o": [
+      "Recombination leaving positive and negative ions at the junction",
+      "The metal contacts",
+      "The package",
+      "Heating the diode"
+     ],
+     "a": 0,
+     "e": "Electrons and holes recombine near the junction, leaving ions that form the barrier.",
+     "e_ar": "إعادة الاتحاد بتسيب أيونات عند الوصلة، ودي الحاجز.",
+     "q_en": "The depletion region is formed by:",
+     "o_en": [
+      "Recombination leaving positive and negative ions at the junction",
+      "The metal contacts",
+      "The package",
+      "Heating the diode"
+     ],
+     "e_en": "Electrons and holes recombine near the junction, leaving ions that form the barrier.",
+     "why": "Electrons and holes recombine near the junction, leaving ions that form the barrier."
     }
    ],
    "chapters": [
     {
      "t": 0,
      "time": "0:00",
-     "title": "الدايود — صمام اتجاه واحد"
+     "title": "الدايود صمام اتجاه واحد"
     },
     {
-     "t": 47.1,
-     "time": "0:47",
-     "title": "الشكل والرمز"
+     "t": 20.9,
+     "time": "0:20",
+     "title": "الشكل والأطراف"
     },
     {
-     "t": 83.6,
-     "time": "1:23",
-     "title": "مواد شبه الموصل"
+     "t": 41.6,
+     "time": "0:41",
+     "title": "المادة: سيليكون وجرمانيوم"
     },
     {
-     "t": 109.6,
+     "t": 61.7,
+     "time": "1:01",
+     "title": "البلورة النقية"
+    },
+    {
+     "t": 74.7,
+     "time": "1:14",
+     "title": "التشويب"
+    },
+    {
+     "t": 91.5,
+     "time": "1:31",
+     "title": "النوع السالب"
+    },
+    {
+     "t": 109.4,
      "time": "1:49",
-     "title": "الوصلة ومنطقة الاستنزاف"
+     "title": "النوع الموجب"
     },
     {
-     "t": 137.5,
-     "time": "2:17",
-     "title": "الانحياز الأمامي والعكسي"
+     "t": 130.6,
+     "time": "2:10",
+     "title": "الوصلة pn"
     },
     {
-     "t": 178.2,
-     "time": "2:58",
-     "title": "منحنى الخصائص وجهد العتبة"
+     "t": 152.2,
+     "time": "2:32",
+     "title": "جهد الحاجز"
     },
     {
-     "t": 205.8,
-     "time": "3:25",
-     "title": "نماذج الدايود"
+     "t": 176.2,
+     "time": "2:56",
+     "title": "أهم النقاط (1/4)"
     },
     {
-     "t": 237.5,
-     "time": "3:57",
-     "title": "أسئلة نهاية المحاضرة (من الملف)"
+     "t": 193.0,
+     "time": "3:13",
+     "title": "أهم النقاط (2/4)"
+    },
+    {
+     "t": 209.8,
+     "time": "3:29",
+     "title": "أهم النقاط (3/4)"
+    },
+    {
+     "t": 226.6,
+     "time": "3:46",
+     "title": "أهم النقاط (4/4)"
+    },
+    {
+     "t": 238.6,
+     "time": "3:58",
+     "title": "الخلاصة"
     }
    ],
    "read": [
