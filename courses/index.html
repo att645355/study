@@ -338,7 +338,7 @@ body.playing .cols{padding-top:10px}
 
 <script>
 /* نسخة البناء — بتتغير مع كل نشر عشان الكاش */
-var BUILD='20261217j';
+var BUILD='20261217k';
 function asset(x){ if(!x) return ''; return x.indexOf('?')<0 ? x+'?v='+BUILD : x; }
 /* ================= data ================= */
 const COURSE = {
@@ -1250,13 +1250,21 @@ function buildQuiz(n){
   if(!QZ.length){box.innerHTML='<div class="hint" style="text-align:center">اختبار الدرس ده لسه مش جاهز.</div>';return;}
   if(!ATTEMPT[n]) ATTEMPT[n]=QZ.map(q=>shuf(q.o.map((_,i)=>i)));
   const ORD=ATTEMPT[n];
+  const ARX=/[\u0600-\u06FF]/;
   box.innerHTML=QZ.map((q,qi)=>{
     const en=q.o_en||[];
-    const opts=ORD[qi].map((oi,pos)=>`<div class="opt" data-o="${oi}"><span class="k">${['أ','ب','ج','د'][pos]}</span><span>${q.o[oi]}${en[oi]?`<span class="oen">${en[oi]}</span>`:''}</span></div>`).join('');
+    const mainQ=q.q_en||q.q;
+    const gloss=q.q_ar||((q.q&&q.q!==mainQ&&ARX.test(q.q))?q.q:'');
+    const LTR=!ARX.test(mainQ);
+    const opts=ORD[qi].map((oi,pos)=>{
+      const t=(en[oi]&&en[oi]!==q.o[oi])?en[oi]:(q.o_en?en[oi]:q.o[oi]);
+      return `<div class="opt" data-o="${oi}"><span class="k">${['أ','ب','ج','د'][pos]}</span><span${ARX.test(t)?'':' dir="ltr" style="display:block;text-align:left"'}>${t}</span></div>`;}).join('');
+    const expMain=q.e_en||q.e||'';
+    const expGloss=q.e_ar&&q.e_ar!==expMain?`<span class="oen">${q.e_ar}</span>`:'';
     return `<div class="q" data-q="${qi}">
-    <div class="qh"><i>${ar(qi+1)}</i><span>${q.q}${q.q_en?`<span class="qen">${q.q_en}</span>`:''}</span></div>
+    <div class="qh"><i>${ar(qi+1)}</i><span${LTR?' dir="ltr" style="display:block;text-align:left"':''}>${mainQ}${gloss?`<span class="qen" dir="rtl">${gloss}</span>`:''}</span></div>
     ${opts}
-    <div class="exp"><b>ليه؟ </b>${q.e||''}${q.e_en?`<span class="oen">${q.e_en}</span>`:''}</div></div>`;}).join('');
+    <div class="exp"><b>ليه؟ </b><span${ARX.test(expMain)?'':' dir="ltr" style="display:inline-block;text-align:left"'}>${expMain}</span>${expGloss}</div></div>`;}).join('');
   box.querySelectorAll('.opt').forEach(op=>op.addEventListener('click',()=>{
     if(op.closest('.q').dataset.done) return;
     op.closest('.q').querySelectorAll('.opt').forEach(x=>x.classList.remove('pick'));

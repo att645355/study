@@ -283,59 +283,144 @@
   ],
   "quiz": [
    {
-    "q": "السيليكون عنده كام إلكترون تكافؤ؟",
+    "q": "How many valence electrons does silicon have?",
+    "q_en": "How many valence electrons does silicon have?",
+    "q_ar": "السيليكون عنده كام إلكترون تكافؤ؟",
     "o": [
      "4",
      "5",
      "3",
      "8"
     ],
+    "o_en": [
+     "4",
+     "5",
+     "3",
+     "8"
+    ],
+    "o_ar": [
+     "4",
+     "5",
+     "3",
+     "8"
+    ],
     "a": 0,
-    "why": "٤ إلكترونات — وده اللي بيخليه في النص بين الموصل والعازل."
+    "e": "Four valence electrons — that puts it between a conductor and an insulator.",
+    "e_en": "Four valence electrons — that puts it between a conductor and an insulator.",
+    "e_ar": "٤ إلكترونات — وده اللي بيخليه بين الموصل والعازل.",
+    "why": "Four valence electrons — that puts it between a conductor and an insulator."
    },
    {
-    "q": "تطعيم نوع n بيضيف إيه؟",
+    "q": "What does n-type doping add?",
+    "q_en": "What does n-type doping add?",
+    "q_ar": "تطعيم نوع n بيضيف إيه؟",
     "o": [
+     "Free electrons",
+     "Holes",
+     "Protons",
+     "An insulator"
+    ],
+    "o_en": [
+     "Free electrons",
+     "Holes",
+     "Protons",
+     "An insulator"
+    ],
+    "o_ar": [
      "إلكترونات حرة",
      "فجوات",
      "بروتونات",
      "عازل"
     ],
     "a": 0,
-    "why": "ذرة بخمسة إلكترونات تكافؤ بتسيب إلكترون حر."
+    "e": "A pentavalent atom leaves one free electron.",
+    "e_en": "A pentavalent atom leaves one free electron.",
+    "e_ar": "ذرة بخمسة إلكترونات تكافؤ بتسيب إلكترون حر.",
+    "why": "A pentavalent atom leaves one free electron."
    },
    {
-    "q": "منطقة الاستنزاف بتعمل إيه؟",
+    "q": "What does the depletion region create?",
+    "q_en": "What does the depletion region create?",
+    "q_ar": "منطقة الاستنزاف بتعمل إيه؟",
     "o": [
-     "حاجز جهد عند الوصلة",
+     "A potential barrier at the junction",
+     "Permanent conduction",
+     "Signal amplification",
+     "Large charge storage"
+    ],
+    "o_en": [
+     "A potential barrier at the junction",
+     "Permanent conduction",
+     "Signal amplification",
+     "Large charge storage"
+    ],
+    "o_ar": [
+     "حاجز voltage عند الوصلة",
      "توصيل دائم",
      "تكبير الإشارة",
-     "تخزين شحنة كبيرة"
+     "تخزين charge كبير"
     ],
     "a": 0,
-    "why": "الإلكترونات والفجوات بتتعادل وتترك منطقة فيها حاجز جهد."
+    "e": "Electrons and holes recombine and leave a potential barrier.",
+    "e_en": "Electrons and holes recombine and leave a potential barrier.",
+    "e_ar": "الإلكترونات والفجوات بتتعادل وتترك حاجز voltage.",
+    "why": "Electrons and holes recombine and leave a potential barrier."
    },
    {
-    "q": "جهد العتبة للدايود السيليكون تقريبًا كام؟",
+    "q": "What is the barrier voltage of a silicon diode?",
+    "q_en": "What is the barrier voltage of a silicon diode?",
+    "q_ar": "جهد العتبة للدايود السيليكون تقريبًا كام؟",
     "o": [
-     "0.7 فولت",
-     "0.2 فولت",
-     "3 فولت",
-     "12 فولت"
+     "0.7 V",
+     "0.2 V",
+     "3 V",
+     "12 V"
+    ],
+    "o_en": [
+     "0.7 V",
+     "0.2 V",
+     "3 V",
+     "12 V"
+    ],
+    "o_ar": [
+     "0.7 V",
+     "0.2 V",
+     "3 V",
+     "12 V"
     ],
     "a": 0,
-    "why": "حوالي 0.7V."
+    "e": "About 0.7 V for silicon.",
+    "e_en": "About 0.7 V for silicon.",
+    "e_ar": "حوالي 0.7 V للسيليكون.",
+    "why": "About 0.7 V for silicon."
    },
    {
-    "q": "لو سخّنا شبه موصل نقي، موصليته بتعمل إيه؟",
+    "q": "If a pure semiconductor is heated, what happens to its conductivity?",
+    "q_en": "If a pure semiconductor is heated, what happens to its conductivity?",
+    "q_ar": "لو سخّنا شبه موصل نقي، موصليته بتعمل إيه؟",
     "o": [
+     "It increases",
+     "It decreases",
+     "It stays the same",
+     "It becomes zero"
+    ],
+    "o_en": [
+     "It increases",
+     "It decreases",
+     "It stays the same",
+     "It becomes zero"
+    ],
+    "o_ar": [
      "تزيد",
      "تقل",
      "تفضل ثابتة",
      "تبقى صفر"
     ],
     "a": 0,
-    "why": "الحرارة بتكسر روابط وتحرر إلكترونات — عكس المعادن."
+    "e": "Heat breaks bonds and frees electrons — the opposite of metals.",
+    "e_en": "Heat breaks bonds and frees electrons — the opposite of metals.",
+    "e_ar": "الحرارة بتكسر روابط وتحرر إلكترونات — عكس المعادن.",
+    "why": "Heat breaks bonds and frees electrons — the opposite of metals."
    }
   ],
   "video": null,
@@ -1134,59 +1219,144 @@
    ],
    "quiz": [
     {
-     "q": "وحدة الشحنة الكهربية إيه؟",
+     "q": "What is the unit of electric charge?",
+     "q_en": "What is the unit of electric charge?",
+     "q_ar": "وحدة الشحنة الكهربية إيه؟",
      "o": [
+      "Coulomb (C)",
+      "Ampere (A)",
+      "Volt (V)",
+      "Watt (W)"
+     ],
+     "o_en": [
+      "Coulomb (C)",
+      "Ampere (A)",
+      "Volt (V)",
+      "Watt (W)"
+     ],
+     "o_ar": [
       "الكولوم (C)",
       "الأمبير (A)",
       "الفولت (V)",
       "الوات (W)"
      ],
      "a": 0,
-     "why": "الشحنة بالكولوم، والتيار بالأمبير وهو شحنة على زمن."
+     "e": "Charge is measured in coulombs; the ampere is charge per second.",
+     "e_en": "Charge is measured in coulombs; the ampere is charge per second.",
+     "e_ar": "الشحنة بالكولوم، والأمبير = شحنة على زمن.",
+     "why": "Charge is measured in coulombs; the ampere is charge per second."
     },
     {
-     "q": "المكثف عنصر إيه؟",
+     "q": "A capacitor is which kind of element?",
+     "q_en": "A capacitor is which kind of element?",
+     "q_ar": "المكثف عنصر إيه؟",
      "o": [
+      "A passive element",
+      "An active element",
+      "A dependent voltage source",
+      "An independent current source"
+     ],
+     "o_en": [
+      "A passive element",
+      "An active element",
+      "A dependent voltage source",
+      "An independent current source"
+     ],
+     "o_ar": [
       "عنصر passive",
       "عنصر active",
-      "مصدر جهد تابع",
-      "مصدر تيار مستقل"
+      "مصدر voltage تابع",
+      "مصدر current مستقل"
      ],
      "a": 0,
-     "why": "المكثف مش بيولّد طاقة، فهو passive زي المقاومة والملف."
+     "e": "A capacitor does not generate energy, so it is passive like R and L.",
+     "e_en": "A capacitor does not generate energy, so it is passive like R and L.",
+     "e_ar": "المكثف مش بيولّد طاقة، فهو passive زي R و L.",
+     "why": "A capacitor does not generate energy, so it is passive like R and L."
     },
     {
-     "q": "الطاقة بتتساوي إيه؟",
+     "q": "Energy equals what?",
+     "q_en": "Energy equals what?",
+     "q_ar": "الطاقة بتتساوي إيه؟",
      "o": [
+      "Power × time",
+      "Voltage × time",
+      "Current ÷ time",
+      "Charge ÷ time"
+     ],
+     "o_en": [
+      "Power × time",
+      "Voltage × time",
+      "Current ÷ time",
+      "Charge ÷ time"
+     ],
+     "o_ar": [
       "القدرة × الزمن",
-      "الجهد × الزمن",
-      "التيار ÷ الزمن",
-      "الشحنة ÷ الزمن"
+      "voltage × الزمن",
+      "current ÷ الزمن",
+      "charge ÷ الزمن"
      ],
      "a": 0,
-     "why": "الطاقة = القدرة مضروبة في الزمن اللي اشتغلت فيه، ووحدتها الجول."
+     "e": "Energy = power × the time it was delivered, in joules.",
+     "e_en": "Energy = power × the time it was delivered, in joules.",
+     "e_ar": "الطاقة = power × الزمن، ووحدتها الجول.",
+     "why": "Energy = power × the time it was delivered, in joules."
     },
     {
-     "q": "التيار الكهربي معناه إيه بالظبط؟",
+     "q": "Electric current is exactly what?",
+     "q_en": "Electric current is exactly what?",
+     "q_ar": "التيار الكهربي معناه إيه بالظبط؟",
      "o": [
-      "معدل مرور الشحنة مع الزمن",
-      "كمية الشحنة المخزنة",
-      "الشغل المبذول لكل شحنة",
+      "The rate of charge flow past a point",
+      "The amount of charge stored",
+      "The work done per unit charge",
+      "The total energy consumed"
+     ],
+     "o_en": [
+      "The rate of charge flow past a point",
+      "The amount of charge stored",
+      "The work done per unit charge",
+      "The total energy consumed"
+     ],
+     "o_ar": [
+      "معدل مرور charge مع الزمن",
+      "كمية charge المخزنة",
+      "الشغل لكل وحدة charge",
       "الطاقة الكلية المستهلكة"
      ],
      "a": 0,
-     "why": "i = dq/dt — التيار معدل، والشحنة الكمية نفسها."
+     "e": "i = dq/dt: current is a rate, charge is the quantity.",
+     "e_en": "i = dq/dt: current is a rate, charge is the quantity.",
+     "e_ar": "i = dq/dt — current معدل، وcharge الكمية.",
+     "why": "i = dq/dt: current is a rate, charge is the quantity."
     },
     {
-     "q": "المصدر التابع (Dependent source) بيختلف عن المستقل إزاي؟",
+     "q": "How does a dependent source differ from an independent source?",
+     "q_en": "How does a dependent source differ from an independent source?",
+     "q_ar": "المصدر التابع بيختلف عن المستقل إزاي؟",
      "o": [
-      "قيمته بتعتمد على جهد أو تيار في الدايرة",
+      "Its value depends on a voltage or current elsewhere in the circuit",
+      "It delivers more energy",
+      "It has no effect on the circuit",
+      "Its value is always constant"
+     ],
+     "o_en": [
+      "Its value depends on a voltage or current elsewhere in the circuit",
+      "It delivers more energy",
+      "It has no effect on the circuit",
+      "Its value is always constant"
+     ],
+     "o_ar": [
+      "قيمته بتعتمد على voltage أو current في الدايرة",
       "بيولّد طاقة أكتر",
       "مش بيأثر في الدايرة",
       "قيمته ثابتة دائمًا"
      ],
      "a": 0,
-     "why": "التابع قيمته متحكَّم فيها بكمية تانية في الدايرة، زي 10i فولت."
+     "e": "A dependent source is controlled by another variable, such as 10i volts.",
+     "e_en": "A dependent source is controlled by another variable, such as 10i volts.",
+     "e_ar": "التابع قيمته متحكَّم فيها بكمية تانية، زي 10i فولت.",
+     "why": "A dependent source is controlled by another variable, such as 10i volts."
     }
    ],
    "ch": [
@@ -1676,59 +1846,144 @@
    ],
    "quiz": [
     {
-     "q": "قانون أوم بيقول إيه؟",
+     "q": "What does Ohm's law state?",
+     "q_en": "What does Ohm's law state?",
+     "q_ar": "قانون أوم بيقول إيه؟",
      "o": [
-      "$v = i × R$",
-      "$p = v × i$",
-      "$i = q × t$",
-      "$v = q ÷ i$"
+      "v = iR",
+      "p = vi",
+      "i = q/t",
+      "v = q/i"
+     ],
+     "o_en": [
+      "v = iR",
+      "p = vi",
+      "i = q/t",
+      "v = q/i"
+     ],
+     "o_ar": [
+      "v = iR",
+      "p = vi",
+      "i = q/t",
+      "v = q/i"
      ],
      "a": 0,
-     "why": "قانون أوم بيربط الجهد بالتيار والمقاومة: $v = i × R$"
+     "e": "Ohm's law links voltage, current and resistance: v = iR.",
+     "e_en": "Ohm's law links voltage, current and resistance: v = iR.",
+     "e_ar": "قانون أوم بيربط voltage و current و resistance: v = iR.",
+     "why": "Ohm's law links voltage, current and resistance: v = iR."
     },
     {
-     "q": "KVL بيتكلم عن إيه؟",
+     "q": "What does KVL describe?",
+     "q_en": "What does KVL describe?",
+     "q_ar": "KVL بيتكلم عن إيه؟",
      "o": [
-      "مجموع الجهود حول مسار مغلق = صفر",
-      "مجموع التيارات عند عقدة",
+      "The sum of voltages around a closed loop is zero",
+      "The sum of currents at a node",
+      "The total power",
+      "The equivalent resistance"
+     ],
+     "o_en": [
+      "The sum of voltages around a closed loop is zero",
+      "The sum of currents at a node",
+      "The total power",
+      "The equivalent resistance"
+     ],
+     "o_ar": [
+      "مجموع voltages حول مسار مغلق = صفر",
+      "مجموع currents عند node",
       "القدرة الكلية",
       "المقاومة المكافئة"
      ],
      "a": 0,
-     "why": "KVL عن الجهود حول المسارات، وKCL عن التيارات عند العقد."
+     "e": "KVL is about voltages around loops; KCL is about currents at nodes.",
+     "e_en": "KVL is about voltages around loops; KCL is about currents at nodes.",
+     "e_ar": "KVL عن voltages حول الـ loops، و KCL عن currents عند الـ nodes.",
+     "why": "KVL is about voltages around loops; KCL is about currents at nodes."
     },
     {
-     "q": "مقاومتين 4 و4 أوم على التوازي، المقاومة الكلية؟",
+     "q": "Two 4 Ω resistors in parallel: what is the equivalent resistance?",
+     "q_en": "Two 4 Ω resistors in parallel: what is the equivalent resistance?",
+     "q_ar": "مقاومتين 4 و4 أوم على التوازي، المقاومة الكلية؟",
      "o": [
-      "2 أوم",
-      "4 أوم",
-      "8 أوم",
-      "16 أوم"
+      "2 Ω",
+      "4 Ω",
+      "8 Ω",
+      "16 Ω"
+     ],
+     "o_en": [
+      "2 Ω",
+      "4 Ω",
+      "8 Ω",
+      "16 Ω"
+     ],
+     "o_ar": [
+      "2 Ω",
+      "4 Ω",
+      "8 Ω",
+      "16 Ω"
      ],
      "a": 0,
-     "why": "$(4 × 4) ÷ (4 + 4) = 2$ أوم."
+     "e": "(4 × 4) ÷ (4 + 4) = 2 Ω.",
+     "e_en": "(4 × 4) ÷ (4 + 4) = 2 Ω.",
+     "e_ar": "(4 × 4) ÷ (4 + 4) = 2 Ω.",
+     "why": "(4 × 4) ÷ (4 + 4) = 2 Ω."
     },
     {
-     "q": "دايرة فيها مقاومة 10 أوم وجهد 20 فولت، التيار كام؟",
+     "q": "A 10 Ω resistor has 20 V across it. What is the current?",
+     "q_en": "A 10 Ω resistor has 20 V across it. What is the current?",
+     "q_ar": "مقاومة 10 أوم وجهد 20 فولت، التيار كام؟",
      "o": [
-      "2 أمبير",
-      "0.5 أمبير",
-      "200 أمبير",
-      "20 أمبير"
+      "2 A",
+      "0.5 A",
+      "200 A",
+      "20 A"
+     ],
+     "o_en": [
+      "2 A",
+      "0.5 A",
+      "200 A",
+      "20 A"
+     ],
+     "o_ar": [
+      "2 A",
+      "0.5 A",
+      "200 A",
+      "20 A"
      ],
      "a": 0,
-     "why": "i = v/R = 20/10 = 2A."
+     "e": "i = v/R = 20/10 = 2 A.",
+     "e_en": "i = v/R = 20/10 = 2 A.",
+     "e_ar": "i = v/R = 20/10 = 2 A.",
+     "why": "i = v/R = 20/10 = 2 A."
     },
     {
-     "q": "مصدر جهد مثالي اتقفل تمامًا (R=0) — التيار بيبقى إيه؟",
+     "q": "An ideal voltage source is shorted (R = 0). What is the current?",
+     "q_en": "An ideal voltage source is shorted (R = 0). What is the current?",
+     "q_ar": "مصدر جهد مثالي اتقفل تمامًا (R=0) — التيار؟",
      "o": [
-      "مش محدد (أي قيمة) والجهد صفر",
-      "صفر",
-      "لا نهائي والجهد لا نهائي",
-      "يساوي الجهد"
+      "Undefined — any value — and the voltage is 0 V",
+      "0 A",
+      "Infinite current and infinite voltage",
+      "Equal to the source voltage"
+     ],
+     "o_en": [
+      "Undefined — any value — and the voltage is 0 V",
+      "0 A",
+      "Infinite current and infinite voltage",
+      "Equal to the source voltage"
+     ],
+     "o_ar": [
+      "مش محدد (أي قيمة) والـ voltage صفر",
+      "0 A",
+      "لا نهائي والـ voltage لا نهائي",
+      "يساوي voltage المصدر"
      ],
      "a": 0,
-     "why": "v = iR؛ لو R = 0 يبقى v = 0 والتيار تحدده الدايرة الخارجية."
+     "e": "v = iR; with R = 0, v = 0 and the rest of the circuit sets the current.",
+     "e_en": "v = iR; with R = 0, v = 0 and the rest of the circuit sets the current.",
+     "e_ar": "v = iR؛ لو R = 0 يبقى v = 0 والـ current بتحدده الدايرة الخارجية.",
+     "why": "v = iR; with R = 0, v = 0 and the rest of the circuit sets the current."
     }
    ],
    "ch": [
