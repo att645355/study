@@ -1056,6 +1056,121 @@ u2_chain:()=>wrap(`
  ${T(320,486,'q → i = dq/dt → v = dw/dq → p = v i',C.ok,18)}`,640,540)
 });
 
+/* ===== Ch.2 — Basic Laws : board figures (English labels only) ===== */
+Object.assign(FIG,{
+u3c_resist:()=>wrap(`
+ ${T(320,40,'Resistance comes from the material and the shape',C.am,18)}
+ ${L(80,140,560,140,C.wh,6)}${L(80,140,560,140,C.dim,2,'6 6')}
+ ${AR(120,240,120,160,C.cy,2.6)}${T(120,268,'L',C.cy,18)}
+ ${Ci(120,140,14,C.am)}${T(120,110,'A',C.am,17)}
+ ${T(320,320,'R = ρ L / A',C.wh,26)}
+ ${T(320,362,'ρ = resistivity  (Ω·m)',C.cy,17)}
+ ${T(320,398,'longer wire → more resistance',C.gr,15)}
+ ${T(320,432,'thicker wire → less resistance',C.gr,15)}
+ ${T(320,486,'conductance G = 1 / R   ·   siemens (S)',C.ok,17)}`,640,540),
+u3c_ohm:()=>wrap(`
+ ${T(320,40,'Ohm\u2019s law — the current enters the + terminal',C.am,18)}
+ ${R(210,90,220,120,C.wh,2.8,'#0b1a26',12)}
+ ${T(240,80,'+',C.wh,22)}${T(400,80,'\u2212',C.wh,22)}
+ ${AR(110,150,204,150,C.cy,3)}${T(110,124,'i',C.cy,19)}
+ ${T(320,170,'v = i R',C.wh,26)}
+ ${T(320,250,'R = v / i   ·   i = v / R',C.cy,17)}
+ ${R(60,270,240,110,C.rd,2.6,'#20100e',12)}${T(180,312,'short circuit',C.rd,18)}
+ ${T(180,344,'R = 0  →  v = 0',C.wh,16)}
+ ${R(340,270,240,110,C.ok,2.6,'#0f2016',12)}${T(460,312,'open circuit',C.ok,18)}
+ ${T(460,344,'R = ∞  →  i = 0',C.wh,16)}
+ ${T(320,440,'linear resistor: R is constant whatever v is',C.gr,15)}
+ ${T(320,484,'the slope of the v–i line is R',C.dim,14)}`,640,540),
+u3c_power:()=>wrap(`
+ ${T(320,40,'Power in a resistor — always absorbed',C.am,18)}
+ ${T(320,110,'p = v i',C.wh,26)}
+ ${T(320,170,'p = i² R',C.wh,26)}
+ ${T(320,230,'p = v² / R',C.wh,26)}
+ ${R(150,270,340,110,'#20100e',2.6,'#20100e',12)}
+ ${T(320,318,'p > 0 always',C.rd,22)}
+ ${T(320,352,'the resistor only takes energy',C.wh,16)}
+ ${T(320,420,'it never supplies power to the circuit',C.gr,15)}
+ ${T(320,462,'energy over time:  w = ∫ p dt',C.cy,17)}`,640,540),
+u3c_topology:()=>wrap(`
+ ${T(320,40,'Branch, node, loop, mesh',C.am,18)}
+ ${L(110,120,530,120,C.wh)}${L(110,120,110,340,C.wh)}${L(530,120,530,340,C.wh)}${L(110,340,530,340,C.wh)}
+ ${L(320,120,320,340,C.wh)}
+ ${Ci(110,120,9,C.am)}${Ci(320,120,9,C.am)}${Ci(530,120,9,C.am)}
+ ${Ci(110,340,9,C.am)}${Ci(320,340,9,C.am)}${Ci(530,340,9,C.am)}
+ ${T(110,96,'node',C.am,15)}${T(320,96,'node',C.am,15)}${T(530,96,'node',C.am,15)}
+ ${T(320,196,'branch',C.cy,17)}
+ ${P('M170,180 q60,40 0,80',C.vi,2.6)}${T(200,300,'loop',C.vi,16,'start')}
+ ${T(430,250,'mesh',C.ok,17)}
+ ${R(360,150,150,120,C.ok,2.2,'none',10)}
+ ${T(320,420,'branch = one element between two nodes',C.wh,15)}
+ ${T(320,456,'loop = any closed path · mesh = a loop with no loop inside',C.gr,15)}
+ ${T(320,500,'a planar circuit can be drawn with no crossing branches',C.dim,13)}`,640,540),
+u3c_kcl:()=>wrap(`
+ ${T(320,40,'KCL — what enters a node must leave it',C.am,18)}
+ ${Ci(320,240,16,C.cy)}${T(320,300,'node',C.gr,15)}
+ ${AR(246,186,308,252,C.ok,3.4)}${T(212,166,'i₁',C.ok,20)}
+ ${AR(394,186,332,252,C.ok,3.4)}${T(428,166,'i₂',C.ok,20)}
+ ${AR(308,254,246,320,C.rd,3.4)}${T(212,346,'i₃',C.rd,20)}
+ ${AR(332,254,394,320,C.rd,3.4)}${T(428,346,'i₄',C.rd,20)}
+ ${T(320,430,'i₁ + i₂ = i₃ + i₄',C.wh,24)}
+ ${T(320,478,'or  Σ i = 0  with the signs',C.cy,17)}`,640,540),
+u3c_kvl:()=>wrap(`
+ ${T(320,40,'KVL — the voltages around a loop add to zero',C.am,18)}
+ ${L(120,120,520,120,C.wh)}${L(120,120,120,340,C.wh)}${L(520,120,520,340,C.wh)}${L(120,340,520,340,C.wh)}
+ ${T(200,110,'+',C.ok,20)}${T(280,110,'\u2212',C.rd,20)}
+ ${T(200,360,'\u2212',C.rd,20)}${T(280,360,'+',C.ok,20)}
+ ${P('M170,150 q150,40 300,0',C.cy,2.6)}
+ ${AR(470,150,500,150,C.cy,2.4)}
+ ${T(320,250,'− v₁ + v₂ − v₃ + v₄ = 0',C.wh,22)}
+ ${T(320,420,'a rise counts positive, a drop negative',C.gr,16)}
+ ${T(320,462,'same loop, any starting point — same result',C.dim,14)}`,640,540),
+u3c_seriespar:()=>wrap(`
+ ${T(320,40,'Series and parallel',C.am,18)}
+ ${T(160,86,'series — same current',C.cy,17)}
+ ${RES(60,120,58)}${RES(160,120,58)}${L(40,120,60,120,C.wh)}${L(118,120,160,120,C.wh)}${L(218,120,250,120,C.wh)}
+ ${T(155,180,'R_eq = R₁ + R₂',C.wh,17)}
+ ${T(480,86,'parallel — same voltage',C.cy,17)}
+ ${L(380,120,380,200,C.wh)}${L(580,120,580,200,C.wh)}${L(380,120,580,120,C.wh)}
+ ${RESV(380,130,60)}${RESV(580,130,60)}
+ ${L(380,200,580,200,C.wh)}
+ ${T(480,240,'1/R_eq = 1/R₁ + 1/R₂',C.wh,17)}
+ ${L(60,300,580,300,C.dim,2)}
+ ${T(320,350,'series: resistances add',C.wh,16)}
+ ${T(320,384,'parallel: conductances add',C.wh,16)}
+ ${T(320,430,'series voltage sources add · parallel current sources add',C.gr,15)}
+ ${T(320,486,'two in parallel:  R_eq = R₁R₂ / (R₁ + R₂)',C.ok,17)}`,640,540),
+u3c_divider:()=>wrap(`
+ ${T(320,40,'Voltage division and current division',C.am,18)}
+ ${T(160,80,'voltage divider',C.cy,17)}
+ ${L(60,110,260,110,C.wh)}${L(60,110,60,150,C.wh)}${L(260,110,260,150,C.wh)}
+ ${RESV(60,150,60)}${RESV(260,150,60)}
+ ${L(60,210,60,250,C.wh)}${L(260,210,260,250,C.wh)}${L(60,250,260,250,C.wh)}
+ ${T(38,186,'R₁',C.wh,14,'end')}${T(282,186,'R₂',C.wh,14,'start')}
+ ${T(160,300,'v₂ = v · R₂ / (R₁ + R₂)',C.wh,16)}
+ ${T(480,80,'current divider',C.cy,17)}
+ ${L(380,110,380,220,C.wh)}${L(580,110,580,220,C.wh)}${L(380,110,580,110,C.wh)}
+ ${RESV(380,130,60)}${RESV(580,130,60)}
+ ${L(380,220,580,220,C.wh)}
+ ${T(358,166,'R₁',C.wh,14,'end')}${T(602,166,'R₂',C.wh,14,'start')}
+ ${T(480,270,'i₁ = i · R₂ / (R₁ + R₂)',C.wh,16)}
+ ${T(320,380,'in the divider the bigger resistance takes the bigger share of voltage',C.gr,15)}
+ ${T(320,414,'in the divider the smaller resistance takes the bigger share of current',C.gr,15)}
+ ${T(320,470,'both come straight from Ohm\u2019s law and KCL',C.dim,14)}`,640,540),
+u3c_deltawye:()=>wrap(`
+ ${T(320,40,'Delta–wye transform',C.am,18)}
+ ${P('M60,180 L200,180 L130,80 Z',C.cy,2.8)}
+ ${T(60,206,'a',C.cy,15)}${T(200,206,'b',C.cy,15)}${T(130,66,'c',C.cy,15)}
+ ${P('M380,180 L380,80 M380,80 L470,130 M470,130 L380,180',C.vi,2.8)}
+ ${Ci(380,180,8,C.vi)}${Ci(380,80,8,C.vi)}${Ci(470,130,8,C.vi)}
+ ${T(358,206,'a',C.vi,15)}${T(358,64,'b',C.vi,15)}${T(492,134,'c',C.vi,15)}
+ ${AR(280,130,340,130,C.ok,3)}${T(310,110,'convert',C.ok,14)}
+ ${T(320,300,'delta (Δ) = three resistors in a triangle',C.wh,16)}
+ ${T(320,336,'wye (Y) = three resistors meeting at one point',C.wh,16)}
+ ${T(320,384,'R_ab = (R_a R_b + R_b R_c + R_c R_a) / R_c',C.cy,16)}
+ ${T(320,430,'used when the circuit has no plain series or parallel pair left',C.gr,15)}
+ ${T(320,484,'after the transform the same circuit becomes simple again',C.dim,14)}`,640,540)
+});
+
 function renderFig(vis){
   if(!vis) return '';
   if(typeof vis==='string') vis={k:vis};
