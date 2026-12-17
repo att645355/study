@@ -1919,8 +1919,8 @@
    "n": 7,
    "t": "السجلات واكتشاف التسلل",
    "d": "أنواع اللوج · ماذا نسجّل · قراءة الأثر",
-   "dur": "—",
-   "ready": false,
+   "dur": "2:23",
+   "ready": true,
    "read": [
     {
      "h": "logs: كل حاجة بتتسجل",
@@ -2199,14 +2199,18 @@
      "e_en": "IDS detects and alerts; IPS also blocks.",
      "e_ar": "IDS بيكشف ويبلّغ · IPS بيوقف."
     }
-   ]
+   ],
+   "v": "media/cy2/l7.mp4",
+   "poster": "media/cy2/l7-poster.jpg",
+   "cc": "media/cy2/l7.vtt",
+   "thumb": "media/cy2/l7-thumb.jpg"
   },
   {
    "n": 8,
    "t": "تحصين النظام: تحديثات وخدمات ونسخ احتياطي",
    "d": "أقل سطح هجوم · إعداد SSH · نسخ واختبار الاسترجاع",
-   "dur": "—",
-   "ready": false,
+   "dur": "2:24",
+   "ready": true,
    "read": [
     {
      "h": "hardening: أقل سطح ممكن",
@@ -2456,14 +2460,18 @@
      "e_en": "An untested backup is unverified: you do not know it can restore.",
      "e_ar": "نسخة متجربتش = مش متأكد إنها بترجع."
     }
-   ]
+   ],
+   "v": "media/cy2/l8.mp4",
+   "poster": "media/cy2/l8-poster.jpg",
+   "cc": "media/cy2/l8.vtt",
+   "thumb": "media/cy2/l8-thumb.jpg"
   },
   {
    "n": 9,
    "t": "الجدار الناري والـVPN: حدود الشبكة",
    "d": "قواعد الفلترة · deny by default · المناطق · النفق المشفّر",
-   "dur": "—",
-   "ready": false,
+   "dur": "2:57",
+   "ready": true,
    "read": [
     {
      "h": "firewall: فلتر على البوابات",
@@ -2756,7 +2764,11 @@
      "e_en": "Firewall rules are system-level and need root.",
      "e_ar": "القواعد على مستوى النظام · وتعديلها محتاج root."
     }
-   ]
+   ],
+   "v": "media/cy2/l9.mp4",
+   "poster": "media/cy2/l9-poster.jpg",
+   "cc": "media/cy2/l9.vtt",
+   "thumb": "media/cy2/l9-thumb.jpg"
   }
  ]
 }
