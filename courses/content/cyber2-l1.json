@@ -258,199 +258,333 @@
    "ready": true,
    "read": [
     {
-     "h": "عنوان IP إيه وشكله",
+     "h": "IP address: 32 bit = network + host",
      "p": [
-      "كل جهاز على الشبكة ليه عنوان IP، وهو اللي بيحدد هويته في طبقة الشبكة. في IPv4 العنوان ٣٢ بت، بنكتبهم أربع خانات كل واحدة من ٠ لـ٢٥٥، زي 192.168.1.10.",
-      "العنوان مش رقم واحد بسيط: بينقسم لجزئين — جزء بيحدد الشبكة، وجزء بيحدد الجهاز جوه الشبكة.",
-      "الأجهزة اللي على نفس الشبكة بيشتركوا في جزء الشبكة، وبيختلفوا في جزء الجهاز. الراوتر بيعرف يوصّل بين الشبكات من غير ما يحتاج يعرف كل جهاز بالاسم."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.4 §4.3 (IPv4 addressing)"
+      "كل جهاز على الشبكة ليه IP address، وهو هويته في طبقة الشبكة. الـ IPv4 address عنده 32 bit، بيتكتبوا أربع خانات اسمها octets، وكل octet من 0 لـ 255، زي 192.168.1.10.",
+      "الـ IP address مش رقم واحد، ده رقم متقسم لجزئين: network part بيقول إنت في أنهي شبكة، وhost part بيقول إنت مين جوه الشبكة.",
+      "الأجهزة على نفس الشبكة بتشترك في network part، وبتختلف في host part. والـ router هو اللي بيوصّل بين الشبكات، وده اللي بيخلي العنوان ليه معنى."
+     ]
     },
     {
-     "h": "القناع: فين تنتهي الشبكة ويبدأ الجهاز",
+     "h": "subnet mask: فين تنتهي الشبكة ويبدأ الجهاز",
      "p": [
-      "القناع (subnet mask) هو اللي بيقولك الجزء ده شبكة والجزء ده جهاز. شكله زي العنوان: 255.255.255.0.",
-      "الطريقة: بتعمل AND بين العنوان والقناع، اللي يطلع هو عنوان الشبكة. الباقي هو عنوان الجهاز.",
-      "مثال: 192.168.1.10 مع قناع 255.255.255.0 → عنوان الشبكة 192.168.1.0، والجهاز رقم ١٠ فيها.",
-      "لو غيّرت القناع لـ255.255.0.0، الشبكة تبقى أوسع (192.168.0.0) وتشيل أجهزة أكتر، وده بيغيّر كل حساباتك."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.4 §4.3 (subnets and masks)"
+      "الـ subnet mask هو اللي بيفصل: أول بتات واحدات = network part، والباقي أصفار = host part. شكله زي الـ IP address بالظبط، زي 255.255.255.0.",
+      "الحساب: AND بين الـ IP address والـ subnet mask، واللي يطلع هو network address. القاعدة: 1 مع 1 = 1، وأي حاجة تانية = 0.",
+      "مثال: 192.168.1.10 مع 255.255.255.0 → network address = 192.168.1.0، وhost part = 10."
+     ]
     },
     {
-     "h": "CIDR: كتابة مختصرة",
+     "h": "CIDR: /24 = 255.255.255.0",
      "p": [
-      "بدل ما تكتب القناع كامل، بتكتب عدد البتات اللي بتحدد الشبكة بعد الشرطة: 192.168.1.10/24 معناها أول ٢٤ بت شبكة، وفاضل ٨ بت للجهاز.",
-      "/24 = 255.255.255.0، و/16 = 255.255.0.0، و/8 = 255.0.0.0.",
-      "عدد العناوين في أي شبكة = ٢ أس (٣٢ ناقص طول البادئة). /24 فيها ٢٥٦ عنوان، /16 فيها ٦٥٥٣٦."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.4 §4.3 (CIDR)"
+      "بدل ما تكتب الـ subnet mask كامل، فيه اختصار اسمه CIDR: بعد العنوان / وعدد البتات اللي للشبكة. يعني 192.168.1.10/24 = أول 24 bit للشبكة.",
+      "/24 = 255.255.255.0 · /16 = 255.255.0.0 · /8 = 255.0.0.0.",
+      "عدد العناوين = 2^(32 − prefix)، وعدد الأجهزة = 2^(32 − prefix) − 2. يعني /24 فيها 256 address و254 usable hosts."
+     ]
     },
     {
-     "h": "حساب الشبكة والبث والمدى",
+     "h": "network · broadcast · usable range",
      "p": [
-      "كل شبكة ليها عنوانان محجوزان: أول عنوان (عنوان الشبكة) وآخر عنوان (عنوان البث broadcast).",
-      "يعني في /24 عندك ٢٥٦ عنوان، بس ٢٥٤ منهم ينفع لأجهزة. 192.168.1.0 للشبكة، و192.168.1.255 للبث.",
-      "المدى القابل للاستخدام: من 192.168.1.1 لـ192.168.1.254.",
-      "لو حجزت عنوان لجهاز غلط بره مدى شبكته، مش هيعرف يكلم حد — وده أشهر سبب لمشكلة «متصل بس مفيش إنترنت»."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.4 §4.3 + §4.3.3 (DHCP)"
+      "كل شبكة فيها عنوانين محجوزين: أول عنوان network address، وآخر عنوان broadcast address. مينفعش يتحطوا على جهاز.",
+      "في /24: 256 address، منهم 254 usable hosts، من 192.168.1.1 لـ 192.168.1.254.",
+      "لو حطيت لجهاز عنوان بره المدى ده، الجهاز بيقولك متصل ومفيش إنترنت. ده مش مشكلة كابل، ده عنوان غلط."
+     ]
     },
     {
-     "h": "العناوين الخاصة وNAT",
+     "h": "private IP وNAT",
      "p": [
-      "فيه مدى عناوين محجوز للشبكات الداخلية، ومش بيتوجّه على الإنترنت: 10.0.0.0/8، و172.16.0.0/12، و192.168.0.0/16.",
-      "راوتر البيت بيستخدم واحد منهم جوه، وبيحوّل الاتصال للعنوان العام بتاعه — العملية دي اسمها NAT.",
-      "الميزة الأمنية: أجهزتك الداخلية مش مكشوفة بعنوان عام. العيب: أي حد جوه الشبكة بيشوف بعضه، فالحماية الحقيقية مش من NAT."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.4 §4.3 + RFC 1918 (العناوين الخاصة)"
+      "المدى الخاص: 10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16. العناوين دي مش بتتوجّه على الإنترنت.",
+      "الـ router بيعمل NAT: بيحوّل الـ private IP لعنوانه العام لما الترافيك يخرج، والنتيجة إن أجهزتك مش مكشوفة بعنوان عام.",
+      "بس ده مش حماية. NAT بيخفي، مش بيحمي: أي جهاز جوه نفس الشبكة بيشوف الباقي."
+     ]
     },
     {
-     "h": "DHCP: إزاي بتاخد عنوانك",
+     "h": "DHCP: الأربع حاجات",
      "p": [
-      "لما الموبايل يتوصل بالواي فاي، بيطلب عنوان من السيرفر بـDHCP. السيرفر بيرد بعنوان وقناع وجيت واي وDNS.",
-      "العنوان بيكون «إيجار» لفترة، وبيتجدد. عشان كده نفس الجهاز ممكن ياخد عنوان مختلف كل مرة.",
-      "من ناحية الأمن: أي جهاز جديد على الشبكة بياخد عنوان في ثواني — يعني الشبكة المفتوحة مش مكان آمن تلقائيًا."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.4 §4.3.3 (DHCP)"
+      "الـ DHCP هو اللي بيدّيك العنوان. أربع حاجات بتيجي مع بعض: IP address · subnet mask · default gateway · DNS server.",
+      "العنوان lease بيتجدد بعد مدة، ومش ملكك للأبد. عشان كده نفس الجهاز ممكن ياخد عنوان مختلف كل مرة.",
+      "لو الـ DHCP مردّش، الجهاز بيحط لنفسه عنوان 169.254.x.x، وده اسمه APIPA، ومعناه: مفيش DHCP."
+     ]
+    },
+    {
+     "h": "ليه ده مهم في الأمن",
+     "p": [
+      "الـ IP address والـ subnet mask بيحددوا مين يقدر يوصل لمين من غير ما يعدّي على router.",
+      "كل جهاز على نفس الشبكة بيشوف حزم الباقي لو مش مشفّرة، وده أساس هجمات التنصت.",
+      "تقسيم الشبكات بيقلل مساحة الهجوم، وعنوان غلط بيخلي الجهاز أعمى."
+     ]
     }
    ],
    "code": [
     {
-     "lang": "python",
-     "title": "حاسبة subnet بسيطة",
-     "src": "import ipaddress\n\nnet = ipaddress.ip_network('192.168.1.10/24', strict=False)\nprint('الشبكة:', net.network_address)\nprint('القناع:', net.netmask)\nprint('البث:', net.broadcast_address)\nprint('عدد الأجهزة:', net.num_addresses - 2)\nprint('أول جهاز:', list(net.hosts())[0])\nprint('آخر جهاز:', list(net.hosts())[-1])\n\n# جرّب تغيّر /24 لـ/26 وشوف الأرقام بتتغير إزاي\n"
+     "lang": "terminal",
+     "title": "ip: عنوانك وقناعك الحقيقي",
+     "src": "$ ip -br -4 addr\nlo               UNKNOWN        127.0.0.1/8 \neth0             UP             169.254.0.21/30 \n$ ip -4 addr show eth0 | grep inet\n    inet 169.254.0.21/30 brd 169.254.0.23 scope global eth0\n$ python3 sub.py 192.168.1.10/24\nIP      192.168.1.10    11000000.10101000.00000001.00001010\nMASK    255.255.255.0   11111111.11111111.11111111.00000000\nAND     192.168.1.0     11000000.10101000.00000001.00000000\n\nnetwork   = 192.168.1.0\nhost part = 10"
+    },
+    {
+     "lang": "terminal",
+     "title": "حساب الشبكة والمدى بالأداة",
+     "src": "$ python3 range.py\nnetwork address  : 192.168.1.0\nbroadcast address: 192.168.1.255\naddresses        : 256\nusable hosts     : 254\nfirst usable     : 192.168.1.1\nlast usable      : 192.168.1.254"
     }
    ],
    "bullets": [
-    "عنوان IP = جزء شبكة + جزء جهاز، والقناع هو اللي بيفصل بينهم.",
-    "CIDR بيكتب القناع كعدد بتات: /24 يعني ٢٥٦ عنوان، ٢٥٤ منهم لأجهزة.",
-    "أول عنوان في الشبكة وآخر عنوان محجوزين.",
-    "العناوين الخاصة (192.168 و10 و172.16) للشبكات الداخلية، وNAT هو اللي بيوصّلها بالخارج.",
-    "DHCP بيديك عنوان وقناع وجيت واي وDNS في ثواني."
+    "IPv4 address = 32 bit = 4 octets · كل octet من 0 لـ 255",
+    "IP address = network part + host part",
+    "subnet mask = واحدات بعدها أصفار · /24 = 255.255.255.0",
+    "network address = IP address AND subnet mask",
+    "AND: 1 مع 1 = 1 · وأي حاجة تانية = 0",
+    "CIDR: /24 = 255.255.255.0 · /16 = 255.255.0.0 · /8 = 255.0.0.0",
+    "addresses = 2^(32 − prefix)",
+    "usable hosts = 2^(32 − prefix) − 2",
+    "network address = أول عنوان في الشبكة · محجوز",
+    "broadcast address = آخر عنوان في الشبكة · محجوز",
+    "usable range = network address + 1 → broadcast address − 1",
+    "default gateway = عنوان الـ router جوه شبكتك",
+    "private ranges = 10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16",
+    "NAT بيحوّل الـ private IP لعنوان عام · إخفاء مش حماية",
+    "DHCP بيدّي 4 حاجات: IP address · subnet mask · default gateway · DNS server",
+    "APIPA = 169.254.x.x · معناه مفيش رد من DHCP",
+    "loopback = 127.0.0.1 · الجهاز نفسه",
+    "/24 = 256 address · 254 usable hosts"
    ],
    "sum": [
-    "العنوان لوحده مش كفاية — لازم القناع معاه.",
-    "AND بين العنوان والقناع = عنوان الشبكة.",
-    "عدد الأجهزة = ٢^(٣٢-البادئة) ناقص ٢.",
-    "NAT بيخفي شبكتك الداخلية، بس مش بديل عن الحماية.",
-    "أي جهاز على نفس الشبكة بيشوف حزمك لو الشبكة مش مشفّرة."
+    "الـ IP address لوحده مش كفاية · لازم الـ subnet mask معاه",
+    "network address = IP address AND subnet mask",
+    "usable hosts = 2^(32 − prefix) − 2",
+    "usable range = network address + 1 → broadcast address − 1",
+    "NAT بيخفي الشبكة · مش بيحميها",
+    "DHCP بيسلّم الأربع حاجات في ثواني",
+    "أي حد على نفس الشبكة بيشوف حزمك لو مش مشفّرة"
    ],
    "terms": [
     [
      "IP address",
      "عنوان IP",
-     "آي بي أدرس",
+     "آي بي أدرسّ",
      "هوية الجهاز في طبقة الشبكة"
+    ],
+    [
+     "IPv4",
+     "النسخة الرابعة",
+     "آي بي في فور",
+     "32 bit · أربع octets"
+    ],
+    [
+     "octet",
+     "خانة من العنوان",
+     "أوكتِت",
+     "8 bit · من 0 لـ 255"
     ],
     [
      "subnet mask",
      "قناع الشبكة",
      "سَبنِت ماسك",
-     "بيفصل جزء الشبكة عن جزء الجهاز"
+     "بيفصل network part عن host part"
+    ],
+    [
+     "network part",
+     "جزء الشبكة",
+     "نِتوورك بارت",
+     "البتات اللي بتحدد الشبكة"
+    ],
+    [
+     "host part",
+     "جزء الجهاز",
+     "هوست بارت",
+     "البتات اللي بتحدد الجهاز جوه الشبكة"
+    ],
+    [
+     "network address",
+     "عنوان الشبكة",
+     "نِتوورك أدرسّ",
+     "أول عنوان في الشبكة · محجوز"
+    ],
+    [
+     "broadcast address",
+     "عنوان البث",
+     "برودكاست أدرسّ",
+     "آخر عنوان في الشبكة · محجوز"
+    ],
+    [
+     "usable hosts",
+     "الأجهزة المتاحة",
+     "يوزَبِل هوستس",
+     "كل العناوين ما عدا الاتنين المحجوزين"
     ],
     [
      "CIDR",
      "كتابة مختصرة للقناع",
-     "سايدر",
-     "بادئة زي /24 بدل القناع الكامل"
+     "سايدَر",
+     "/24 بدل 255.255.255.0"
     ],
     [
-     "broadcast",
-     "بث",
-     "برودكاست",
-     "آخر عنوان في الشبكة، بيوصل لكل الأجهزة"
+     "prefix",
+     "طول الشبكة بالبتات",
+     "بريفيكس",
+     "الرقم اللي بعد /"
     ],
     [
-     "gateway",
-     "بوابة الشبكة",
-     "جيت واي",
-     "الراوتر اللي بيخرج منه الترافيك للخارج"
+     "default gateway",
+     "البوابة الافتراضية",
+     "ديفولت جيتواي",
+     "عنوان الـ router اللي بيخرج منه الترافيك"
     ],
     [
-     "DHCP",
-     "بروتوكول توزيع العناوين",
-     "دي إتش سي بي",
-     "بيدّي الأجهزة عناوين تلقائيًا"
+     "private IP",
+     "عنوان داخلي",
+     "برايفِت آي بي",
+     "مش بيتوجّه على الإنترنت"
     ],
     [
      "NAT",
-     "ترجمة العناوين",
-     "نات",
-     "بيحوّل عنوانك الداخلي لعنوان عام"
+     "تحويل العنوان",
+     "إن إيه تي",
+     "بيحوّل الـ private IP لعنوان عام"
     ],
     [
-     "private address",
-     "عنوان خاص",
-     "برايفت أدرس",
-     "مدى محجوز للشبكات الداخلية"
+     "DHCP",
+     "موزّع العناوين",
+     "دي إتش سي بي",
+     "بيدّي IP address وsubnet mask وgateway وDNS"
+    ],
+    [
+     "APIPA",
+     "عنوان الطوارئ",
+     "أبيبّا",
+     "169.254.x.x · معناه مفيش DHCP"
+    ],
+    [
+     "loopback",
+     "عنوان الجهاز نفسه",
+     "لووب باك",
+     "127.0.0.1"
     ]
    ],
    "quiz": [
     {
-     "q": "192.168.1.10/24 معناها إيه؟",
+     "q": "What does 192.168.1.10/24 mean?",
+     "q_en": "What does 192.168.1.10/24 mean?",
+     "q_ar": "/24 معناها إيه؟",
      "o": [
-      "شبكة 192.168.1.0 فيها ٢٤ جهاز قابل للاستخدام",
-      "أول ٢٤ بت هي جزء الشبكة",
-      "الجهاز عنده ٢٤ عنوان",
-      "الماسك 255.255.0.0"
+      "The first 24 bits are the network part",
+      "The device has 24 addresses",
+      "The mask is 255.255.0.0",
+      "The network has 24 usable hosts"
      ],
-     "a": 1,
-     "e": "/24 = أول ٢٤ بت للشبكة، والباقي للجهاز. القناع بيبقى 255.255.255.0."
+     "o_en": [
+      "The first 24 bits are the network part",
+      "The device has 24 addresses",
+      "The mask is 255.255.0.0",
+      "The network has 24 usable hosts"
+     ],
+     "a": 0,
+     "e": "CIDR: /24 means the first 24 bits are the network part, so the mask is 255.255.255.0.",
+     "e_en": "CIDR: /24 means the first 24 bits are the network part, so the mask is 255.255.255.0.",
+     "e_ar": "/24 = أول 24 bit للشبكة، والباقي host part، والقناع 255.255.255.0."
     },
     {
-     "q": "كام جهاز قابل للاستخدام في شبكة /26؟",
+     "q": "How many usable hosts are in a /26?",
+     "q_en": "How many usable hosts are in a /26?",
+     "q_ar": "كام usable host في /26؟",
      "o": [
-      "٦٤",
-      "٦٢",
-      "٣٠",
-      "١٢٦"
+      "64",
+      "62",
+      "30",
+      "126"
+     ],
+     "o_en": [
+      "64",
+      "62",
+      "30",
+      "126"
      ],
      "a": 1,
-     "e": "٢^(٣٢−٢٦)=٦٤ عنوان، ناقص عنوان الشبكة والبث = ٦٢."
+     "e": "2^(32−26) = 64 addresses, minus network and broadcast = 62 usable hosts.",
+     "e_en": "2^(32−26) = 64 addresses, minus network and broadcast = 62 usable hosts.",
+     "e_ar": "2^(32−26) = 64 عنوان، ناقص network address وbroadcast address = 62."
     },
     {
-     "q": "أنهي واحد نطاق IPv4 خاص (private)؟",
+     "q": "What does the subnet mask separate?",
+     "q_en": "What does the subnet mask separate?",
+     "q_ar": "الـ subnet mask بيفصل إيه؟",
      "o": [
-      "8.8.8.0/24",
+      "The network part from the host part",
+      "The IP address from the MAC address",
+      "The gateway from the DNS server",
+      "The private range from the public range"
+     ],
+     "o_en": [
+      "The network part from the host part",
+      "The IP address from the MAC address",
+      "The gateway from the DNS server",
+      "The private range from the public range"
+     ],
+     "a": 0,
+     "e": "The mask has 1s for the network part and 0s for the host part.",
+     "e_en": "The mask has 1s for the network part and 0s for the host part.",
+     "e_ar": "الـ mask فيه واحدات للـ network part وأصفار للـ host part."
+    },
+    {
+     "q": "network address = ?",
+     "q_en": "network address = ?",
+     "q_ar": "network address بيتحسب إزاي؟",
+     "o": [
+      "IP address AND subnet mask",
+      "IP address OR subnet mask",
+      "broadcast address − 1",
+      "the default gateway"
+     ],
+     "o_en": [
+      "IP address AND subnet mask",
+      "IP address OR subnet mask",
+      "broadcast address − 1",
+      "the default gateway"
+     ],
+     "a": 0,
+     "e": "AND between the IP address and the mask gives the network address.",
+     "e_en": "AND between the IP address and the mask gives the network address.",
+     "e_ar": "AND بين الـ IP address والـ subnet mask بيطلّع network address."
+    },
+    {
+     "q": "Which of these is a private range?",
+     "q_en": "Which of these is a private range?",
+     "q_ar": "أنهي مدى private؟",
+     "o": [
+      "8.8.8.8/32",
       "172.16.0.0/12",
-      "203.0.113.0/24",
+      "93.184.216.0/24",
+      "1.1.1.0/24"
+     ],
+     "o_en": [
+      "8.8.8.8/32",
+      "172.16.0.0/12",
+      "93.184.216.0/24",
       "1.1.1.0/24"
      ],
      "a": 1,
-     "e": "172.16.0.0/12 من مدى RFC 1918 الخاص."
+     "e": "Private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16.",
+     "e_en": "Private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16.",
+     "e_ar": "المدى الخاص: 10.0.0.0/8 و172.16.0.0/12 و192.168.0.0/16."
     },
     {
-     "q": "جهاز مش قادر يوصل للإنترنت مع إن الواي فاي متوصل. الأغلب:",
+     "q": "A device shows the address 169.254.10.5. What happened?",
+     "q_en": "A device shows the address 169.254.10.5. What happened?",
+     "q_ar": "جهاز عنوانه 169.254.10.5 · إيه اللي حصل؟",
      "o": [
-      "ماسك الشبكة أو الجيت واي غلط",
-      "DNS بطيء",
-      "كاش المتصفح",
-      "شهادة منتهية"
+      "It got an address from DHCP",
+      "It did not get an answer from DHCP",
+      "It is using the loopback address",
+      "It is on a public network"
      ],
-     "a": 0,
-     "e": "قناع أو جيت واي غلط = الجهاز مش عارف يخرج من شبكته."
-    },
-    {
-     "q": "الـ NAT بيعمل إيه؟",
-     "o": [
-      "يشفّر الترافيك",
-      "يحوّل العناوين الخاصة لعنوان عام واحد",
-      "يوزّع عناوين IP",
-      "يمنع البرمجيات الخبيثة"
+     "o_en": [
+      "It got an address from DHCP",
+      "It did not get an answer from DHCP",
+      "It is using the loopback address",
+      "It is on a public network"
      ],
      "a": 1,
-     "e": "NAT بيترجم عنوانك الداخلي لعنوان عام واحد عند الراوتر."
-    },
-    {
-     "q": "عنوان البث (broadcast) لشبكة 10.0.0.0/24 هو:",
-     "o": [
-      "10.0.0.0",
-      "10.0.0.1",
-      "10.0.0.255",
-      "10.0.1.0"
-     ],
-     "a": 2,
-     "e": "آخر عنوان في الشبكة هو عنوان البث."
+     "e": "169.254.x.x is APIPA: the device gave itself an address because DHCP did not answer.",
+     "e_en": "169.254.x.x is APIPA: the device gave itself an address because DHCP did not answer.",
+     "e_ar": "169.254.x.x ده APIPA: الجهاز حط لنفسه عنوان لأن الـ DHCP مردّش."
     }
    ],
    "v": "media/cy2/l2.mp4",
