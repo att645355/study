@@ -838,6 +838,419 @@
      "e_ar": "اختبار غيرك من غير تصريح = هجوم."
     }
    ]
+  },
+  {
+   "n": 3,
+   "t": "المسح",
+   "d": "بورتات وخدمات · TCP connect · قراءة النتيجة · الدفاع · على جهازك إنت",
+   "dur": "2:50",
+   "ready": true,
+   "v": "media/cy4/l3.mp4",
+   "poster": "media/cy4/l3-poster.jpg",
+   "cc": "media/cy4/l3.vtt",
+   "thumb": "media/cy4/l3-thumb.jpg",
+   "read": [
+    {
+     "h": "المسح سؤال، مش هجوم",
+     "p": [
+      "بعد الاستطلاع، المهاجم بيسأل: إنت بتسمع على إيه؟ أنهي بورتات مفتوحة، وأنهي خدمة ورا كل بورت.",
+      "المسح نفسه مجرد سؤال: البرنامج بيحاول يفتح اتصال، وبيشوف الرد. المشكلة إن السؤال ده متاح لأي حد على الإنترنت.",
+      "والإجابة بتدّي المهاجم اسم خدمة وإصدار، وبالتالي قايمة ثغرات معروفة."
+     ],
+     "src": "NIST SP 800-115 (Technical Guide to Information Security Testing) + OWASP WSTG-INFO-05"
+    },
+    {
+     "h": "إزاي المسح بيحصل",
+     "p": [
+      "TCP connect: اتصال كامل (SYN ثم SYN-ACK ثم ACK). لو نجح، البورت مفتوح. أبسط وأوضح طريقة، وسهلة الكشف في السجلات.",
+      "Half-open (SYN scan): يبعت SYN ويستنى SYN-ACK، وبعدها يقطع من غير ما يكمّل. أخف، لكن لسه بيتسجل عند الطرف التاني في حالات كتير.",
+      "UDP: أصعب، لأن مفيش handshake. البورت المقفول بيرد ICMP، والمفتوح في الغالب مابيردش — فالنتيجة بتبقى فيها شك.",
+      "والنتيجة تلات حالات: open، closed، filtered (firewall بيسقط الحزم من غير رد)."
+     ],
+     "src": "RFC 793 (TCP) + NIST SP 800-115"
+    },
+    {
+     "h": "قراءة النتيجة: البورت = خدمة",
+     "p": [
+      "22 = SSH، 80 = HTTP، 443 = HTTPS، 3306 = MySQL، 5432 = PostgreSQL، 6379 = Redis، 27017 = MongoDB، 8080 = خدمة تطبيق.",
+      "وكل خدمة ليها إصدار. والإصدار بيربط الخدمة بقايمة ثغرات معروفة (CVE).",
+      "الأخطر: قواعد البيانات والكاش على بورت مكشوف للإنترنت. Redis وMongoDB اتسابوا مفتوحين كتير، واتسحب منهم بيانات فعلًا."
+     ],
+     "src": "IANA Service Name and Transport Protocol Port Number Registry + CVE/NVD"
+    },
+    {
+     "h": "ليه البورت المفتوح خطر",
+     "p": [
+      "خدمة قديمة بإصدار فيه ثغرة معروفة.",
+      "خدمة داخلية اتعرضت للإنترنت بالغلط — لوحة تحكم، قاعدة بيانات، أو أداة مراقبة.",
+      "خدمة تطوير فضلت شغالة بعد ما المشروع خلص، وغالبًا من غير أي مصادقة.",
+      "وكل دول مش حالات نادرة — دي أكثر أسباب الاختراق تكرارًا."
+     ],
+     "src": "OWASP Top 10 A05:2021 (Security Misconfiguration) + CISA advisories"
+    },
+    {
+     "h": "بتتلقط في دقايق",
+     "p": [
+      "فيه خدمات على الإنترنت بتلف على كل العناوين بشكل مستمر وبتبحث عن بورتات معروفة (mass scanning).",
+      "يعني مش لازم حد يعرف عنوانك — كفاية إنك مفتوح. البورت اللي فتحته النهاردة ونسيته بيدخل قوايم خلال ساعات.",
+      "وعشان كده المراقبة الدورية لمستوى تعرضك جزء من العمل اليومي، مش مهمة سنوية."
+     ],
+     "src": "CISA — Binding Operational Directive + Shodan/Censys research (mass scanning)"
+    },
+    {
+     "h": "الدفاع",
+     "p": [
+      "اقلل الخدمات: كل خدمة مش محتاجة تتقفل.",
+      "اربط الخدمات الداخلية على 127.0.0.1 بدل 0.0.0.0 — كده مش بتسمع على الشبكة خالص.",
+      "Firewall: اسمح بالمحتاج بس، والباقي ارفضه.",
+      "حدّث الخدمات، وراقب الاتصالات الغريبة، وامسح جهازك إنت بشكل دوري بنفس أدوات المهاجم."
+     ],
+     "src": "NIST SP 800-123 (Server Security) + CIS Benchmarks"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "مسح حقيقي على 127.0.0.1 (الجهاز ده)",
+     "src": "$ python3 scan.py\n127.0.0.1:22    open\n127.0.0.1:80    closed\n127.0.0.1:443   closed\n127.0.0.1:3306  closed\n127.0.0.1:6379  closed\n127.0.0.1:8080  open\n\n# 127.0.0.1 = الجهاز ده بس\n# nmap مش متاح هنا · ده connect scan بـPython"
+    },
+    {
+     "lang": "terminal",
+     "title": "nc: فحص بورت واحد",
+     "src": "$ nc -zv 127.0.0.1 8080\nConnection to 127.0.0.1 8080 port [tcp/http-alt] succeed\n$ nc -zv 127.0.0.1 22\nConnection to 127.0.0.1 22 port [tcp/ssh] succeeded!\n\n# نجاح = الخدمة بتسمع"
+    },
+    {
+     "lang": "terminal",
+     "title": "ss: إيه اللي بيسمع فعلاً",
+     "src": "$ ss -tulpn | grep LISTEN\ntcp   LISTEN 0 4096 127.0.0.53%lo:53  0.0.0.0:*\ntcp   LISTEN 0 4096       0.0.0.0:111 0.0.0.0:*\ntcp   LISTEN 0 4096             *:8080      *:*\n\n$ ss -tulpn | wc -l\n17\n\n# 0.0.0.0 = بيسمع على كل العناوين"
+    }
+   ],
+   "bullets": [
+    "{{scanning}} = سؤال: إنت بتسمع على إيه؟",
+    "{{TCP connect}} = اتصال كامل · {{half-open}} = نص اتصال.",
+    "{{closed}} = reset · {{filtered}} = مفيش رد.",
+    "{{UDP}} أصعب وأبطأ في المسح.",
+    "نتيجة المسح: {{22 SSH}} · {{80 HTTP}} · {{443 HTTPS}} · {{3306 MySQL}} · {{6379 Redis}} · {{8080 app}}.",
+    "كل بورت مفتوح = خدمة · وكل خدمة ليها إصدار وثغرات.",
+    "الخطر: خدمة قديمة · خدمة داخلية مكشوفة · خدمة تطوير منسية.",
+    "البورتات بتتلقط بالمسح في دقايق · الإنترنت بيمسح نفسه.",
+    "مش لازم حد يعرف عنوانك · كفاية إنك مفتوح.",
+    "الدفاع: {{bind 127.0.0.1}} للخدمات الداخلية.",
+    "{{firewall}} يسمح بالمحتاج بس.",
+    "تحديث الخدمات · ومراقبة الاتصالات الغريبة.",
+    "امسح جهازك إنت بشكل دوري · قبل غيرك.",
+    "{{nmap}} الأداة الشهيرة · والبدائل: {{ss}} · {{nc}} · سكريبت {{socket}}.",
+    "الدرس ده اشتغل على {{127.0.0.1}} بس — جهازك إنت.",
+    "القاعدة: البورت اللي مش محتاجه · يتقفل."
+   ],
+   "sum": [
+    "{{scanning}} = إيه اللي مفتوح",
+    "{{open}} · {{closed}} · {{filtered}}",
+    "كل بورت = خدمة + إصدار",
+    "الخطر في الخدمات المنسية",
+    "المسح بيحصل في دقايق",
+    "{{bind 127.0.0.1}} و{{firewall}}",
+    "امسح نفسك أول",
+    "الدرس الجاي: الترافيك"
+   ],
+   "terms": [
+    [
+     "port",
+     "بورت",
+     "بورت",
+     "رقم بيعرّف خدمة على الجهاز"
+    ],
+    [
+     "open port",
+     "بورت مفتوح",
+     "أوبِن بورت",
+     "خدمة بتسمع وبتقبل اتصال"
+    ],
+    [
+     "filtered",
+     "مفلتر",
+     "فيلتِرد",
+     "مفيش رد — firewall بيسقط الحزم"
+    ],
+    [
+     "TCP connect",
+     "اتصال كامل",
+     "تي سي بي كونكت",
+     "مسح بيكمّل الـhandshake"
+    ],
+    [
+     "SYN scan",
+     "مسح نص اتصال",
+     "سين سكان",
+     "مسح بيقطع بعد SYN-ACK"
+    ],
+    [
+     "UDP scan",
+     "مسح UDP",
+     "يو دي بي سكان",
+     "مسح بدون handshake وأصعب"
+    ],
+    [
+     "handshake",
+     "مصافحة",
+     "هاندشيك",
+     "تبادل SYN وSYN-ACK وACK"
+    ],
+    [
+     "service",
+     "خدمة",
+     "سيرفِس",
+     "برنامج شغال ورا بورت"
+    ],
+    [
+     "version banner",
+     "بانر الإصدار",
+     "فيرجِن بانر",
+     "نص بيرد بيه البرنامج ويقول إصداره"
+    ],
+    [
+     "CVE",
+     "ثغرة معروفة",
+     "سي في إي",
+     "معرّف ثغرة في قاعدة عامة"
+    ],
+    [
+     "bind address",
+     "عنوان الاستماع",
+     "بايند أدرس",
+     "العنوان اللي الخدمة بتسمع عليه"
+    ],
+    [
+     "firewall",
+     "جدار حماية",
+     "فايروول",
+     "فلتر بيمنع أو يسمح بالاتصالات"
+    ],
+    [
+     "mass scanning",
+     "مسح شامل",
+     "ماس سكانينج",
+     "لف مستمر على كل العناوين"
+    ],
+    [
+     "attack surface",
+     "سطح الهجوم",
+     "أتاك سيرفِس",
+     "كل خدمة ممكن تكون مدخل"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is port scanning really asking?",
+     "q_en": "What is port scanning really asking?",
+     "q_ar": "المسح بيسأل عن إيه فعلاً؟",
+     "o": [
+      "Who owns the server",
+      "Which ports are open and what listens",
+      "What the password is",
+      "Where the data is stored"
+     ],
+     "o_en": [
+      "Who owns the server",
+      "Which ports are open and what listens",
+      "What the password is",
+      "Where the data is stored"
+     ],
+     "a": 1,
+     "e": "It is a question about listening services.",
+     "e_en": "It is a question about listening services.",
+     "e_ar": "سؤال عن الخدمات اللي بتسمع."
+    },
+    {
+     "q": "What does a completed TCP connect tell you?",
+     "q_en": "What does a completed TCP connect tell you?",
+     "q_ar": "اتصال TCP كامل معناه إيه؟",
+     "o": [
+      "The port is filtered",
+      "The port is open",
+      "The service is patched",
+      "The host is down"
+     ],
+     "o_en": [
+      "The port is filtered",
+      "The port is open",
+      "The service is patched",
+      "The host is down"
+     ],
+     "a": 1,
+     "e": "The handshake completed, so something accepted.",
+     "e_en": "The handshake completed, so something accepted.",
+     "e_ar": "الـhandshake كمّل، ففيه حاجة قبلت الاتصال."
+    },
+    {
+     "q": "What does 'filtered' mean?",
+     "q_en": "What does 'filtered' mean?",
+     "q_ar": "كلمة filtered معناها إيه؟",
+     "o": [
+      "Open and listening",
+      "No response at all",
+      "Reset received",
+      "Service crashed"
+     ],
+     "o_en": [
+      "Open and listening",
+      "No response at all",
+      "Reset received",
+      "Service crashed"
+     ],
+     "a": 1,
+     "e": "A firewall dropped the packets silently.",
+     "e_en": "A firewall dropped the packets silently.",
+     "e_ar": "الفايروول أسقط الحزم من غير رد."
+    },
+    {
+     "q": "Why is UDP scanning harder?",
+     "q_en": "Why is UDP scanning harder?",
+     "q_ar": "ليه مسح UDP أصعب؟",
+     "o": [
+      "It needs a password",
+      "There is no handshake to confirm",
+      "It only works locally",
+      "It requires root"
+     ],
+     "o_en": [
+      "It needs a password",
+      "There is no handshake to confirm",
+      "It only works locally",
+      "It requires root"
+     ],
+     "a": 1,
+     "e": "Without a handshake, open and filtered look similar.",
+     "e_en": "Without a handshake, open and filtered look similar.",
+     "e_ar": "من غير handshake، المفتوح والمفلتر بيتشابهوا."
+    },
+    {
+     "q": "Port 3306 usually means:",
+     "q_en": "Port 3306 usually means:",
+     "q_ar": "البورت 3306 عادةً معناه إيه؟",
+     "o": [
+      "SSH",
+      "MySQL",
+      "Redis",
+      "HTTPS"
+     ],
+     "o_en": [
+      "SSH",
+      "MySQL",
+      "Redis",
+      "HTTPS"
+     ],
+     "a": 1,
+     "e": "3306 is MySQL; 22 SSH, 6379 Redis, 443 HTTPS.",
+     "e_en": "3306 is MySQL; 22 SSH, 6379 Redis, 443 HTTPS.",
+     "e_ar": "3306 هو MySQL، و22 SSH، و6379 Redis، و443 HTTPS."
+    },
+    {
+     "q": "Why is an exposed database dangerous?",
+     "q_en": "Why is an exposed database dangerous?",
+     "q_ar": "ليه قاعدة بيانات مكشوفة خطر؟",
+     "o": [
+      "It uses CPU",
+      "It often has no auth or weak auth from the internet",
+      "It blocks HTTPS",
+      "It changes DNS"
+     ],
+     "o_en": [
+      "It uses CPU",
+      "It often has no auth or weak auth from the internet",
+      "It blocks HTTPS",
+      "It changes DNS"
+     ],
+     "a": 1,
+     "e": "Databases were never designed to face the internet.",
+     "e_en": "Databases were never designed to face the internet.",
+     "e_ar": "قواعد البيانات مش مصممة للإنترنت."
+    },
+    {
+     "q": "How fast can an open port be found?",
+     "q_en": "How fast can an open port be found?",
+     "q_ar": "البورت المفتوح بيتلقط في قد إيه؟",
+     "o": [
+      "Months",
+      "Minutes to hours",
+      "Only if you publish it",
+      "Never"
+     ],
+     "o_en": [
+      "Months",
+      "Minutes to hours",
+      "Only if you publish it",
+      "Never"
+     ],
+     "a": 1,
+     "e": "Mass scanners walk the whole address space constantly.",
+     "e_en": "Mass scanners walk the whole address space constantly.",
+     "e_ar": "خدمات المسح الشامل بتلف على كل العناوين باستمرار."
+    },
+    {
+     "q": "What is the strongest single fix for an unused service?",
+     "q_en": "What is the strongest single fix for an unused service?",
+     "q_ar": "أقوى حل لخدمة مش محتاجها إيه؟",
+     "o": [
+      "Rename it",
+      "Close it",
+      "Log it",
+      "Move it to another port"
+     ],
+     "o_en": [
+      "Rename it",
+      "Close it",
+      "Log it",
+      "Move it to another port"
+     ],
+     "a": 1,
+     "e": "Closing removes the door; moving it only changes the number.",
+     "e_en": "Closing removes the door; moving it only changes the number.",
+     "e_ar": "القفل بيشيل الباب، والنقل بيغير الرقم بس."
+    },
+    {
+     "q": "What does binding to 127.0.0.1 achieve?",
+     "q_en": "What does binding to 127.0.0.1 achieve?",
+     "q_ar": "الربط على 127.0.0.1 بيعمل إيه؟",
+     "o": [
+      "It makes the service faster",
+      "The service stops listening on the network",
+      "It encrypts the traffic",
+      "It adds a password"
+     ],
+     "o_en": [
+      "It makes the service faster",
+      "The service stops listening on the network",
+      "It encrypts the traffic",
+      "It adds a password"
+     ],
+     "a": 1,
+     "e": "Only local processes can reach it.",
+     "e_en": "Only local processes can reach it.",
+     "e_ar": "العمليات المحلية بس تقدر توصله."
+    },
+    {
+     "q": "Whose machine should you scan while learning?",
+     "q_en": "Whose machine should you scan while learning?",
+     "q_ar": "مين المفروض تمسحه وإنت بتتعلم؟",
+     "o": [
+      "Any public IP",
+      "Your own machine",
+      "A friend's server",
+      "A random site"
+     ],
+     "o_en": [
+      "Any public IP",
+      "Your own machine",
+      "A friend's server",
+      "A random site"
+     ],
+     "a": 1,
+     "e": "Scanning others without permission is an attack.",
+     "e_en": "Scanning others without permission is an attack.",
+     "e_ar": "مسح غيرك من غير تصريح هجوم."
+    }
+   ]
   }
  ]
 }
