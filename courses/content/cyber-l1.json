@@ -93,56 +93,56 @@
    ],
    "quiz": [
     {
-     "q": "What does the C in the CIA triad mean?",
+     "q": "حرف C في مثلث CIA معناه إيه؟",
      "o": [
-      "Confidentiality",
-      "Computer",
-      "Control",
-      "Copy"
+      "السرية (Confidentiality)",
+      "الكمبيوتر (Computer)",
+      "التحكم (Control)",
+      "النسخ (Copy)"
      ],
      "a": 0,
      "e": "C = Confidentiality = السرية."
     },
     {
-     "q": "A website is down for 3 hours. Which part is affected?",
+     "q": "موقع وقع لمدة ٣ ساعات. أنهي جزء اتأثر؟",
      "o": [
-      "Availability",
-      "Confidentiality",
-      "Integrity",
-      "None"
+      "الإتاحة (Availability)",
+      "السرية",
+      "السلامة",
+      "ولا حاجة"
      ],
      "a": 0,
      "e": "الموقع واقع = الإتاحة اتأثرت."
     },
     {
-     "q": "Someone changes a price without permission. This is a problem with ...",
+     "q": "حد غيّر سعر من غير إذن. دي مشكلة في …",
      "o": [
-      "Integrity",
-      "Availability",
-      "Speed",
-      "Design"
+      "السلامة (Integrity)",
+      "الإتاحة",
+      "السرعة",
+      "التصميم"
      ],
      "a": 0,
      "e": "تغيير بيانات من غير إذن = مشكلة في السلامة (integrity)."
     },
     {
-     "q": "Cybersecurity is ...",
+     "q": "الأمن السيبراني هو …",
      "o": [
-      "a practice, not only a product",
-      "only antivirus software",
-      "only for big companies",
-      "a type of password"
+      "ممارسة، مش منتج بس",
+      "برنامج مضاد فيروسات بس",
+      "للشركات الكبيرة بس",
+      "نوع من كلمات السر"
      ],
      "a": 0,
      "e": "الأمن ممارسة يومية، مش منتج بتشتريه."
     },
     {
-     "q": "Which job reads alerts and logs all day?",
+     "q": "أنهي وظيفة شغلها قراءة التنبيهات واللوجات طول اليوم؟",
      "o": [
-      "SOC analyst",
-      "Web designer",
-      "Accountant",
-      "Driver"
+      "محلل SOC",
+      "مصمم ويب",
+      "محاسب",
+      "سواق"
      ],
      "a": 0,
      "e": "محلل SOC شغله التنبيهات واللوجات."
@@ -292,56 +292,56 @@
    ],
    "quiz": [
     {
-     "q": "A weakness in a system is called a ...",
+     "q": "نقطة ضعف في النظام اسمها …",
      "o": [
-      "vulnerability",
-      "threat",
-      "patch",
-      "backup"
+      "ثغرة (vulnerability)",
+      "تهديد (threat)",
+      "باتش (patch)",
+      "نسخة احتياطية"
      ],
      "a": 0,
      "e": "vulnerability = ثغرة = نقطة ضعف."
     },
     {
-     "q": "A hacker who may attack you is a ...",
+     "q": "الهاكر اللي ممكن يهاجمك هو …",
      "o": [
-      "threat",
-      "patch",
-      "log",
-      "firewall"
+      "تهديد (threat)",
+      "باتش",
+      "لوج",
+      "فايروول"
      ],
      "a": 0,
      "e": "threat = تهديد = اللي ممكن يستغل الثغرة."
     },
     {
-     "q": "Risk is ...",
+     "q": "الخطر (risk) هو …",
      "o": [
-      "chance and impact",
-      "only a virus",
-      "only money",
-      "a password"
+      "احتمال × أثر",
+      "فيروس بس",
+      "فلوس بس",
+      "كلمة سر"
      ],
      "a": 0,
      "e": "الخطر = احتمال × أثر."
     },
     {
-     "q": "You remove a risky feature completely. This is ...",
+     "q": "شيلت خاصية خطرة بالكامل. ده اسمه …",
      "o": [
-      "avoid",
-      "accept",
-      "transfer",
-      "ignore"
+      "تجنّب (avoid)",
+      "قبول (accept)",
+      "نقل (transfer)",
+      "تجاهل (ignore)"
      ],
      "a": 0,
      "e": "شيل الحاجة الخطرة = avoid."
     },
     {
-     "q": "Why do we fix the biggest risk first?",
+     "q": "ليه بنصلّح أكبر خطر الأول؟",
      "o": [
-      "Because time is limited",
-      "Because it is easy",
-      "Because it is fun",
-      "Because it is new"
+      "لأن الوقت محدود",
+      "لأنه سهل",
+      "لأنه ممتع",
+      "لأنه جديد"
      ],
      "a": 0,
      "e": "الوقت محدود، فبنبدأ بالأخطر."
@@ -491,56 +491,56 @@
    ],
    "quiz": [
     {
-     "q": "A white hat hacker works ...",
+     "q": "الهاكر الأبيض بيشتغل …",
      "o": [
-      "with permission",
-      "without permission",
-      "only at night",
-      "only on social media"
+      "بإذن",
+      "من غير إذن",
+      "بالليل بس",
+      "على السوشيال ميديا بس"
      ],
      "a": 0,
      "e": "الهاكر الأبيض بيختبر بإذن، وده اللي بيخليه قانوني."
     },
     {
-     "q": "An attack that tries many passwords is called ...",
+     "q": "هجوم بيجرب كلمات سر كتير اسمه …",
      "o": [
-      "brute force",
-      "phishing",
-      "backup",
-      "patching"
+      "بروت فورس (brute force)",
+      "تصيّد (phishing)",
+      "نسخ احتياطي",
+      "باتش"
      ],
      "a": 0,
      "e": "brute force = تجريب كلمات سر كتير."
     },
     {
-     "q": "An insider is ...",
+     "q": "الـ insider هو …",
      "o": [
-      "someone who already has access",
-      "a new virus",
-      "a firewall",
-      "a password manager"
+      "حد عنده وصول من الأصل",
+      "فيروس جديد",
+      "فايروول",
+      "برنامج كلمات سر"
      ],
      "a": 0,
      "e": "insider = حد من جوه عنده وصول أصلاً."
     },
     {
-     "q": "Which stage comes first in an attack?",
+     "q": "أنهي مرحلة بتيجي الأول في الهجوم؟",
      "o": [
-      "Reconnaissance",
-      "Escalation",
-      "Persistence",
-      "Cover"
+      "الاستطلاع (Reconnaissance)",
+      "التصعيد (Escalation)",
+      "الثبات (Persistence)",
+      "التغطية (Cover)"
      ],
      "a": 0,
      "e": "الاستطلاع (recon) بيجي الأول."
     },
     {
-     "q": "A DoS attack tries to ...",
+     "q": "هجوم DoS بيحاول …",
      "o": [
-      "make a service unavailable",
-      "steal a password only",
-      "install a printer",
-      "update software"
+      "يخلي الخدمة مش متاحة",
+      "يسرق كلمة سر بس",
+      "ينصّب طابعة",
+      "يحدّث برنامج"
      ],
      "a": 0,
      "e": "DoS = حجب الخدمة، بيوقعها."
@@ -695,56 +695,56 @@
    ],
    "quiz": [
     {
-     "q": "Which malware encrypts your files and asks for money?",
+     "q": "أنهي برنامج خبيث بيشفّر ملفاتك ويطلب فلوس؟",
      "o": [
-      "Ransomware",
-      "Worm",
-      "Trojan",
-      "Rootkit"
+      "برنامج الفدية (Ransomware)",
+      "دودة (Worm)",
+      "تروجان (Trojan)",
+      "روتكيت (Rootkit)"
      ],
      "a": 0,
      "e": "ransomware = برنامج فدية، بيشفّر ويطلب فلوس."
     },
     {
-     "q": "A worm spreads ...",
+     "q": "الدودة (worm) بتنتشر …",
      "o": [
-      "by itself",
-      "only by email attachments",
-      "only by USB",
-      "never"
+      "لوحدها",
+      "بمرفقات الإيميل بس",
+      "بفلاشة USB بس",
+      "عمرها ما بتنتشر"
      ],
      "a": 0,
      "e": "الدودة بتنتشر لوحدها في الشبكة."
     },
     {
-     "q": "A trojan looks like ...",
+     "q": "التروجان بيبان زي …",
      "o": [
-      "a normal useful program",
-      "a firewall",
-      "a password",
-      "a printer"
+      "برنامج عادي ومفيد",
+      "فايروول",
+      "كلمة سر",
+      "طابعة"
      ],
      "a": 0,
      "e": "التروجان بيبان برنامج عادي أو مفيد."
     },
     {
-     "q": "The best protection against ransomware is ...",
+     "q": "أحسن حماية من برامج الفدية …",
      "o": [
-      "a good backup",
-      "a faster computer",
-      "a new mouse",
-      "a bigger screen"
+      "نسخة احتياطية كويسة",
+      "كمبيوتر أسرع",
+      "ماوس جديد",
+      "شاشة أكبر"
      ],
      "a": 0,
      "e": "النسخة الاحتياطية بتخليك ترجّع ملفاتك من غير دفع."
     },
     {
-     "q": "Which one records what you type?",
+     "q": "أنهي واحد بيسجل اللي بتكتبه؟",
      "o": [
-      "Keylogger",
-      "Firewall",
-      "Router",
-      "Browser"
+      "مسجل المفاتيح (Keylogger)",
+      "الفايروول",
+      "الراوتر",
+      "المتصفح"
      ],
      "a": 0,
      "e": "keylogger = مسجل مفاتيح."
@@ -904,56 +904,56 @@
    ],
    "quiz": [
     {
-     "q": "Social engineering attacks ...",
+     "q": "الهندسة الاجتماعية بتهاجم …",
      "o": [
-      "people",
-      "only servers",
-      "only routers",
-      "only printers"
+      "الناس",
+      "السيرفرات بس",
+      "الراوترات بس",
+      "الطابعات بس"
      ],
      "a": 0,
      "e": "بتهاجم الناس، وده اللي بيخليها سهلة."
     },
     {
-     "q": "A message asks for your verification code. You should ...",
+     "q": "رسالة بتطلب كود التحقق بتاعك. المفروض …",
      "o": [
-      "never send it",
-      "send it quickly",
-      "send half of it",
-      "post it online"
+      "متبعتوش خالص",
+      "تبعته بسرعة",
+      "تبعته نصه",
+      "تنشره على النت"
      ],
      "a": 0,
      "e": "مفيش جهة محترمة بتطلب كود التحقق."
     },
     {
-     "q": "Spear phishing is ...",
+     "q": "الـ spear phishing هو …",
      "o": [
-      "a targeted message for one person",
-      "a type of firewall",
-      "a strong password",
-      "a backup"
+      "رسالة موجّهة لشخص معين",
+      "نوع فايروول",
+      "كلمة سر قوية",
+      "نسخة احتياطية"
      ],
      "a": 0,
      "e": "spear = موجّه لشخص معين، فيه تفاصيل عنه."
     },
     {
-     "q": "Which sign is suspicious?",
+     "q": "أنهي علامة مريبة؟",
      "o": [
-      "They say your account will close in 24 hours",
-      "They use your correct name",
-      "They write in full sentences",
-      "They do not ask for money"
+      "بيقولك حسابك هيتقفل في ٢٤ ساعة",
+      "بيستخدموا اسمك الصح",
+      "بيكتبوا جمل كاملة",
+      "مش بيطلبوا فلوس"
      ],
      "a": 0,
      "e": "الاستعجال والتهديد علامة تصيّد."
     },
     {
-     "q": "The safest way to check a link is ...",
+     "q": "أأمن طريقة تتأكد من لينك …",
      "o": [
-      "open the website yourself and log in there",
-      "click it fast",
-      "send it to a friend",
-      "copy it to a note"
+      "تفتح الموقع بنفسك وتسجّل دخول من هناك",
+      "تضغط عليه بسرعة",
+      "تبعته لصاحبك",
+      "تنقله في نوتة"
      ],
      "a": 0,
      "e": "روح للموقع بنفسك من المتصفح بدل ما تضغط."
@@ -1098,18 +1098,18 @@
    ],
    "quiz": [
     {
-     "q": "Authentication asks ...",
+     "q": "المصادقة (authentication) بتسأل …",
      "o": [
-      "who you are",
-      "what you can do",
-      "how fast you are",
-      "where you live"
+      "انت مين",
+      "تقدر تعمل إيه",
+      "انت أسرع قد إيه",
+      "ساكن فين"
      ],
      "a": 0,
      "e": "المصادقة = مين انت. الصلاحيات سؤال تاني."
     },
     {
-     "q": "Which password is the strongest?",
+     "q": "أنهي كلمة سر أقوى؟",
      "o": [
       "Shams-7-Bahr-Qahwa-2026",
       "Ahmed123",
@@ -1120,34 +1120,34 @@
      "e": "الطول + كلمات مش متوقعة أقوى من كلمة قصيرة فيها أرقام."
     },
     {
-     "q": "Two-factor authentication needs ...",
+     "q": "المصادقة الثنائية محتاجة …",
      "o": [
-      "two different things",
-      "two passwords that are the same",
-      "two computers",
-      "two emails"
+      "حاجتين مختلفتين",
+      "كلمتي سر متطابقتين",
+      "كمبيوترين",
+      "إيميلين"
      ],
      "a": 0,
      "e": "حاجة تعرفها وحاجة معاك، لازم يكونوا مختلفين."
     },
     {
-     "q": "Reusing the same password is dangerous because ...",
+     "q": "إعادة استخدام نفس كلمة السر خطيرة لأن …",
      "o": [
-      "one breach can open all your accounts",
-      "it is hard to type",
-      "it is too long",
-      "it looks bad"
+      "تسريب واحد بيفتح كل حساباتك",
+      "صعب تكتبها",
+      "طويلة أوي",
+      "شكلها وحش"
      ],
      "a": 0,
      "e": "تسريب موقع واحد بيسقط باقي الحسابات."
     },
     {
-     "q": "A password manager helps you ...",
+     "q": "مدير كلمات السر بيساعدك …",
      "o": [
-      "keep a different strong password for each site",
-      "share passwords with friends",
-      "write passwords in a note",
-      "use one password everywhere"
+      "تحفظ كلمة قوية ومختلفة لكل موقع",
+      "تشارك كلمات السر مع أصحابك",
+      "تكتب كلمات السر في نوتة",
+      "تستخدم كلمة واحدة في كل حاجة"
      ],
      "a": 0,
      "e": "مدير كلمات السر بيحفظ ويولّد كلمة مختلفة لكل موقع."
@@ -1297,56 +1297,56 @@
    ],
    "quiz": [
     {
-     "q": "Symmetric encryption uses ...",
+     "q": "التشفير المتماثل (symmetric) بيستخدم …",
      "o": [
-      "one key",
-      "two keys",
-      "no key",
-      "a hash"
+      "مفتاح واحد",
+      "مفتاحين",
+      "مفيش مفتاح",
+      "هاش"
      ],
      "a": 0,
      "e": "المتماثل مفتاح واحد للتشفير والفك."
     },
     {
-     "q": "In asymmetric encryption, the public key is used to ...",
+     "q": "في التشفير غير المتماثل، المفتاح العام بيستخدم عشان …",
      "o": [
-      "encrypt",
-      "decrypt only",
-      "delete files",
-      "make backups"
+      "يشفّر",
+      "يفك بس",
+      "يمسح ملفات",
+      "يعمل نسخ"
      ],
      "a": 0,
      "e": "العام بيشفّر، والخاص بيفك."
     },
     {
-     "q": "A hash is ...",
+     "q": "الهاش (hash) هو …",
      "o": [
-      "one-way",
-      "reversible",
-      "a password",
-      "a firewall"
+      "اتجاه واحد",
+      "قابل للعكس",
+      "كلمة سر",
+      "فايروول"
      ],
      "a": 0,
      "e": "الهاش اتجاه واحد، مينفعش ترجع منه."
     },
     {
-     "q": "HTTPS protects ...",
+     "q": "HTTPS بيحمي …",
      "o": [
-      "the connection",
-      "the website owner",
-      "your password only",
-      "your files on disk"
+      "الاتصال",
+      "صاحب الموقع",
+      "كلمة السر بس",
+      "ملفاتك على الجهاز"
      ],
      "a": 0,
      "e": "HTTPS/TLS بيحمي الاتصال."
     },
     {
-     "q": "A padlock in the browser means ...",
+     "q": "القفل اللي في المتصفح معناه …",
      "o": [
-      "the connection is encrypted",
-      "the site is honest",
-      "the site has no bugs",
-      "the site is fast"
+      "الاتصال مشفّر",
+      "الموقع أمين",
+      "الموقع مفيهوش أخطاء",
+      "الموقع سريع"
      ],
      "a": 0,
      "e": "القفل معناه الاتصال مشفّر، مش إن الموقع أمين."

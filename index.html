@@ -549,7 +549,7 @@ chev:'<svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'};
 function passed(s,l){return !!(P[s]&&P[s][l])}
 var FREE_UNTIL=Date.parse("2026-12-09T23:59:59+02:00");
 function freeNow(){return Date.now()<FREE_UNTIL}
-function unlocked(sub,i){if(sub&&(sub.id==='math0'||sub.id==='report'||sub.id==='discrete'||sub.id==='physics'))return true;if(sub&&sub.id==='java')return true;if(freeNow())return true;if(i===0)return true;if(sub&&isForceOpen(sub.id,sub.lectures[i].id))return true;var p=sub.lectures[i-1];return passed(sub.id,p.id)||(!!p.soon&&unlocked(sub,i-1))}
+function unlocked(sub,i){return true; /* كل المحاضرات مفتوحة — مفيش قفل مربوط بنتيجة الامتحان (طلب أحمد ١٧ ديسمبر) */}
 function inApp(){return /WhatsApp|FBAN|FBAV|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent)}
 function ytSrc(id,st){return "https://www.youtube.com/embed/"+id+"?rel=0&playsinline=1&modestbranding=1&enablejsapi=1"+(st?"&start="+st:"")+"&origin="+encodeURIComponent(location.origin)}
 function ytId(v){if(!v)return"";var m=String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(v)?v:"")}

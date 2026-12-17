@@ -1,6 +1,6 @@
 {
  "course": {
-  "title": "كورس الإنجليزي — المستوى ١",
+  "title": "إنجليزي شخصي — المستوى ١",
   "desc": "سلايداتك وحياتك — ٩ دروس: مصطلحات المحاضرات، إنجليزي الرياضة، تعرّف بنفسك، أرقام، ومحادثات حقيقية.",
   "cover": "media/en/cover.jpg",
   "logo": "media/en/logo.png",
@@ -93,18 +93,18 @@
    ],
    "quiz": [
     {
-     "q": "What does the title of a slide tell you?",
+     "q": "عنوان السلايد بيقولك إيه؟",
      "o": [
-      "The topic of the slide",
-      "The name of the doctor",
-      "The page number",
-      "The date"
+      "موضوع السلايد",
+      "اسم الدكتور",
+      "رقم الصفحة",
+      "التاريخ"
      ],
      "a": 0,
      "e": "العنوان بيقول موضوع السلايد كله في كام كلمة."
     },
     {
-     "q": "Which word tells you that a slide gives the meaning of something?",
+     "q": "أنهي كلمة بتقولك إن السلايد بيشرح معنى حاجة؟",
      "o": [
       "Example",
       "Definition",
@@ -115,34 +115,34 @@
      "e": "Definition = تعريف، يعني بيقول معنى الكلمة."
     },
     {
-     "q": "In the sentence Note that x > 0, what does Note that mean?",
+     "q": "في جملة Note that x > 0، كلمة Note that معناها إيه؟",
      "o": [
-      "Be careful, this is important",
-      "For example",
-      "This is wrong",
-      "After that"
+      "خد بالك، دي حاجة مهمة",
+      "مثلًا",
+      "دي غلط",
+      "بعد كده"
      ],
      "a": 0,
      "e": "Note that = خد بالك إن، وبعدها غالبًا حاجة مهمة للامتحان."
     },
     {
-     "q": "A figure on a slide is usually ...",
+     "q": "الـ figure في السلايد عادةً …",
      "o": [
-      "a picture or a drawing",
-      "a question",
-      "a password",
-      "a date"
+      "صورة أو رسم",
+      "سؤال",
+      "كلمة سر",
+      "تاريخ"
      ],
      "a": 0,
      "e": "figure = شكل أو رسمة، وبيوضح النقط."
     },
     {
-     "q": "You have 10 seconds for a slide. What do you read first?",
+     "q": "عندك ١٠ ثواني لسلايد. تقرا إيه الأول؟",
      "o": [
-      "The title and the first bullet",
-      "Every word",
-      "The last line only",
-      "The page number"
+      "العنوان وأول نقطة",
+      "كل كلمة",
+      "آخر سطر بس",
+      "رقم الصفحة"
      ],
      "a": 0,
      "e": "العنوان وأول نقطة بيدوك أغلب المعنى بسرعة."
@@ -339,18 +339,18 @@
    ],
    "quiz": [
     {
-     "q": "A slide says Lemma 1. This part is ...",
+     "q": "سلايد مكتوب فيها Lemma 1. الجزء ده …",
      "o": [
-      "a small result used inside a bigger proof",
-      "the main topic of the lecture",
-      "a question for students",
-      "the name of the doctor"
+      "نتيجة صغيرة بتستخدم جوه برهان أكبر",
+      "الموضوع الرئيسي للمحاضرة",
+      "سؤال للطلبة",
+      "اسم الدكتور"
      ],
      "a": 0,
      "e": "lemma = قضية مساعدة صغيرة بنستخدمها في إثبات أكبر."
     },
     {
-     "q": "Which word means the steps that show something is true?",
+     "q": "أنهي كلمة معناها الخطوات اللي بتثبت إن حاجة صح؟",
      "o": [
       "Proof",
       "Example",
@@ -361,18 +361,18 @@
      "e": "proof = برهان، الخطوات اللي بتثبت الكلام."
     },
     {
-     "q": "Suppose x is odd. What usually comes next?",
+     "q": "بفرض إن x فردي. اللي بييجي بعدها عادةً؟",
      "o": [
-      "Then or Hence with a result",
-      "The end of the lecture",
-      "A new title",
-      "A password"
+      "Then أو Hence مع نتيجة",
+      "نهاية المحاضرة",
+      "عنوان جديد",
+      "كلمة سر"
      ],
      "a": 0,
      "e": "Suppose بتفتح الإثبات، والنتيجة بتيجي بـThen أو Hence."
     },
     {
-     "q": "Which word is closest in meaning to hence?",
+     "q": "أنهي كلمة أقرب في المعنى لـ hence؟",
      "o": [
       "Therefore",
       "However",
@@ -383,12 +383,12 @@
      "e": "hence = therefore = إذن."
     },
     {
-     "q": "A corollary is ...",
+     "q": "الـ corollary هو …",
      "o": [
-      "a result that follows directly from a theorem",
-      "a wrong statement",
-      "a type of figure",
-      "a definition"
+      "نتيجة بتتبع مباشرة من نظرية",
+      "جملة غلط",
+      "نوع من الرسم",
+      "تعريف"
      ],
      "a": 0,
      "e": "corollary = نتيجة مباشرة من نظرية."
@@ -563,56 +563,56 @@
    ],
    "quiz": [
     {
-     "q": "What does e.g. mean?",
+     "q": "e.g. معناها إيه؟",
      "o": [
-      "For example",
-      "That is",
-      "And so on",
-      "Approximately"
+      "مثلًا (for example)",
+      "يعني (that is)",
+      "وهكذا (and so on)",
+      "تقريبًا (approximately)"
      ],
      "a": 0,
      "e": "e.g. = for example = مثلًا، بتضرب مثال."
     },
     {
-     "q": "What does i.e. mean?",
+     "q": "i.e. معناها إيه؟",
      "o": [
-      "That is",
-      "For example",
-      "Versus",
-      "Chapter"
+      "يعني (that is)",
+      "مثلًا",
+      "ضد (versus)",
+      "فصل (chapter)"
      ],
      "a": 0,
      "e": "i.e. = that is = يعني، بتفسّر."
     },
     {
-     "q": "iff means ...",
+     "q": "iff معناها …",
      "o": [
-      "if and only if",
-      "if and for",
-      "in fact",
-      "after"
+      "لو وفقط لو (if and only if)",
+      "لو ومن أجل",
+      "في الحقيقة",
+      "بعد"
      ],
      "a": 0,
      "e": "iff = if and only if = لو وفقط لو."
     },
     {
-     "q": "In Fig. 2 you look at ...",
+     "q": "في Fig. 2 انت بتبص على …",
      "o": [
-      "a figure",
-      "a formula",
-      "a chapter",
-      "a page"
+      "رسم/شكل",
+      "معادلة",
+      "فصل",
+      "صفحة"
      ],
      "a": 0,
      "e": "Fig. = figure = شكل."
     },
     {
-     "q": "s.t. in a math sentence means ...",
+     "q": "s.t. في جملة رياضية معناها …",
      "o": [
-      "such that",
-      "so true",
-      "same time",
-      "small text"
+      "بحيث (such that)",
+      "صح جدًا",
+      "نفس الوقت",
+      "نص صغير"
      ],
      "a": 0,
      "e": "s.t. = such that = بحيث."
@@ -804,7 +804,7 @@
    ],
    "quiz": [
     {
-     "q": "Which number is an integer?",
+     "q": "أنهي رقم عدد صحيح (integer)؟",
      "o": [
       "-4",
       "1/2",
@@ -815,18 +815,18 @@
      "e": "integer = عدد صحيح من غير كسر، و -4 صحيح."
     },
     {
-     "q": "The number 1/2 is a ...",
+     "q": "الرقم 1/2 هو …",
      "o": [
-      "rational number",
-      "prime number",
-      "integer",
-      "irrational number"
+      "عدد نسبي (rational)",
+      "عدد أولي (prime)",
+      "عدد صحيح",
+      "عدد غير نسبي"
      ],
      "a": 0,
      "e": "أي عدد بيتكتب ككسر a/b يبقى نسبي (rational)."
     },
     {
-     "q": "In 3/5, the numerator is ...",
+     "q": "في 3/5، البسط (numerator) هو …",
      "o": [
       "3",
       "5",
@@ -837,7 +837,7 @@
      "e": "numerator = البسط = الرقم اللي فوق."
     },
     {
-     "q": "The square root of 9 is ...",
+     "q": "الجذر التربيعي لـ 9 هو …",
      "o": [
       "3",
       "9",
@@ -848,7 +848,7 @@
      "e": "square root = الجذر التربيعي، وجذر ٩ = ٣."
     },
     {
-     "q": "The absolute value of -7 is ...",
+     "q": "القيمة المطلقة لـ -7 هي …",
      "o": [
       "7",
       "-7",
@@ -1040,7 +1040,7 @@
    ],
    "quiz": [
     {
-     "q": "In 4x + 7, the coefficient is ...",
+     "q": "في 4x + 7، المعامل (coefficient) هو …",
      "o": [
       "4",
       "7",
@@ -1051,18 +1051,18 @@
      "e": "coefficient = الرقم اللي قبل المتغير، وهو ٤."
     },
     {
-     "q": "The set of all inputs of a function is called the ...",
+     "q": "مجموعة كل المدخلات بتاعة دالة اسمها …",
      "o": [
-      "domain",
-      "range",
-      "slope",
-      "axis"
+      "المجال (domain)",
+      "المدى (range)",
+      "الميل (slope)",
+      "المحور (axis)"
      ],
      "a": 0,
      "e": "domain = المجال = المدخلات."
     },
     {
-     "q": "Which one is an inequality?",
+     "q": "أنهي واحدة متباينة (inequality)؟",
      "o": [
       "x < 5",
       "x = 5",
@@ -1073,18 +1073,18 @@
      "e": "inequality فيها < أو >، مش =."
     },
     {
-     "q": "The graph of a linear function is ...",
+     "q": "رسم الدالة الخطية …",
      "o": [
-      "a straight line",
-      "a circle",
-      "a square",
-      "a point"
+      "خط مستقيم",
+      "دايرة",
+      "مربع",
+      "نقطة"
      ],
      "a": 0,
      "e": "الدالة الخطية رسمها خط مستقيم."
     },
     {
-     "q": "As x increases, y decreases means ...",
+     "q": "As x increases, y decreases معناها …",
      "o": [
       "كل ما x يزيد، y يقل",
       "كل ما x يزيد، y يزيد",
@@ -1269,7 +1269,7 @@
    ],
    "quiz": [
     {
-     "q": "Which sentence is correct?",
+     "q": "أنهي جملة صح؟",
      "o": [
       "I am 18 years old.",
       "I have 18 years.",
@@ -1291,7 +1291,7 @@
      "e": "بنقول I study at the Faculty / at university."
     },
     {
-     "q": "Which sentence is correct?",
+     "q": "أنهي جملة صح؟",
      "o": [
       "I like building websites.",
       "I like build websites.",
@@ -1302,7 +1302,7 @@
      "e": "like + الفعل بـ ing."
     },
     {
-     "q": "What do you do? means ...",
+     "q": "What do you do? معناها …",
      "o": [
       "بتشتغل أو بتدرس إيه؟",
       "اسمك إيه؟",
@@ -1510,12 +1510,12 @@
    ],
    "quiz": [
     {
-     "q": "How much is it? asks about ...",
+     "q": "How much is it? بتسأل عن …",
      "o": [
-      "the price",
-      "the time",
-      "the date",
-      "the name"
+      "السعر",
+      "الوقت",
+      "التاريخ",
+      "الاسم"
      ],
      "a": 0,
      "e": "How much = بكام، سؤال عن السعر."
@@ -1543,7 +1543,7 @@
      "e": "in + الشهر."
     },
     {
-     "q": "9:30 is ...",
+     "q": "9:30 هي …",
      "o": [
       "half past nine",
       "quarter past nine",
@@ -1554,7 +1554,7 @@
      "e": "half past nine = ٩ ونص."
     },
     {
-     "q": "Keep the change means ...",
+     "q": "Keep the change معناها …",
      "o": [
       "خلي الباقي",
       "هات الفكة",
@@ -1749,7 +1749,7 @@
    ],
    "quiz": [
     {
-     "q": "Which sentence is the most polite way to order?",
+     "q": "أنهي جملة أأدب في طلب الطلب؟",
      "o": [
       "Can I have a tea, please?",
       "Give me tea.",
@@ -1760,7 +1760,7 @@
      "e": "Can I have … please هي الأدب والسهولة."
     },
     {
-     "q": "Could I have the bill, please? means ...",
+     "q": "Could I have the bill, please? معناها …",
      "o": [
       "الحساب لو سمحت",
       "عايز منيو",
@@ -1771,7 +1771,7 @@
      "e": "bill = الحساب."
     },
     {
-     "q": "You want to pay with your card. You say ...",
+     "q": "عايز تدفع بالكارت. بتقول …",
      "o": [
       "Can I pay by card?",
       "Can I pay by cash?",
@@ -1782,7 +1782,7 @@
      "e": "pay by card = أدفع بالكارت."
     },
     {
-     "q": "Keep the change means ...",
+     "q": "Keep the change معناها …",
      "o": [
       "خلي الباقي لنفسك",
       "رجّع الباقي",
@@ -1793,7 +1793,7 @@
      "e": "Keep the change = سيب الباقي."
     },
     {
-     "q": "The food is wrong. You say ...",
+     "q": "الأكل غلط. بتقول …",
      "o": [
       "This is not what I ordered.",
       "Thank you very much.",
@@ -1983,7 +1983,7 @@
    ],
    "quiz": [
     {
-     "q": "You did not understand. What do you say?",
+     "q": "مفهمتش. بتقول إيه؟",
      "o": [
       "Sorry, can you repeat that?",
       "Give me your phone.",
@@ -1994,18 +1994,18 @@
      "e": "Can you repeat that = ممكن تعيد، ودي أسهل جملة للنجاة."
     },
     {
-     "q": "What does this word mean? asks about ...",
+     "q": "What does this word mean? بتسأل عن …",
      "o": [
-      "the meaning",
-      "the price",
-      "the time",
-      "the name"
+      "المعنى",
+      "السعر",
+      "الوقت",
+      "الاسم"
      ],
      "a": 0,
      "e": "mean = معنى، فالسؤال عن المعنى."
     },
     {
-     "q": "How do you spell it? means ...",
+     "q": "How do you spell it? معناها …",
      "o": [
       "بتتهجى إزاي؟",
       "بتنطقها إزاي بسرعة؟",
@@ -2016,7 +2016,7 @@
      "e": "spell = يتهجى الحروف."
     },
     {
-     "q": "More slowly, please means ...",
+     "q": "More slowly, please معناها …",
      "o": [
       "ببطء أكتر لو سمحت",
       "بسرعة لو سمحت",
@@ -2027,7 +2027,7 @@
      "e": "slowly = ببطء."
     },
     {
-     "q": "Which sentence shows you are learning?",
+     "q": "أنهي جملة بتوضح إنك بتتعلم؟",
      "o": [
       "I am still learning English.",
       "I know everything.",

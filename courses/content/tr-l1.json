@@ -96,56 +96,56 @@
    ],
    "quiz": [
     {
-     "q": "In a market, the price is ...",
+     "q": "السعر في السوق هو …",
      "o": [
-      "what a buyer and a seller agreed on",
-      "a number fixed by the broker",
-      "the same every day",
-      "a guess by the app"
+      "آخر سعر اتفق عليه مشتري وبايع",
+      "رقم ثابت بيحدده الوسيط",
+      "نفس الرقم كل يوم",
+      "تخمين من التطبيق"
      ],
      "a": 0,
      "e": "السعر آخر اتفاق بين مشتري وبايع، مش رقم ثابت."
     },
     {
-     "q": "Buy orders are much more than sell orders. The price usually ...",
+     "q": "أوامر الشراء أكتر بكتير من أوامر البيع. السعر غالبًا …",
      "o": [
-      "goes down",
-      "stays the same",
-      "goes up",
-      "stops"
+      "ينزل",
+      "يفضل زي ما هو",
+      "يطلع",
+      "يقف"
      ],
      "a": 2,
      "e": "شرا أكتر من بيع = طلب أقوى = السعر يطلع."
     },
     {
-     "q": "Liquidity means ...",
+     "q": "السيولة معناها …",
      "o": [
-      "the market is closed",
-      "you can buy or sell quickly without moving the price",
-      "the price never changes",
-      "you need a big account"
+      "السوق مقفول",
+      "تقدر تشتري أو تبيع بسرعة من غير ما تحرّك السعر",
+      "السعر مش بيتغير",
+      "محتاج حساب كبير"
      ],
      "a": 1,
      "e": "السيولة = تدخل وتخرج بسهولة من غير ما تحرّك السعر."
     },
     {
-     "q": "Which market trades about 24 hours a day, five days a week?",
+     "q": "أنهي سوق شغال تقريبًا ٢٤ ساعة في اليوم، خمس أيام في الأسبوع؟",
      "o": [
-      "The Egyptian Exchange",
-      "Forex",
-      "The vegetable market",
-      "A bank branch"
+      "البورصة المصرية",
+      "الفوركس",
+      "سوق الخضار",
+      "فرع بنك"
      ],
      "a": 1,
      "e": "الفوركس شغال ٢٤ ساعة تقريبًا من ليلة الأحد لحد آخر الجمعة."
     },
     {
-     "q": "Who moves the price the most?",
+     "q": "مين اللي بيحرّك السعر أكتر؟",
      "o": [
-      "One small trader",
-      "A YouTube video",
-      "Large orders from banks and funds",
-      "The phone screen"
+      "متداول صغير واحد",
+      "فيديو على يوتيوب",
+      "أوامر كبيرة من البنوك والصناديق",
+      "شاشة الموبايل"
      ],
      "a": 2,
      "e": "الأوامر الكبيرة من البنوك والصناديق هي اللي بتحرك السعر."
@@ -303,59 +303,59 @@
    ],
    "quiz": [
     {
-     "q": "A candlestick shows ...",
+     "q": "الشمعة بتعرض …",
      "o": [
-      "only the closing price",
-      "the open, high, low and close",
-      "the news of the day",
-      "the broker's opinion"
+      "سعر الإغلاق بس",
+      "الافتتاح والأعلى والأقل والإغلاق",
+      "أخبار اليوم",
+      "رأي الوسيط"
      ],
      "a": 1,
      "e": "الشمعة بتلخص أربع أرقام في مدة واحدة."
     },
     {
-     "q": "The body of a candle is the distance between ...",
+     "q": "جسم الشمعة هو المسافة بين …",
      "o": [
-      "the high and the low",
-      "the open and the close",
-      "two days",
-      "the wick and the shadow"
+      "الأعلى والأقل",
+      "الافتتاح والإغلاق",
+      "يومين",
+      "الظل والظل التاني"
      ],
      "a": 1,
      "e": "الجسم من الافتتاح للإغلاق، والظل من الأعلى للأقل."
     },
     {
-     "q": "A green candle usually means ...",
+     "q": "الشمعة الخضرا معناها عادةً …",
      "o": [
-      "close is below open",
-      "close is above open",
-      "there was no trade",
-      "the market is closed"
+      "الإغلاق تحت الافتتاح",
+      "الإغلاق فوق الافتتاح",
+      "مفيش تداول",
+      "السوق مقفول"
      ],
      "a": 1,
      "e": "أخضر = الإغلاق فوق الافتتاح."
     },
     {
-     "q": "A 1-hour candle covers ...",
+     "q": "شمعة الساعة بتغطي …",
      "o": [
-      "one minute",
-      "one day",
-      "one hour of price movement",
-      "one week"
+      "دقيقة واحدة",
+      "يوم واحد",
+      "ساعة من حركة السعر",
+      "أسبوع"
      ],
      "a": 2,
      "e": "الفريم هو المدة اللي الشمعة بتغطيها."
     },
     {
-     "q": "A candle tells you ...",
+     "q": "الشمعة بتقولك …",
      "o": [
-      "what will happen next",
-      "what already happened in that period",
-      "the future price",
-      "who bought"
+      "اللي هيحصل بعد كده",
+      "اللي حصل فعلًا في المدة دي",
+      "السعر في المستقبل",
+      "مين اشترى"
      ],
      "a": 1,
-     "e": "الشمعة بتحكي اللي حصل، مش توقّع."
+     "e": "الشمعة بتتحكي اللي حصل، مش توقّع."
     }
    ],
    "chapters": [
@@ -515,56 +515,56 @@
    ],
    "quiz": [
     {
-     "q": "The spread is ...",
+     "q": "السبريد هو …",
      "o": [
-      "the profit of the trade",
-      "the difference between the bid and the ask price",
-      "the size of the lot",
-      "the leverage"
+      "ربح الصفقة",
+      "الفرق بين سعر الشراء وسعر البيع",
+      "حجم اللوت",
+      "الرافعة"
      ],
      "a": 1,
      "e": "السبريد = فرق سعر الشراء والبيع، وهو أول خسارة."
     },
     {
-     "q": "You open and close a trade at the same price. You ...",
+     "q": "فتحت صفقة وقفلتها على نفس السعر. انت …",
      "o": [
-      "gain the spread",
-      "lose the spread",
-      "break even",
-      "get a margin call"
+      "بتكسب السبريد",
+      "بتخسر السبريد",
+      "تعادل",
+      "بتاخد مارجن كول"
      ],
      "a": 1,
      "e": "بتخسر السبريد حتى لو السعر ما اتحركش."
     },
     {
-     "q": "A standard lot in forex is ...",
+     "q": "اللوت الستاندرد في الفوركس …",
      "o": [
-      "1,000 units",
-      "10,000 units",
-      "100,000 units",
-      "1 unit"
+      "١٠٠٠ وحدة",
+      "١٠ آلاف وحدة",
+      "١٠٠ ألف وحدة",
+      "وحدة واحدة"
      ],
      "a": 2,
      "e": "الستاندرد ١٠٠ ألف، الميني ١٠ آلاف، المايكرو ألف."
     },
     {
-     "q": "Leverage 1:100 with a $1,000 account lets you control about ...",
+     "q": "رافعة ١:١٠٠ مع حساب ١٠٠٠ دولار بتخليك تتحكم في حوالي …",
      "o": [
-      "$1,000",
-      "$10,000",
-      "$100,000",
-      "$1,000,000"
+      "١٠٠٠ دولار",
+      "١٠ آلاف دولار",
+      "١٠٠ ألف دولار",
+      "مليون دولار"
      ],
      "a": 2,
      "e": "١٠٠٠ × ١٠٠ = ١٠٠ ألف، وده اللي بيخلي الحركة الصغيرة كبيرة."
     },
     {
-     "q": "Margin is ...",
+     "q": "الهامش هو …",
      "o": [
-      "a commission you pay",
-      "money held to open a trade",
-      "the spread",
-      "your profit"
+      "عمولة بتدفعها",
+      "مبلغ محجوز عشان تفتح صفقة",
+      "السبريد",
+      "ربحك"
      ],
      "a": 1,
      "e": "الهامش مبلغ محجوز مش عمولة."
@@ -737,56 +737,56 @@
    ],
    "quiz": [
     {
-     "q": "You should decide your maximum loss ...",
+     "q": "أقصى خسارة مسموحة لازم تحددها …",
      "o": [
-      "after the trade closes",
-      "before you enter the trade",
-      "when the price moves",
-      "only on Fridays"
+      "بعد ما الصفقة تقفل",
+      "قبل ما تدخل الصفقة",
+      "لما السعر يتحرك",
+      "يوم الجمعة بس"
      ],
      "a": 1,
      "e": "الخسارة بتتحدد قبل الدخول."
     },
     {
-     "q": "Risk per trade is usually ...",
+     "q": "المخاطرة في الصفقة عادةً …",
      "o": [
-      "50% of the account",
-      "a small percentage of the account",
-      "the whole account",
-      "the spread"
+      "٥٠٪ من الحساب",
+      "نسبة صغيرة من الحساب",
+      "الحساب كله",
+      "السبريد"
      ],
      "a": 1,
      "e": "نسبة صغيرة (١٪ أو ٢٪) هي اللي بتخليك تكمل."
     },
     {
-     "q": "You have $1,000 and risk 1%. Your maximum loss is ...",
+     "q": "معاك ١٠٠٠ دولار وتخاطر بـ ١٪. أقصى خسارة؟",
      "o": [
-      "$1",
-      "$10",
-      "$100",
-      "$1,000"
+      "١ دولار",
+      "١٠ دولار",
+      "١٠٠ دولار",
+      "١٠٠٠ دولار"
      ],
      "a": 1,
      "e": "١٠٠٠ × ١٪ = ١٠ دولار."
     },
     {
-     "q": "With a 1:2 risk/reward, 6 losses and 4 wins means you ...",
+     "q": "بمخاطرة للعائد ١:٢، ٦ خسائر و٤ مكاسب معناها إنك …",
      "o": [
-      "lost money",
-      "broke even",
-      "made money",
-      "got a margin call"
+      "خسرت فلوس",
+      "تعادلت",
+      "كسبت فلوس",
+      "خدت مارجن كول"
      ],
      "a": 2,
      "e": "٦×١٠ = ٦٠ خسارة، و٤×٢٠ = ٨٠ مكسب، يعني رابح ٢٠."
     },
     {
-     "q": "A stop loss is ...",
+     "q": "الستوب لوز هو …",
      "o": [
-      "a weakness",
-      "a tool that keeps you in the game",
-      "a guarantee",
-      "a type of lot"
+      "نقطة ضعف",
+      "أداة بتخليك تفضل في اللعبة",
+      "ضمان",
+      "نوع من اللوت"
      ],
      "a": 1,
      "e": "الستوب بيحمي الباقي وبيخليك تكمل."
@@ -954,56 +954,56 @@
    ],
    "quiz": [
     {
-     "q": "An uptrend means ...",
+     "q": "الاتجاه الصاعد معناه …",
      "o": [
-      "lower highs and lower lows",
-      "higher highs and higher lows",
-      "no movement",
-      "a big candle"
+      "قمم أقل وقيعان أقل",
+      "قمم أعلى وقيعان أعلى",
+      "مفيش حركة",
+      "شمعة كبيرة"
      ],
      "a": 1,
      "e": "الصاعد = قمم أعلى وقيعان أعلى."
     },
     {
-     "q": "Support is ...",
+     "q": "الدعم هو …",
      "o": [
-      "a price area where buyers step in",
-      "a fixed line",
-      "a type of order",
-      "the spread"
+      "منطقة سعرية بيدخل فيها المشترين",
+      "خط ثابت",
+      "نوع من الأوامر",
+      "السبريد"
      ],
      "a": 0,
      "e": "الدعم منطقة بيدخل فيها المشترين."
     },
     {
-     "q": "Price breaks support and comes back above it fast. This is ...",
+     "q": "السعر كسر الدعم ورجع فوقه بسرعة. ده …",
      "o": [
-      "a real breakout",
-      "a fakeout",
-      "an uptrend",
-      "a margin call"
+      "كسر حقيقي",
+      "كسر كاذب",
+      "اتجاه صاعد",
+      "مارجن كول"
      ],
      "a": 1,
      "e": "كسر كاذب، ومحتاج إغلاق يتأكد."
     },
     {
-     "q": "After support breaks, that area often becomes ...",
+     "q": "بعد ما الدعم يتكسر، المنطقة دي غالبًا بتبقى …",
      "o": [
-      "support again",
-      "resistance",
-      "the spread",
-      "a new lot"
+      "دعم تاني",
+      "مقاومة",
+      "السبريد",
+      "لوت جديد"
      ],
      "a": 1,
      "e": "الدعم المكسور بيبقى مقاومة."
     },
     {
-     "q": "Which timeframe should you read first?",
+     "q": "تقرا أنهي فريم الأول؟",
      "o": [
-      "the 1-minute",
-      "the bigger one (daily)",
-      "whichever is green",
-      "none"
+      "الدقيقة",
+      "الكبير (اليومي)",
+      "اللي لونه أخضر",
+      "مفيش"
      ],
      "a": 1,
      "e": "الفريم الكبير الأول، وبعده التفاصيل."
@@ -1176,56 +1176,56 @@
    ],
    "quiz": [
     {
-     "q": "Closing a winning trade early because you fear it turns red is ...",
+     "q": "إنك تقفل صفقة رابحة بدري لأنك خايف تتحول لخسارة ده …",
      "o": [
-      "good discipline",
-      "fear",
-      "a stop loss",
-      "greed"
+      "التزام كويس",
+      "خوف",
+      "ستوب لوز",
+      "طمع"
      ],
      "a": 1,
      "e": "الخوف بيقفل الرابح بدري."
     },
     {
-     "q": "After a loss, you double your lot size to recover fast. This is ...",
+     "q": "بعد خسارة، تضاعف حجم الصفقة عشان تعوّض بسرعة. ده …",
      "o": [
-      "smart",
-      "revenge trading and greed",
-      "risk management",
-      "a hedge"
+      "ذكاء",
+      "تداول انتقامي وطمع",
+      "إدارة مخاطر",
+      "تحوّط"
      ],
      "a": 1,
      "e": "انتقام وطمع، وأسرع طريق لحساب مصفّر."
     },
     {
-     "q": "Your plan should be written ...",
+     "q": "خطتك لازم تتكتب …",
      "o": [
-      "during the trade",
-      "after the trade",
-      "before the trade",
-      "by someone else"
+      "وانت جوّا الصفقة",
+      "بعد الصفقة",
+      "قبل الصفقة",
+      "حد تاني يكتبها"
      ],
      "a": 2,
      "e": "الخطة قبل الدخول، مش وانت جوّاها."
     },
     {
-     "q": "A useful rule after two losses in a row is ...",
+     "q": "قاعدة مفيدة بعد خسارتين ورا بعض …",
      "o": [
-      "trade bigger",
-      "take a break",
-      "remove the stop",
-      "open 5 trades"
+      "تتداول بحجم أكبر",
+      "تاخد بريك",
+      "تشيل الستوب",
+      "تفتح ٥ صفقات"
      ],
      "a": 1,
      "e": "بريك إجباري بعد خسارتين."
     },
     {
-     "q": "A planned loss is ...",
+     "q": "الخسارة المخططة …",
      "o": [
-      "a failure",
-      "a cost of doing business",
-      "a reason to quit",
-      "the spread"
+      "فشل",
+      "تكلفة من تكاليف الشغل",
+      "سبب إنك تسيب المجال",
+      "السبريد"
      ],
      "a": 1,
      "e": "الخسارة المخططة تكلفة، والفشل هو الخسارة بره الخطة."
@@ -1398,56 +1398,56 @@
    ],
    "quiz": [
     {
-     "q": "A demo account uses ...",
+     "q": "الحساب التجريبي بيستخدم …",
      "o": [
-      "real money",
-      "virtual money on real prices",
-      "fake prices",
-      "no prices"
+      "فلوس حقيقية",
+      "فلوس وهمية على أسعار حقيقية",
+      "أسعار وهمية",
+      "مفيش أسعار"
      ],
      "a": 1,
      "e": "فلوس وهمية على أسعار حقيقية."
     },
     {
-     "q": "A good demo account should have ...",
+     "q": "الحساب التجريبي الكويس لازم يكون فيه …",
      "o": [
-      "delayed prices",
-      "real prices and the same tools",
-      "a million dollars balance",
-      "no journal"
+      "أسعار متأخرة",
+      "أسعار حقيقية ونفس الأدوات",
+      "رصيد مليون دولار",
+      "مفيش سجل"
      ],
      "a": 1,
      "e": "أسعار حقيقية ونفس الأدوات، وحجم قريب من الواقع."
     },
     {
-     "q": "How long should a demo run at least?",
+     "q": "الحساب التجريبي لازم يستمر على الأقل …",
      "o": [
-      "one day",
-      "one week",
-      "three months",
-      "three years"
+      "يوم",
+      "أسبوع",
+      "تلات شهور",
+      "تلات سنين"
      ],
      "a": 2,
      "e": "تلات شهور على الأقل عشان تشوف حالات مختلفة."
     },
     {
-     "q": "The best measure of progress in a demo is ...",
+     "q": "أحسن مقياس للتقدم في الحساب التجريبي …",
      "o": [
-      "profit percentage",
-      "how many trades you opened",
-      "how well you followed your plan",
-      "how fast you clicked"
+      "نسبة الربح",
+      "عدد الصفقات اللي فتحتها",
+      "مدى التزامك بخطتك",
+      "سرعة الضغط"
      ],
      "a": 2,
      "e": "الالتزام بالخطة هو المقياس."
     },
     {
-     "q": "A demo account cannot teach you ...",
+     "q": "الحساب التجريبي مش هيعلّمك …",
      "o": [
-      "how to place an order",
-      "how you feel with real money",
-      "what a candle is",
-      "how to use a stop loss"
+      "إزاي تحط أمر",
+      "إحساسك وانتَ بتتداول بفلوس حقيقية",
+      "الشمعة إيه",
+      "إزاي تستخدم الستوب"
      ],
      "a": 1,
      "e": "الديمو مش هيعلّمك إحساس الفلوس الحقيقية."

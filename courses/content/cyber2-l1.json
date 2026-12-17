@@ -11,7 +11,7 @@
    "n": 1,
    "t": "الشبكة من الحزمة للصفحة: الطبقات",
    "d": "طبقات TCP/IP · التغليف · المسار · ليه الطبقات مهمة في الأمن",
-   "dur": "—",
+   "dur": "1:46",
    "ready": true,
    "read": [
     {
@@ -179,51 +179,51 @@
    ],
    "quiz": [
     {
-     "q": "Which layer is responsible for IP addressing?",
+     "q": "أنهي طبقة مسؤولة عن عناوين IP؟",
      "o": [
-      "Application",
-      "Transport",
-      "Network",
-      "Link"
+      "التطبيقات (Application)",
+      "النقل (Transport)",
+      "الشبكة (Network)",
+      "الوصلة (Link)"
      ],
      "a": 2,
      "e": "طبقة الشبكة (Network) هي اللي فيها عنوان IP والراوتنج."
     },
     {
-     "q": "What is encapsulation?",
+     "q": "الـ encapsulation معناه إيه؟",
      "o": [
-      "Encrypting the data",
-      "Adding a layer's header to the data from above",
-      "Compressing packets",
-      "Splitting a file into parts"
+      "تشفير البيانات",
+      "إضافة هيدر الطبقة للبيانات اللي جاية من فوق",
+      "ضغط الحزم",
+      "تقسيم الملف لأجزاء"
      ],
      "a": 1,
      "e": "التغليف = كل طبقة بتحط رأسها على البيانات الجاية من الطبقة اللي فوقها."
     },
     {
-     "q": "A router decides where to send a packet based on:",
+     "q": "الراوتر بيقرر يبعت الحزمة فين بناءً على:",
      "o": [
-      "MAC address",
-      "Port number",
-      "IP address",
-      "File name"
+      "عنوان MAC",
+      "رقم البورت",
+      "عنوان IP",
+      "اسم الملف"
      ],
      "a": 2,
      "e": "الراوتر بيشتغل في طبقة الشبكة، فقراره على عنوان IP."
     },
     {
-     "q": "How many layers does the TCP/IP model have in this course?",
+     "q": "موديل TCP/IP في الكورس ده كام طبقة؟",
      "o": [
-      "4",
-      "5",
-      "6",
-      "7"
+      "٤",
+      "٥",
+      "٦",
+      "٧"
      ],
      "a": 1,
      "e": "خمس طبقات: فيزيائية، ربط، شبكة، نقل، تطبيق. سبعة دي OSI."
     },
     {
-     "q": "Which of these is an application-layer protocol?",
+     "q": "أنهي واحد بروتوكول طبقة تطبيقات؟",
      "o": [
       "Ethernet",
       "TCP",
@@ -234,23 +234,27 @@
      "e": "HTTP بروتوكول تطبيق. Ethernet ربط، TCP نقل، IP شبكة."
     },
     {
-     "q": "Why do two packets to the same server take different paths?",
+     "q": "ليه حزمتين لنفس السيرفر بياخدوا مسارين مختلفين؟",
      "o": [
-      "Because the server changes its IP",
-      "Because each packet is routed independently",
-      "Because DNS returns a new address every time",
-      "Because TCP splits them by size"
+      "لأن السيرفر بيغيّر الـ IP",
+      "لأن كل حزمة بتتوجه لوحدها",
+      "لأن DNS بيرجع عنوان جديد كل مرة",
+      "لأن TCP بيقسمهم بالحجم"
      ],
      "a": 1,
      "e": "كل حزمة بتتقرر لوحدها عند كل راوتر، فالطريق ممكن يختلف."
     }
-   ]
+   ],
+   "v": "media/cy2/l1.mp4",
+   "poster": "media/cy2/l1-poster.jpg",
+   "cc": "media/cy2/l1.vtt",
+   "thumb": "media/cy2/l1-thumb.jpg"
   },
   {
    "n": 2,
    "t": "عنوان IP والـSubnet",
    "d": "IPv4 · القناع · CIDR · حساب الشبكة والمدى · العناوين الخاصة",
-   "dur": "—",
+   "dur": "1:45",
    "ready": true,
    "read": [
     {
@@ -383,29 +387,29 @@
    ],
    "quiz": [
     {
-     "q": "What does 192.168.1.10/24 mean?",
+     "q": "192.168.1.10/24 معناها إيه؟",
      "o": [
-      "Network 192.168.1.0 with 24 usable hosts",
-      "First 24 bits are the network part",
-      "The device has 24 addresses",
-      "The mask is 255.255.0.0"
+      "شبكة 192.168.1.0 فيها ٢٤ جهاز قابل للاستخدام",
+      "أول ٢٤ بت هي جزء الشبكة",
+      "الجهاز عنده ٢٤ عنوان",
+      "الماسك 255.255.0.0"
      ],
      "a": 1,
      "e": "/24 = أول ٢٤ بت للشبكة، والباقي للجهاز. القناع بيبقى 255.255.255.0."
     },
     {
-     "q": "How many usable hosts in a /26 network?",
+     "q": "كام جهاز قابل للاستخدام في شبكة /26؟",
      "o": [
-      "64",
-      "62",
-      "30",
-      "126"
+      "٦٤",
+      "٦٢",
+      "٣٠",
+      "١٢٦"
      ],
      "a": 1,
      "e": "٢^(٣٢−٢٦)=٦٤ عنوان، ناقص عنوان الشبكة والبث = ٦٢."
     },
     {
-     "q": "Which is a private IPv4 range?",
+     "q": "أنهي واحد نطاق IPv4 خاص (private)؟",
      "o": [
       "8.8.8.0/24",
       "172.16.0.0/12",
@@ -416,29 +420,29 @@
      "e": "172.16.0.0/12 من مدى RFC 1918 الخاص."
     },
     {
-     "q": "A device cannot reach the internet although Wi-Fi is connected. Most likely:",
+     "q": "جهاز مش قادر يوصل للإنترنت مع إن الواي فاي متوصل. الأغلب:",
      "o": [
-      "Wrong subnet mask or gateway",
-      "Slow DNS",
-      "Browser cache",
-      "Expired certificate"
+      "ماسك الشبكة أو الجيت واي غلط",
+      "DNS بطيء",
+      "كاش المتصفح",
+      "شهادة منتهية"
      ],
      "a": 0,
      "e": "قناع أو جيت واي غلط = الجهاز مش عارف يخرج من شبكته."
     },
     {
-     "q": "What does NAT do?",
+     "q": "الـ NAT بيعمل إيه؟",
      "o": [
-      "Encrypts traffic",
-      "Translates private addresses to a public one",
-      "Assigns IP addresses",
-      "Blocks malware"
+      "يشفّر الترافيك",
+      "يحوّل العناوين الخاصة لعنوان عام واحد",
+      "يوزّع عناوين IP",
+      "يمنع البرمجيات الخبيثة"
      ],
      "a": 1,
      "e": "NAT بيترجم عنوانك الداخلي لعنوان عام واحد عند الراوتر."
     },
     {
-     "q": "The broadcast address of 10.0.0.0/24 is:",
+     "q": "عنوان البث (broadcast) لشبكة 10.0.0.0/24 هو:",
      "o": [
       "10.0.0.0",
       "10.0.0.1",
@@ -448,13 +452,17 @@
      "a": 2,
      "e": "آخر عنوان في الشبكة هو عنوان البث."
     }
-   ]
+   ],
+   "v": "media/cy2/l2.mp4",
+   "poster": "media/cy2/l2-poster.jpg",
+   "cc": "media/cy2/l2.vtt",
+   "thumb": "media/cy2/l2-thumb.jpg"
   },
   {
    "n": 3,
    "t": "DNS: الاسم يتحول لعنوان",
    "d": "الاستعلام · السجلات · الكاش · ليه DNS هدف",
-   "dur": "—",
+   "dur": "1:36",
    "ready": true,
    "read": [
     {
@@ -585,7 +593,7 @@
    ],
    "quiz": [
     {
-     "q": "Which record maps a name to an IPv4 address?",
+     "q": "أنهي ريكورد بيربط الاسم بعنوان IPv4؟",
      "o": [
       "MX",
       "TXT",
@@ -596,29 +604,29 @@
      "e": "A هو سجل IPv4. AAAA للـIPv6."
     },
     {
-     "q": "DNS is best described as:",
+     "q": "أدق وصف لـ DNS:",
      "o": [
-      "A website hosting service",
-      "A hierarchical distributed naming system",
-      "An encryption protocol",
-      "A firewall"
+      "خدمة استضافة مواقع",
+      "نظام أسماء هرمي وموزّع",
+      "بروتوكول تشفير",
+      "فايروول"
      ],
      "a": 1,
      "e": "DNS نظام تسمية هرمي وموزّع، مش خدمة استضافة."
     },
     {
-     "q": "A shorter TTL means:",
+     "q": "TTL أقل معناه:",
      "o": [
-      "Faster browsing and slower changes",
-      "Slower browsing and faster propagation of changes",
-      "No caching at all",
-      "Better encryption"
+      "تصفح أسرع وتغييرات أبطأ",
+      "تصفح أبطأ وانتشار أسرع للتغييرات",
+      "مفيش كاش خالص",
+      "تشفير أحسن"
      ],
      "a": 1,
      "e": "TTL قصير = الاستعلامات أكتر، بس التغييرات توصل أسرع."
     },
     {
-     "q": "Which record is used for email routing?",
+     "q": "أنهي ريكورد بيستخدم لتوجيه الإيميل؟",
      "o": [
       "A",
       "MX",
@@ -629,34 +637,38 @@
      "e": "MX بيحدد سيرفرات الميل للنطاق."
     },
     {
-     "q": "DNS cache poisoning allows an attacker to:",
+     "q": "تسميم كاش DNS بيسمح للمهاجم إنه:",
      "o": [
-      "Encrypt DNS traffic",
-      "Return a wrong IP for a domain",
-      "Change the domain owner",
-      "Speed up resolution"
+      "يشفّر ترافيك DNS",
+      "يرجع IP غلط لدومين",
+      "يغيّر مالك الدومين",
+      "يسرّع التحويل"
      ],
      "a": 1,
      "e": "بيخلي السيرفر يرد بعنوان غلط لفترة."
     },
     {
-     "q": "The strongest user-side protection against a spoofed DNS answer is:",
+     "q": "أقوى حماية من إجابة DNS مزيفة من ناحية المستخدم:",
      "o": [
-      "Using a different browser",
-      "HTTPS with a valid certificate",
-      "Clearing cookies",
-      "Turning off JavaScript"
+      "استخدام متصفح تاني",
+      "HTTPS بشهادة صحيحة",
+      "مسح الكوكيز",
+      "إيقاف JavaScript"
      ],
      "a": 1,
      "e": "الشهادة الصحيحة بتكشف إنك على سيرفر مش بتاع الموقع."
     }
-   ]
+   ],
+   "v": "media/cy2/l3.mp4",
+   "poster": "media/cy2/l3-poster.jpg",
+   "cc": "media/cy2/l3.vtt",
+   "thumb": "media/cy2/l3-thumb.jpg"
   },
   {
    "n": 4,
    "t": "TCP وUDP: الباب اللي البيانات بتعدي منه",
    "d": "البورتات · الاتصال · الترتيب · إعادة الإرسال · سطح الهجوم",
-   "dur": "—",
+   "dur": "1:33",
    "ready": true,
    "read": [
     {
@@ -778,7 +790,7 @@
    ],
    "quiz": [
     {
-     "q": "Which protocol guarantees ordered delivery?",
+     "q": "أنهي بروتوكول بيضمن الترتيب في التسليم؟",
      "o": [
       "UDP",
       "IP",
@@ -789,18 +801,18 @@
      "e": "TCP بيرتب ويعيد إرسال اللي ضاع."
     },
     {
-     "q": "DNS mostly uses:",
+     "q": "DNS بيستخدم غالبًا:",
      "o": [
-      "TCP on port 22",
-      "UDP on port 53",
-      "TCP on port 443",
-      "UDP on port 80"
+      "TCP على بورت ٢٢",
+      "UDP على بورت ٥٣",
+      "TCP على بورت ٤٤٣",
+      "UDP على بورت ٨٠"
      ],
      "a": 1,
      "e": "استعلامات DNS بتستخدم UDP على ٥٣."
     },
     {
-     "q": "The TCP three-way handshake is:",
+     "q": "مصافحة TCP الثلاثية هي:",
      "o": [
       "SYN, SYN-ACK, ACK",
       "HELLO, ACK, BYE",
@@ -811,29 +823,29 @@
      "e": "تلات رسايل: SYN ثم SYN-ACK ثم ACK."
     },
     {
-     "q": "A listening port on a public server means:",
+     "q": "بورت مفتوح بيستقبل على سيرفر عام معناه:",
      "o": [
-      "The port is encrypted",
-      "A service is waiting for connections",
-      "The server is offline",
-      "Traffic is blocked"
+      "البورت مشفّر",
+      "فيه خدمة مستنية اتصالات",
+      "السيرفر واقع",
+      "الترافيك متقفل"
      ],
      "a": 1,
      "e": "البورت السامع معناها خدمة مستعدة تستقبل."
     },
     {
-     "q": "Why is UDP used for live video?",
+     "q": "ليه بنستخدم UDP في الفيديو المباشر؟",
      "o": [
-      "It encrypts the stream",
-      "It retransmits lost packets",
-      "Low overhead and no waiting for retransmission",
-      "It compresses video"
+      "بيشفّر البث",
+      "بيعيد إرسال الحزم الضايعة",
+      "أقل تكلفة ومش بيستنى إعادة الإرسال",
+      "بيضغط الفيديو"
      ],
      "a": 2,
      "e": "الفيديو المباشر بيفضّل يتخطى الفقد بدل ما يستنى إعادة الإرسال."
     },
     {
-     "q": "Which command lists listening ports on Linux?",
+     "q": "أنهي أمر بيعرض البورتات اللي بتستقبل على لينكس؟",
      "o": [
       "ls -l",
       "ss -tulpn",
@@ -843,13 +855,17 @@
      "a": 1,
      "e": "ss -tulpn بيعرض البورتات السامعة والبرنامج المسؤول."
     }
-   ]
+   ],
+   "v": "media/cy2/l4.mp4",
+   "poster": "media/cy2/l4-poster.jpg",
+   "cc": "media/cy2/l4.vtt",
+   "thumb": "media/cy2/l4-thumb.jpg"
   },
   {
    "n": 5,
    "t": "هجمات الشبكة: التنصت وMITM وانتحال DNS",
    "d": "sniffing · ARP spoofing · MITM · DNS poisoning · حماية TLS",
-   "dur": "—",
+   "dur": "1:36",
    "ready": true,
    "read": [
     {
@@ -980,51 +996,51 @@
    ],
    "quiz": [
     {
-     "q": "On an open Wi-Fi network, an attacker can:",
+     "q": "في شبكة واي فاي مفتوحة، المهاجم يقدر:",
      "o": [
-      "Only see your IP",
-      "Read unencrypted traffic",
-      "Change your password automatically",
-      "Access your contacts"
+      "يشوف الـ IP بس",
+      "يقرا الترافيك غير المشفّر",
+      "يغيّر كلمة سرك أوتوماتيك",
+      "يوصل لجهات اتصالك"
      ],
      "a": 1,
      "e": "الترافيك غير المشفّر بيبقى مقروء على الشبكة المفتوحة."
     },
     {
-     "q": "ARP spoofing is used to:",
+     "q": "انتحال ARP بيستخدم عشان:",
      "o": [
-      "Encrypt traffic",
-      "Position the attacker in the middle",
-      "Speed up the network",
-      "Assign IP addresses"
+      "يشفّر الترافيك",
+      "يحط المهاجم في النص",
+      "يسرّع الشبكة",
+      "يوزّع عناوين IP"
      ],
      "a": 1,
      "e": "بيرد على ARP بشكل مزيّف عشان الترافيك يمر عليه."
     },
     {
-     "q": "A valid certificate protects you against:",
+     "q": "الشهادة الصحيحة بتحميك من:",
      "o": [
-      "Phishing emails",
-      "A wrong site behind the same domain name",
-      "Slow connections",
-      "Weak passwords"
+      "إيميلات التصيّد",
+      "موقع غلط تحت نفس اسم الدومين",
+      "الاتصالات البطيئة",
+      "كلمات السر الضعيفة"
      ],
      "a": 1,
      "e": "الشهادة بتأكد إن السيرفر بتاع النطاق ده فعلًا."
     },
     {
-     "q": "The browser shows a certificate warning. You should:",
+     "q": "المتصفح بيظهر تحذير شهادة. المفروض:",
      "o": [
-      "Click continue, it's usually fine",
-      "Stop and not enter any data",
-      "Switch to HTTP",
-      "Disable JavaScript"
+      "تكمل عادي، غالبًا مش مشكلة",
+      "توقف ومتدخلش أي بيانات",
+      "تحوّل لـ HTTP",
+      "توقف JavaScript"
      ],
      "a": 1,
      "e": "تحذير الشهادة معناه ممكن تكون بتتكلم مع طرف مش موثوق."
     },
     {
-     "q": "Which is a sign of a phishing domain?",
+     "q": "أنهي واحد علامة دومين تصيّد؟",
      "o": [
       "example.com",
       "paypa1-login.com",
@@ -1035,23 +1051,27 @@
      "e": "رقم بدل حرف + شرطة = نمط تصيّد شائع."
     },
     {
-     "q": "Best defense against DNS spoofing on a public network:",
+     "q": "أحسن دفاع من انتحال DNS على شبكة عامة:",
      "o": [
-      "Using HTTPS everywhere",
-      "Disabling Wi-Fi",
-      "Using incognito mode",
-      "Deleting cookies"
+      "استخدام HTTPS في كل حاجة",
+      "إيقاف الواي فاي",
+      "وضع التخفي",
+      "مسح الكوكيز"
      ],
      "a": 0,
      "e": "حتى لو التوجيه اتلعب فيه، الشهادة بتمنع الاتصال بسيرفر مزيّف."
     }
-   ]
+   ],
+   "v": "media/cy2/l5.mp4",
+   "poster": "media/cy2/l5-poster.jpg",
+   "cc": "media/cy2/l5.vtt",
+   "thumb": "media/cy2/l5-thumb.jpg"
   },
   {
    "n": 6,
    "t": "الأنظمة: المستخدمين والصلاحيات والعمليات",
    "d": "Linux · chmod · sudo · العمليات والخدمات",
-   "dur": "—",
+   "dur": "1:42",
    "ready": true,
    "read": [
     {
@@ -1182,51 +1202,51 @@
    ],
    "quiz": [
     {
-     "q": "chmod 644 gives the owner:",
+     "q": "chmod 644 بيدي المالك:",
      "o": [
-      "read only",
-      "read and write",
-      "execute only",
-      "no access"
+      "قراءة بس",
+      "قراءة وكتابة",
+      "تنفيذ بس",
+      "مفيش وصول"
      ],
      "a": 1,
      "e": "6 = قراءة (4) + كتابة (2)."
     },
     {
-     "q": "The principle of least privilege means:",
+     "q": "مبدأ أقل صلاحية معناه:",
      "o": [
-      "Give everyone admin rights",
-      "Grant only the access needed for the task",
-      "Disable all accounts",
-      "Use one shared password"
+      "ادّي كل الناس صلاحيات أدمن",
+      "ادّي الصلاحية اللازمة للمهمة بس",
+      "اقفل كل الحسابات",
+      "استخدم كلمة سر واحدة مشتركة"
      ],
      "a": 1,
      "e": "كل مستخدم/خدمة تاخد أقل صلاحية تكفي شغلها."
     },
     {
-     "q": "chmod 777 is dangerous because:",
+     "q": "chmod 777 خطير لأنه:",
      "o": [
-      "It encrypts files",
-      "Anyone can modify the file",
-      "It deletes the file",
-      "It hides the file"
+      "بيشفّر الملفات",
+      "أي حد يقدر يعدّل الملف",
+      "بيمسح الملف",
+      "بيخفي الملف"
      ],
      "a": 1,
      "e": "أي حد يقدر يقرا ويكتب وينفّذ."
     },
     {
-     "q": "A process is:",
+     "q": "العملية (process) هي:",
      "o": [
-      "A file on disk",
-      "A running program with a PID",
-      "A network port",
-      "A user account"
+      "ملف على القرص",
+      "برنامج شغال وله PID",
+      "بورت شبكة",
+      "حساب مستخدم"
      ],
      "a": 1,
      "e": "العملية برنامج شغال وله رقم."
     },
     {
-     "q": "Which command checks a service status?",
+     "q": "أنهي أمر بيتأكد من حالة خدمة؟",
      "o": [
       "ls -l",
       "systemctl status",
@@ -1237,24 +1257,28 @@
      "e": "systemctl status <service> بيرجع الحالة."
     },
     {
-     "q": "Running unknown scripts with sudo is risky because:",
+     "q": "تشغيل سكريبت مش معروف بـ sudo خطر لأنه:",
      "o": [
-      "It slows the machine",
-      "The script runs with full root privileges",
-      "It changes the shell",
-      "It deletes logs"
+      "بيبطّأ الجهاز",
+      "السكريبت بيشتغل بصلاحيات root كاملة",
+      "بيغيّر الشل",
+      "بيمسح اللوجات"
      ],
      "a": 1,
      "e": "أي أمر تحت sudo بياخد صلاحية كاملة."
     }
-   ]
+   ],
+   "v": "media/cy2/l6.mp4",
+   "poster": "media/cy2/l6-poster.jpg",
+   "cc": "media/cy2/l6.vtt",
+   "thumb": "media/cy2/l6-thumb.jpg"
   },
   {
    "n": 7,
    "t": "السجلات واكتشاف التسلل",
    "d": "أنواع اللوج · ماذا نسجّل · قراءة الأثر",
    "dur": "—",
-   "ready": true,
+   "ready": false,
    "read": [
     {
      "h": "السجل إيه وليه أساسي",
@@ -1384,67 +1408,67 @@
    ],
    "quiz": [
     {
-     "q": "The most useful first filter when investigating an incident is:",
+     "q": "أنفع فلتر أول في التحقيق في حادثة:",
      "o": [
-      "File names",
-      "Time range",
-      "Colors",
-      "Browser version"
+      "أسماء الملفات",
+      "المدى الزمني",
+      "الألوان",
+      "نسخة المتصفح"
      ],
      "a": 1,
      "e": "الوقت بيضيّق البحث قبل أي حاجة."
     },
     {
-     "q": "Many failed logins from one IP in a short time indicates:",
+     "q": "محاولات دخول فاشلة كتير من IP واحد في وقت قصير معناها:",
      "o": [
-      "Normal behavior",
-      "A brute-force attempt",
-      "A DNS failure",
-      "A disk error"
+      "سلوك طبيعي",
+      "محاولة brute force",
+      "فشل DNS",
+      "مشكلة في القرص"
      ],
      "a": 1,
      "e": "التكرار السريع من نفس العنوان = تخمين."
     },
     {
-     "q": "Centralized logging protects against:",
+     "q": "تجميع اللوجات في مكان واحد بيحميك من:",
      "o": [
-      "Slow disks",
-      "An attacker deleting local logs",
-      "Weak passwords",
-      "DNS errors"
+      "الأقراص البطيئة",
+      "إن المهاجم يمسح اللوجات المحلية",
+      "كلمات السر الضعيفة",
+      "أخطاء DNS"
      ],
      "a": 1,
      "e": "لو السجل متبعت لجهاز تاني، مسحه محليًا مش بيضيّع الدليل."
     },
     {
-     "q": "A successful login right after many failures from the same IP suggests:",
+     "q": "دخول ناجح بعد محاولات فاشلة كتير من نفس الـ IP بيرجّح:",
      "o": [
-      "A lucky user",
-      "Possible compromise",
-      "A patch",
-      "A backup"
+      "مستخدم محظوظ",
+      "احتمال اختراق",
+      "باتش",
+      "نسخة احتياطية"
      ],
      "a": 1,
      "e": "نمط كلاسيكي: تخمين نجح في الآخر."
     },
     {
-     "q": "Retention period should be:",
+     "q": "مدة الاحتفاظ باللوجات لازم تكون:",
      "o": [
-      "As short as possible",
-      "Defined and documented",
-      "Random",
-      "Forever for all logs"
+      "أقصر مدة ممكنة",
+      "محددة وموثقة",
+      "عشوائية",
+      "للأبد لكل اللوجات"
      ],
      "a": 1,
      "e": "المهم إنها محددة وموثّقة حسب الحاجة."
     },
     {
-     "q": "Which log type records who logged in?",
+     "q": "أنهي نوع لوج بيسجل مين دخل؟",
      "o": [
-      "Web log",
-      "Auth log",
-      "Firewall log",
-      "Kernel log"
+      "لوج الويب",
+      "لوج المصادقة (auth)",
+      "لوج الفايروول",
+      "لوج الكيرنل"
      ],
      "a": 1,
      "e": "auth log هو سجل المصادقة."
@@ -1456,7 +1480,7 @@
    "t": "تحصين النظام: تحديثات وخدمات ونسخ احتياطي",
    "d": "أقل سطح هجوم · إعداد SSH · نسخ واختبار الاسترجاع",
    "dur": "—",
-   "ready": true,
+   "ready": false,
    "read": [
     {
      "h": "أقل سطح هجوم",
@@ -1577,62 +1601,62 @@
    ],
    "quiz": [
     {
-     "q": "The strongest cheap hardening step is:",
+     "q": "أقوى خطوة تحصين رخيصة:",
      "o": [
-      "Changing the wallpaper",
-      "Removing unneeded services",
-      "Adding more users",
-      "Longer passwords only"
+      "تغيير خلفية الشاشة",
+      "شيل الخدمات اللي مش محتاجها",
+      "زيادة المستخدمين",
+      "كلمات سر أطول بس"
      ],
      "a": 1,
      "e": "الخدمة اللي مش موجودة مش بتتخترق."
     },
     {
-     "q": "Most successful intrusions exploit:",
+     "q": "أغلب الاختراقات الناجحة بتستغل:",
      "o": [
-      "Unknown zero-days",
-      "Known unpatched vulnerabilities",
-      "Strong encryption",
-      "Firewalls"
+      "ثغرات صفرية مش معروفة",
+      "ثغرات معروفة ومش متحدّثة (unpatched)",
+      "تشفير قوي",
+      "فايروول"
      ],
      "a": 1,
      "e": "ثغرات معروفة وليها تحديث متسطّبش."
     },
     {
-     "q": "For SSH you should:",
+     "q": "بالنسبة لـ SSH المفروض:",
      "o": [
-      "Allow root login",
-      "Use keys and disable root login",
-      "Share one password",
-      "Open it to the world"
+      "تسمح بدخول root",
+      "تستخدم مفاتيح وتوقف دخول root",
+      "تشارك كلمة سر واحدة",
+      "تفتحه للعالم كله"
      ],
      "a": 1,
      "e": "مفاتيح + منع root = إعداد أساسي."
     },
     {
-     "q": "The 3-2-1 rule means:",
+     "q": "قاعدة 3-2-1 معناها:",
      "o": [
-      "3 users, 2 passwords, 1 admin",
-      "3 copies, 2 media, 1 off-site",
-      "3 servers, 2 networks, 1 firewall",
-      "3 logs, 2 days, 1 alert"
+      "٣ مستخدمين، ٢ كلمة سر، ١ أدمن",
+      "٣ نسخ، ٢ أنواع وسائط، ١ بره المكان",
+      "٣ سيرفرات، ٢ شبكات، ١ فايروول",
+      "٣ لوجات، ٢ يوم، ١ تنبيه"
      ],
      "a": 1,
      "e": "ثلاث نسخ على وسيطين، واحدة بره الموقع."
     },
     {
-     "q": "An untested backup is:",
+     "q": "النسخة الاحتياطية اللي متجربتش:",
      "o": [
-      "Enough",
-      "Not a backup",
-      "Faster",
-      "Encrypted"
+      "كفاية",
+      "مش نسخة احتياطية",
+      "أسرع",
+      "مشفّرة"
      ],
      "a": 1,
      "e": "الاسترجاع هو اللي بيثبت إنها نسخة."
     },
     {
-     "q": "Which command shows listening ports?",
+     "q": "أنهي أمر بيعرض البورتات اللي بتستقبل؟",
      "o": [
       "ss -tulpn",
       "chmod 777",
@@ -1649,7 +1673,7 @@
    "t": "الجدار الناري والـVPN: حدود الشبكة",
    "d": "قواعد الفلترة · deny by default · المناطق · النفق المشفّر",
    "dur": "—",
-   "ready": true,
+   "ready": false,
    "read": [
     {
      "h": "الجدار الناري إيه",
@@ -1779,67 +1803,67 @@
    ],
    "quiz": [
     {
-     "q": "The safest firewall default policy is:",
+     "q": "أأمن سياسة افتراضية للفايروول:",
      "o": [
-      "Allow all",
-      "Deny all, allow what is needed",
-      "Allow only HTTP",
-      "Block only known bad IPs"
+      "اسمح بكل حاجة",
+      "ارفض كل حاجة واسمح باللي محتاجه بس",
+      "اسمح بـ HTTP بس",
+      "اقفل الـ IPs السيئة المعروفة بس"
      ],
      "a": 1,
      "e": "deny by default مع استثناءات محددة."
     },
     {
-     "q": "A stateful firewall:",
+     "q": "الفايروول الـ stateful:",
      "o": [
-      "Forgets connections",
-      "Tracks connection state",
-      "Only counts packets",
-      "Encrypts traffic"
+      "بينسى الاتصالات",
+      "بيتتبع حالة الاتصال",
+      "بيعد الحزم بس",
+      "بيشفّر الترافيك"
      ],
      "a": 1,
      "e": "بيتابع حالة الاتصال ويسمح بالردود تلقائيًا."
     },
     {
-     "q": "A DMZ is used to:",
+     "q": "الـ DMZ بتستخدم عشان:",
      "o": [
-      "Speed up DNS",
-      "Isolate public-facing services",
-      "Store backups",
-      "Replace VPN"
+      "تسرّع DNS",
+      "تعزل الخدمات المفتوحة للعامة",
+      "تخزن النسخ الاحتياطية",
+      "تستبدل الـ VPN"
      ],
      "a": 1,
      "e": "عزل الخدمات العامة عن الشبكة الداخلية."
     },
     {
-     "q": "A VPN protects:",
+     "q": "الـ VPN بيحمي:",
      "o": [
-      "Against phishing",
-      "Traffic on the path from eavesdropping",
-      "Your device from malware",
-      "Against weak passwords"
+      "من التصيّد",
+      "الترافيك في الطريق من التنصت",
+      "جهازك من البرمجيات الخبيثة",
+      "من كلمات السر الضعيفة"
      ],
      "a": 1,
      "e": "بيشفّر الطريق، مش بيحمي من موقع مزيّف."
     },
     {
-     "q": "Logging denied traffic helps with:",
+     "q": "تسجيل الترافيك المرفوض بيساعد في:",
      "o": [
-      "Faster browsing",
-      "Diagnosis and detection",
-      "Lower CPU",
-      "Better graphics"
+      "تصفح أسرع",
+      "التشخيص والاكتشاف",
+      "CPU أقل",
+      "جرافيك أحسن"
      ],
      "a": 1,
      "e": "سجل المرفوض بيكشف محاولات ومشاكل الاتصال."
     },
     {
-     "q": "An old firewall rule nobody remembers is:",
+     "q": "قاعدة فايروول قديمة محدش فاكرها:",
      "o": [
-      "Harmless",
-      "A potential open door",
-      "Required",
-      "Encrypted"
+      "مش مضرة",
+      "ممكن تكون باب مفتوح",
+      "مطلوبة",
+      "مشفّرة"
      ],
      "a": 1,
      "e": "قاعدة قديمة = باب مفتوح منسي."
