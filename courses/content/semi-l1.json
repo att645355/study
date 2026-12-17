@@ -5525,22 +5525,34 @@
    "n": 11,
    "t": "المكثف والملف",
    "d": "محاضرة 10 · عنصرين بيخزنوا طاقة: مكثف في مجال كهربي، وملف في مجال مغناطيسي.",
-   "dur": "4:35",
+   "dur": "4:00",
    "ready": true,
    "v": "media/uni/semi/l10.mp4",
    "poster": "media/uni/semi/l10.jpg",
    "cc": "media/uni/semi/l10.vtt",
    "thumb": "media/uni/semi/l10.jpg",
    "bullets": [
-    "q = Cv و C = εA/d.",
-    "i = C dv/dt → مفتوح على DC.",
-    "v = L di/dt → قصر على DC.",
-    "E = ½Cv² للمكثف و E = ½Li² للملف.",
-    "توالي/توازي المكثفات عكس المقاومات، والملفات زي المقاومات."
+    "Capacitor: C = Q/V, unit farad (F); it stores energy in the electric field.",
+    "Plate geometry: C = εA/d — larger area or smaller gap gives more capacitance.",
+    "Capacitor current: i = C dv/dt — constant voltage means zero current.",
+    "Capacitor voltage: v = (1/C)∫i dt + v(t₀) — it cannot change abruptly.",
+    "Energy in a capacitor: w = ½ C v².",
+    "A capacitor is an open circuit to dc after charging.",
+    "Capacitors: parallel C_eq = C₁ + C₂ + … ; series 1/C_eq = 1/C₁ + 1/C₂ + …",
+    "Inductor: L in henries (H); it stores energy in the magnetic field.",
+    "Inductor voltage: v = L di/dt — constant current means zero voltage.",
+    "Inductor current: i = (1/L)∫v dt + i(t₀) — it cannot change abruptly.",
+    "Energy in an inductor: w = ½ L i².",
+    "An inductor is a short circuit to dc in the steady state.",
+    "Inductors: series L_eq = L₁ + L₂ + … ; parallel 1/L_eq = 1/L₁ + 1/L₂ + …",
+    "Capacitor resists change of voltage; inductor resists change of current."
    ],
    "sum": [
-    "المكثف بيخزن طاقة كهربية (E=½Cv²) وبيمرر التيار لما الجهد يتغير، وعلى DC يبقى مفتوح.",
-    "والملف بيخزن طاقة مغناطيسية (E=½Li²) وبيعارض تغيّر التيار، وعلى DC يبقى سلك."
+    "المكثف بيخزن طاقة في المجال الكهربي، والملف بيخزنها في المجال المغناطيسي.",
+    "التيار في المكثف بيتبع تغير الجهد، والجهد في الملف بيتبع تغير التيار.",
+    "جهد المكثف وتيار الملف مينفعش يتغيروا فجأة.",
+    "الطاقة بتعتمد على المربع: ½Cv² و ½Li².",
+    "على التيار المستمر: المكثف مفتوح والملف قصر."
    ],
    "terms": [
     [
@@ -5636,96 +5648,208 @@
    ],
    "quiz": [
     {
-     "q": "السعة بتتقاس بوحدة إيه؟",
+     "q": "The unit of capacitance is the:",
+     "q_ar": "وحدة السعة إيه؟",
      "o": [
-      "الفاراد (F)",
-      "الأوم (Ω)",
-      "الهنري (H)",
-      "الكولوم (C)"
+      "Farad (F)",
+      "Henry (H)",
+      "Ohm (Ω)",
+      "Coulomb (C)"
      ],
      "a": 0,
-     "why": "الفاراد وحدة السعة، والكولوم وحدة الشحنة، والهنري وحدة الملف."
+     "e": "Capacitance C = Q/V is measured in farads.",
+     "e_ar": "السعة = شحنة على جهد، ووحدتها الفاراد.",
+     "q_en": "The unit of capacitance is the:",
+     "o_en": [
+      "Farad (F)",
+      "Henry (H)",
+      "Ohm (Ω)",
+      "Coulomb (C)"
+     ],
+     "e_en": "Capacitance C = Q/V is measured in farads.",
+     "why": "Capacitance C = Q/V is measured in farads."
     },
     {
-     "q": "لو الجهد على المكثف ثابت مع الزمن، التيار بيساوي كام؟",
+     "q": "A capacitor is an open circuit to:",
+     "q_ar": "المكثف مفتوح بالنسبة لإيه؟",
      "o": [
-      "صفر",
-      "بيساوي السعة",
-      "بيكبر مع الوقت",
-      "لا نهائي"
+      "dc",
+      "ac",
+      "both",
+      "neither"
      ],
      "a": 0,
-     "why": "التيار $i = C dv/dt$، ولو الجهد مش بيتغير فمعدل التغيّر صفر، فالتيار صفر."
+     "e": "After charging, no steady current flows through it.",
+     "e_ar": "بعد الشحن مفيش تيار مستمر بيعدي.",
+     "q_en": "A capacitor is an open circuit to:",
+     "o_en": [
+      "dc",
+      "ac",
+      "both",
+      "neither"
+     ],
+     "e_en": "After charging, no steady current flows through it.",
+     "why": "After charging, no steady current flows through it."
     },
     {
-     "q": "مكثفين 2 و6 ميكرو فاراد على التوالي، السعة المكافئة؟",
+     "q": "The current through a capacitor is:",
+     "q_ar": "تيار المكثف بيساوي إيه؟",
      "o": [
-      "1.5 ميكرو فاراد",
-      "8 ميكرو فاراد",
-      "4 ميكرو فاراد",
-      "12 ميكرو فاراد"
+      "C dv/dt",
+      "L di/dt",
+      "v/R",
+      "C v"
      ],
      "a": 0,
-     "why": "مقلوب السعة المكافئة $= 1÷2 + 1÷6 = 2÷3$، فالسعة $= 1.5$ ميكرو فاراد، وأقل من أصغر سعة."
-    },
-    {
-     "q": "المكثف على التيار المستمر بيتصرف إزاي؟",
-     "o": [
-      "مفتوح (مفيش تيار بعد الشحن)",
-      "سلك",
-      "مقاومة صغيرة",
-      "مصدر جهد"
+     "e": "It follows the rate of change of the voltage.",
+     "e_ar": "بيتبع معدل تغير الجهد.",
+     "q_en": "The current through a capacitor is:",
+     "o_en": [
+      "C dv/dt",
+      "L di/dt",
+      "v/R",
+      "C v"
      ],
-     "a": 0,
-     "why": "الجهد ثابت → dv/dt = 0 → i = 0."
+     "e_en": "It follows the rate of change of the voltage.",
+     "why": "It follows the rate of change of the voltage."
     },
     {
-     "q": "طاقة الملف المخزنة بتساوي إيه؟",
+     "q": "Energy stored in a capacitor is:",
+     "q_ar": "طاقة المكثف؟",
      "o": [
-      "½ L i²",
       "½ C v²",
-      "L i",
-      "v i"
+      "C v",
+      "½ L i²",
+      "v²/R"
      ],
      "a": 0,
-     "why": "E = ½Li²."
+     "e": "It depends on the square of the voltage.",
+     "e_ar": "بتعتمد على مربع الجهد.",
+     "q_en": "Energy stored in a capacitor is:",
+     "o_en": [
+      "½ C v²",
+      "C v",
+      "½ L i²",
+      "v²/R"
+     ],
+     "e_en": "It depends on the square of the voltage.",
+     "why": "It depends on the square of the voltage."
+    },
+    {
+     "q": "The unit of inductance is the:",
+     "q_ar": "وحدة الحث؟",
+     "o": [
+      "Henry (H)",
+      "Farad (F)",
+      "Weber",
+      "Tesla"
+     ],
+     "a": 0,
+     "e": "Inductance L is measured in henries.",
+     "e_ar": "الحث بالهنري.",
+     "q_en": "The unit of inductance is the:",
+     "o_en": [
+      "Henry (H)",
+      "Farad (F)",
+      "Weber",
+      "Tesla"
+     ],
+     "e_en": "Inductance L is measured in henries.",
+     "why": "Inductance L is measured in henries."
+    },
+    {
+     "q": "In a dc steady state an inductor behaves as:",
+     "q_ar": "الملف على التيار المستمر بيعمل إيه؟",
+     "o": [
+      "A short circuit",
+      "An open circuit",
+      "A resistor",
+      "A capacitor"
+     ],
+     "a": 0,
+     "e": "Its voltage is zero once the current is steady, so it acts as a wire.",
+     "e_ar": "جهده صفر لما التيار يثبت، فبيبقى سلك.",
+     "q_en": "In a dc steady state an inductor behaves as:",
+     "o_en": [
+      "A short circuit",
+      "An open circuit",
+      "A resistor",
+      "A capacitor"
+     ],
+     "e_en": "Its voltage is zero once the current is steady, so it acts as a wire.",
+     "why": "Its voltage is zero once the current is steady, so it acts as a wire."
     }
    ],
    "chapters": [
     {
      "t": 0,
      "time": "0:00",
-     "title": "المكثف"
+     "title": "المكثف: إيه هو"
     },
     {
-     "t": 36.6,
-     "time": "0:36",
-     "title": "السعة والقانون"
+     "t": 5.8,
+     "time": "0:05",
+     "title": "السعة والوحدة"
     },
     {
-     "t": 79.1,
-     "time": "1:19",
-     "title": "التيار والجهد والطاقة"
+     "t": 23.6,
+     "time": "0:23",
+     "title": "السعة بتعتمد على إيه"
     },
     {
-     "t": 140.0,
-     "time": "2:19",
-     "title": "توالي وتوازي المكثفات"
+     "t": 45.1,
+     "time": "0:45",
+     "title": "التيار والسعة"
     },
     {
-     "t": 169.6,
-     "time": "2:49",
+     "t": 61.7,
+     "time": "1:01",
+     "title": "الجهد والتكامل"
+    },
+    {
+     "t": 77.8,
+     "time": "1:17",
+     "title": "الطاقة"
+    },
+    {
+     "t": 89.2,
+     "time": "1:29",
+     "title": "المكثف والتيار المستمر"
+    },
+    {
+     "t": 110.7,
+     "time": "1:50",
      "title": "الملف"
     },
     {
-     "t": 213.1,
-     "time": "3:33",
-     "title": "توالي وتوازي الملفات"
+     "t": 136.4,
+     "time": "2:16",
+     "title": "الملف والتيار المستمر"
     },
     {
-     "t": 244.1,
-     "time": "4:04",
-     "title": "أسئلة نهاية المحاضرة (من الملف)"
+     "t": 162.8,
+     "time": "2:42",
+     "title": "أهم النقاط (1/4)"
+    },
+    {
+     "t": 179.6,
+     "time": "2:59",
+     "title": "أهم النقاط (2/4)"
+    },
+    {
+     "t": 196.4,
+     "time": "3:16",
+     "title": "أهم النقاط (3/4)"
+    },
+    {
+     "t": 213.2,
+     "time": "3:33",
+     "title": "أهم النقاط (4/4)"
+    },
+    {
+     "t": 225.2,
+     "time": "3:45",
+     "title": "الخلاصة"
     }
    ],
    "read": [
