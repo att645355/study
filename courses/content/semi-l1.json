@@ -405,22 +405,33 @@
    "n": 2,
    "t": "أساسيات الدوائر ووحدات القياس",
    "d": "محاضرة 1 · الشحنة والتيار والجهد والقدرة والعناصر — أول فصل في المادة.",
-   "dur": "5:24",
+   "dur": "5:01",
    "ready": true,
    "v": "media/uni/semi/l1.mp4",
    "poster": "media/uni/semi/l1.jpg",
    "cc": "media/uni/semi/l1.vtt",
    "thumb": "media/uni/semi/l1.jpg",
    "bullets": [
-    "ست وحدات SI أساسية وكل الباقي مشتق منها.",
-    "i = dq/dt و v = dw/dq و p = vi و w = pt.",
-    "الشحنة محفوظة ومكمّاة (مضاعفات شحنة الإلكترون).",
-    "عناصر سلبية ≠ نشطة، ومصادر مستقلة ≠ تابعة.",
-    "الاصطلاح في إشارة القدرة والجهد بيحدد مين بيستهلك ومين بيولّد."
+    "SI base units: metre, kilogram, second, ampere, kelvin, mole, candela — every other unit is derived.",
+    "Charge: q = n e · e = 1.602 × 10⁻¹⁹ C · 1 C = 6.24 × 10¹⁸ electrons.",
+    "Conservation of charge: charge is never created or destroyed, only transferred.",
+    "Current: i = dq/dt — ampere (A) · 1 A = 1 C/s.",
+    "Charge from current: q = ∫ i dt between the two times.",
+    "The conventional current direction is opposite to the electron flow.",
+    "DC is constant in direction and magnitude · AC is sinusoidal.",
+    "Voltage: v = dw/dq — volt (V) · 1 V = 1 J/C · a voltage is always between two points.",
+    "Power: p = dw/dt = v i — watt (W) · energy w = ∫ p dt, and w = p t for constant power.",
+    "1 kWh = 3.6 × 10⁶ J.",
+    "Passive sign convention: current enters the + terminal → p = vi is absorbed · p > 0 absorbs, p < 0 supplies.",
+    "Passive elements: R, L, C · active elements: independent and dependent sources.",
+    "Dependent sources: VCVS, VCCS, CCVS, CCCS — the first letter controls, the second is controlled."
    ],
    "sum": [
-    "المحاضرة بتأسس اللغة: شحنة (كولوم) ← تيار (أمبير) ← جهد (فولت) ← قدرة (وات) وطاقة (جول)، وكلها بوحدات SI.",
-    "والدايرة نفسها مش أكتر من عناصر موصولة؛ عناصر سلبية بتستهلك أو تخزن، ومصادر نشطة بتولّد."
+    "الفصل ده بيأسس اللغة: charge (C) ← current (A) ← voltage (V) ← power (W) و energy (J).",
+    "الـ current معدل والـ charge كمية: i = dq/dt.",
+    "الـ voltage دايماً بين نقطتين، وليه إشارة.",
+    "الـ passive sign convention هي اللي بتقولك مين بيستهلك ومين بيولّد.",
+    "العناصر passive أو active، والمصادر independent أو dependent."
    ],
    "terms": [
     [
@@ -496,115 +507,207 @@
    ],
    "quiz": [
     {
-     "q": "وحدة الشحنة الكهربية إيه؟",
+     "q": "What is the unit of electric charge?",
+     "q_en": "What is the unit of electric charge?",
+     "q_ar": "وحدة الـ charge إيه؟",
      "o": [
-      "الكولوم (C)",
-      "الأمبير (A)",
-      "الفولت (V)",
-      "الوات (W)"
+      "Coulomb (C)",
+      "Ampere (A)",
+      "Volt (V)",
+      "Watt (W)"
+     ],
+     "o_en": [
+      "Coulomb (C)",
+      "Ampere (A)",
+      "Volt (V)",
+      "Watt (W)"
      ],
      "a": 0,
-     "why": "الشحنة بالكولوم، والتيار بالأمبير وهو شحنة على زمن."
+     "e": "Charge is measured in coulombs; the ampere is charge per second.",
+     "e_en": "Charge is measured in coulombs; the ampere is charge per second.",
+     "e_ar": "الـ charge بالكولوم، والأمبير = charge لكل ثانية.",
+     "why": "Charge is measured in coulombs; the ampere is charge per second."
     },
     {
-     "q": "المكثف عنصر إيه؟",
+     "q": "Current is defined as what?",
+     "q_en": "Current is defined as what?",
+     "q_ar": "الـ current بيتعرف إزاي؟",
      "o": [
-      "عنصر passive",
-      "عنصر active",
-      "مصدر جهد تابع",
-      "مصدر تيار مستقل"
+      "The rate of charge flow, i = dq/dt",
+      "The total charge stored",
+      "The work per unit charge",
+      "The energy per second"
+     ],
+     "o_en": [
+      "The rate of charge flow, i = dq/dt",
+      "The total charge stored",
+      "The work per unit charge",
+      "The energy per second"
      ],
      "a": 0,
-     "why": "المكثف مش بيولّد طاقة، فهو passive زي المقاومة والملف."
+     "e": "Current is a rate: the charge passing a point per unit time.",
+     "e_en": "Current is a rate: the charge passing a point per unit time.",
+     "e_ar": "الـ current معدل: الشحنة اللي بتعدي نقطة في وحدة الزمن.",
+     "why": "Current is a rate: the charge passing a point per unit time."
     },
     {
-     "q": "الطاقة بتتساوي إيه؟",
+     "q": "Voltage is defined as what?",
+     "q_en": "Voltage is defined as what?",
+     "q_ar": "الـ voltage بيتعرف إزاي؟",
      "o": [
-      "القدرة × الزمن",
-      "الجهد × الزمن",
-      "التيار ÷ الزمن",
-      "الشحنة ÷ الزمن"
+      "The work done per unit charge, v = dw/dq",
+      "The charge per second",
+      "The power per second",
+      "The resistance times time"
+     ],
+     "o_en": [
+      "The work done per unit charge, v = dw/dq",
+      "The charge per second",
+      "The power per second",
+      "The resistance times time"
      ],
      "a": 0,
-     "why": "الطاقة = القدرة مضروبة في الزمن اللي اشتغلت فيه، ووحدتها الجول."
+     "e": "Voltage is work per unit charge, measured in volts.",
+     "e_en": "Voltage is work per unit charge, measured in volts.",
+     "e_ar": "الـ voltage شغل لكل وحدة charge، ووحدته الفولت.",
+     "why": "Voltage is work per unit charge, measured in volts."
     },
     {
-     "q": "التيار الكهربي معناه إيه بالظبط؟",
+     "q": "A 100 W bulb and a 60 W bulb — which takes more power?",
+     "q_en": "A 100 W bulb and a 60 W bulb — which takes more power?",
+     "q_ar": "لمبة 100 وات ولمبة 60 وات — مين بياخد power أكتر؟",
      "o": [
-      "معدل مرور الشحنة مع الزمن",
-      "كمية الشحنة المخزنة",
-      "الشغل المبذول لكل شحنة",
-      "الطاقة الكلية المستهلكة"
+      "The 100 W one",
+      "The 60 W one",
+      "They are equal",
+      "It depends on the voltage only"
+     ],
+     "o_en": [
+      "The 100 W one",
+      "The 60 W one",
+      "They are equal",
+      "It depends on the voltage only"
      ],
      "a": 0,
-     "why": "i = dq/dt — التيار معدل، والشحنة الكمية نفسها."
+     "e": "Power is the rate of energy use, so 100 W takes more per second.",
+     "e_en": "Power is the rate of energy use, so 100 W takes more per second.",
+     "e_ar": "الـ power معدل صرف الطاقة، فـ 100 وات بتاخد أكتر في الثانية.",
+     "why": "Power is the rate of energy use, so 100 W takes more per second."
     },
     {
-     "q": "المصدر التابع (Dependent source) بيختلف عن المستقل إزاي؟",
+     "q": "Under the passive sign convention, p = vi is positive when…",
+     "q_en": "Under the passive sign convention, p = vi is positive when…",
+     "q_ar": "في الـ passive sign convention، p = vi بتبقى موجبة امتى؟",
      "o": [
-      "قيمته بتعتمد على جهد أو تيار في الدايرة",
-      "بيولّد طاقة أكتر",
-      "مش بيأثر في الدايرة",
-      "قيمته ثابتة دائمًا"
+      "The current enters the + terminal",
+      "The current leaves the + terminal",
+      "The element is a source",
+      "The voltage is negative"
+     ],
+     "o_en": [
+      "The current enters the + terminal",
+      "The current leaves the + terminal",
+      "The element is a source",
+      "The voltage is negative"
      ],
      "a": 0,
-     "why": "التابع قيمته متحكَّم فيها بكمية تانية في الدايرة، زي 10i فولت."
+     "e": "Current entering the + terminal means the element absorbs the power.",
+     "e_en": "Current entering the + terminal means the element absorbs the power.",
+     "e_ar": "الـ current داخل من طرف الـ + يعني العنصر بيستهلك الـ power.",
+     "why": "Current entering the + terminal means the element absorbs the power."
+    },
+    {
+     "q": "A dependent source differs from an independent one because…",
+     "q_en": "A dependent source differs from an independent one because…",
+     "q_ar": "الـ dependent source بيختلف عن الـ independent إزاي؟",
+     "o": [
+      "Its value depends on a voltage or current in the circuit",
+      "It always supplies more power",
+      "It has no polarity",
+      "It is always a current source"
+     ],
+     "o_en": [
+      "Its value depends on a voltage or current in the circuit",
+      "It always supplies more power",
+      "It has no polarity",
+      "It is always a current source"
+     ],
+     "a": 0,
+     "e": "A dependent source is controlled by another variable in the circuit.",
+     "e_en": "A dependent source is controlled by another variable in the circuit.",
+     "e_ar": "الـ dependent source قيمته بتتحدد بحاجة تانية في الدايرة.",
+     "why": "A dependent source is controlled by another variable in the circuit."
     }
    ],
    "chapters": [
     {
      "t": 0,
      "time": "0:00",
-     "title": "إزاي تذاكر المادة دي"
+     "title": "ليه الفصل ده أساس كل حاجة"
     },
     {
-     "t": 46.1,
-     "time": "0:46",
-     "title": "الدايرة الكهربية والتحليل"
+     "t": 25.1,
+     "time": "0:25",
+     "title": "الـ charge — أول كمية"
     },
     {
-     "t": 76.2,
-     "time": "1:16",
-     "title": "نظام الوحدات SI"
+     "t": 58.6,
+     "time": "0:58",
+     "title": "الـ current — معدل مرور الشحنة"
     },
     {
-     "t": 107.4,
-     "time": "1:47",
-     "title": "الشحنة الكهربية والذرة"
+     "t": 84.7,
+     "time": "1:24",
+     "title": "الـ voltage — شغل لكل وحدة شحنة"
     },
     {
-     "t": 142.6,
-     "time": "2:22",
-     "title": "التيار الكهربي"
+     "t": 110.2,
+     "time": "1:50",
+     "title": "الـ power والـ energy"
     },
     {
-     "t": 173.2,
+     "t": 134.8,
+     "time": "2:14",
+     "title": "Passive sign convention"
+    },
+    {
+     "t": 154.8,
+     "time": "2:34",
+     "title": "عناصر الدايرة: passive و active"
+    },
+    {
+     "t": 173.4,
      "time": "2:53",
-     "title": "الجهد والتيار المستمر والمتردد"
+     "title": "المصادر: independent و dependent"
     },
     {
-     "t": 209.4,
-     "time": "3:29",
-     "title": "القدرة والطاقة"
+     "t": 197.1,
+     "time": "3:17",
+     "title": "خلاصة الفصل — سلسلة واحدة"
     },
     {
-     "t": 243.9,
-     "time": "4:03",
-     "title": "عناصر الدايرة والمصادر"
+     "t": 223.5,
+     "time": "3:43",
+     "title": "أهم النقاط (1/4)"
     },
     {
-     "t": 284.4,
-     "time": "4:44",
-     "title": "أسئلة نهاية المحاضرة (من الملف)"
+     "t": 240.3,
+     "time": "4:00",
+     "title": "أهم النقاط (2/4)"
     },
     {
-     "t": 304.1,
-     "time": "5:04",
-     "title": "أهم النقاط"
+     "t": 257.1,
+     "time": "4:17",
+     "title": "أهم النقاط (3/4)"
     },
     {
-     "t": 315.1,
-     "time": "5:15",
+     "t": 273.9,
+     "time": "4:33",
+     "title": "أهم النقاط (4/4)"
+    },
+    {
+     "t": 285.9,
+     "time": "4:45",
      "title": "الخلاصة"
     }
    ],

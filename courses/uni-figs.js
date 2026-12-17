@@ -956,6 +956,106 @@ u3_dcapp:()=>wrap(`
 
 });
 
+/* ===== Ch.1 — Basic Concepts : board figures (English labels only) ===== */
+Object.assign(FIG,{
+u2_map:()=>wrap(`
+ ${T(320,40,'Chapter 1 — six ideas, everything else builds on them',C.am,17)}
+ ${['charge','current','voltage','circuit elements','power','energy']
+   .map((t,i)=>{const x=36+(i%3)*196,y=90+Math.floor(i/3)*150;
+     return R(x,y,180,110,'#12303f',2.6,'#0b1a26',14)+T(x+90,y+62,t,C.wh,19);}).join('')}
+ ${T(320,470,'Charge → current → voltage → power: one chain',C.gr,15)}
+ ${T(320,510,'Chapter 1 — Basic Concepts',C.dim,13)}`,640,540),
+u2_charge:()=>wrap(`
+ ${T(320,40,'Charge — the most basic quantity',C.am,18)}
+ ${Ci(150,200,72,'#12303f',2.6,'#0b1a26')}
+ ${Ci(150,200,26,C.am,2.4,'#2a2210')}${T(150,206,'+',C.am,20)}
+ ${Ci(150,200,72,C.cy,2.2)}
+ ${T(150,308,'atom',C.gr,15)}
+ ${T(430,150,'e = 1.602 × 10⁻¹⁹ C',C.wh,18)}
+ ${T(430,190,'1 C = 6.24 × 10¹⁸ electrons',C.wh,18)}
+ ${T(430,240,'unit: coulomb (C)',C.cy,17)}
+ ${T(430,290,'q = n e',C.ok,20)}
+ ${T(320,400,'conservation of charge: it is never created or destroyed, only transferred',C.gr,15)}
+ ${T(320,450,'charges come in whole multiples of e',C.gr,15)}
+ ${T(320,500,'the coulomb is a very large unit — real charges are pC, nC, µC',C.dim,13)}`,640,540),
+u2_current:()=>wrap(`
+ ${T(320,40,'Current — the rate of charge flow',C.am,18)}
+ ${L(60,120,580,120,C.wh,2.6)}${AR(300,120,420,120,C.cy,3)}
+ ${T(480,104,'i',C.cy,20)}
+ ${Ci(120,120,7,C.am)}${T(120,96,'+',C.am,18)}${Ci(200,120,7,C.am)}${T(200,96,'−',C.am,18)}
+ ${T(320,168,'i = dq/dt',C.wh,26)}
+ ${T(320,206,'ampere (A) = coulomb per second',C.cy,17)}
+ ${L(80,270,300,270,C.wh,2)}${T(190,300,'constant → DC',C.ok,16)}
+ ${P('M80,360 q25,-50 50,0 q25,50 50,0 q25,-50 50,0 q25,50 50,0',C.vi,2.8)}${T(190,400,'sinusoidal → AC',C.vi,16)}
+ ${T(470,300,'symbol I for a constant current',C.wh,14)}
+ ${T(470,330,'symbol i for a time-varying one',C.wh,14)}
+ ${T(470,380,'conventional direction is',C.gr,14)}
+ ${T(470,404,'opposite to the electrons',C.gr,14)}
+ ${T(320,480,'1 A = 1 C/s · charge is the integral of current over time',C.dim,14)}`,640,540),
+u2_voltage:()=>wrap(`
+ ${T(320,40,'Voltage — work per unit charge',C.am,18)}
+ ${Ci(150,180,10,C.cy)}${T(150,152,'a',C.cy,18)}${Ci(470,180,10,C.cy)}${T(470,152,'b',C.cy,18)}
+ ${L(160,180,460,180,C.wh,2.4)}${AR(430,180,200,180,C.am,2.8)}
+ ${T(320,220,'v_ab',C.am,18)}
+ ${T(320,290,'v = dw/dq',C.wh,26)}
+ ${T(320,330,'volt (V) = joule per coulomb',C.cy,17)}
+ ${T(320,380,'a voltage is always between two points',C.wh,16)}
+ ${T(320,420,'a voltage drop a → b = a voltage rise b → a',C.gr,15)}
+ ${T(320,470,'the voltage source holds its voltage,',C.gr,14)}
+ ${T(320,494,'the current is set by the circuit',C.gr,14)}`,640,540),
+u2_power:()=>wrap(`
+ ${T(320,40,'Power and energy',C.am,18)}
+ ${T(320,110,'p = dw/dt = v i',C.wh,26)}
+ ${T(320,150,'watt (W) = joule per second',C.cy,17)}
+ ${T(320,220,'w = ∫ p dt',C.wh,24)}
+ ${T(320,258,'constant power: w = p t   (joule, J)',C.wh,17)}
+ ${T(320,320,'1 kWh = 3.6 × 10⁶ J',C.ok,20)}
+ ${Ci(160,410,40,'#2a2210',2.4,'#2a2210')}${T(160,416,'100 W',C.am,15)}
+ ${Ci(320,410,26,'#2a2210',2.2,'#2a2210')}${T(320,416,'60 W',C.am,13)}
+ ${T(470,410,'more watts = more light',C.gr,14)}
+ ${T(320,500,'the utility bills you in watt-hours of energy, not in power',C.dim,14)}`,640,540),
+u2_sign:()=>wrap(`
+ ${T(320,40,'Passive sign convention',C.am,18)}
+ ${R(200,110,240,150,C.wh,2.6,'#0b1a26',12)}
+ ${T(230,100,'+',C.wh,22)}${T(410,100,'−',C.wh,22)}
+ ${AR(120,185,196,185,C.cy,3)}${T(120,160,'i',C.cy,18)}
+ ${T(320,200,'p = v i',C.wh,24)}
+ ${T(320,300,'current enters the + terminal → p = v i is the power absorbed',C.wh,15)}
+ ${T(180,380,'p > 0',C.ok,20)}${T(180,412,'the element absorbs',C.gr,15)}
+ ${T(460,380,'p < 0',C.rd,20)}${T(460,412,'the element supplies',C.gr,15)}
+ ${T(320,480,'the sign alone tells you who takes and who gives',C.dim,14)}`,640,540),
+u2_elements:()=>wrap(`
+ ${T(320,40,'Elements: passive and active',C.am,18)}
+ ${R(240,80,160,60,'#12303f',2.6,'#0b1a26',12)}${T(320,118,'element',C.wh,19)}
+ ${L(320,140,320,170,C.gr,2.6)}${L(150,170,490,170,C.gr,2.6)}
+ ${L(150,170,150,200,C.gr,2.6)}${L(490,170,490,200,C.gr,2.6)}
+ ${R(40,200,220,120,C.cy,2.6,'#0b1a26',12)}${T(150,240,'passive',C.cy,20)}${T(150,278,'R · L · C',C.wh,16)}
+ ${T(150,300,'absorbs or stores',C.gr,13)}
+ ${R(380,200,220,120,C.vi,2.6,'#140f26',12)}${T(490,240,'active',C.vi,20)}${T(490,278,'sources',C.wh,16)}
+ ${T(490,300,'generates energy',C.gr,13)}
+ ${T(320,380,'an element is the basic building block',C.wh,16)}
+ ${T(320,420,'a circuit is an interconnection of elements',C.wh,16)}
+ ${T(320,470,'circuit analysis = find every voltage and every current',C.gr,15)}`,640,540),
+u2_sources:()=>wrap(`
+ ${T(320,40,'Independent and dependent sources',C.am,18)}
+ ${R(30,80,270,120,C.ok,2.6,'#0b1a26',12)}${T(165,120,'independent',C.ok,19)}
+ ${T(165,155,'its value is fixed by itself',C.wh,14)}
+ ${T(165,180,'voltage source · current source',C.gr,13)}
+ ${R(340,80,270,120,C.am,2.6,'#2a2210',12)}${T(475,120,'dependent',C.am,19)}
+ ${T(475,155,'its value depends on another',C.wh,14)}
+ ${T(475,180,'voltage or current in the circuit',C.wh,14)}
+ ${['VCVS','VCCS','CCVS','CCCS'].map((t,i)=>{const x=36+(i%2)*300,y=250+Math.floor(i/2)*110;
+   return R(x,y,270,86,'#22384f',2.2,'#0d1a29',10)+T(x+135,y+52,t,C.cy,22);}).join('')}
+ ${T(320,480,'first letter = what controls it · second = what it controls',C.gr,14)}`,640,540),
+u2_chain:()=>wrap(`
+ ${T(320,44,'The chapter in one chain',C.am,20)}
+ ${['charge','current','voltage','power'].map((t,i)=>{const y=100+i*92;
+   return R(60,y,300,70,i%2?'#12303f':'#0b1a26',2.6,'#0b1a26',12)+T(210,y+44,t,C.wh,22);}).join('')}
+ ${['coulomb (C)','ampere (A)','volt (V)','watt (W)'].map((t,i)=>T(420,144+i*92,t,C.cy,18,'start')).join('')}
+ ${[0,1,2].map(i=>AR(210,170+i*92,210,196+i*92,C.gr,2.2)).join('')}
+ ${T(320,486,'q → i = dq/dt → v = dw/dq → p = v i',C.ok,18)}`,640,540)
+});
+
 function renderFig(vis){
   if(!vis) return '';
   if(typeof vis==='string') vis={k:vis};
