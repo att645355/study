@@ -345,8 +345,14 @@ body.playing .cols{padding-top:10px}
 
 <script>
 /* نسخة البناء — بتتغير مع كل نشر عشان الكاش */
-var BUILD='20261218B';
+var BUILD='20261218C';
 function asset(x){ if(!x) return ''; return x.indexOf('?')<0 ? x+'?v='+BUILD : x; }
+/* اتجاه النص: أي سطر إنجليزي يتعرض LTR معزول، والعربي يفضل RTL */
+const HAS_AR=/[\u0600-\u06FF]/;
+function bidiAttr(t){const v=String(t==null?'':t);return HAS_AR.test(v)
+  ?'dir="rtl" style="unicode-bidi:plaintext;text-align:right"'
+  :'dir="ltr" style="unicode-bidi:isolate;text-align:left"';}
+function bidiLi(t){return '<li '+bidiAttr(t)+'>'+t+'</li>';}
 /* ================= data ================= */
 const COURSE = {
   id:"db", title:"قواعد البيانات من الصفر",
@@ -1112,19 +1118,19 @@ function course(sel){
         </div>
         <div class="pane on" id="p-vid">
           <div class="card"><h2><span class="dot"></span>إيه اللي هتفهمه في الدرس ده</h2>
-            <ul class="sum">${((CUR.text[L.n]||{}).bullets||[]).map(b=>`<li>${b}</li>`).join('')}</ul>
+            <ul class="sum">${((CUR.text[L.n]||{}).bullets||[]).map(b=>bidiLi(b)).join('')}</ul>
           </div>
           ${((CUR.read||{})[L.n]||[]).length?((CUR.read||{})[L.n]).map(sc=>`<div class="card rsec"><h2><span class="dot"></span>${sc.h}</h2>${(sc.p||[]).map(x=>`<p>${x}</p>`).join('')}${sc.src?`<div class="src">المصدر: ${sc.src}</div>`:''}</div>`).join(''):''}
           ${((CUR.ex||{})[L.n]||[]).length?`<div class="card rsec"><h2><span class="dot"></span>أمثلة من الدرس</h2><div class="exlist">${((CUR.ex||{})[L.n]).map(x=>`<div class="exrow"><button class="vspk" type="button" data-say="${String(x.es).replace(/"/g,'&quot;')}" aria-label="اسمع النطق"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><div class="extx"><b>${x.es}</b><span>${x.ar||''}</span></div></div>`).join('')}</div></div>`:''}
           ${((CUR.code||{})[L.n]||[]).length?((CUR.code||{})[L.n]).map(cd=>`<div class="m0code"><div class="bar"><b>${cd.title||cd.lang||'code'}</b><button type="button" data-copy>نسخ</button></div><pre><code>${hl(cd.src||'')}</code></pre></div>`).join(''):''}
           ${((CUR.chapters||{})[L.n]||[]).length?`<div class="card"><h2><span class="dot"></span>محطات الفيديو</h2><div class="chips" id="chapters"></div></div>`:''}
           <div class="card"><h2><span class="dot"></span>المصطلحات اللي هتسمعها</h2>
-            <div class="chips">${(((CUR.termsByLesson||{})[L.n])||CUR.terms).slice(0,6).map(t=>`<button onclick="document.querySelector('[data-tab=terms]').click()">${t[0]}</button>`).join('')}</div>
+            <div class="chips">${(((CUR.termsByLesson||{})[L.n])||CUR.terms).slice(0,6).map(t=>`<button dir="ltr" style="unicode-bidi:isolate" onclick="document.querySelector('[data-tab=terms]').click()">${t[0]}</button>`).join('')}</div>
             <div style="margin-top:10px;font-size:12.5px;color:#7b8172">كلها مترجمة ومكتوب نطقها في تبويب «المصطلحات».</div>
           </div>
         </div>
         <div class="pane" id="p-sum"><div class="card"><h2><span class="dot"></span>خلاصة الدرس</h2>
-          <ul class="sum">${((CUR.text[L.n]||{}).sum||CUR.summary).map(s=>`<li>${s}</li>`).join('')}</ul></div></div>
+          <ul class="sum">${((CUR.text[L.n]||{}).sum||CUR.summary).map(x=>bidiLi(x)).join('')}</ul></div></div>
         <div class="pane" id="p-quiz"><div class="card"><h2><span class="dot"></span>اختبار الدرس</h2>
           <div style="font-size:13px;color:#7b8172;margin-bottom:12px">${ar((CUR.quiz[L.n]||[]).length)} أسئلة · أي إجابة تسجّل الدرس خلاص — النتيجة للعلم بس. كل سؤال فيه شرح للإجابة.</div>
           <div id="quiz"></div>
@@ -1304,6 +1310,6 @@ render();
 </script>
 <script src="../resume.js?v=20261217b"></script>
 <script src="../assets/media-src.js?v=20261217b"></script>
-<script src="semi-split.js?v=20261218B"></script>
+<script src="semi-split.js?v=20261218C"></script>
 </body>
 </html>
