@@ -1177,3 +1177,104 @@ function renderFig(vis){
   const f=FIG[vis.k]||FIG.map;
   return f(vis.p||{});
 }
+
+/* ===== Ch.3 — Methods of Analysis: exercises (English labels only) ===== */
+Object.assign(FIG,{
+u5_steps:()=>wrap(`
+ ${T(320,40,'How to start any exercise',C.am,19)}
+ ${[['1','pick a reference node \u2192 0 V'],['2','label the rest v\u2081, v\u2082, v\u2083 \u2026'],
+    ['3','write KCL at every unknown node'],['4','number of equations = n \u2212 1']]
+   .map((r,i)=>{const y=82+i*84;
+     return R(70,y,500,66,i===3?C.ok:C.dim,2.4,i===3?'#0f2016':'#0b1420',12)+
+            Ci(108,y+33,19,i===3?C.ok:C.cy,2.2)+T(108,y+40,r[0],i===3?C.ok:C.cy,19)+
+            T(150,y+41,r[1],C.wh,16,'start');}).join('')}
+ ${T(320,440,'one direction for every current \u2014 keep it for the whole exercise',C.gr,15)}
+ ${T(320,486,'only the unknown node voltages stay as unknowns',C.dim,14)}`,640,540),
+u5_supernode:()=>wrap(`
+ ${T(320,40,'Supernode \u2014 a voltage source between two nodes',C.am,18)}
+ ${R(110,110,420,150,'#22344a',2.4,'#0c1622',14)}
+ ${Ci(190,200,10,C.cy)}${Ci(450,200,10,C.cy)}
+ ${T(190,180,'v\u2081',C.cy,18)}${T(450,180,'v\u2082',C.cy,18)}
+ ${R(300,180,60,40,C.am,2.6,'#20180a',6)}${T(330,206,'V\u209b',C.am,15)}
+ ${L(200,200,296,200,C.wh)}${L(364,200,440,200,C.wh)}
+ ${AR(190,240,190,300,C.ok,2.6)}${T(160,282,'i\u2081',C.ok,16)}
+ ${AR(450,240,450,300,C.ok,2.6)}${T(480,282,'i\u2082',C.ok,16)}
+ ${T(320,330,'KCL on the whole box as ONE node',C.wh,17)}
+ ${T(320,372,'v\u2081 \u2212 v\u2082 = V\u209b',C.cy,20)}
+ ${T(320,424,'two equations, not one unsolvable node',C.gr,15)}
+ ${T(320,468,'dependent source \u2192 its own relation instead',C.dim,14)}`,640,540),
+u5_mesh:()=>wrap(`
+ ${T(320,40,'Mesh analysis \u2014 one current per mesh, all clockwise',C.am,18)}
+ ${R(90,110,210,180,C.wh,2.6)}${R(340,110,210,180,C.wh,2.6)}
+ ${L(300,110,340,110,C.wh)}${L(300,290,340,290,C.wh)}
+ ${RESV(300,170,80,C.cy)}${T(268,220,'R\u209b',C.cy,15)}
+ ${Ci(195,200,44,C.ok,2.2)}${AR(190,156,220,156,C.ok,2.6)}${T(150,140,'i\u2081',C.ok,17)}
+ ${Ci(445,200,44,C.ok,2.2)}${AR(440,156,470,156,C.ok,2.6)}${T(400,140,'i\u2082',C.ok,17)}
+ ${T(320,340,'KVL around each mesh = 0',C.wh,17)}
+ ${T(320,382,'shared branch:  i = i\u2081 \u2212 i\u2082',C.cy,18)}
+ ${T(320,430,'number of equations = number of meshes',C.gr,15)}
+ ${T(320,474,'against the current \u2192 the voltage rises',C.dim,14)}`,640,540),
+u5_supermesh:()=>wrap(`
+ ${T(320,40,'Supermesh \u2014 a current source between two meshes',C.am,18)}
+ ${R(90,110,210,180,C.wh,2.6)}${R(340,110,210,180,C.wh,2.6)}
+ ${Ci(320,200,22,C.rd)}${AR(320,178,320,158,C.rd,2.2)}
+ ${T(320,240,'I\u209b',C.rd,15)}
+ ${L(70,80,560,80,C.ok,2.2,'8 6')}${L(560,80,560,330,C.ok,2.2,'8 6')}${L(560,330,70,330,C.ok,2.2,'8 6')}${L(70,330,70,80,C.ok,2.2,'8 6')}
+ ${T(320,368,'KVL around the OUTSIDE path \u2014 skip the source',C.wh,16)}
+ ${T(320,410,'i\u2081 \u2212 i\u2082 = I\u209b',C.cy,20)}
+ ${T(320,458,'its voltage is unknown, so it cannot enter KVL',C.gr,15)}`,640,540),
+u5_inspect:()=>wrap(`
+ ${T(320,40,'Write the equations by inspection',C.am,19)}
+ ${T(320,86,'G v = i',C.wh,24)}
+ ${[0,1,2].map(r=>[0,1,2].map(c=>{const x=150+c*80,y=120+r*74,on=(r===c);
+   return R(x,y,78,72,on?C.cy:C.dim,2.4,on?'#0c2a30':'#0b1420',8)+
+     T(x+39,y+44,on?'\u03a3G':'\u2212G',on?C.cy:C.gr,17);}).join('')).join('')}
+ ${R(410,120,80,220,C.am,2.4,'#20180a',8)}${T(450,200,'i',C.am,20)}${T(450,236,'sources',C.am,13)}
+ ${T(450,270,'entering',C.am,13)}
+ ${T(140,370,'diagonal = conductances at the node',C.cy,15,'start')}
+ ${T(140,406,'off-diagonal = \u2212 conductance between nodes',C.gr,15,'start')}
+ ${T(140,442,'right side = current sources entering',C.am,15,'start')}
+ ${T(320,496,'the matrix comes out symmetric \u2014 that is your check',C.dim,14)}`,640,540),
+u5_choose:()=>wrap(`
+ ${T(320,40,'Nodal or mesh \u2014 pick the smaller set',C.am,19)}
+ ${R(50,80,250,300,C.cy,2.6,'#0b1a26',14)}${T(175,116,'use NODAL',C.cy,19)}
+ ${['many parallel elements','current sources','supernodes','fewer nodes than meshes']
+   .map((t,i)=>T(70,164+i*46,'\u2022 '+t,C.wh,14,'start')).join('')}
+ ${R(340,80,250,300,C.vi,2.6,'#150f26',14)}${T(465,116,'use MESH',C.vi,19)}
+ ${['many series elements','voltage sources','supermeshes','fewer meshes than nodes']
+   .map((t,i)=>T(360,164+i*46,'\u2022 '+t,C.wh,14,'start')).join('')}
+ ${T(320,428,'the method with fewer equations wins',C.ok,18)}
+ ${T(320,474,'same answer either way \u2014 the work is what changes',C.dim,14)}`,640,540),
+u5_pspice:()=>wrap(`
+ ${T(320,40,'PSpice checks your answer, it does not replace it',C.am,18)}
+ ${R(60,110,160,110,C.cy,2.6,'#0b1a26',12)}${T(140,152,'schematic',C.cy,17)}${T(140,182,'same elements, same values',C.gr,11)}
+ ${AR(232,165,296,165,C.ok,2.6)}
+ ${R(300,110,160,110,C.ok,2.6,'#0f2016',12)}${T(380,152,'DC bias point',C.ok,16)}${T(380,182,'analysis',C.gr,12)}
+ ${AR(472,165,536,165,C.ok,2.6)}
+ ${R(80,270,480,90,C.am,2.4,'#20180a',12)}${T(320,308,'output: every node voltage and every current',C.am,15)}
+ ${T(320,340,'printed in the output file',C.gr,13)}
+ ${T(320,404,'compare number by number with your hand solution',C.wh,16)}
+ ${T(320,448,'a difference means a sign or a value is wrong',C.gr,15)}
+ ${T(320,490,'faster than re-checking ten equations by hand',C.dim,14)}`,640,540),
+u5_bjt:()=>wrap(`
+ ${T(320,40,'DC analysis of a transistor circuit',C.am,18)}
+ ${Ci(300,220,90,C.wh,2.6)}
+ ${L(300,160,300,280,C.wh,3)}${L(210,220,300,220,C.wh,3)}
+ ${L(300,190,380,130,C.wh,2.8)}${L(300,250,380,310,C.wh,2.8)}
+ ${AR(380,310,368,300,C.wh,2.6)}
+ ${T(250,250,'I_B',C.ok,16)}${T(392,120,'I_C',C.ok,16)}${T(430,368,'I_E',C.ok,16)}
+ ${T(300,368,'V_BE = 0.7 V',C.cy,17)}
+ ${T(320,410,'I_C = \u03b2 I_B',C.wh,20)}
+ ${T(320,452,'then a loop at the collector gives V_CE',C.gr,15)}
+ ${T(320,492,'active region: V_CE above V_CE(sat)',C.dim,14)}`,640,540),
+u5_problems:()=>wrap(`
+ ${T(320,40,'End-of-chapter practice',C.am,19)}
+ ${[['review questions','3.1 \u2013 3.8   true / false'],
+    ['problems','3.1 \u2013 3.20'],
+    ['solve by hand','nodal \u00b7 supernode \u00b7 mesh with a current source'],
+    ['check every answer','with KVL around the loop']]
+   .map((r,i)=>{const y=86+i*92;
+     return R(60,y,520,74,C.dim,2.2,'#0b1420',12)+T(90,y+32,r[0],C.cy,17,'start')+
+            T(90,y+58,r[1],C.wh,15,'start');}).join('')}
+ ${T(320,486,'three problems by hand beat ten problems read',C.dim,14)}`,640,540)
+});
