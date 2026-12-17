@@ -1770,22 +1770,22 @@
   },
   {
    "n": 3,
-   "t": "تحليل العقد وتحليل الشبكة",
-   "d": "طريقتين تحل بيهم أي دايرة: معادلات العقد (KCL) ومعادلات الشبكة (KVL).",
+   "t": "تحليل nodes وmesh analysis",
+   "d": "طريقتين تحل بيهم أي دايرة: معادلات nodes (KCL) وmesh equations (KVL).",
    "chapter": "Chapter 3 — Methods of Analysis",
-   "dur": "7:57",
+   "dur": "6:01",
    "v": "media/uni/semi/l3.mp4",
    "poster": "media/uni/semi/l3.jpg",
    "cc": "media/uni/semi/l3.vtt",
    "sections": [
     {
-     "h": "ليه طرق التحليل",
+     "h": "ليه طرق التحليل — Methods of Analysis",
      "vis": {
       "k": "map"
      },
      "note": [
       "القوانين لوحدها مش كفاية في دايرة كبيرة — محتاج <b>طريقة منظمة</b> تطلع بيها معادلات.",
-      "الطريقتين: تحليل العقد (KCL) وتحليل الشبكة (KVL)."
+      "الطريقتين: nodal analysis (KCL) وmesh analysis (KVL)."
      ],
      "blocks": [
       {
@@ -1794,48 +1794,48 @@
       },
       {
        "en": "Nodal analysis is also known as the node-voltage method.",
-       "ar": "وبيسمي الطريقتين: \"Nodal analysis is also known as the node-voltage method.\" يعني تحليل العقد اسمه كمان طريقة جهود العقد، لأنه بيحسب الجهود عند العقد. النقطة اللي تثبتها: اسم الطريقة بيقول لك بتدور على إيه."
+       "ar": "وبيسمي الطريقتين: \"Nodal analysis is also known as the node-voltage method.\" يعني تحليل nodes اسمه كمان طريقة voltages nodes، لأنه بيحسب الvoltages عند nodes. النقطة اللي تثبتها: اسم الطريقة بيقول لك بتدور على إيه."
       }
      ]
     },
     {
-     "h": "خطوات تحليل العقد",
+     "h": "خطوات Nodal Analysis",
      "vis": {
       "k": "nodal"
      },
      "note": [
-      "اختار <b>عقدة مرجعية</b> = صفر فولت (أرضي).",
-      "اكتب KCL على كل عقدة غير مرجعية بجهودها المجهولة.",
-      "عدد المعادلات = عدد العقد − ١."
+      "اختار <b>reference node</b> = 0 V (أرضي).",
+      "اكتب KCL على كل node غير مرجعية بvoltage بتاعها المجهولة.",
+      "عدد المعادلات = عدد nodes − ١."
      ],
      "blocks": [
       {
        "en": "A reference node is indicated by any of the three symbols in Fig. 3.1... since it is assumed to have zero potential.",
-       "ar": "أول خطوة في تحليل العقد: \"A reference node is indicated by any of the three symbols in Fig. 3.1... since it is assumed to have zero potential.\" يعني بنختار عقدة مرجعية ونعتبرها جهدها صفر، وليها تلات رموز في الشكل ٣.١، والرمز اللي زي الأرضي في الأجهزة اسمه chassis ground. النقطة: من غير عقدة مرجعية مفيش جهود، لأن الجهد دايمًا نسبة."
+       "ar": "أول خطوة في تحليل nodes: \"A reference node is indicated by any of the three symbols in Fig. 3.1... since it is assumed to have zero potential.\" يعني بنختار nodesة مرجعية ونعتبرها voltageها صفر، وليها تلات رموز في الشكل ٣.١، والرمز اللي زي ground في الأجهزة اسمه chassis ground. النقطة: من غير nodesة مرجعية مفيش voltages، لأن voltage دايمًا نسبة."
       },
       {
        "en": "In terms of the conductances, Eqs. (3.5) and (3.6) become...",
-       "ar": "وبعد كده بيكتب معادلات العقد: \"In terms of the conductances, Eqs. (3.5) and (3.6) become...\" يعني بنكتب قانون كيرشوف للتيار عند كل عقدة، وكل تيار بنكتبه بفرق الجهد على المقاومة، وبنستخدم التوصيلية عشان المعادلات تبقى أنضف. النقطة اللي تثبتها: KCL على كل عقدة، وقانون أوم جوه كل حد."
+       "ar": "وبعد كده بيكتب معادلات nodes: \"In terms of the conductances, Eqs. (3.5) and (3.6) become...\" يعني بنكتب قانون كيرشوف للcurrent عند كل nodesة، وكل current بنكتبه بvoltage difference على resistance، وبنستخدم التوصيلية عشان المعادلات تبقى أنضف. النقطة اللي تثبتها: KCL على كل nodesة، وقانون أوم جوه كل حد."
       },
       {
        "en": "The third step in nodal analysis is to solve for the node voltages.",
-       "ar": "وبعدها الخطوة التالتة: \"The third step in nodal analysis is to solve for the node voltages.\" يعني بعد ما كتبنا المعادلات، بنحل النظام ونطلع جهود العقد. النقطة: التحليل تلات خطوات: اختار المرجع، اكتب المعادلات، حل."
+       "ar": "وبعدها الخطوة التالتة: \"The third step in nodal analysis is to solve for the node voltages.\" يعني بعد ما كتبنا المعادلات، بنحل النظام ونطلع voltages nodes. النقطة: التحليل تلات خطوات: اختار المرجع، اكتب المعادلات، حل."
       }
      ],
-     "formula": "عدد معادلات العقد = n − 1",
+     "formula": "عدد nodal equations = n − 1",
      "clip": {
       "id": "CI_ZCsEYrc8",
-      "title": "مقطع حقيقي: التحليل العقدي"
+      "title": "مقطع حقيقي: التحليل الnodesي"
      }
     },
     {
-     "h": "مثال محلول على العقد",
+     "h": "مثال محلول على Nodal Analysis",
      "vis": {
       "k": "nodal"
      },
      "note": [
       "الملف بيحل مثال بمعادلتين اتنين ويحلهم بالحذف أو كرامر.",
-      "بعد ما تطلع الجهود، التيار في أي فرع = فرق الجهد ÷ المقاومة."
+      "بعد ما تطلع الجهود، current في أي فرع = voltage difference ÷ resistance."
      ],
      "blocks": [
       {
@@ -1844,7 +1844,7 @@
       },
       {
        "en": "The circuit in this example has three nonreference nodes, unlike the previous example which has two nonreference nodes. We assign voltages to...",
-       "ar": "والمثال التاني أصعب شوية: \"The circuit in this example has three nonreference nodes, unlike the previous example which has two nonreference nodes. We assign voltages to...\" يعني الدايرة دي فيها تلات عقد غير مرجعية، فبنحتاج تلات معادلات. النقطة اللي تثبتها: عدد المعادلات = عدد العقد غير المرجعية."
+       "ar": "والمثال التاني أصعب شوية: \"The circuit in this example has three nonreference nodes, unlike the previous example which has two nonreference nodes. We assign voltages to...\" يعني الدايرة دي فيها تلات nodes غير مرجعية، فبنحتاج تلات معادلات. النقطة اللي تثبتها: عدد المعادلات = عدد nodes غير المرجعية."
       },
       {
        "en": "To use Cramer's rule, we put Eqs. (3.2.6)...",
@@ -1857,89 +1857,89 @@
      ]
     },
     {
-     "h": "العقدة الكبرى — Supernode",
+     "h": "Supernode — العقدة الكبرى",
      "vis": {
       "k": "supernode"
      },
      "note": [
-      "لو فيه <b>مصدر جهد بين عقدتين</b>، بيتعاملوا كعقدة واحدة كبيرة.",
-      "بتكتب KCL عليهم مع بعض + معادلة فرق الجهد بينهم."
+      "لو فيه <b>voltage source بين two nodes</b>، بيتعاملوا كnode واحدة كبيرة.",
+      "بتكتب KCL عليهم مع بعض + معادلة voltage difference بينهم."
      ],
      "blocks": [
       {
        "en": "A supernode is formed...",
-       "ar": "وبعد العقد العادية، الحالة الخاصة: \"A supernode is formed...\" يعني لما يكون فيه مصدر جهد بين عقدتين، بنعتبر العقدتين عقدة واحدة كبيرة اسمها supernode، وبنطبق عليها KCL وKVL. النقطة: العقدة الكبرى مش طريقة جديدة، دي حيلة عشان المصدر يعترض طريقك."
+       "ar": "وبعد nodes العادية، الحالة الخاصة: \"A supernode is formed...\" يعني لما يكون فيه voltage source بين two nodes، بنعتبر الtwo nodes one node كبيرة اسمها supernode، وبنطبق عليها KCL وKVL. النقطة: الnodesة الكبرى مش طريقة جديدة، دي حيلة عشان المصدر يعترض طريقك."
       },
       {
        "en": "Nodes 1 and 2 form a supernode; so do nodes 3 and 4.",
-       "ar": "ولو فيه أكتر من مصدر: \"Nodes 1 and 2 form a supernode; so do nodes 3 and 4.\" يعني ممكن يكون عندك أكتر من عقدة كبرى في نفس الدايرة، وكل واحدة ليها معادلة. وبعدها \"We now apply KVL to the branches involving the voltage sources\" يعني بنكمل بمعادلة KVL على المسار اللي فيه المصدر عشان نكمل عدد المعادلات. النقطة: كل عقدة كبرى بتاخد معادلة زيادة من KVL."
+       "ar": "ولو فيه أكتر من مصدر: \"Nodes 1 and 2 form a supernode; so do nodes 3 and 4.\" يعني ممكن يكون عندك أكتر من nodesة كبرى في نفس الدايرة، وكل واحدة ليها معادلة. وبعدها \"We now apply KVL to the branches involving the voltage sources\" يعني بنكمل بمعادلة KVL على المسار اللي فيه المصدر عشان نكمل عدد المعادلات. النقطة: كل nodesة كبرى بتاخد معادلة زيادة من KVL."
       },
       {
        "en": "We now apply KVL to the branches involving the voltage sources",
-       "ar": "ولو فيه أكتر من مصدر: \"Nodes 1 and 2 form a supernode; so do nodes 3 and 4.\" يعني ممكن يكون عندك أكتر من عقدة كبرى في نفس الدايرة، وكل واحدة ليها معادلة. وبعدها \"We now apply KVL to the branches involving the voltage sources\" يعني بنكمل بمعادلة KVL على المسار اللي فيه المصدر عشان نكمل عدد المعادلات. النقطة: كل عقدة كبرى بتاخد معادلة زيادة من KVL."
+       "ar": "ولو فيه أكتر من مصدر: \"Nodes 1 and 2 form a supernode; so do nodes 3 and 4.\" يعني ممكن يكون عندك أكتر من nodesة كبرى في نفس الدايرة، وكل واحدة ليها معادلة. وبعدها \"We now apply KVL to the branches involving the voltage sources\" يعني بنكمل بمعادلة KVL على المسار اللي فيه المصدر عشان نكمل عدد المعادلات. النقطة: كل nodesة كبرى بتاخد معادلة زيادة من KVL."
       }
      ],
      "formula": "v₂ − v₁ = V_source"
     },
     {
-     "h": "تحليل الشبكة — Mesh",
+     "h": "Mesh Analysis — تحليل الشبكة",
      "vis": {
       "k": "mesh"
      },
      "note": [
-      "بيشتغل على <b>الشبكات</b> (حلقات مش جواها حلقات) بتيارات مفترضة.",
-      "بتكتب KVL على كل شبكة، وعدد المعادلات = عدد الشبكات."
+      "بيشتغل على <b>meshes</b> (loops مش جواها loops) بcurrentات مفترضة.",
+      "بتكتب KVL على كل mesh، وعدد المعادلات = عدد meshes."
      ],
      "blocks": [
       {
        "en": "Mesh analysis provides another general procedure for analyzing circuits.",
-       "ar": "وبعد تحليل العقد، الطريقة التانية: \"Mesh analysis provides another general procedure for analyzing circuits.\" يعني تحليل الشبكة طريقة عامة تانية لتحليل الدواير، وهي مبنية على KVL بدل KCL. النقطة اللي تثبتها: العقد بتحسب جهود، والشبكة بتحسب تيارات."
+       "ar": "وبعد تحليل nodes، الطريقة التانية: \"Mesh analysis provides another general procedure for analyzing circuits.\" يعني mesh analysis طريقة عامة تانية لتحليل الدواير، وهي مبنية على KVL بدل KCL. النقطة اللي تثبتها: nodes بتحسب voltages، وmesh بتحسب currents."
       },
       {
        "en": "Although path abcdefa is a loop and not a mesh, KVL still holds. This is the reason for loosely using the terms loop analysis and mesh analysis to mean the same thing. The direction of the mesh current is arbitrary...",
-       "ar": "وبعدين تعريف الشبكة: \"Although path abcdefa is a loop and not a mesh, KVL still holds. This is the reason for loosely using the terms loop analysis and mesh analysis to mean the same thing. The direction of the mesh current is arbitrary—(clockwise...\" يعني الشبكة حلقة بسيطة مش جواها حلقات تانية، وبرضه KVL شغال على أي حلقة، وعشان كده بيستخدموا الاسمين بالتبادل. واتجاه تيار الشبكة اختياري، والملف بيمشي مع عقارب الساعة. النقطة: الاتجاه اختيارك، بس ثبّته."
+       "ar": "وبعدين تعريف mesh: \"Although path abcdefa is a loop and not a mesh, KVL still holds. This is the reason for loosely using the terms loop analysis and mesh analysis to mean the same thing. The direction of the mesh current is arbitrary—(clockwise...\" يعني mesh loop بسيطة مش جواها loops تانية، وبرضه KVL شغال على أي loop، وعشان كده بيستخدموا الاسمين بالتبادل. واتجاه current mesh اخcurrentي، والملف بيمشي مع عقارب الساعة. النقطة: الاتجاه اخcurrentك، بس ثبّته."
       },
       {
        "en": "The third step is to solve for the mesh currents. Putting Eqs. (3.13) and (3.14) in matrix form yields...",
-       "ar": "وبعدها خطوة الحل: \"The third step is to solve for the mesh currents. Putting Eqs. (3.13) and (3.14) in matrix form yields...\" يعني بنكتب معادلات الشبكات في صورة مصفوفة ونحلها. النقطة اللي تثبتها: أي نظام تحليل بينتهي بمصفوفة، والمصفوفة دي بتتحل بأي أداة."
+       "ar": "وبعدها خطوة الحل: \"The third step is to solve for the mesh currents. Putting Eqs. (3.13) and (3.14) in matrix form yields...\" يعني بنكتب معادلات meshes في صورة مصفوفة ونحلها. النقطة اللي تثبتها: أي نظام تحليل بينتهي بمصفوفة، والمصفوفة دي بتتحل بأي أداة."
       },
       {
        "en": "We obtain the determinants...",
-       "ar": "والمثال المحلول: \"We obtain the determinants...\" يعني الملف بيحل بالمحددات ويطلع التيارات. وبعدين بيدي مسألة تدريب: \"Calculate the mesh currents i1 and i2 of the circuit of Fig. 3.19.\" النقطة: التمارين اللي في الملف هي اللي بتثبّت الخطوات."
+       "ar": "والمثال المحلول: \"We obtain the determinants...\" يعني الملف بيحل بالمحددات ويطلع الcurrents. وبعدين بيدي مسألة تدريب: \"Calculate the mesh currents i1 and i2 of the circuit of Fig. 3.19.\" النقطة: التمارين اللي في الملف هي اللي بتثبّت الخطوات."
       },
       {
        "en": "Calculate the mesh currents i1 and i2 of the circuit of Fig. 3.19.",
-       "ar": "والمثال المحلول: \"We obtain the determinants...\" يعني الملف بيحل بالمحددات ويطلع التيارات. وبعدين بيدي مسألة تدريب: \"Calculate the mesh currents i1 and i2 of the circuit of Fig. 3.19.\" النقطة: التمارين اللي في الملف هي اللي بتثبّت الخطوات."
+       "ar": "والمثال المحلول: \"We obtain the determinants...\" يعني الملف بيحل بالمحددات ويطلع الcurrents. وبعدين بيدي مسألة تدريب: \"Calculate the mesh currents i1 and i2 of the circuit of Fig. 3.19.\" النقطة: التمارين اللي في الملف هي اللي بتثبّت الخطوات."
       }
      ],
-     "formula": "Σ v = 0 حول كل شبكة"
+     "formula": "Σ v = 0 حول كل mesh"
     },
     {
-     "h": "الشبكة الكبرى — Supermesh",
+     "h": "Supermesh — الشبكة الكبرى",
      "vis": {
       "k": "mesh"
      },
      "note": [
-      "مصدر تيار مشترك بين شبكتين؟ بتعمل شبكة كبيرة وتكتب KVL حواليها + KCL على الفرع المشترك."
+      "current source مشترك بين two meshes؟ بتعمل mesh كبيرة وتكتب KVL حواليها + KCL على الفرع المشترك."
      ],
      "blocks": [
       {
        "en": ")We apply KCL to a node in the branch where the two meshes intersect. Applying KCL to node a in Fig. 3.23(a gives...",
-       "ar": "ولو فيه مصدر تيار بين شبكتين: \"We apply KCL to a node in the branch where the two meshes intersect. Applying KCL to node a in Fig. 3.23(a) gives...\" يعني لما يكون فيه مصدر تيار مشترك بين شبكتين، بنكتب معادلة KCL عند العقدة اللي بينهم، لأن KVL لوحده مش كفاية. النقطة: المصدر المشترك بيلزمك بمعادلة إضافية."
+       "ar": "ولو فيه current source بين two meshes: \"We apply KCL to a node in the branch where the two meshes intersect. Applying KCL to node a in Fig. 3.23(a) gives...\" يعني لما يكون فيه current source مشترك بين two meshes، بنكتب معادلة KCL عند الnodesة اللي بينهم، لأن KVL لوحده مش كفاية. النقطة: المصدر المشترك بيلزمك بمعادلة إضافية."
       },
       {
        "en": "A supermesh consists of two meshes that have a current source in common.",
-       "ar": "وده اسمه supermesh: \"A supermesh consists of two meshes that have a current source in common.\" يعني الشبكة الكبرى = شبكتين بينهم مصدر تيار، وبنطبق KVL حوليهم كمسار واحد كبير. النقطة اللي تثبتها: العقدة الكبرى للجهود، والشبكة الكبرى للتيارات."
+       "ar": "وده اسمه supermesh: \"A supermesh consists of two meshes that have a current source in common.\" يعني the supermesh = two meshes بينهم current source، وبنطبق KVL حوليهم كمسار واحد كبير. النقطة اللي تثبتها: الnodesة الكبرى للvoltages، وthe supermesh للcurrents."
       }
      ]
     },
     {
-     "h": "كتابة المعادلات بالنظر",
+     "h": "كتابة المعادلات بالنظر — by Inspection",
      "vis": {
       "k": "matrix"
      },
      "note": [
-      "<b>Gkk</b> = مجموع التوصيلات على العقدة، <b>Gkj</b> = سالب التوصيل المشترك، و<b>i</b> = المصادر الداخلة.",
+      "<b>Gkk</b> = مجموع التوصيلات على node، <b>Gkj</b> = سالب التوصيل المشترك، و<b>i</b> = المصادر الداخلة.",
       "دي اختصار سريع، لكن أساسها نفس KCL."
      ],
      "blocks": [
@@ -1957,32 +1957,32 @@
       },
       {
        "en": "The circuit in Fig. 3.27 has four nonreference nodes, so we need four node equations.",
-       "ar": "والمثال: \"The circuit in Fig. 3.27 has four nonreference nodes, so we need four node equations.\" يعني أربع عقد غير مرجعية معناها أربع معادلات. النقطة: عدد المعادلات بيتحدد من عدد العقد أو الشبكات، مش من عدد العناصر."
+       "ar": "والمثال: \"The circuit in Fig. 3.27 has four nonreference nodes, so we need four node equations.\" يعني أربع nodes غير مرجعية معناها أربع معادلات. النقطة: عدد المعادلات بيتحدد من عدد nodes أو meshes، مش من عدد العناصر."
       }
      ]
     },
     {
-     "h": "إزاي تختار بين الطريقتين",
+     "h": "Nodal ولا Mesh؟",
      "vis": {
       "k": "compare"
      },
      "note": [
-      "اختار الطريقة اللي بتطلع <b>معادلات أقل</b>: عقد لما عدد العقد أقل، شبكة لما عدد الشبكات أقل.",
-      "عقدة بأكتر من مصدر جهد أو جهد مجهول كتير؟ الشبكة غالبًا أسهل."
+      "اختار الطريقة اللي بتطلع <b>معادلات أقل</b>: nodes لما عدد nodes أقل، mesh لما عدد meshes أقل.",
+      "node بأكتر من voltage source أو voltage مجهول كتير؟ mesh غالبًا أسهل."
      ],
      "blocks": [
       {
        "en": "Networks that contain many series-connected elements, voltage sources, or supermeshes are more suitable for mesh analysis, whereas networks with...",
-       "ar": "وبعد كده الاختيار بين الطريقتين: \"Networks that contain many series-connected elements, voltage sources, or supermeshes are more suitable for mesh analysis, whereas networks with...\" يعني لو الدايرة فيها عناصر توالي كتير أو مصادر جهد أو شبكات كبرى، تحليل الشبكة أنسب، ولو العقد أقل، تحليل العقد أنسب. النقطة اللي تثبتها: اختار الطريقة اللي معادلاتها أقل."
+       "ar": "وبعد كده الاخcurrent بين الطريقتين: \"Networks that contain many series-connected elements, voltage sources, or supermeshes are more suitable for mesh analysis, whereas networks with...\" يعني لو الدايرة فيها عناصر توالي كتير أو مصادر voltage أو meshes كبرى، mesh analysis أنسب، ولو nodes أقل، تحليل nodes أنسب. النقطة اللي تثبتها: اختار الطريقة اللي معادلاتها أقل."
       },
       {
        "en": "Nodal analysis is normally used when a circuit has fewer node equations than mesh equations.",
-       "ar": "وفي مراجعة الفصل: \"Nodal analysis is normally used when a circuit has fewer node equations than mesh equations.\" يعني تحليل العقد بيتستخدم لما معادلات العقد أقل من معادلات الشبكة. النقطة: عدد المعادلات الأقل هو اللي يحدد، مش الأسهل في الكتابة."
+       "ar": "وفي مراجعة الفصل: \"Nodal analysis is normally used when a circuit has fewer node equations than mesh equations.\" يعني تحليل nodes بيتستخدم لما معادلات nodes أقل من mesh equations. النقطة: عدد المعادلات الأقل هو اللي يحدد، مش الأسهل في الكتابة."
       }
      ]
     },
     {
-     "h": "تطبيق: دواير الترانزستور بالتيار المستمر",
+     "h": "تطبيق: DC analysis لدواير الترانزستور",
      "vis": {
       "k": "compare"
      },
@@ -1993,15 +1993,15 @@
      "blocks": [
       {
        "en": "Applications: DC Transistor Circuits",
-       "ar": "وبعد التحليل، الملف بيدخل على التطبيق: \"Applications: DC Transistor Circuits\" يعني تطبيق على دواير الترانزستور بالتيار المستمر. وبيقول إن الترانزستور بيتعامل كعنصر بيتحكم في التيار، والمعادلات هي نفسها: KCL وKVL وقانون أوم. النقطة: مفيش طريقة جديدة، نفس الأدوات على عنصر مختلف."
+       "ar": "وبعد التحليل، الملف بيدخل على التطبيق: \"Applications: DC Transistor Circuits\" يعني تطبيق على دواير الترانزستور بcurrent المستمر. وبيقول إن الترانزستور بيتعامل كعنصر بيتحكم في current، والمعادلات هي نفسها: KCL وKVL وقانون أوم. النقطة: مفيش طريقة جديدة، نفس الأدوات على عنصر مختلف."
       },
       {
        "en": "where IC, IE, and IB are emitter, collector, and base currents, respectively. Similarly, applying KVL to Fig. 3.39(b) gives...",
-       "ar": "وفي علاقات الترانزستور: \"where IC, IE, and IB are emitter, collector, and base currents, respectively. Similarly, applying KVL to Fig. 3.39(b) gives...\" يعني عندك علاقات بين تيارات الترانزستور، وبعدها KVL على الحلقة. النقطة: الترانزستور بيديك علاقة زيادة، والباقي قوانين عادية."
+       "ar": "وفي علاقات الترانزستور: \"where IC, IE, and IB are emitter, collector, and base currents, respectively. Similarly, applying KVL to Fig. 3.39(b) gives...\" يعني عندك علاقات بين currents الترانزستور، وبعدها KVL على loop. النقطة: الترانزستور بيديك علاقة زيادة، والباقي قوانين عادية."
       },
       {
        "en": "Find IC and VCE in the transistor circuit of Fig. 3.41. Assume that the transistor operates in the active mode and",
-       "ar": "والمثال: \"Find IC and VCE in the transistor circuit of Fig. 3.41. Assume that the transistor operates in the active mode and that β = 50.\" يعني المطلوب تيار المجمع وجهد المجمع-المشع، ومعطى إن الترانزستور في الوضع النشط وبيتا ٥٠. النقطة: كلمة active mode معناها معادلة معروفة تقدر تستخدمها."
+       "ar": "والمثال: \"Find IC and VCE in the transistor circuit of Fig. 3.41. Assume that the transistor operates in the active mode and that β = 50.\" يعني المطلوب current المجمع وvoltage المجمع-المشع، ومعطى إن الترانزستور في الوضع النشط وبيتا ٥٠. النقطة: كلمة active mode معناها معادلة معروفة تقدر تستخدمها."
       }
      ]
     },
@@ -2064,17 +2064,17 @@
    "terms": [
     {
      "en": "Nodal analysis",
-     "ar": "تحليل العقد",
+     "ar": "تحليل nodes",
      "say": "نودال أناليسيس"
     },
     {
      "en": "Node voltage",
-     "ar": "جهد العقدة",
+     "ar": "voltage الnodesة",
      "say": "نود فولتج"
     },
     {
      "en": "Reference node",
-     "ar": "العقدة المرجعية",
+     "ar": "الnodesة المرجعية",
      "say": "ريفيرنس نود"
     },
     {
@@ -2094,12 +2094,12 @@
     },
     {
      "en": "Supernode",
-     "ar": "العقدة الكبرى",
+     "ar": "الnodesة الكبرى",
      "say": "سوبرنود"
     },
     {
      "en": "Voltage source",
-     "ar": "مصدر جهد",
+     "ar": "voltage source",
      "say": "فولتج سورس"
     },
     {
@@ -2109,7 +2109,7 @@
     },
     {
      "en": "Generalized node",
-     "ar": "عقدة معممة",
+     "ar": "nodesة معممة",
      "say": "جنرااليزد نود"
     },
     {
@@ -2120,66 +2120,76 @@
     {
      "en": ".KCLالنقطة",
      "ar": "KVLبدل",
-     "say": "وبعد تحليل العقد ،الطريقة التانية :تحليل الشبكة طريقة عامة تانية لتحليل الدواير ،وهي مبنية عىل"
+     "say": "وبعد nodal analysis ،الطريقة التانية :mesh analysis طريقة عامة تانية لتحليل الدواير ،وهي مبنية عىل"
     },
     {
      "en": "Mesh analysis",
-     "ar": "تحليل الشبكة",
+     "ar": "mesh analysis",
      "say": "ميش أناليسيس"
     },
     {
      "en": "Mesh",
-     "ar": "شبكة (حلقة بسيطة)",
+     "ar": "mesh (loop بسيطة)",
      "say": "ميش"
     }
    ],
    "summary": [
-    "تحليل العقد بيكتب KCL على العقد (n−1 معادلة)، وتحليل الشبكة بيكتب KVL على الشبكات.",
-    "والعقدة/الشبكة الكبرى بتحل مشكلة المصدر اللي بين عقدتين أو المشترك بين شبكتين."
+    "الطريقتين مبنيين على Ohm و KCL و KVL — مفيش قانون جديد.",
+    "Nodal: المجهول هو node voltage · Mesh: المجهول هو mesh current.",
+    "كل node أو mesh = معادلة واحدة.",
+    "المصدر المشترك بيعمل supernode أو supermesh.",
+    "بعد التدريب بتكتب المعادلات من شكل الدايرة على طول — by inspection."
    ],
    "key": [
-    "المرجع = صفر فولت، وعدد معادلات العقد = n−1.",
-    "العقدة الكبرى: KCL + معادلة فرق الجهد.",
-    "الشبكة الكبرى: KVL + KCL على الفرع المشترك.",
-    "Gkk وGkj — المعادلات بالنظر.",
-    "اختار الطريقة بأقل عدد معادلات."
+    "Ohm's law: v = iR · conductance G = 1/R in siemens (S).",
+    "KCL: the algebraic sum of currents leaving a node = 0.",
+    "KVL: the algebraic sum of voltages around a closed loop = 0.",
+    "Reference node = 0 V · number of nodal equations = n − 1.",
+    "Current between two nodes: i = (v₁ − v₂) / R.",
+    "Node equation: (sum of conductances at node k)·vₖ − Σ Gₖⱼ vⱼ = Σ source currents entering.",
+    "Supernode: a voltage source between two nodes → KCL on both nodes + v₂ − v₁ = V.",
+    "Mesh = a loop with no loop inside it · number of mesh equations = m.",
+    "Mesh equation: (sum of resistances in mesh k)·iₖ − Σ Rₖⱼ iⱼ = Σ voltage sources in the mesh.",
+    "Supermesh: a current source shared by two meshes → KVL on the outer path + i₂ − i₁ = I.",
+    "Voltage across a resistor is positive in the direction of the current.",
+    "Choice: nodal when n − 1 < m · mesh when m < n − 1 — the answer is the same."
    ],
    "quiz": [
     {
-     "q": "التحليل العقدي بيستخدم أنهي قانون؟",
+     "q": "الnodal analysisي بيستخدم أنهي قانون؟",
      "o": [
       "KCL",
       "KVL",
-      "قانون القدرة",
+      "قانون power",
       "قانون أوم لوحده"
      ],
      "a": 0,
-     "why": "العقد بتحل بقانون التيار KCL."
+     "why": "nodes بتحل بقانون current KCL."
     },
     {
-     "q": "جهد العقدة المرجعية كام؟",
+     "q": "voltage the reference node كام؟",
      "o": [
       "صفر",
-      "جهد المصدر",
+      "voltage المصدر",
       "واحد فولت",
       "مش معروف"
      ],
      "a": 0,
-     "why": "العقدة المرجعية بتتوصل بالأرض وجهدها صفر."
+     "why": "the reference node بتتوصل بالأرض وvoltageها صفر."
     },
     {
-     "q": "مصدر جهد بين عقدتين مش متوصلين بالأرض؟",
+     "q": "voltage source بين two nodes مش متوصلين بالأرض؟",
      "o": [
-      "عقدة مركبة Supernode",
+      "node مركبة Supernode",
       "نلغيه",
-      "نحوله مقاومة",
+      "نحوله resistance",
       "نعتبره أرضي"
      ],
      "a": 0,
-     "why": "بنتعامل معاه كعقدة مركبة."
+     "why": "بنتعامل معاه كnode مركبة."
     },
     {
-     "q": "دايرة فيها 4 عقد، عدد معادلات تحليل العقد كام؟",
+     "q": "دايرة فيها 4 nodes، عدد معادلات nodal analysis كام؟",
      "o": [
       "3",
       "4",
@@ -2187,14 +2197,14 @@
       "2"
      ],
      "a": 0,
-     "why": "عقدة مرجعية + معادلة لكل عقدة غير مرجعية = n−1 = 3."
+     "why": "reference node + معادلة لكل node غير مرجعية = n−1 = 3."
     },
     {
-     "q": "إمتى تختار تحليل الشبكة؟",
+     "q": "إمتى تختار mesh analysis؟",
      "o": [
-      "لما عدد الشبكات أقل من عدد معادلات العقد",
+      "لما عدد meshes أقل من عدد nodal equations",
       "لما الدايرة فيها مكثفات",
-      "لما التيار متغير",
+      "لما current متغير",
       "لما مفيش مصدر"
      ],
      "a": 0,
@@ -2205,52 +2215,67 @@
     {
      "t": 0,
      "time": "0:00",
-     "title": "ليه طرق التحليل"
+     "title": "ليه طرق التحليل — Methods of Analysis"
     },
     {
-     "t": 53.4,
-     "time": "0:53",
-     "title": "خطوات تحليل العقد"
+     "t": 37.1,
+     "time": "0:37",
+     "title": "خطوات Nodal Analysis"
     },
     {
-     "t": 105.9,
-     "time": "1:45",
-     "title": "مثال محلول على العقد"
+     "t": 73.9,
+     "time": "1:13",
+     "title": "مثال محلول على Nodal Analysis"
     },
     {
-     "t": 161.1,
-     "time": "2:41",
-     "title": "العقدة الكبرى — Supernode"
+     "t": 113.4,
+     "time": "1:53",
+     "title": "Supernode — الnodesة الكبرى"
     },
     {
-     "t": 204.9,
-     "time": "3:24",
-     "title": "تحليل الشبكة — Mesh"
+     "t": 147.1,
+     "time": "2:27",
+     "title": "Mesh Analysis — mesh analysis"
     },
     {
-     "t": 247.0,
-     "time": "4:06",
-     "title": "الشبكة الكبرى — Supermesh"
+     "t": 182.8,
+     "time": "3:02",
+     "title": "Supermesh — the supermesh"
     },
     {
-     "t": 296.4,
-     "time": "4:56",
-     "title": "كتابة المعادلات بالنظر"
+     "t": 211.5,
+     "time": "3:31",
+     "title": "كتابة المعادلات بالنظر — by Inspection"
     },
     {
-     "t": 346.2,
+     "t": 249.4,
+     "time": "4:09",
+     "title": "Nodal ولا Mesh؟"
+    },
+    {
+     "t": 277.7,
+     "time": "4:37",
+     "title": "تطبيق: DC analysis لدواير الترانزستور"
+    },
+    {
+     "t": 301.1,
+     "time": "5:01",
+     "title": "أهم النقاط (1/3)"
+    },
+    {
+     "t": 318.1,
+     "time": "5:18",
+     "title": "أهم النقاط (2/3)"
+    },
+    {
+     "t": 335.1,
+     "time": "5:35",
+     "title": "أهم النقاط (3/3)"
+    },
+    {
+     "t": 346.1,
      "time": "5:46",
-     "title": "إزاي تختار بين الطريقتين"
-    },
-    {
-     "t": 399.7,
-     "time": "6:39",
-     "title": "تطبيق: دواير الترانزستور بالتيار المستمر"
-    },
-    {
-     "t": 450.2,
-     "time": "7:30",
-     "title": "أسئلة نهاية المحاضرة (من الملف)"
+     "title": "الخلاصة"
     }
    ]
   },

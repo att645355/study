@@ -785,8 +785,163 @@ u1_next:()=>wrap(`
  ${T(320,290,'الملف: الفصل الأول = اللغة اللي هتكلمها لباقي المادة',C.gr,12)}`)
 });
 
+/* ===== Ch.3 — Methods of Analysis : board figures (English labels only) ===== */
+Object.assign(FIG,{
+
+u3_overview:()=>wrap(`
+ ${T(320,28,'No new law — a systematic way to apply Ohm + Kirchhoff',C.am,17)}
+ ${R(200,46,240,42,'#12303f',2.2,'#0d2231',10)}
+ ${T(320,73,'Ohm  ·  KCL  ·  KVL',C.cy,17)}
+ ${L(320,88,320,104,C.gr,2)}${L(235,104,405,104,C.gr,2)}${L(235,104,235,120,C.gr,2)}${L(405,104,405,120,C.gr,2)}
+ ${R(46,120,262,164,C.cy,2.8,'#0b1a26',16)}
+ ${T(177,152,'Nodal analysis',C.cy,21)}
+ ${T(177,182,'KCL at every node',C.wh,15)}
+ ${T(177,210,'unknowns: node voltages',C.gr,13)}
+ ${T(177,234,'v₁ , v₂ , … , v₍ₙ₋₁₎',C.wh,15)}
+ ${T(177,262,'n − 1 equations',C.ok,15)}
+ ${R(332,120,262,164,C.vi,2.8,'#140f26',16)}
+ ${T(463,152,'Mesh analysis',C.vi,21)}
+ ${T(463,182,'KVL around every mesh',C.wh,15)}
+ ${T(463,210,'unknowns: mesh currents',C.gr,13)}
+ ${T(463,234,'i₁ , i₂ , … , iₘ',C.wh,15)}
+ ${T(463,262,'m equations',C.ok,15)}
+ ${T(320,312,'Both give the same answer — take the one with fewer unknowns',C.gr,13)}
+ ${T(320,342,'Chapter 3 — Methods of Analysis',C.dim,12)}`),
+
+u3_nodal_steps:()=>wrap(`
+ ${T(320,30,'Nodal analysis — four steps',C.am,18)}
+ ${[['1','Pick a reference node','its voltage is 0 V — usually the bottom node'],
+    ['2','Label the other nodes','v₁ , v₂ , … , v₍ₙ₋₁₎ against that reference'],
+    ['3','Write KCL at each non-reference node','currents leaving = currents entering'],
+    ['4','Solve the n − 1 equations','conductances → G v = i']]
+  .map((s,i)=>{const y=84+i*62;
+   return Ci(56,y,20,'#12303f',2.4,'#0f2a3a')+T(56,y+7,s[0],C.cy,18)+
+     T(92,y+1,s[1],C.wh,17,'start')+T(92,y+24,s[2],C.gr,13,'start')+
+     (i<3?L(56,y+24,56,y+40,C.dim,2):'');}).join('')}
+ ${T(320,336,'Every non-reference node gives exactly one equation',C.gr,12)}`),
+
+u3_nodal_example:()=>wrap(`
+ ${T(320,26,'Solved by nodal analysis — two unknowns, two equations',C.am,16)}
+ ${L(60,80,300,80,C.wh)}${L(60,80,60,124,C.wh)}${L(60,196,60,240,C.wh)}
+ ${L(60,240,340,240,C.wh)}
+ ${Ci(110,80,8,C.cy)}${T(110,58,'v₁',C.cy,16)}${Ci(300,80,8,C.cy)}${T(300,58,'v₂',C.cy,16)}
+ ${L(110,80,110,130,C.wh)}${RESV(110,130,56)}${L(110,186,110,240,C.wh)}
+ ${L(300,80,300,130,C.wh)}${RESV(300,130,56)}${L(300,186,300,240,C.wh)}
+ ${T(136,164,'8 Ω',C.wh,14,'start')}${T(326,164,'6 Ω',C.wh,14,'start')}
+ ${L(110,80,150,80,C.wh)}${RES(150,80,56)}${L(206,80,300,80,C.wh)}${T(178,62,'4 Ω',C.wh,14)}
+ ${AR(60,196,60,128,C.am)}${T(36,166,'3 A',C.am,15)}
+ ${Ci(340,240,7,C.gr)}${T(340,268,'reference — 0 V',C.gr,12)}
+ ${T(430,74,'KCL at node 1',C.cy,15,'start')}
+ ${T(430,102,'0.375 v₁ − 0.25 v₂ = 3',C.wh,15,'start')}
+ ${T(430,148,'KCL at node 2',C.cy,15,'start')}
+ ${T(430,176,'−0.25 v₁ + 0.4167 v₂ = 0',C.wh,15,'start')}
+ ${T(430,226,'v₁ = 13.33 V',C.ok,17,'start')}
+ ${T(430,254,'v₂ = 8 V',C.ok,17,'start')}
+ ${T(430,296,'i(8 Ω) = 1.67 A  ·  i(4 Ω) = 1.33 A  ·  i(6 Ω) = 1.33 A',C.gr,12,'start')}
+ ${T(320,332,'Check: currents leaving node 1 = 3 A from the source',C.gr,12)}`),
+
+u3_supernode:()=>wrap(`
+ ${T(320,28,'Supernode — a voltage source sits between two nodes',C.am,17)}
+ ${L(120,96,520,96,C.wh)}${L(120,96,120,270,C.wh)}${L(520,96,520,270,C.wh)}${L(120,270,520,270,C.wh)}
+ ${Ci(190,96,9,C.cy)}${T(190,74,'v₁',C.cy,16)}${Ci(450,96,9,C.cy)}${T(450,74,'v₂',C.cy,16)}
+ ${Ci(190,270,7,C.gr)}${Ci(450,270,7,C.gr)}
+ ${R(268,80,84,32,C.am,2.4,'#2a2210',8)}${T(310,103,'5 V',C.am,15)}
+ ${R(150,96,330,174,C.am,2.6,'none',18)}
+ ${T(315,190,'supernode = both nodes together',C.am,15)}
+ ${T(315,216,'KCL on the supernode',C.wh,14)}
+ ${T(315,242,'plus the constraint  v₂ − v₁ = 5',C.ok,14)}
+ ${L(190,96,190,120,C.wh)}${RESV(190,120,54)}${L(190,174,190,270,C.wh)}
+ ${L(450,96,450,120,C.wh)}${RESV(450,120,54)}${L(450,174,450,270,C.wh)}
+ ${T(320,306,'The source gives the equation the node alone cannot',C.gr,12)}
+ ${T(320,336,'n − 1 KCL equations + one source equation per supernode',C.dim,12)}`),
+
+u3_mesh:()=>wrap(`
+ ${T(320,26,'Mesh analysis — one KVL per mesh',C.am,17)}
+ ${L(90,80,550,80,C.wh)}${L(90,80,90,290,C.wh)}${L(550,80,550,290,C.wh)}${L(90,290,550,290,C.wh)}
+ ${L(320,80,320,290,C.wh)}
+ ${RES(160,80,56)}${RES(390,80,56)}${T(188,60,'R₁',C.wh,14)}${T(418,60,'R₂',C.wh,14)}
+ ${RES(90,160,56)}${RES(550,160,56)}${T(66,160,'R₃',C.wh,14,'end')}${T(574,160,'R₄',C.wh,14,'start')}
+ ${RESV(320,150,56)}${T(344,182,'R₅',C.wh,14,'start')}
+ ${T(210,190,'i₁',C.cy,19)}${T(430,190,'i₂',C.cy,19)}
+ ${P('M170,150 q34,32 0,64',C.cy,2.4)}${P('M390,150 q34,32 0,64',C.cy,2.4)}
+ ${T(320,236,'clockwise by convention',C.gr,12)}
+ ${T(320,318,'Mesh 1:  −Vₛ + R₁ i₁ + R₅(i₁ − i₂) = 0',C.wh,14)}
+ ${T(320,342,'Mesh 2:  R₅(i₂ − i₁) + R₂ i₂ + R₄ i₂ = 0',C.wh,14)}`),
+
+u3_supermesh:()=>wrap(`
+ ${T(320,26,'Supermesh — a current source shared by two meshes',C.am,17)}
+ ${L(90,80,550,80,C.wh)}${L(90,80,90,290,C.wh)}${L(550,80,550,290,C.wh)}${L(90,290,550,290,C.wh)}
+ ${L(320,80,320,290,C.wh)}
+ ${RES(160,80,56)}${RES(390,80,56)}
+ ${AR(320,214,320,150,C.am)}
+ ${T(348,190,'I = 4 A',C.am,14,'start')}
+ ${T(210,190,'i₁',C.cy,19)}${T(430,190,'i₂',C.cy,19)}
+ ${R(120,80,400,210,C.ok,2.4,'none',18)}
+ ${T(320,246,'supermesh = the outer path',C.ok,15)}
+ ${T(320,318,'KVL around the outer path, skipping the current source',C.wh,14)}
+ ${T(320,342,'plus the constraint  i₂ − i₁ = 4',C.ok,14)}`),
+
+u3_matrix:()=>wrap(`
+ ${T(320,30,'Writing the equations by inspection',C.am,17)}
+ ${T(170,104,'G v = i',C.cy,24)}
+ ${[0,1,2].map(r=>[0,1,2].map(c=>R(96+c*56,132+r*50,50,42,c===r?'#12303f':C.dim,c===r?2.6:2,c===r?'#12303f':'none',8)).join('')).join('')}
+ ${[0,1,2].map(r=>[0,1,2].map(c=>T(121+c*56,160+r*50,'G'+(r+1)+(c+1),c===r?C.cy:C.wh,15)).join('')).join('')}
+ ${T(300,160,'v₁',C.vi,17)}${T(300,210,'v₂',C.vi,17)}${T(300,260,'v₃',C.vi,17)}
+ ${T(430,110,'=  i',C.cy,20)}
+ ${T(430,150,'sum of source currents',C.wh,13,'start')}
+ ${T(430,174,'entering each node',C.wh,13,'start')}
+ ${L(400,196,620,196,C.dim,2)}
+ ${T(430,222,'diagonal  Gkk',C.cy,14,'start')}
+ ${T(430,246,'sum of conductances at node k',C.gr,13,'start')}
+ ${T(430,278,'off-diagonal  Gjk',C.vi,14,'start')}
+ ${T(430,302,'minus the conductance between j and k',C.gr,13,'start')}
+ ${T(320,340,'Build the matrix straight from the circuit — no algebra needed',C.gr,12)}`),
+
+u3_compare:()=>wrap(`
+ ${T(320,28,'Which method? Count the unknowns',C.am,18)}
+ ${R(40,52,262,206,C.cy,2.8,'#0b1a26',16)}
+ ${T(171,84,'Nodal',C.cy,20)}
+ ${T(171,114,'use it when  n − 1 < m',C.wh,14)}
+ ${T(171,146,'nodes fewer than meshes',C.gr,13)}
+ ${T(171,176,'mostly current sources',C.gr,13)}
+ ${T(171,206,'equations are KCL',C.gr,13)}
+ ${T(171,238,'unknowns: voltages',C.ok,14)}
+ ${R(338,52,262,206,C.vi,2.8,'#140f26',16)}
+ ${T(469,84,'Mesh',C.vi,20)}
+ ${T(469,114,'use it when  m < n − 1',C.wh,14)}
+ ${T(469,146,'meshes fewer than nodes',C.gr,13)}
+ ${T(469,176,'mostly voltage sources',C.gr,13)}
+ ${T(469,206,'equations are KVL',C.gr,13)}
+ ${T(469,238,'unknowns: currents',C.ok,14)}
+ ${T(320,292,'Both are built on Ohm + KCL + KVL — same answer, less work',C.gr,13)}
+ ${T(320,322,'A voltage source between nodes → supernode · a shared current source → supermesh',C.dim,12)}`),
+
+u3_dcapp:()=>wrap(`
+ ${T(320,26,'Same method on a transistor DC bias circuit',C.am,16)}
+ ${L(80,66,470,66,C.wh)}${T(56,70,'V',C.am,15,'end')}${T(56,88,'CC',C.am,10,'end')}
+ ${L(150,66,150,110,C.wh)}${RESV(150,110,56)}${L(150,166,150,196,C.wh)}
+ ${T(176,140,'R',C.wh,14,'start')}${T(196,140,'C',C.wh,11,'start')}
+ ${L(330,66,330,110,C.wh)}${RESV(330,110,56)}${L(330,166,330,196,C.wh)}
+ ${T(356,140,'R',C.wh,14,'start')}${T(376,140,'B',C.wh,11,'start')}
+ ${L(150,196,330,196,C.wh)}${Ci(240,196,9,C.cy)}${T(240,176,'B',C.cy,15)}
+ ${L(240,196,240,214,C.wh)}
+ ${L(214,214,266,214,C.wh,3)}${L(240,214,240,250,C.wh)}
+ ${AR(268,232,240,214,C.wh,2.2)}${AR(240,214,212,232,C.wh,2.2)}
+ ${L(240,250,240,282,C.wh)}${RESV(240,282,54)}${L(240,336,240,344,C.wh)}
+ ${T(266,306,'R',C.wh,14,'start')}${T(286,306,'E',C.wh,11,'start')}
+ ${L(240,344,300,344,C.wh)}${L(300,344,300,340,C.wh,3)}${L(288,340,312,340,C.wh,3)}${L(294,352,306,352,C.wh,2.4)}
+ ${T(430,120,'KCL at node B',C.cy,15,'start')}
+ ${T(430,150,'gives V',C.wh,14,'start')}${T(478,150,'B',C.wh,10,'start')}
+ ${T(430,182,'then  I',C.wh,14,'start')}${T(478,182,'B',C.wh,10,'start')}
+ ${T(500,182,'→ I',C.wh,14,'start')}${T(540,182,'C',C.wh,10,'start')}
+ ${T(430,214,'= β I',C.wh,14,'start')}${T(478,214,'B',C.wh,10,'start')}
+ ${T(430,258,'one node, one equation',C.ok,14,'start')}
+ ${T(320,348,'DC analysis first — every later AC result rests on it',C.gr,12)}`)
+});
+
 function renderFig(vis){
   if(!vis) return '';
+  if(typeof vis==='string') vis={k:vis};
   const f=FIG[vis.k]||FIG.map;
   return f(vis.p||{});
 }
