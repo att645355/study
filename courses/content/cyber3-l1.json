@@ -3121,6 +3121,839 @@
      "e_ar": "الـauthentication هوية، والـauthorization إذن."
     }
    ]
+  },
+  {
+   "n": 8,
+   "t": "الروابط الخبيثة والتصيّد",
+   "d": "تشريح اللينك · punycode · علامات الإيميل · dig وRDAP · الدفاع",
+   "dur": "3:23",
+   "ready": true,
+   "v": "media/cy3/l8.mp4",
+   "poster": "media/cy3/l8-poster.jpg",
+   "cc": "media/cy3/l8.vtt",
+   "thumb": "media/cy3/l8-thumb.jpg",
+   "read": [
+    {
+     "h": "التصيّد: هجوم على الإنسان مش على الكود",
+     "p": [
+      "كل الدروس اللي فاتت كانت عن ثغرة في تطبيق. التصيّد مختلف: مفيش ثغرة. المهاجم بيستغل إنك إنسان: بتثق، وبتستعجل، وبتتعامل مع سياق حقيقي (شحنة، فاتورة، حساب هيتقفل).",
+      "الهدف دايمًا حاجة واحدة: تخليك تعمل إجراء — تدخل بيانات، تفتح مرفق، توافق على تحويل، أو تثبّت حاجة.",
+      "وعشان كده الدفاع هنا مش في الكود، ده في العادة: إزاي تقرا رسالة، وإزاي تفحص لينك، وإيه اللي متعملهوش أبدًا."
+     ],
+     "src": "NIST SP 800-50 / CISA — Phishing Guidance + OWASP — Phishing"
+    },
+    {
+     "h": "تشريح اللينك: مين الدومين الحقيقي",
+     "p": [
+      "اللينك = scheme (https) + host + path. الـ host هو أول جزء بعد الـ scheme وقبل أول سلاش. كل اللي بعده مسار.",
+      "أي حاجة قبل الـ host هي ساب-دومين، وأي حد يقدر يضيف ساب-دومين على دومينه. فـ paypal.com.secure-login.example كله ساب-دومينات على دومين اسمه example.",
+      "وفيه خدعة تانية: علامة @ في اللينك. كل اللي قبلها اسم مستخدم، والدومين الحقيقي بعدها.",
+      "القاعدة: اقرا من الآخر للبداية — الدومين الحقيقي هو آخر جزء قبل المسار."
+     ],
+     "src": "MDN — What is a URL + OWASP — Phishing (URL obfuscation)"
+    },
+    {
+     "h": "الحروف المتشابهة والـpunycode",
+     "p": [
+      "فيه حروف في أبجديات تانية شكلها مطابق للحروف اللاتينية: а السيريلي مقابل a اللاتيني. الدومين بيبان صح للعين ومش هو.",
+      "المتصفح بيعرض الشكل المقروء، لكن الاسم الحقيقي في DNS هو صيغة punycode اللي بتبدأ بـxn--. لو الدومين فيه xn-- وانت مش متوقع ده، ده سبب كافي تقف.",
+      "وقاعدة عملية: انسخ الـ host والصقه في مكان تقراه حرف حرف، أو استخدم أداة تحويل للـpunycode."
+     ],
+     "src": "ICANN — IDN and Punycode + Unicode Technical Standard #46"
+    },
+    {
+     "h": "علامات الإيميل",
+     "p": [
+      "display name مش العنوان: ممكن يكون مكتوب «البنك الأهلي» والعنوان @mail-random.example.",
+      "Reply-To ممكن يودي على صندوق تاني غير المرسل، والرد بيروح للمهاجم.",
+      "نص اللينك مش الوجهة: المكتوب example.com ومكانش href بيروح لمكان تاني. (على الموبايل بتشوف الوجهة بالضغط المطوّل.)",
+      "المرفق: ملف بيلبس أيقونة PDF وهو تنفيذي، أو ملف بيطلب «تفعيل الماكرو».",
+      "والاستعجال: مهلة قصيرة، تهديد بإغلاق الحساب، سرية، أو تحية عامة «عزيزي العميل».",
+      "علامة واحدة إشارة، واتنين معناهم قف."
+     ],
+     "src": "CISA — Recognizing and Avoiding Phishing + Google — Avoid and report phishing"
+    },
+    {
+     "h": "الفحص بأوامر حقيقية",
+     "p": [
+      "dig example.com: الدومين موجود؟ وبيرجع أنهي عناوين؟",
+      "dig example.com TXT: ريكورد SPF بيقول أنهي سيرفرات مسموح لها تبعت باسم الدومين ده.",
+      "RDAP (rdap.org/domain/<domain>): تاريخ تسجيل الدومين. دومين عمره أيام في رسالة من «البنك» = إشارة قوية.",
+      "الشهادة: openssl s_client بيعرض الشهادة وتواريخها — الشهادة بتقول صاحب الدومين، مش إنه أمين.",
+      "ولو لازم تفتح اللينك، افتحه في بيئة معزولة (جهاز افتراضي أو sandbox)، مش على جهازك الأساسي."
+     ],
+     "src": "ICANN RDAP + RFC 7208 (SPF) + OpenSSL s_client"
+    },
+    {
+     "h": "الدفاع اللي بيمشي معاك",
+     "p": [
+      "متدوسش على لينك من رسالة: افتح التطبيق الرسمي أو اكتب العنوان بنفسك أو استخدم bookmark.",
+      "أي طلب فلوس أو بيانات: تحقق بقناة تانية، برقم أو عنوان إنت عارفه — مش رقم موجود في الرسالة.",
+      "متدخلش كلمة سر في صفحة وصلت لها من لينك. لو دخلت، غيّرها فورًا من التطبيق الرسمي.",
+      "شغّل MFA أو passkey: حتى لو الكلمة اتسربت، الدخول بيقف.",
+      "وبلّغ عن الرسالة — بتحمي غيرك، وبتساعد في إغلاق الحملة."
+     ],
+     "src": "CISA — Phishing Guidance (Report, Verify, MFA) + NIST SP 800-63B"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "فك اللينك: الـhost مش اللي باين",
+     "src": "$ python3 url.py\nhost : paypal.com.secure-login.example\npath : /verify\n\n# المثال معطّل (hxxps) · الدومين الحقيقي = example\n# paypal.com هنا ساب-دومين · أي حد يضيفه"
+    },
+    {
+     "lang": "terminal",
+     "title": "الحروف المتشابهة: الشكل الحقيقي",
+     "src": "$ python3 idna.py\ndisplay : аpple.com\npunycode: xn--pple-43d.com\n\n# الشكل اللي المتصفح بيوريك = أبل\n# الاسم الحقيقي = xn--pple-43d.com"
+    },
+    {
+     "lang": "terminal",
+     "title": "SPF: مين مسموح له يبعت باسم الدومين",
+     "src": "$ dig example.com TXT +short\n\"v=spf1 -all\"\n\"_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9\"\n\n# v=spf1 -all = مفيش سيرفر مسموح\n# الدومين ده مش بيبعت بريد أصلاً"
+    },
+    {
+     "lang": "terminal",
+     "title": "عمر الدومين من RDAP",
+     "src": "$ curl -sL https://rdap.org/domain/example.com | jq -r .events[]\nregistration 1995-08-14T04:00:00Z\nexpiration 2027-08-13T04:00:00Z\nlast changed 2026-08-14T08:01:43Z\n\n# تاريخ التسجيل = عمر الدومين\n# دومين جديد في رسالة «بنك» = إشارة"
+    }
+   ],
+   "bullets": [
+    "{{phishing}} = هجوم على الإنسان · مش ثغرة في الكود.",
+    "السلاح: {{trust}} · {{urgency}} · {{context}}.",
+    "الدومين الحقيقي = أول جزء بعد {{scheme}} وقبل أول {{/}}.",
+    "{{paypal.com.evil.example}} → الدومين الحقيقي {{example}}.",
+    "أي حاجة قبل الدومين = {{subdomain}} · وأي حد يقدر يضيفها.",
+    "{{@}} في اللينك = اللي قبله {{username}} مش دومين.",
+    "{{homoglyph}} = حرف شبه اللاتيني · {{а}} مش {{a}}.",
+    "{{punycode}} = {{xn--}} · الشكل الحقيقي اللي المتصفح بيخفيه.",
+    "علامات الإيميل: {{display name}} · {{Reply-To}} · {{link text}} · {{attachment}} · {{urgency}}.",
+    "{{SPF}} / {{DKIM}} / {{DMARC}} = مين مسموح له يبعت باسم الدومين.",
+    "{{dig}} للدومين · {{dig TXT}} لـ{{SPF}} · {{RDAP}} لعمر الدومين.",
+    "دومين عمره أيام = إشارة قوية.",
+    "الشهادة بتقول صاحب الدومين · مش إنه أمين.",
+    "الفحص في {{sandbox}} · مش على جهازك.",
+    "الدفاع: متضغطش من الرسالة · اكتب العنوان بنفسك.",
+    "أي طلب فلوس: تحقق بقناة تانية برقم معروف.",
+    "متدخلش كلمة سر في صفحة وصلت من لينك.",
+    "{{MFA}} / {{passkey}} + بلّغ عن الرسالة."
+   ],
+   "sum": [
+    "{{phishing}} بيستهدفك إنت",
+    "اللينك بيتقري من {{host}}",
+    "{{subdomain}} مش دومين",
+    "{{punycode}} و{{homoglyph}} بيخدعوا العين",
+    "{{SPF}} و{{RDAP}} أدوات فحص",
+    "افحص قبل ما تدوس · وفي {{sandbox}}",
+    "اكتب العنوان بنفسك",
+    "الاستعجال نفسه إشارة"
+   ],
+   "terms": [
+    [
+     "phishing",
+     "تصيّد",
+     "فيشينج",
+     "رسالة بتستدرجك لتدخل بيانات أو تفتح حاجة"
+    ],
+    [
+     "spear phishing",
+     "تصيّد موجّه",
+     "سبير فيشينج",
+     "رسالة مخصصة لشخص معين بمعلومات عنه"
+    ],
+    [
+     "homoglyph",
+     "حرف متشابه",
+     "هوموجليف",
+     "حرف من أبجدية تانية شبه الحرف اللاتيني"
+    ],
+    [
+     "punycode",
+     "صيغة الدومين الحقيقية",
+     "پوني كود",
+     "الصيغة اللي بتبدأ بـxn-- للدومينات غير اللاتينية"
+    ],
+    [
+     "subdomain",
+     "نطاق فرعي",
+     "ساب دومين",
+     "جزء قبل الدومين الرئيسي وأي حد يضيفه"
+    ],
+    [
+     "SPF",
+     "ريكورد المرسلين",
+     "إس بي إف",
+     "ريكورد بيحدد مين مسموح له يبعت باسم الدومين"
+    ],
+    [
+     "DKIM",
+     "توقيع الرسالة",
+     "دي كي آي إم",
+     "توقيع رقمي بيتحقق من مصدر الرسالة"
+    ],
+    [
+     "DMARC",
+     "سياسة البريد",
+     "دي مارك",
+     "سياسة بتحدد اللي يحصل لو SPF أو DKIM فشل"
+    ],
+    [
+     "RDAP",
+     "بيانات تسجيل الدومين",
+     "آر دي إيه بي",
+     "خدمة بتوريك تاريخ تسجيل الدومين"
+    ],
+    [
+     "sandbox",
+     "بيئة معزولة",
+     "ساندبوكس",
+     "مكان بتفتح فيه الملفات المشبوهة بأمان"
+    ],
+    [
+     "Reply-To",
+     "عنوان الرد",
+     "ريبلاي تو",
+     "هيدر بيحدد الرد بيروح فين"
+    ],
+    [
+     "display name",
+     "اسم العرض",
+     "ديسبلاي نيم",
+     "الاسم اللي بيبان — مش العنوان الحقيقي"
+    ],
+    [
+     "macro",
+     "ماكرو",
+     "ماكرو",
+     "كود بيتنفذ جوه ملف Office"
+    ],
+    [
+     "MFA",
+     "تحقق متعدد",
+     "إم إف إيه",
+     "أكتر من عامل تحقق"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is the real domain in paypal.com.secure-login.example?",
+     "q_en": "What is the real domain in paypal.com.secure-login.example?",
+     "q_ar": "الدومين الحقيقي في paypal.com.secure-login.example إيه؟",
+     "o": [
+      "paypal.com",
+      "secure-login.example",
+      "example",
+      "paypal.com.secure-login.example"
+     ],
+     "o_en": [
+      "paypal.com",
+      "secure-login.example",
+      "example",
+      "paypal.com.secure-login.example"
+     ],
+     "a": 2,
+     "e": "The host is read right to left: example is the registered domain, the rest are subdomains.",
+     "e_en": "The host is read right to left: example is the registered domain, the rest are subdomains.",
+     "e_ar": "الـhost بيتقري من الآخر: example هو الدومين المسجل، والباقي ساب-دومينات."
+    },
+    {
+     "q": "Where does the host start in a URL?",
+     "q_en": "Where does the host start in a URL?",
+     "q_ar": "الـhost بيبدأ فين في اللينك؟",
+     "o": [
+      "After the last slash",
+      "Right after the scheme, before the first slash",
+      "After the query string",
+      "After the @ sign"
+     ],
+     "o_en": [
+      "After the last slash",
+      "Right after the scheme, before the first slash",
+      "After the query string",
+      "After the @ sign"
+     ],
+     "a": 1,
+     "e": "Scheme, then host, then path. Anything before the host is a subdomain.",
+     "e_en": "Scheme, then host, then path. Anything before the host is a subdomain.",
+     "e_ar": "البروتوكول، وبعده الـhost، وبعده المسار. وأي حاجة قبله ساب-دومين."
+    },
+    {
+     "q": "What does punycode look like?",
+     "q_en": "What does punycode look like?",
+     "q_ar": "الـpunycode شكله إيه؟",
+     "o": [
+      "Starts with www",
+      "Starts with xn--",
+      "Ends with .com",
+      "Contains a port number"
+     ],
+     "o_en": [
+      "Starts with www",
+      "Starts with xn--",
+      "Ends with .com",
+      "Contains a port number"
+     ],
+     "a": 1,
+     "e": "A domain with non-Latin letters is encoded as xn--..., and the browser hides it.",
+     "e_en": "A domain with non-Latin letters is encoded as xn--..., and the browser hides it.",
+     "e_ar": "الدومين بحروف غير لاتينية بيتحول لصيغة xn--، والمتصفح بيخفيها."
+    },
+    {
+     "q": "In a URL, what is everything before the @ sign?",
+     "q_en": "In a URL, what is everything before the @ sign?",
+     "q_ar": "في اللينك، اللي قبل علامة @ إيه؟",
+     "o": [
+      "The domain",
+      "A username",
+      "The port",
+      "The path"
+     ],
+     "o_en": [
+      "The domain",
+      "A username",
+      "The port",
+      "The path"
+     ],
+     "a": 1,
+     "e": "The @ sign separates credentials from the host; the host is what follows it.",
+     "e_en": "The @ sign separates credentials from the host; the host is what follows it.",
+     "e_ar": "علامة @ بتفصل بيانات المستخدم عن الـhost، والـhost هو اللي بعدها."
+    },
+    {
+     "q": "What does an SPF record tell you?",
+     "q_en": "What does an SPF record tell you?",
+     "q_ar": "ريكورد SPF بيقول إيه؟",
+     "o": [
+      "The website's certificate",
+      "Which servers may send mail for that domain",
+      "The domain's age",
+      "The server's location"
+     ],
+     "o_en": [
+      "The website's certificate",
+      "Which servers may send mail for that domain",
+      "The domain's age",
+      "The server's location"
+     ],
+     "a": 1,
+     "e": "SPF lists the servers allowed to send mail using that domain.",
+     "e_en": "SPF lists the servers allowed to send mail using that domain.",
+     "e_ar": "SPF بيحدد السيرفرات المسموح لها تبعت بريد باسم الدومين."
+    },
+    {
+     "q": "Why check a domain's registration date?",
+     "q_en": "Why check a domain's registration date?",
+     "q_ar": "ليه نفحص تاريخ تسجيل الدومين؟",
+     "o": [
+      "To see its traffic",
+      "A very new domain in a bank message is a strong signal",
+      "To find its IP",
+      "To check its TLS version"
+     ],
+     "o_en": [
+      "To see its traffic",
+      "A very new domain in a bank message is a strong signal",
+      "To find its IP",
+      "To check its TLS version"
+     ],
+     "a": 1,
+     "e": "Phishing domains are usually registered days before the campaign.",
+     "e_en": "Phishing domains are usually registered days before the campaign.",
+     "e_ar": "دومينات التصيّد عادةً بتتسجل أيام قبل الحملة."
+    },
+    {
+     "q": "Does a valid certificate prove the site is honest?",
+     "q_en": "Does a valid certificate prove the site is honest?",
+     "q_ar": "الشهادة السارية بتثبت إن الموقع أمين؟",
+     "o": [
+      "Yes",
+      "No, it only proves control of the domain",
+      "Yes, if it is EV",
+      "Only for banks"
+     ],
+     "o_en": [
+      "Yes",
+      "No, it only proves control of the domain",
+      "Yes, if it is EV",
+      "Only for banks"
+     ],
+     "a": 1,
+     "e": "A certificate binds a domain to a key; it says nothing about intent.",
+     "e_en": "A certificate binds a domain to a key; it says nothing about intent.",
+     "e_ar": "الشهادة بتربط الدومين بمفتاح، ومش بتقول حاجة عن النية."
+    },
+    {
+     "q": "What should you do with a payment request in an email?",
+     "q_en": "What should you do with a payment request in an email?",
+     "q_ar": "تعمل إيه في طلب تحويل جاي في إيميل؟",
+     "o": [
+      "Pay quickly to avoid delay",
+      "Verify through another channel using a known number",
+      "Reply asking for details",
+      "Forward it to a colleague"
+     ],
+     "o_en": [
+      "Pay quickly to avoid delay",
+      "Verify through another channel using a known number",
+      "Reply asking for details",
+      "Forward it to a colleague"
+     ],
+     "a": 1,
+     "e": "Verify out of band; the number in the message is part of the attack.",
+     "e_en": "Verify out of band; the number in the message is part of the attack.",
+     "e_ar": "التحقق بقناة تانية، لأن الرقم اللي في الرسالة جزء من الهجوم."
+    },
+    {
+     "q": "Where should you open a suspicious link if you must?",
+     "q_en": "Where should you open a suspicious link if you must?",
+     "q_ar": "لو لازم تفتح لينك مشبوه، تفتحه فين؟",
+     "o": [
+      "Your main browser",
+      "An isolated sandbox",
+      "Your phone",
+      "A private window"
+     ],
+     "o_en": [
+      "Your main browser",
+      "An isolated sandbox",
+      "Your phone",
+      "A private window"
+     ],
+     "a": 1,
+     "e": "An isolated environment contains the damage; a private window does not isolate anything.",
+     "e_en": "An isolated environment contains the damage; a private window does not isolate anything.",
+     "e_ar": "بيئة معزولة بتحتوي الضرر، أما النافذة الخاصة فمش بتعزل حاجة."
+    },
+    {
+     "q": "Two warning signs in one email mean:",
+     "q_en": "Two warning signs in one email mean:",
+     "q_ar": "إشارتين تحذير في إيميل واحد معناها:",
+     "o": [
+      "Nothing, keep going",
+      "Stop and verify",
+      "Reply to the sender",
+      "Open the attachment carefully"
+     ],
+     "o_en": [
+      "Nothing, keep going",
+      "Stop and verify",
+      "Reply to the sender",
+      "Open the attachment carefully"
+     ],
+     "a": 1,
+     "e": "One tell is a hint; two together is a stop sign.",
+     "e_en": "One tell is a hint; two together is a stop sign.",
+     "e_ar": "إشارة واحدة تنبيه، واتنين مع بعض معناهم قف."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "t": "تشيك ليست الأمان لأي تطبيق",
+   "d": "خمس طبقات: النقل · الهوية · المدخلات · الصلاحيات · التشغيل",
+   "dur": "2:39",
+   "ready": true,
+   "v": "media/cy3/l9.mp4",
+   "poster": "media/cy3/l9-poster.jpg",
+   "cc": "media/cy3/l9.vtt",
+   "thumb": "media/cy3/l9-thumb.jpg",
+   "read": [
+    {
+     "h": "الدرس الأخير: من الدروس لقايمة شغل",
+     "p": [
+      "المستوى ده كله كان أدوات: HTTPS، جلسات، كلمات سر، حقن، XSS، CSRF، IDOR، تصيّد. الدرس ده بيجمعهم في قايمة واحدة تمشي عليها قبل تسليم أي تطبيق.",
+      "القايمة خمس طبقات: النقل، والهوية، والمدخلات والمخرجات، والصلاحيات، والتشغيل. كل بند فيها اتجرب بأمر حقيقي في الدرس اللي جابه.",
+      "والقايمة مش بديل عن مراجعة كود — هي الحد الأدنى اللي أي تطبيق لازم يعديه."
+     ],
+     "src": "OWASP ASVS v4 + OWASP Top 10 (2021) + NIST SP 800-63B"
+    },
+    {
+     "h": "1 · النقل",
+     "p": [
+      "HTTPS على كل الصفحات، وتحويلة دائمة من HTTP لـHTTPS، وHSTS بـmax-age محترم وincludeSubDomains.",
+      "شهادة سارية ومطابقة للدومين، وسلسلتها كاملة.",
+      "مفيش mixed content: أي مورد من HTTP في صفحة HTTPS بيكسر الحماية.",
+      "الفحص: curl -I وشوف strict-transport-security وcontent-security-policy."
+     ],
+     "src": "OWASP — Transport Layer Security Cheat Sheet"
+    },
+    {
+     "h": "2 · الهوية والجلسة",
+     "p": [
+      "كلمات السر: hash + salt + خوارزمية بطيئة (bcrypt / Argon2id)، ومفيش تخزين نص.",
+      "MFA أو passkey متاح، والـ SMS مش الخيار الأول.",
+      "كوكي الجلسة: HttpOnly + Secure + SameSite، وsession id جديد بعد الدخول، ووقت انتهاء (idle وabsolute).",
+      "logout بيلغي الجلسة على السيرفر، وrate limiting على المحاولات، ورسالة خطأ عامة."
+     ],
+     "src": "OWASP — Session Management + Password Storage Cheat Sheets"
+    },
+    {
+     "h": "3 · المدخلات والمخرجات",
+     "p": [
+      "كل استعلام SQL بـparameterized queries، ومفيش بناء استعلام بلزق نص.",
+      "كل نص من المستخدم بيتعمل له output encoding حسب السياق (HTML / attribute / JS / URL)، وCSP بتحدد مصادر السكريبت.",
+      "الملفات المرفوعة: تحقق من النوع والحجم، تخزين بره مجلد الكود، وأسماء مولدة مش من المستخدم.",
+      "التحقق من المدخلات طبقة زيادة — مش بديل عن الترميز والـparameterized."
+     ],
+     "src": "OWASP — XSS Prevention + SQL Injection Prevention Cheat Sheets"
+    },
+    {
+     "h": "4 · الصلاحيات",
+     "p": [
+      "authorization على كل كائن على السيرفر: الكائن ده تابع للمستخدم ده؟",
+      "حساب الداتابيز بأقل صلاحية، ومفيش حساب root للتطبيق.",
+      "العمليات اللي بتغيّر حالة بتيجي بـPOST، ومعاها CSRF token، والكوكي SameSite.",
+      "العمليات الحساسة (تحويل، تغيير كلمة سر، حذف) بتطلب تأكيد تاني."
+     ],
+     "src": "OWASP — Authorization + CSRF Prevention Cheat Sheets"
+    },
+    {
+     "h": "5 · التشغيل",
+     "p": [
+      "تحديث المكتبات والاعتماديات بانتظام — معظم الاختراقات بتدخل من مكوّن قديم معروف ثغرته.",
+      "سجلات فيها مين عمل إيه وامتى ومن فين، ومراقبة لمحاولات الوصول الغريبة (خصوصًا كائنات مش بتاعت المستخدم).",
+      "نسخ احتياطي متجرب دوريًا — نسخة مش اتجربت مش نسخة.",
+      "رسائل خطأ عامة للمستخدم، والتفاصيل في السجل بس."
+     ],
+     "src": "OWASP — Logging Cheat Sheet + OWASP Top 10 A06:2021 (Vulnerable Components)"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "فحص الهيدرز: أول أمر في القايمة",
+     "src": "$ curl -sI https://github.com | grep -Ei \"strict|x-frame|x-content\"\nstrict-transport-security: max-age=31536000; includeSubd\nx-frame-options: deny\nx-content-type-options: nosniff\n\n$ ... | grep -i content-security\ncontent-security-policy: default-src 'none'; base-uri 's"
+    },
+    {
+     "lang": "terminal",
+     "title": "كوكي الجلسة: HttpOnly · Secure · SameSite",
+     "src": "$ curl -sI https://github.com | grep -i _gh_sess\nset-cookie: _gh_sess=iov4aybOsSSIfW4W0%2BeXks7\n path=/\n HttpOnly\n secure\n SameSite=Lax\n\n# الثلاثة موجودين = الحد الأدنى"
+    },
+    {
+     "lang": "terminal",
+     "title": "CSP: منين السكريبتات تتحمّل",
+     "src": "$ curl -sI https://github.com | grep -i content-security\ncontent-security-policy: default-src 'none'; base-uri 'sel\n\n# أي مصدر مش مذكور = ممنوع"
+    },
+    {
+     "lang": "terminal",
+     "title": "الملكية: نفس الطلب مع شرط owner",
+     "src": "$ sqlite3 demo7.db \"select ... where id=1042;\"\n1042|sara|9000\n$ sqlite3 demo7.db \"select ... where id=1042 and owner='ahmed';\"\n\n# الفرق = سؤال واحد على السيرفر"
+    }
+   ],
+   "bullets": [
+    "{{checklist}} = خمس طبقات · مش ميزة واحدة.",
+    "1 · {{transport}}: {{HTTPS}} + {{HSTS}} + شهادة سارية + مفيش {{mixed content}}.",
+    "2 · {{identity}}: {{hash + salt + bcrypt/Argon2}} · {{MFA}}/{{passkey}}.",
+    "كوكي الجلسة {{HttpOnly}} + {{Secure}} + {{SameSite}} · و{{session id}} جديد بعد الدخول.",
+    "{{idle timeout}} و{{absolute timeout}} · و{{logout}} بيلغي الجلسة من السيرفر.",
+    "3 · {{parameterized queries}} · مفيش لزق نص.",
+    "3 · {{output encoding}} حسب السياق + {{CSP}}.",
+    "الملفات المرفوعة: نوع · حجم · تخزين بره الكود.",
+    "4 · {{authorization}} لكل كائن على السيرفر.",
+    "حساب داتابيز {{least privilege}} · {{CSRF token}} + {{SameSite}}.",
+    "{{state change}} بـ{{POST}} · وتأكيد تاني للعمليات الحساسة.",
+    "5 · تحديث المكتبات باستمرار · القديم = ثغرة معروفة.",
+    "{{logs}}: مين · عمل إيه · امتى · من فين.",
+    "{{backup}} متجرب · نسخة مش اتجربت مش نسخة.",
+    "رسائل خطأ عامة · التفاصيل في السجل بس.",
+    "{{curl -I}} = أول فحص · و{{authentication}} مش {{authorization}}."
+   ],
+   "sum": [
+    "خمس طبقات: {{transport}} · {{identity}} · {{input}} · {{permissions}} · {{operations}}",
+    "{{HTTPS}} و{{HSTS}} أول شرط",
+    "{{hash + salt}} و{{MFA}} للهوية",
+    "{{parameterized}} و{{encoding}} للمدخلات",
+    "{{ownership}} للصلاحيات",
+    "تحديثات و{{logs}} و{{backup}} للتشغيل",
+    "{{curl -I}} أول فحص",
+    "القايمة بتتمشي قبل كل تسليم"
+   ],
+   "terms": [
+    [
+     "checklist",
+     "قايمة فحص",
+     "تشيك ليست",
+     "قايمة بنود بتتمشي عليها قبل التسليم"
+    ],
+    [
+     "HSTS",
+     "إجبار HTTPS",
+     "إتش إس تي إس",
+     "هيدر بيجبر المتصفح على HTTPS"
+    ],
+    [
+     "mixed content",
+     "محتوى مختلط",
+     "ميكست كونتنت",
+     "صفحة HTTPS بتحمّل مورد HTTP"
+    ],
+    [
+     "least privilege",
+     "أقل صلاحية",
+     "ليست بريفيلِج",
+     "أقل صلاحيات ممكنة للحساب"
+    ],
+    [
+     "rate limiting",
+     "حد المحاولات",
+     "ريت ليميتينج",
+     "عدد محاولات محدود في وقت"
+    ],
+    [
+     "session id",
+     "رقم الجلسة",
+     "سيشِن آي دي",
+     "معرّف الجلسة اللي بيتغير بعد الدخول"
+    ],
+    [
+     "idle timeout",
+     "انتهاء بالخمول",
+     "آيدل تايم آوت",
+     "الجلسة تتقفل بعد فترة خمول"
+    ],
+    [
+     "CSRF token",
+     "توكن الطلب",
+     "سي إس آر إف توكن",
+     "قيمة عشوائية مربوطة بالجلسة"
+    ],
+    [
+     "CSP",
+     "سياسة محتوى",
+     "سي إس بي",
+     "هيدر بيحدد مصادر السكريبت"
+    ],
+    [
+     "dependency",
+     "مكتبة تابعة",
+     "ديبندنسي",
+     "مكوّن خارجي التطبيق بيعتمد عليه"
+    ],
+    [
+     "backup",
+     "نسخة احتياطية",
+     "باك أب",
+     "نسخة من البيانات لاسترجاعها"
+    ],
+    [
+     "audit log",
+     "سجل تدقيق",
+     "أوديت لوج",
+     "سجل بمن عمل إيه وامتى"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "How many layers does the security checklist have?",
+     "q_en": "How many layers does the security checklist have?",
+     "q_ar": "قايمة الفحص فيها كام طبقة؟",
+     "o": [
+      "3",
+      "4",
+      "5",
+      "7"
+     ],
+     "o_en": [
+      "3",
+      "4",
+      "5",
+      "7"
+     ],
+     "a": 2,
+     "e": "Transport, identity, input/output, permissions, operations.",
+     "e_en": "Transport, identity, input/output, permissions, operations.",
+     "e_ar": "النقل، والهوية، والمدخلات، والصلاحيات، والتشغيل."
+    },
+    {
+     "q": "Which header forces HTTPS after the first visit?",
+     "q_en": "Which header forces HTTPS after the first visit?",
+     "q_ar": "أنهي هيدر بيجبر HTTPS بعد أول زيارة؟",
+     "o": [
+      "CSP",
+      "HSTS",
+      "Referer",
+      "ETag"
+     ],
+     "o_en": [
+      "CSP",
+      "HSTS",
+      "Referer",
+      "ETag"
+     ],
+     "a": 1,
+     "e": "Strict-Transport-Security tells the browser to use HTTPS only.",
+     "e_en": "Strict-Transport-Security tells the browser to use HTTPS only.",
+     "e_ar": "HSTS بيقول للمتصفح يستخدم HTTPS بس."
+    },
+    {
+     "q": "Which cookie flags are the minimum for a session?",
+     "q_en": "Which cookie flags are the minimum for a session?",
+     "q_ar": "أقل صفات لكوكي جلسة إيه؟",
+     "o": [
+      "Path + Domain",
+      "HttpOnly + Secure + SameSite",
+      "Expires + Max-Age",
+      "Secure only"
+     ],
+     "o_en": [
+      "Path + Domain",
+      "HttpOnly + Secure + SameSite",
+      "Expires + Max-Age",
+      "Secure only"
+     ],
+     "a": 1,
+     "e": "Those three cover script access, transport and cross-site sends.",
+     "e_en": "Those three cover script access, transport and cross-site sends.",
+     "e_ar": "التلاتة بيغطوا قراءة السكريبت والنقل والطلبات من مواقع تانية."
+    },
+    {
+     "q": "What must happen to the session id after login?",
+     "q_en": "What must happen to the session id after login?",
+     "q_ar": "رقم الجلسة لازم يحصل له إيه بعد الدخول؟",
+     "o": [
+      "Stay the same",
+      "Be regenerated",
+      "Be sent in the URL",
+      "Be stored in localStorage"
+     ],
+     "o_en": [
+      "Stay the same",
+      "Be regenerated",
+      "Be sent in the URL",
+      "Be stored in localStorage"
+     ],
+     "a": 1,
+     "e": "A new id blocks session fixation.",
+     "e_en": "A new id blocks session fixation.",
+     "e_ar": "رقم جديد بيمنع session fixation."
+    },
+    {
+     "q": "What is the right way to build a SQL query?",
+     "q_en": "What is the right way to build a SQL query?",
+     "q_ar": "الطريقة الصح لبناء استعلام SQL إيه؟",
+     "o": [
+      "Concatenate the input",
+      "Use parameterized queries",
+      "Escape quotes manually",
+      "Use a blacklist"
+     ],
+     "o_en": [
+      "Concatenate the input",
+      "Use parameterized queries",
+      "Escape quotes manually",
+      "Use a blacklist"
+     ],
+     "a": 1,
+     "e": "Parameters keep the value out of the query text.",
+     "e_en": "Parameters keep the value out of the query text.",
+     "e_ar": "الـparameters بتخلي القيمة بره نص الاستعلام."
+    },
+    {
+     "q": "Where does output encoding apply?",
+     "q_en": "Where does output encoding apply?",
+     "q_ar": "الترميز بيتطبق فين؟",
+     "o": [
+      "On input only",
+      "Per output context",
+      "Only in JSON",
+      "Only in headers"
+     ],
+     "o_en": [
+      "On input only",
+      "Per output context",
+      "Only in JSON",
+      "Only in headers"
+     ],
+     "a": 1,
+     "e": "HTML, attributes, JS and URLs each need their own encoding.",
+     "e_en": "HTML, attributes, JS and URLs each need their own encoding.",
+     "e_ar": "HTML وattributes وJS وURL كل واحد ليه ترميزه."
+    },
+    {
+     "q": "What check stops IDOR?",
+     "q_en": "What check stops IDOR?",
+     "q_ar": "أنهي فحص بيوقف IDOR؟",
+     "o": [
+      "Authentication",
+      "Ownership authorization on the server",
+      "A longer password",
+      "A WAF"
+     ],
+     "o_en": [
+      "Authentication",
+      "Ownership authorization on the server",
+      "A longer password",
+      "A WAF"
+     ],
+     "a": 1,
+     "e": "Every object request must verify it belongs to the user.",
+     "e_en": "Every object request must verify it belongs to the user.",
+     "e_ar": "كل طلب لكائن لازم يتأكد إنه تابع للمستخدم."
+    },
+    {
+     "q": "Why do dependencies need updating?",
+     "q_en": "Why do dependencies need updating?",
+     "q_ar": "ليه المكتبات محتاجة تحديث؟",
+     "o": [
+      "To look modern",
+      "Old versions carry known vulnerabilities",
+      "To reduce file size",
+      "To change the license"
+     ],
+     "o_en": [
+      "To look modern",
+      "Old versions carry known vulnerabilities",
+      "To reduce file size",
+      "To change the license"
+     ],
+     "a": 1,
+     "e": "Most breaches enter through an outdated component with a public CVE.",
+     "e_en": "Most breaches enter through an outdated component with a public CVE.",
+     "e_ar": "معظم الاختراقات بتدخل من مكوّن قديم بثغرة معروفة."
+    },
+    {
+     "q": "What makes a backup useful?",
+     "q_en": "What makes a backup useful?",
+     "q_ar": "إيه اللي بيخلي النسخة الاحتياطية مفيدة؟",
+     "o": [
+      "Being encrypted only",
+      "Being tested by restoring it",
+      "Being on the same disk",
+      "Being daily"
+     ],
+     "o_en": [
+      "Being encrypted only",
+      "Being tested by restoring it",
+      "Being on the same disk",
+      "Being daily"
+     ],
+     "a": 1,
+     "e": "An untested backup is a hope, not a backup.",
+     "e_en": "An untested backup is a hope, not a backup.",
+     "e_ar": "نسخة مش متجربة أمل مش نسخة."
+    },
+    {
+     "q": "What should an error message show the user?",
+     "q_en": "What should an error message show the user?",
+     "q_ar": "رسالة الخطأ تعرض للمستخدم إيه؟",
+     "o": [
+      "The SQL query",
+      "A generic message",
+      "The stack trace",
+      "The table names"
+     ],
+     "o_en": [
+      "The SQL query",
+      "A generic message",
+      "The stack trace",
+      "The table names"
+     ],
+     "a": 1,
+     "e": "Details go to the log; the user gets a generic message.",
+     "e_en": "Details go to the log; the user gets a generic message.",
+     "e_ar": "التفاصيل في السجل، والمستخدم ياخد رسالة عامة."
+    }
+   ]
   }
  ]
 }
