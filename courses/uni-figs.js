@@ -1278,3 +1278,112 @@ u5_problems:()=>wrap(`
             T(90,y+58,r[1],C.wh,15,'start');}).join('')}
  ${T(320,486,'three problems by hand beat ten problems read',C.dim,14)}`,640,540)
 });
+
+/* ===== Ch.5 — Operational Amplifiers: basics (English labels only) ===== */
+Object.assign(FIG,{
+u8_intro:()=>wrap(`
+ ${T(320,40,'Operational amplifier — an active element',C.am,19)}
+ ${P('M170,120 L170,300 L320,210 Z',C.cy,3)}
+ ${T(205,196,'\u2212',C.wh,26)}${T(205,250,'+',C.wh,26)}
+ ${L(120,160,170,160,C.wh)}${L(120,260,170,260,C.wh)}${L(320,210,380,210,C.wh)}
+ ${T(430,206,'v_o = A v_d',C.wh,22)}
+ ${T(320,352,'a voltage-controlled voltage source (VCVS)',C.ok,18)}
+ ${T(320,392,'the name comes from 1947 — analog computers',C.gr,15)}
+ ${T(320,428,'the first op amps used vacuum tubes, not transistors',C.gr,15)}
+ ${T(320,478,'it is active: it needs a power supply to work',C.dim,14)}`,640,540),
+u8_pins:()=>wrap(`
+ ${T(320,40,'The symbol and its five terminals',C.am,19)}
+ ${P('M180,110 L180,310 L330,210 Z',C.cy,3)}
+ ${L(110,150,180,150,C.wh)}${L(110,270,180,270,C.wh)}${L(330,210,400,210,C.wh)}
+ ${T(214,146,'\u2212',C.wh,26)}${T(214,266,'+',C.wh,26)}
+ ${T(120,136,'v\u2081',C.cy,17)}${T(120,306,'v\u2082',C.cy,17)}${T(424,204,'v_o',C.ok,18)}
+ ${L(258,166,258,104,C.rd,2.4)}${T(258,90,'V+',C.rd,16)}
+ ${L(258,256,258,318,C.rd,2.4)}${T(258,336,'V\u2212',C.rd,16)}
+ ${T(320,386,'inverting input (\u2212)  \u00b7  noninverting input (+)',C.wh,17)}
+ ${T(320,424,'output  \u00b7  positive supply  \u00b7  negative supply',C.wh,17)}
+ ${T(320,464,'741 pinout: 2 inverting, 3 noninverting, 6 output, 7 V+, 4 V\u2212',C.gr,14)}
+ ${T(320,504,'the supplies set the ceiling of the output',C.dim,14)}`,640,540),
+u8_sat:()=>wrap(`
+ ${T(320,40,'Saturation — the output has a ceiling',C.am,19)}
+ ${L(90,270,550,270,C.dim,2)}${L(320,90,320,450,C.dim,2)}
+ ${P('M110,110 L260,110 L320,270 L380,430 L530,430',C.ok,3.2)}
+ ${T(150,96,'+V_CC',C.rd,15)}${T(490,470,'\u2212V_CC',C.rd,15)}
+ ${T(190,300,'linear',C.cy,16)}${T(320,470,'v_d',C.gr,15)}${T(72,270,'v_o',C.gr,15)}
+ ${T(320,352,'',C.wh,10)}
+ ${T(320,500,'inside the linear range: v_o = A v_d',C.wh,15)}
+ ${T(320,60,'',C.wh,10)}`,640,540),
+u8_ideal:()=>wrap(`
+ ${T(320,40,'The ideal op amp — three properties',C.am,19)}
+ ${[['open-loop gain','A = \u221e'],['input resistance','R_in = \u221e'],['output resistance','R_o = 0']]
+   .map((r,i)=>{const y=90+i*96;
+     return R(70,y,500,80,C.cy,2.4,'#0b1a26',12)+T(120,y+48,r[0],C.wh,17,'start')+
+            T(500,y+50,r[1],C.cy,22,'end');}).join('')}
+ ${T(320,392,'infinite gain \u2192 the inputs must stay at the same voltage',C.gr,15)}
+ ${T(320,430,'infinite input resistance \u2192 no current into the inputs',C.gr,15)}
+ ${T(320,478,'zero output resistance \u2192 the load does not change v_o',C.dim,14)}`,640,540),
+u8_rules:()=>wrap(`
+ ${T(320,40,'The two golden rules (with negative feedback)',C.am,18)}
+ ${R(60,80,520,150,C.ok,2.6,'#0f2016',14)}
+ ${T(320,130,'1.   i\u2081 = i\u2082 = 0',C.ok,26)}
+ ${T(320,180,'no current flows into the input terminals',C.wh,15)}
+ ${R(60,270,520,150,C.cy,2.6,'#0b1a26',14)}
+ ${T(320,320,'2.   v\u2081 = v\u2082',C.cy,26)}
+ ${T(320,370,'no voltage between the two input terminals',C.wh,15)}
+ ${T(320,462,'every op amp problem starts from these two lines',C.gr,15)}
+ ${T(320,500,'then nodal analysis does the rest',C.dim,14)}`,640,540),
+u8_inv:()=>wrap(`
+ ${T(320,40,'Inverting amplifier',C.am,19)}
+ ${P('M250,120 L250,300 L380,210 Z',C.cy,3)}
+ ${T(282,196,'\u2212',C.wh,24)}${T(282,256,'+',C.wh,24)}
+ ${L(140,160,250,160,C.wh)}${RES(160,160,60,C.wh)}${T(190,140,'R\u2081',C.wh,16)}
+ ${L(380,210,470,210,C.wh)}${L(470,210,470,160,C.wh)}${RES(390,160,60,C.wh)}${T(420,140,'R_f',C.wh,16)}
+ ${L(470,160,250,160,C.wh,2.6)}${Ci(470,210,7,C.wh)}
+ ${T(120,196,'v_i',C.cy,17)}${T(500,196,'v_o',C.ok,17)}
+ ${L(250,300,250,340,C.wh)}${L(240,340,260,340,C.wh,3)}${L(232,352,268,352,C.wh,3)}${L(224,364,276,364,C.wh,3)}
+ ${T(320,420,'v_o = \u2212 (R_f / R\u2081) v_i',C.wh,22)}
+ ${T(320,462,'gain A_v = \u2212 R_f / R_in',C.cy,18)}
+ ${T(320,500,'the input feeds the inverting terminal \u2192 the minus sign',C.dim,14)}`,640,540),
+u8_noninv:()=>wrap(`
+ ${T(320,40,'Noninverting amplifier',C.am,19)}
+ ${P('M250,120 L250,300 L380,210 Z',C.cy,3)}
+ ${T(282,196,'\u2212',C.wh,24)}${T(282,256,'+',C.wh,24)}
+ ${L(200,160,250,160,C.wh)}
+ ${L(200,160,330,160,C.wh)}${RES(330,160,60,C.wh)}${L(390,160,470,160,C.wh)}
+ ${L(470,160,470,210,C.wh)}${L(380,210,470,210,C.wh)}${Ci(470,210,7,C.wh)}
+ ${T(358,138,'R_f',C.wh,16)}${T(496,196,'v_o',C.ok,17)}
+ ${L(200,160,200,220,C.wh)}${RESV(200,220,56,C.wh)}${L(200,276,200,318,C.wh)}
+ ${L(188,318,212,318,C.wh,3)}${L(180,330,220,330,C.wh,3)}${L(172,342,228,342,C.wh,3)}
+ ${T(168,246,'R\u2081',C.wh,16)}
+ ${L(120,260,250,260,C.wh)}${T(96,300,'v_i',C.cy,17)}
+ ${T(320,420,'v_o = (1 + R_f / R\u2081) v_i',C.wh,22)}
+ ${T(320,462,'gain A_v = 1 + R_f / R_in',C.cy,18)}
+ ${T(320,502,'the input feeds the noninverting terminal \u2192 positive gain',C.dim,14)}`,640,540),
+u8_follower:()=>wrap(`
+ ${T(320,40,'Voltage follower — gain 1, used to isolate',C.am,18)}
+ ${P('M200,110 L200,290 L330,200 Z',C.cy,3)}
+ ${T(232,186,'\u2212',C.wh,24)}${T(232,246,'+',C.wh,24)}
+ ${L(120,150,200,150,C.wh)}${T(96,190,'v_i',C.cy,17)}
+ ${L(120,250,200,250,C.wh)}${L(120,250,120,150,C.wh)}
+ ${L(330,200,420,200,C.wh)}${T(450,190,'v_o',C.ok,17)}
+ ${L(420,200,420,150,C.wh)}${L(420,150,200,150,C.wh,2.6)}${Ci(420,200,7,C.wh)}
+ ${T(320,340,'v_o = v_i   ·   gain = 1',C.wh,20)}
+ ${R(90,380,180,90,C.gr,2.2,'#0b1420',10)}${T(180,416,'first stage',C.gr,14)}${T(180,442,'high output R',C.dim,12)}
+ ${AR(280,425,330,425,C.ok,2.6)}
+ ${R(340,380,200,90,C.ok,2.2,'#0f2016',10)}${T(440,416,'second stage',C.ok,14)}${T(440,442,'sees no load',C.dim,12)}
+ ${T(320,504,'infinite input resistance \u2192 no loading between stages',C.dim,14)}`,640,540),
+u8_example:()=>wrap(`
+ ${T(320,40,'Example \u2014 solve with nodal analysis',C.am,19)}
+ ${P('M250,120 L250,300 L380,210 Z',C.cy,3)}
+ ${T(282,196,'\u2212',C.wh,24)}${T(282,256,'+',C.wh,24)}
+ ${L(200,160,250,160,C.wh)}${L(140,160,200,160,C.wh)}${RES(140,160,52,C.wh)}
+ ${T(166,138,'20 k\u03a9',C.wh,15)}${T(108,196,'6 V',C.cy,17)}
+ ${L(200,160,330,160,C.wh)}${RES(330,160,60,C.wh)}${L(390,160,470,160,C.wh)}
+ ${L(470,160,470,210,C.wh)}${L(380,210,470,210,C.wh)}${Ci(470,210,7,C.wh)}
+ ${T(358,138,'40 k\u03a9',C.wh,15)}${T(496,196,'v_o',C.ok,17)}
+ ${L(200,260,250,260,C.wh)}${L(200,260,200,320,C.wh)}${RESV(200,320,56,C.wh)}
+ ${L(200,376,200,400,C.wh)}${L(188,400,212,400,C.wh,3)}${L(180,412,220,412,C.wh,3)}
+ ${T(166,346,'40 k\u03a9',C.wh,15)}${T(150,300,'v_b',C.cy,15)}
+ ${T(320,448,'KCL at node a, with v_a = v_b  \u00b7  v_b = 2 V',C.wh,16)}
+ ${T(320,486,'(v_a \u2212 6)/20k + (v_a \u2212 v_o)/40k = 0',C.wh,16)}
+ ${T(320,506,'v_o = \u2212 12 V',C.ok,20)}`,640,540)
+});

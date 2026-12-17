@@ -3747,22 +3747,34 @@
    "n": 8,
    "t": "المضخم التشغيلي: الأساسيات والدوائر الأولى",
    "d": "محاضرة 7 · من فكرة المضخم المثالي لحد العاكس وغير العاكس وتابع الجهد.",
-   "dur": "4:24",
+   "dur": "4:49",
    "ready": true,
    "v": "media/uni/semi/l7.mp4",
    "poster": "media/uni/semi/l7.jpg",
    "cc": "media/uni/semi/l7.vtt",
    "thumb": "media/uni/semi/l7.jpg",
    "bullets": [
-    "v₁ = v₂ و i_in = 0 في المنطقة الخطية.",
-    "الخرج محدود بـ ±VCC.",
-    "عاكس: Av = −Rf/R₁ · غير عاكس: Av = 1+Rf/R₁.",
-    "تابع الجهد = تكبير 1 لعزل المراحل.",
-    "التغذية العكسية هي اللي بتخلي القاعدتين صحيحين."
+    "Op amp = an active element that behaves as a voltage-controlled voltage source (VCVS).",
+    "Inputs: inverting (−) and noninverting (+), plus output and two supply terminals.",
+    "Output cannot exceed the supplies: −V_CC ≤ v_o ≤ V_CC; beyond that the op amp saturates.",
+    "Ideal op amp: open-loop gain A = ∞, input resistance R_in = ∞, output resistance R_o = 0.",
+    "Ideal rules with negative feedback: i₁ = i₂ = 0 (no current into the inputs).",
+    "Ideal rules with negative feedback: v₁ = v₂ = 0 (no voltage between the inputs).",
+    "Inverting amplifier: v_o = −(R_f/R₁)v_i · closed-loop gain A_v = −R_f/R₁.",
+    "Noninverting amplifier: v_o = (1 + R_f/R₁)v_i · closed-loop gain A_v = 1 + R_f/R₁.",
+    "Voltage follower: v_o = v_i · gain = 1 · used to isolate two cascaded stages.",
+    "Closed-loop gain is set by the external resistors, not by the op amp's open-loop gain A.",
+    "Op amp model: voltage-controlled source A v_d in series with R_o, and R_in at the input; v_d = v₂ − v₁.",
+    "Analysis method: nodal analysis at the node with the two golden rules — no new tool.",
+    "Saturation check: after solving, confirm the output is still inside ±V_CC.",
+    "Summing amplifier (next section): v_o = −(R_f/R₁)v₁ − (R_f/R₂)v₂ − …"
    ],
    "sum": [
-    "المضخم التشغيلي بيكبّر فرق الجهد بين طرفيه، ومحدود بمصادر التغذية (تشبع).",
-    "المثالي: مفيش تيار دخل وv₁=v₂؛ والعاكس Av=−Rf/R₁ وغير العاكس Av=1+Rf/R₁."
+    "المضخم التشغيلي عنصر نشط بيكسب الجهد، ومش بيشتغل لوحده — القواعد حواليه هي اللي بتحدد شغله.",
+    "المثالي: مفيش تيار بيدخل الأطراف، والجهد بينهم صفر مع التغذية العكسية.",
+    "العاكس كسبه سالب، وغير العاكس موجب، وتابع الجهد كسبه واحد ووظيفته العزل.",
+    "الكسب بتتحكم فيه المقاومات الخارجية، مش المضخم نفسه.",
+    "أي مسألة: تحليل عقد + القاعدتين، وبعدها اتأكد إن الخرج لسه جوه مدى التغذية."
    ],
    "terms": [
     [
@@ -3834,95 +3846,272 @@
      "Virtual open",
      "الطرفين مفيش تيار داخل بينهم",
      "فيرتشوال أوبن"
+    ],
+    [
+     "Op amp (operational amplifier)",
+     "مضخم تشغيلي — عنصر نشط بيكبّر الفرق بين طرفين",
+     "أوب أمب"
+    ],
+    [
+     "Inverting input",
+     "الطرف اللي بيقلب إشارة الدخل، متعلم بسالب",
+     "إنفيرتينج إِنبوت"
+    ],
+    [
+     "Noninverting input",
+     "الطرف اللي بيحافظ على إشارة الدخل، متعلم بموجب",
+     "نونإنفيرتينج إِنبوت"
+    ],
+    [
+     "Ideal op amp",
+     "المضخم المثالي: كسب لانهائي ومقاومة دخل لانهائية ومقاومة خرج صفر",
+     "آيديال أوب أمب"
+    ],
+    [
+     "Closed-loop gain",
+     "الكسب بعد ما نوصل التغذية العكسية",
+     "كلوزد لووب جين"
+    ],
+    [
+     "Open-loop gain",
+     "كسب المضخم لوحده من غير تغذية عكسية",
+     "أوبن لووب جين"
+    ],
+    [
+     "Negative feedback",
+     "توصيل جزء من الخرج على الطرف العاكس عشان نتحكم في الكسب",
+     "نيجاتيف فيدباك"
+    ],
+    [
+     "Saturation",
+     "إن الخرج يوصل لحد التغذية وميعرفش يزيد",
+     "ساتشوريشن"
+    ],
+    [
+     "Inverting amplifier",
+     "دايرة كسبها سالب: الدخل بيدخل على الطرف العاكس",
+     "إنفيرتينج أمبليفاير"
+    ],
+    [
+     "Noninverting amplifier",
+     "دايرة كسبها موجب: الدخل بيدخل على الطرف غير العاكس",
+     "نونإنفيرتينج أمبليفاير"
+    ],
+    [
+     "Voltage follower",
+     "دايرة كسبها واحد، بتعزل مرحلتين",
+     "فولتيدج فولوَر"
+    ],
+    [
+     "Feedback resistor",
+     "المقاومة اللي بترجع الخرج للطرف العاكس",
+     "فيدباك ريزيستَر"
     ]
    ],
    "quiz": [
     {
-     "q": "في المكبر المثالي فرق الجهد بين المدخلين؟",
+     "q": "An ideal op amp with negative feedback has:",
+     "q_ar": "المضخم المثالي مع تغذية عكسية ليه إيه؟",
      "o": [
-      "صفر تقريبًا",
-      "جهد الخرج",
-      "جهد التغذية",
-      "لا نهائي"
+      "Zero current into the inputs and zero voltage between them",
+      "Infinite current into the inputs",
+      "Zero input resistance",
+      "Infinite output resistance"
      ],
      "a": 0,
-     "why": "الكسب لا نهائي فبنتعامل مع المدخلين كقصر افتراضي."
+     "e": "Infinite input resistance gives zero input current; the feedback forces v₁ = v₂.",
+     "e_ar": "مقاومة الدخل لانهائية → مفيش تيار، والتغذية العكسية بتخلي الجهدين متساويين.",
+     "q_en": "An ideal op amp with negative feedback has:",
+     "o_en": [
+      "Zero current into the inputs and zero voltage between them",
+      "Infinite current into the inputs",
+      "Zero input resistance",
+      "Infinite output resistance"
+     ],
+     "e_en": "Infinite input resistance gives zero input current; the feedback forces v₁ = v₂.",
+     "why": "Infinite input resistance gives zero input current; the feedback forces v₁ = v₂."
     },
     {
-     "q": "كسب مكبر العكس؟",
+     "q": "The closed-loop gain of an inverting amplifier is:",
+     "q_ar": "كسب المضخم العاكس بيساوي إيه؟",
      "o": [
-      "سالب $Rf ÷ Rin$",
-      "$1 + Rf ÷ R1$",
-      "موجب $Rf ÷ Rin$",
-      "$Rin ÷ Rf$"
+      "−R_f/R₁",
+      "1 + R_f/R₁",
+      "R₁/R_f",
+      "1"
      ],
      "a": 0,
-     "why": "مكبر العكس كسبه سالب $Rf ÷ Rin$"
+     "e": "The minus sign comes from the input feeding the inverting terminal.",
+     "e_ar": "السالب جاي من إن الدخل بيدخل الطرف العاكس.",
+     "q_en": "The closed-loop gain of an inverting amplifier is:",
+     "o_en": [
+      "−R_f/R₁",
+      "1 + R_f/R₁",
+      "R₁/R_f",
+      "1"
+     ],
+     "e_en": "The minus sign comes from the input feeding the inverting terminal.",
+     "why": "The minus sign comes from the input feeding the inverting terminal."
     },
     {
-     "q": "مقاومة دخل المكبر المثالي؟",
+     "q": "The gain of a noninverting amplifier is:",
+     "q_ar": "كسب المضخم غير العاكس؟",
      "o": [
-      "لا نهائية",
-      "صفر",
-      "10 كيلو أوم",
-      "بتتغير مع الكسب"
+      "1 + R_f/R₁",
+      "−R_f/R₁",
+      "R_f/R₁",
+      "0"
      ],
      "a": 0,
-     "why": "لا نهائية يعني مفيش تيار داخل للمدخلات."
+     "e": "The feedback divider sets v_o/v_i = 1 + R_f/R₁, always at least 1.",
+     "e_ar": "مقسم التغذية العكسية بيدي واحد زائد النسبة، ومش بيقل عن واحد.",
+     "q_en": "The gain of a noninverting amplifier is:",
+     "o_en": [
+      "1 + R_f/R₁",
+      "−R_f/R₁",
+      "R_f/R₁",
+      "0"
+     ],
+     "e_en": "The feedback divider sets v_o/v_i = 1 + R_f/R₁, always at least 1.",
+     "why": "The feedback divider sets v_o/v_i = 1 + R_f/R₁, always at least 1."
     },
     {
-     "q": "في المضخم المثالي، تيار الدخل بيساوي إيه؟",
+     "q": "A voltage follower is used to:",
+     "q_ar": "تابع الجهد بيستخدم في إيه؟",
      "o": [
-      "صفر",
-      "لا نهائي",
-      "يساوي تيار الخرج",
-      "يعتمد على Rf"
+      "Isolate two cascaded stages",
+      "Amplify the signal ten times",
+      "Invert the signal",
+      "Convert current to voltage"
      ],
      "a": 0,
-     "why": "مقاومة الدخل لا نهائية → تيار الدخل صفر."
+     "e": "Gain 1 with very high input impedance, so the second stage does not load the first.",
+     "e_ar": "كسبه واحد ومقاومة دخله عالية، فبيعزل المرحلتين.",
+     "q_en": "A voltage follower is used to:",
+     "o_en": [
+      "Isolate two cascaded stages",
+      "Amplify the signal ten times",
+      "Invert the signal",
+      "Convert current to voltage"
+     ],
+     "e_en": "Gain 1 with very high input impedance, so the second stage does not load the first.",
+     "why": "Gain 1 with very high input impedance, so the second stage does not load the first."
     },
     {
-     "q": "مضخم عاكس فيه R1=2k و Rf=10k، التكبير؟",
+     "q": "What happens when the output would exceed the supply voltage?",
+     "q_ar": "لو الخرج حاول يعدي جهد التغذية؟",
      "o": [
-      "−5",
-      "5",
-      "−2",
-      "12"
+      "The op amp saturates and the ideal rules stop holding",
+      "The gain increases",
+      "The input current rises to infinity",
+      "Nothing, the output keeps rising"
      ],
      "a": 0,
-     "why": "Av = −Rf/R1 = −10/2 = −5."
+     "e": "Saturation clips the output at ±V_CC, outside the linear range.",
+     "e_ar": "بيتشبع عند حدود التغذية، والقواعد بتقع بره المدى الخطي.",
+     "q_en": "What happens when the output would exceed the supply voltage?",
+     "o_en": [
+      "The op amp saturates and the ideal rules stop holding",
+      "The gain increases",
+      "The input current rises to infinity",
+      "Nothing, the output keeps rising"
+     ],
+     "e_en": "Saturation clips the output at ±V_CC, outside the linear range.",
+     "why": "Saturation clips the output at ±V_CC, outside the linear range."
+    },
+    {
+     "q": "The output resistance of an ideal op amp is:",
+     "q_ar": "مقاومة الخرج للمضخم المثالي؟",
+     "o": [
+      "Zero",
+      "Infinite",
+      "Equal to R_f",
+      "Equal to R₁"
+     ],
+     "a": 0,
+     "e": "Zero output resistance means the load does not change the output voltage.",
+     "e_ar": "صفر معناها إن الحمل مش بيأثر على جهد الخرج.",
+     "q_en": "The output resistance of an ideal op amp is:",
+     "o_en": [
+      "Zero",
+      "Infinite",
+      "Equal to R_f",
+      "Equal to R₁"
+     ],
+     "e_en": "Zero output resistance means the load does not change the output voltage.",
+     "why": "Zero output resistance means the load does not change the output voltage."
     }
    ],
    "chapters": [
     {
      "t": 0,
      "time": "0:00",
-     "title": "المضخم التشغيلي — من فين جاي"
+     "title": "المضخم التشغيلي: من فين جاي"
     },
     {
-     "t": 64.0,
-     "time": "1:04",
-     "title": "حدود الخرج والتشبع"
+     "t": 29.0,
+     "time": "0:29",
+     "title": "الرمز والأطراف"
     },
     {
-     "t": 111.9,
-     "time": "1:51",
-     "title": "المضخم المثالي — القاعدتين"
+     "t": 48.4,
+     "time": "0:48",
+     "title": "التشبع والمدى الخطي"
     },
     {
-     "t": 153.7,
-     "time": "2:33",
+     "t": 69.5,
+     "time": "1:09",
+     "title": "المضخم المثالي"
+    },
+    {
+     "t": 89.6,
+     "time": "1:29",
+     "title": "القاعدتين اللي كل مسألة بتبدأ منهم"
+    },
+    {
+     "t": 112.5,
+     "time": "1:52",
      "title": "المضخم العاكس"
     },
     {
-     "t": 191.0,
-     "time": "3:10",
-     "title": "المضخم غير العاكس وتابع الجهد"
+     "t": 139.1,
+     "time": "2:19",
+     "title": "المضخم غير العاكس"
     },
     {
-     "t": 229.6,
-     "time": "3:49",
-     "title": "أسئلة نهاية المحاضرة (من الملف)"
+     "t": 162.3,
+     "time": "2:42",
+     "title": "تابع الجهد"
+    },
+    {
+     "t": 187.4,
+     "time": "3:07",
+     "title": "المثال والقاعدة الأخيرة"
+    },
+    {
+     "t": 211.3,
+     "time": "3:31",
+     "title": "أهم النقاط (1/4)"
+    },
+    {
+     "t": 228.1,
+     "time": "3:48",
+     "title": "أهم النقاط (2/4)"
+    },
+    {
+     "t": 244.9,
+     "time": "4:04",
+     "title": "أهم النقاط (3/4)"
+    },
+    {
+     "t": 261.7,
+     "time": "4:21",
+     "title": "أهم النقاط (4/4)"
+    },
+    {
+     "t": 273.7,
+     "time": "4:33",
+     "title": "الخلاصة"
     }
    ],
    "read": [
