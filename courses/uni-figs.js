@@ -789,36 +789,36 @@ u1_next:()=>wrap(`
 Object.assign(FIG,{
 
 u3_overview:()=>wrap(`
- ${T(320,28,'No new law — a systematic way to apply Ohm + Kirchhoff',C.am,17)}
- ${R(200,46,240,42,'#12303f',2.2,'#0d2231',10)}
- ${T(320,73,'Ohm  ·  KCL  ·  KVL',C.cy,17)}
- ${L(320,88,320,104,C.gr,2)}${L(235,104,405,104,C.gr,2)}${L(235,104,235,120,C.gr,2)}${L(405,104,405,120,C.gr,2)}
- ${R(46,120,262,164,C.cy,2.8,'#0b1a26',16)}
- ${T(177,152,'Nodal analysis',C.cy,21)}
- ${T(177,182,'KCL at every node',C.wh,15)}
- ${T(177,210,'unknowns: node voltages',C.gr,13)}
- ${T(177,234,'v₁ , v₂ , … , v₍ₙ₋₁₎',C.wh,15)}
- ${T(177,262,'n − 1 equations',C.ok,15)}
- ${R(332,120,262,164,C.vi,2.8,'#140f26',16)}
- ${T(463,152,'Mesh analysis',C.vi,21)}
- ${T(463,182,'KVL around every mesh',C.wh,15)}
- ${T(463,210,'unknowns: mesh currents',C.gr,13)}
- ${T(463,234,'i₁ , i₂ , … , iₘ',C.wh,15)}
- ${T(463,262,'m equations',C.ok,15)}
- ${T(320,312,'Both give the same answer — take the one with fewer unknowns',C.gr,13)}
- ${T(320,342,'Chapter 3 — Methods of Analysis',C.dim,12)}`),
+ ${T(320,40,'No new law — a systematic way to apply Ohm + Kirchhoff',C.am,18)}
+ ${R(170,66,300,56,'#12303f',2.6,'#0d2231',14)}
+ ${T(320,104,'Ohm  ·  KCL  ·  KVL',C.cy,24)}
+ ${L(320,122,320,150,C.gr,3)}${L(190,150,450,150,C.gr,3)}${L(190,150,190,176,C.gr,3)}${L(450,150,450,176,C.gr,3)}
+ ${R(24,176,292,224,C.cy,3.2,'#0b1a26',18)}
+ ${T(170,226,'Nodal analysis',C.cy,28)}
+ ${T(170,268,'KCL at every node',C.wh,19)}
+ ${T(170,308,'unknowns: node voltages',C.gr,15)}
+ ${T(170,346,'v₁ , v₂ , … , v₍ₙ₋₁₎',C.wh,18)}
+ ${T(170,392,'n − 1 equations',C.ok,19)}
+ ${R(324,176,292,224,C.vi,3.2,'#140f26',18)}
+ ${T(470,226,'Mesh analysis',C.vi,28)}
+ ${T(470,268,'KVL around every mesh',C.wh,19)}
+ ${T(470,308,'unknowns: mesh currents',C.gr,15)}
+ ${T(470,346,'i₁ , i₂ , … , iₘ',C.wh,18)}
+ ${T(470,392,'m equations',C.ok,19)}
+ ${T(320,452,'Both give the same answer — pick the one with fewer unknowns',C.gr,16)}
+ ${T(320,500,'Chapter 3 — Methods of Analysis',C.dim,14)}`,640,540),
 
 u3_nodal_steps:()=>wrap(`
- ${T(320,30,'Nodal analysis — four steps',C.am,18)}
+ ${T(320,44,'Nodal analysis — four steps',C.am,22)}
  ${[['1','Pick a reference node','its voltage is 0 V — usually the bottom node'],
     ['2','Label the other nodes','v₁ , v₂ , … , v₍ₙ₋₁₎ against that reference'],
     ['3','Write KCL at each non-reference node','currents leaving = currents entering'],
     ['4','Solve the n − 1 equations','conductances → G v = i']]
-  .map((s,i)=>{const y=84+i*62;
-   return Ci(56,y,20,'#12303f',2.4,'#0f2a3a')+T(56,y+7,s[0],C.cy,18)+
-     T(92,y+1,s[1],C.wh,17,'start')+T(92,y+24,s[2],C.gr,13,'start')+
-     (i<3?L(56,y+24,56,y+40,C.dim,2):'');}).join('')}
- ${T(320,336,'Every non-reference node gives exactly one equation',C.gr,12)}`),
+  .map((s,i)=>{const y=118+i*104;
+   return Ci(62,y,29,'#12303f',3,'#0f2a3a')+T(62,y+10,s[0],C.cy,24)+
+     T(112,y+2,s[1],C.wh,23,'start')+T(112,y+36,s[2],C.gr,17,'start')+
+     (i<3?L(62,y+32,62,y+62,C.dim,3):'');}).join('')}
+ ${T(320,510,'Every non-reference node gives exactly one equation',C.gr,17)}`,640,540),
 
 u3_nodal_example:()=>wrap(`
  ${T(320,26,'Solved by nodal analysis — two unknowns, two equations',C.am,16)}
