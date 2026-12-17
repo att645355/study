@@ -1118,11 +1118,19 @@
     "والدايرة نفسها مش أكتر من عناصر موصولة؛ عناصر سلبية بتستهلك أو تخزن، ومصادر نشطة بتولّد."
    ],
    "key": [
-    "ست وحدات SI أساسية وكل الباقي مشتق منها.",
-    "<span dir=\"ltr\" style=\"unicode-bidi:isolate;display:inline-block\">i = dq/dt</span> و <span dir=\"ltr\" style=\"unicode-bidi:isolate;display:inline-block\">v = dw/dq</span> و <span dir=\"ltr\" style=\"unicode-bidi:isolate;display:inline-block\">p = vi</span> و <span dir=\"ltr\" style=\"unicode-bidi:isolate;display:inline-block\">w = pt</span>.",
-    "الشحنة محفوظة ومكمّاة (مضاعفات شحنة الإلكترون).",
-    "عناصر سلبية ≠ نشطة، ومصادر مستقلة ≠ تابعة.",
-    "الاصطلاح في إشارة القدرة والجهد بيحدد مين بيستهلك ومين بيولّد."
+    "SI base units: metre (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol), candela (cd) — every other unit is derived.",
+    "Charge: q = n e⁻ · e = 1.602 × 10⁻¹⁹ C · 1 C = 6.24 × 10¹⁸ electrons.",
+    "Current: i = dq/dt — ampere (A) · 1 A = 1 C/s · DC is constant, AC is sinusoidal.",
+    "Voltage: v = dw/dq — volt (V) · 1 V = 1 J/C.",
+    "Power: p = dw/dt = vi — watt (W) · 1 W = 1 J/s.",
+    "Energy: w = ∫ p dt · for constant power w = pt — joule (J) · 1 kWh = 3.6 × 10⁶ J.",
+    "Passive sign convention: current enters the + terminal → p = vi is the power absorbed.",
+    "p > 0 the element absorbs power · p < 0 the element delivers power.",
+    "Passive elements: resistance R, inductance L, capacitance C — they absorb or store energy.",
+    "Active elements: independent voltage source, independent current source, and the four dependent sources.",
+    "Dependent sources: VCVS, VCCS, CCVS, CCCS — the value depends on another voltage or current.",
+    "Ideal voltage source keeps its voltage whatever the current · ideal current source keeps its current whatever the voltage.",
+    "Series voltage sources add · parallel current sources add."
    ],
    "quiz": [
     {
@@ -1652,11 +1660,19 @@
     "وتبسيط المقاومات على التوالي والتوازي بيحوّل الدايرة المعقدة لمقاومة واحدة قبل الحساب."
    ],
    "key": [
-    "R = ρL/A و G = 1/R.",
-    "v = iR، والقصر والمفتوح حالات خاصة.",
-    "KCL: التيارات عند العقدة = صفر. KVL: الجهود حول الحلقة = صفر.",
-    "توالي: R بتجمع · توازي: 1/R بتجمع.",
-    "فرع/عقدة/حلقة/شبكة — لازم تفرق بينهم قبل أي تحليل."
+    "Resistance: R = ρL/A — ohm (Ω) · resistivity ρ in Ω·m · conductance G = 1/R in siemens (S).",
+    "Ohm's law: v = iR, with the passive sign convention (current enters the + terminal).",
+    "Short circuit: R = 0 → v = 0 · open circuit: R = ∞ → i = 0.",
+    "Branch = one element · node = junction of two or more branches · loop = any closed path · mesh = a loop with no loop inside it.",
+    "KCL: the algebraic sum of currents at a node = 0 (what enters = what leaves).",
+    "KVL: the algebraic sum of voltages around a closed loop = 0.",
+    "Series: same current · R_eq = R₁ + R₂ + … + Rₙ.",
+    "Parallel: same voltage · 1/R_eq = 1/R₁ + 1/R₂ + … + 1/Rₙ.",
+    "Voltage division (two resistors): v₁ = v·R₁/(R₁ + R₂).",
+    "Current division (two resistors): i₁ = i·R₂/(R₁ + R₂).",
+    "Series voltage sources add with their signs · parallel current sources add with their signs.",
+    "Delta-wye (Δ–Y) transform turns a three-terminal resistor network into an equivalent one.",
+    "Power in a resistor: p = vi = i²R = v²/R — always absorbed."
    ],
    "quiz": [
     {
@@ -2156,59 +2172,124 @@
    ],
    "quiz": [
     {
-     "q": "الnodal analysisي بيستخدم أنهي قانون؟",
+     "q": "الـ nodal analysis بيستخدم أنهي قانون؟",
+     "q_en": "Which law does nodal analysis apply?",
      "o": [
       "KCL",
       "KVL",
-      "قانون power",
-      "قانون أوم لوحده"
+      "قانون القدرة",
+      "Ohm's law لوحده"
+     ],
+     "o_en": [
+      "KCL",
+      "KVL",
+      "the power law",
+      "Ohm's law alone"
      ],
      "a": 0,
-     "why": "nodes بتحل بقانون current KCL."
+     "e": "nodal analysis بتكتب KCL على كل node.",
+     "e_en": "Nodal analysis writes KCL at every node.",
+     "why": "nodal analysis بتكتب KCL على كل node."
     },
     {
-     "q": "voltage the reference node كام؟",
+     "q": "الـ voltage بتاعة الـ reference node كام؟",
+     "q_en": "What is the voltage of the reference node?",
      "o": [
-      "صفر",
+      "0 V",
       "voltage المصدر",
-      "واحد فولت",
+      "1 V",
       "مش معروف"
      ],
-     "a": 0,
-     "why": "the reference node بتتوصل بالأرض وvoltageها صفر."
-    },
-    {
-     "q": "voltage source بين two nodes مش متوصلين بالأرض؟",
-     "o": [
-      "node مركبة Supernode",
-      "نلغيه",
-      "نحوله resistance",
-      "نعتبره أرضي"
+     "o_en": [
+      "0 V",
+      "the source voltage",
+      "1 V",
+      "unknown"
      ],
      "a": 0,
-     "why": "بنتعامل معاه كnode مركبة."
+     "e": "الـ reference node بتتوصل بالأرضي، فـ voltage بتاعتها 0 V.",
+     "e_en": "The reference node is tied to ground, so its voltage is 0 V.",
+     "why": "الـ reference node بتتوصل بالأرضي، فـ voltage بتاعتها 0 V."
     },
     {
-     "q": "دايرة فيها 4 nodes، عدد معادلات nodal analysis كام؟",
+     "q": "voltage source بين nodeين مش reference — تعمل إيه؟",
+     "q_en": "A voltage source sits between two nonreference nodes. What do you do?",
      "o": [
-      "3",
-      "4",
-      "5",
-      "2"
+      "Supernode: KCL على الـ nodeين + معادلة المصدر",
+      "تتجاهله",
+      "تحوّله لـ current source",
+      "تحسبه بـ Ohm's law"
+     ],
+     "o_en": [
+      "Form a supernode: KCL on both nodes plus the source equation",
+      "Ignore it",
+      "Convert it to a current source",
+      "Apply Ohm's law to it"
      ],
      "a": 0,
-     "why": "reference node + معادلة لكل node غير مرجعية = n−1 = 3."
+     "e": "مفيش KCL لوحدها على أي node منهم، فالـ supernode بيدي KCL + v₂ − v₁ = V.",
+     "e_en": "KCL alone cannot be written at either node, so the supernode gives KCL plus v₂ − v₁ = V.",
+     "why": "مفيش KCL لوحدها على أي node منهم، فالـ supernode بيدي KCL + v₂ − v₁ = V."
     },
     {
-     "q": "إمتى تختار mesh analysis؟",
+     "q": "عدد معادلات الـ mesh analysis = كام؟",
+     "q_en": "How many equations does mesh analysis give?",
      "o": [
-      "لما عدد meshes أقل من عدد nodal equations",
-      "لما الدايرة فيها مكثفات",
-      "لما current متغير",
-      "لما مفيش مصدر"
+      "عدد الـ meshes",
+      "عدد الـ nodes",
+      "عدد العناصر",
+      "عدد الـ loops كلها"
+     ],
+     "o_en": [
+      "the number of meshes",
+      "the number of nodes",
+      "the number of elements",
+      "the number of all loops"
      ],
      "a": 0,
-     "why": "الطريقة اللي بتطلع معادلات أقل هي الأسهل."
+     "e": "كل mesh = معادلة KVL واحدة.",
+     "e_en": "Each mesh gives exactly one KVL equation.",
+     "why": "كل mesh = معادلة KVL واحدة."
+    },
+    {
+     "q": "current source مشترك بين meshين — تعمل إيه؟",
+     "q_en": "A current source is shared by two meshes. What do you do?",
+     "o": [
+      "Supermesh: KVL على المسار الخارجي + i₂ − i₁ = I",
+      "تقسّم الـ current بالنص",
+      "تتجاهله",
+      "تحوّله لـ voltage source"
+     ],
+     "o_en": [
+      "Form a supermesh: KVL on the outer path plus i₂ − i₁ = I",
+      "Split the current in half",
+      "Ignore it",
+      "Convert it to a voltage source"
+     ],
+     "a": 0,
+     "e": "مفيش KVL على mesh فيها current source، فالـ supermesh بيلف حواليها.",
+     "e_en": "KVL cannot be written on a mesh containing a current source, so the supermesh goes around it.",
+     "why": "مفيش KVL على mesh فيها current source، فالـ supermesh بيلف حواليها."
+    },
+    {
+     "q": "n − 1 < m — تختار أنهي طريقة؟",
+     "q_en": "n − 1 < m — which method do you pick?",
+     "o": [
+      "nodal analysis",
+      "mesh analysis",
+      "الاتنين نفس الشغل",
+      "مفيش حل"
+     ],
+     "o_en": [
+      "nodal analysis",
+      "mesh analysis",
+      "both are the same work",
+      "no solution"
+     ],
+     "a": 0,
+     "e": "اختار الطريقة اللي معادلاتها أقل: n − 1 < m يبقى nodal.",
+     "e_en": "Pick the method with fewer equations: n − 1 < m means nodal.",
+     "why": "اختار الطريقة اللي معادلاتها أقل: n − 1 < m يبقى nodal."
     }
    ],
    "ch": [
