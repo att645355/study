@@ -794,6 +794,399 @@
      "e_ar": "الـ== ممكن تسرّب قد إيه اتطابق."
     }
    ]
+  },
+  {
+   "n": 3,
+   "t": "SQL Injection من جوه الكود",
+   "d": "query as code · parameters · not filtering",
+   "dur": "2:36",
+   "ready": true,
+   "v": "media/cy5/l3.mp4",
+   "poster": "media/cy5/l3-poster.jpg",
+   "cc": "media/cy5/l3.vtt",
+   "thumb": "media/cy5/l3-thumb.jpg",
+   "read": [
+    {
+     "h": "الاستعلام كود",
+     "p": [
+      "لو بنيت الاستعلام بجمع نصوص، والمدخل اتحط في النص، يبقى المدخل بقى جزء من الكود.",
+      "قاعدة البيانات بتقرا نص واحد، مش قادرة تفرق بين كلامك وكلام اللي بيبعت.",
+      "فالحقن مش غلطة في قاعدة البيانات — ده خلط بين البيانات والكود."
+     ],
+     "src": "OWASP Top 10 A03:2021 (Injection) + CWE-89"
+    },
+    {
+     "h": "العلامة اللي بتفضحه",
+     "p": [
+      "المدخل بيقفل الكوت الأول.",
+      "وبعدها بيضيف شرط دايمًا صح (زي 1=1).",
+      "وبعدها بيكمّل أو بيلغي باقي الاستعلام.",
+      "اللي في الدرس نص شكلي على جدول تجريبي محلي — مش هجوم ولا وجهة."
+     ],
+     "src": "OWASP SQL Injection Prevention Cheat Sheet"
+    },
+    {
+     "h": "الـparser بيقرا اللي وصله",
+     "p": [
+      "الـparser بينفذ النص حرفيًا، وماعندوش فكرة إن جزء المفروض يكون بيانات.",
+      "لو الشرط بقى دايمًا صح، كل الصفوف بترجع.",
+      "قاعدة البيانات عملت اللي انت طلبته — المشكلة في الطلب نفسه."
+     ],
+     "src": "CWE-89 + OWASP Top 10 A03:2021"
+    },
+    {
+     "h": "الحل: parameterised query",
+     "p": [
+      "الاستعلام بيتكتب مرة واحدة وعليه علامة استفهام، فالـparser بيعرف شكله قبل أي قيمة.",
+      "القيمة بتتبعت لوحدها مع التنفيذ، ومش بتتفسر أبدًا كـsyntax.",
+      "نفس الفكرة في كل لغة، وكل driver قاعدة بيانات فيه الطريقة دي."
+     ],
+     "src": "OWASP Query Parameterization Cheat Sheet"
+    },
+    {
+     "h": "حاجات شكلها حل ومش حل",
+     "p": [
+      "تشيل الكوت بإيدك بيكسر أسماء حقيقية.",
+      "تمنع كلمة OR بيتغيّر بالحالة والمسافات.",
+      "تخفي صفحة الخطأ بيسيب الثغرة موجودة وبيخليك مش شايفها.",
+      "تثق في الفورم — وده بيتخطى في ثانية.",
+      "الإصلاح بنيوي: parameters، وسجل داخلي للأخطاء، ومش عرضها للمستخدم."
+     ],
+     "src": "OWASP SQL Injection Prevention Cheat Sheet + CWE-20"
+    },
+    {
+     "h": "التجربة الحقيقية",
+     "p": [
+      "جدول محلي demo3.db فيه تلات مستخدمين، ونفس المدخل على نسختين من الاستعلام.",
+      "unsafe(): النص متجمع، فرجّع التلات صفوف كلهم.",
+      "safe(): المدخل parameter، فرجّع صفر صفوف — وده الجواب الصح.",
+      "الناتج في المحرر تشغيل حقيقي على الجهاز ده."
+     ],
+     "src": "Python docs — sqlite3 + DB-API parameter substitution"
+    }
+   ],
+   "code": [
+    {
+     "lang": "python",
+     "title": "c5l3_sql.py — نفس الاستعلام بطريقتين",
+     "src": "# c5l3_sql.py - the same query, two ways\nimport sqlite3\n\ndb = sqlite3.connect(\"demo3.db\")\ndb.executescript(\"\"\"\nDROP TABLE IF EXISTS users;\nCREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, role TEXT);\nINSERT INTO users(name, role) VALUES\n  ('ahmed','student'), ('sara','student'), ('admin','admin');\n\"\"\")\n\ndef unsafe(conn, name):\n    q = \"SELECT id, name, role FROM users WHERE name = '\" + name + \"'\"\n    return q, conn.execute(q).fetchall()\n\ndef safe(conn, name):\n    q = \"SELECT id, name, role FROM users WHERE name = ?\"\n    return q, conn.execute(q, (name,)).fetchall()\n\nprobe = \"x' OR '1'='1\"     # inert text, local demo table only\n\nfor fn in (unsafe, safe):\n    q, rows = fn(db, probe)\n    print(fn.__name__)\n    print(\"  query:\", q)\n    print(\"  rows :\", rows)"
+    },
+    {
+     "lang": "terminal",
+     "title": "الناتج — تشغيل حقيقي",
+     "src": "$ python3 c5l3_sql.py\nunsafe\n  query: SELECT id, name, role FROM users WHERE name = 'x' OR '1'='1'\n  rows : [(1, 'ahmed', 'student'), (2, 'sara', 'student'), (3, 'admin', 'admin')]\nsafe\n  query: SELECT id, name, role FROM users WHERE name = ?\n  rows : []"
+    }
+   ],
+   "bullets": [
+    "الاستعلام كود · والمدخل المتحقون فيه بقى كود",
+    "العلامة: قفل الكوت · شرط دايمًا صح · الباقي ملغي",
+    "الـ{{parser}} بينفذ اللي وصله · مش اللي انت قصدته",
+    "المشكلة مش في قاعدة البيانات · في خلط البيانات بالكود",
+    "الحل {{parameterised query}} · القيمة بتسافر لوحدها",
+    "{{?}} علامة مكان القيمة · والـ{{parser}} بيعرف الشكل قبلها",
+    "نفس الفكرة في كل لغة · وكل driver فيه الحل",
+    "مش الحل: تشيل الكوت بإيدك",
+    "مش الحل: تمنع كلمة {{OR}} · بتتغير بالحالة والمسافات",
+    "مش الحل: تخفي صفحة الخطأ · الثغرة لسه موجودة",
+    "مش الحل: تثق في الفورم · {{devtools}} بيتخطاه",
+    "الخطأ يتسجل في السجل · وميتعرضش للمستخدم",
+    "الإصلاح بنيوي · مش تنقية كلمات",
+    "اختبر الكود بمدخل غريب · مش بالمدخل الحلو"
+   ],
+   "sum": [
+    "الاستعلام كود",
+    "المدخل بقى كود",
+    "{{parameterised}} هي الحل",
+    "التنقية مش إصلاح",
+    "اختبر بمدخل غريب",
+    "الخطأ يتسجل مش يتعرض"
+   ],
+   "terms": [
+    [
+     "SQL injection",
+     "حقن SQL",
+     "إس كيو إل إنجيكشِن",
+     "إدخال بيتحول لجزء من الاستعلام"
+    ],
+    [
+     "parameterised query",
+     "استعلام بمعاملات",
+     "بارامِتَرايزد كويري",
+     "قيم منفصلة عن نص الاستعلام"
+    ],
+    [
+     "parser",
+     "محلل النص",
+     "بارسَر",
+     "اللي بيقرا الاستعلام وينفذه"
+    ],
+    [
+     "placeholder",
+     "علامة مكان القيمة",
+     "بليس هولدر",
+     "الـ? اللي بتشاور على القيمة"
+    ],
+    [
+     "concatenation",
+     "جمع نصوص",
+     "كونكاتينيشِن",
+     "تجميع النص بالـ+ فبيختلط الكود بالبيانات"
+    ],
+    [
+     "escape",
+     "تهريب الحروف",
+     "إسكيب",
+     "تحويل حرف لشكله الآمن"
+    ],
+    [
+     "sanitise",
+     "تنقية",
+     "سانيتايز",
+     "إزالة أجزاء خطرة — مش بديل عن parameters"
+    ],
+    [
+     "least privilege",
+     "أقل صلاحية",
+     "ليست بريفيلِج",
+     "حساب قاعدة البيانات بأقل صلاحيات"
+    ],
+    [
+     "error handling",
+     "معالجة الأخطاء",
+     "إيرور هاندلينج",
+     "تسجيل الخطأ داخليًا بدون عرضه"
+    ],
+    [
+     "prepared statement",
+     "استعلام مُعد",
+     "بريبيرد ستيتمنت",
+     "استعلام بيتجهز مرة والقيم بتتبعت بعده"
+    ],
+    [
+     "boolean condition",
+     "شرط منطقي",
+     "بوليان كونديشِن",
+     "شرط بيرجّع صح أو غلط"
+    ],
+    [
+     "input probe",
+     "مدخل اختبار",
+     "إنبوت بروب",
+     "نص غريب بتختبر بيه الكود"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "When does an input become code?",
+     "q_en": "When does an input become code?",
+     "q_ar": "امتى المدخل يبقى كود؟",
+     "o": [
+      "When it is long",
+      "When it is concatenated into the query text",
+      "When it is a number",
+      "When it is encrypted"
+     ],
+     "o_en": [
+      "When it is long",
+      "When it is concatenated into the query text",
+      "When it is a number",
+      "When it is encrypted"
+     ],
+     "a": 1,
+     "e": "Mixing data into code is the whole problem.",
+     "e_en": "Mixing data into code is the whole problem.",
+     "e_ar": "خلط البيانات بالكود هو المشكلة كلها."
+    },
+    {
+     "q": "What is the first move in an injection?",
+     "q_en": "What is the first move in an injection?",
+     "q_ar": "أول حركة في الحقن إيه؟",
+     "o": [
+      "Close the quote",
+      "Delete the table",
+      "Restart the server",
+      "Change the port"
+     ],
+     "o_en": [
+      "Close the quote",
+      "Delete the table",
+      "Restart the server",
+      "Change the port"
+     ],
+     "a": 0,
+     "e": "Closing the quote lets the rest be read as syntax.",
+     "e_en": "Closing the quote lets the rest be read as syntax.",
+     "e_ar": "قفل الكوت بيخلي الباقي يتقرا كـsyntax."
+    },
+    {
+     "q": "Who decides what the query means?",
+     "q_en": "Who decides what the query means?",
+     "q_ar": "مين اللي بيحدد معنى الاستعلام؟",
+     "o": [
+      "The user",
+      "The parser, from the text it received",
+      "The browser",
+      "The firewall"
+     ],
+     "o_en": [
+      "The user",
+      "The parser, from the text it received",
+      "The browser",
+      "The firewall"
+     ],
+     "a": 1,
+     "e": "It obeys literally what it was given.",
+     "e_en": "It obeys literally what it was given.",
+     "e_ar": "بينفذ حرفيًا اللي وصله."
+    },
+    {
+     "q": "Where is the real fault?",
+     "q_en": "Where is the real fault?",
+     "q_ar": "الغلط الحقيقي فين؟",
+     "o": [
+      "In the database engine",
+      "In mixing data into code",
+      "In the network",
+      "In the password"
+     ],
+     "o_en": [
+      "In the database engine",
+      "In mixing data into code",
+      "In the network",
+      "In the password"
+     ],
+     "a": 1,
+     "e": "The database did exactly what was asked.",
+     "e_en": "The database did exactly what was asked.",
+     "e_ar": "قاعدة البيانات عملت اللي اتطلب منها."
+    },
+    {
+     "q": "What fixes injection?",
+     "q_en": "What fixes injection?",
+     "q_ar": "إيه اللي بيصلح الحقن؟",
+     "o": [
+      "A parameterised query",
+      "A longer password",
+      "Hiding errors",
+      "A faster server"
+     ],
+     "o_en": [
+      "A parameterised query",
+      "A longer password",
+      "Hiding errors",
+      "A faster server"
+     ],
+     "a": 0,
+     "e": "The value travels separately and is never parsed.",
+     "e_en": "The value travels separately and is never parsed.",
+     "e_ar": "القيمة بتسافر لوحدها ومش بتتفسر."
+    },
+    {
+     "q": "What does ? mean in a query?",
+     "q_en": "What does ? mean in a query?",
+     "q_ar": "الـ? في الاستعلام معناها إيه؟",
+     "o": [
+      "A comment",
+      "A placeholder for a value",
+      "A wildcard",
+      "A table name"
+     ],
+     "o_en": [
+      "A comment",
+      "A placeholder for a value",
+      "A wildcard",
+      "A table name"
+     ],
+     "a": 1,
+     "e": "The shape is fixed before any value arrives.",
+     "e_en": "The shape is fixed before any value arrives.",
+     "e_ar": "الشكل بيتحدد قبل أي قيمة."
+    },
+    {
+     "q": "Why is stripping quotes by hand not a fix?",
+     "q_en": "Why is stripping quotes by hand not a fix?",
+     "q_ar": "ليه شيل الكوت بإيدك مش حل؟",
+     "o": [
+      "It is slow",
+      "It breaks real names and misses other paths",
+      "It needs a licence",
+      "It blocks HTTPS"
+     ],
+     "o_en": [
+      "It is slow",
+      "It breaks real names and misses other paths",
+      "It needs a licence",
+      "It blocks HTTPS"
+     ],
+     "a": 1,
+     "e": "Filtering text is not the same as separating data.",
+     "e_en": "Filtering text is not the same as separating data.",
+     "e_ar": "تنقية النص مش زي فصل البيانات."
+    },
+    {
+     "q": "Why does blocking the word OR fail?",
+     "q_en": "Why does blocking the word OR fail?",
+     "q_ar": "ليه منع كلمة OR بيفشل؟",
+     "o": [
+      "It is too long",
+      "Case, spacing and encoding change it",
+      "It is encrypted",
+      "It is not in SQL"
+     ],
+     "o_en": [
+      "It is too long",
+      "Case, spacing and encoding change it",
+      "It is encrypted",
+      "It is not in SQL"
+     ],
+     "a": 1,
+     "e": "Deny-lists chase variants.",
+     "e_en": "Deny-lists chase variants.",
+     "e_ar": "الـdeny-list بتجري ورا الأشكال."
+    },
+    {
+     "q": "What should happen to database errors?",
+     "q_en": "What should happen to database errors?",
+     "q_ar": "أخطاء قاعدة البيانات تعمل فيها إيه؟",
+     "o": [
+      "Show them to the user",
+      "Log them internally, show a generic message",
+      "Delete them",
+      "Email them"
+     ],
+     "o_en": [
+      "Show them to the user",
+      "Log them internally, show a generic message",
+      "Delete them",
+      "Email them"
+     ],
+     "a": 1,
+     "e": "Errors help you and help an attacker.",
+     "e_en": "Errors help you and help an attacker.",
+     "e_ar": "الأخطاء بتفيدك وبتفيد المهاجم."
+    },
+    {
+     "q": "How do you test for this?",
+     "q_en": "How do you test for this?",
+     "q_ar": "بتختبر الحاجة دي إزاي؟",
+     "o": [
+      "With normal input only",
+      "With a strange input on purpose",
+      "By reading the CSS",
+      "By restarting"
+     ],
+     "o_en": [
+      "With normal input only",
+      "With a strange input on purpose",
+      "By reading the CSS",
+      "By restarting"
+     ],
+     "a": 1,
+     "e": "Normal input never shows the hole.",
+     "e_en": "Normal input never shows the hole.",
+     "e_ar": "المدخل الحلو مابيوضّحش الثغرة."
+    }
+   ]
   }
  ]
 }
