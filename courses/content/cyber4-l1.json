@@ -2068,6 +2068,406 @@
      "e_ar": "الاجتماع بيرفع الثقة فوق أي إشارة لوحدها."
     }
    ]
+  },
+  {
+   "n": 6,
+   "t": "الثبات والحركة الجانبية",
+   "d": "cron · systemd · SSH keys · password reuse · segmentation",
+   "dur": "2:34",
+   "ready": true,
+   "v": "media/cy4/l6.mp4",
+   "poster": "media/cy4/l6-poster.jpg",
+   "cc": "media/cy4/l6.vtt",
+   "thumb": "media/cy4/l6-thumb.jpg",
+   "read": [
+    {
+     "h": "خطوتين، شرط واحد",
+     "p": [
+      "الثبات (persistence): المهاجم يفضل شغال بعد إعادة التشغيل أو بعد تغيير كلمة السر.",
+      "الحركة الجانبية (lateral movement): يستخدم الجهاز ده للوصول لأجهزة تانية.",
+      "الاتنين بيعتمدوا على نفس الحاجة: حسابات وصلاحيات. عشان كده إدارة الحسابات هي أهم إجراء دفاعي في الدرس ده."
+     ],
+     "src": "MITRE ATT&CK — Persistence (TA0003) + Lateral Movement (TA0008)"
+    },
+    {
+     "h": "أماكن الثبات",
+     "p": [
+      "cron: مهمة مجدولة بترجع تشتغل كل فترة.",
+      "systemd: خدمة أو timer بيقوم مع الجهاز.",
+      "bashrc وprofile: بيتنفذوا مع كل shell.",
+      "~/.ssh/authorized_keys: مفتاح SSH متضاف = دخول من غير كلمة سر.",
+      "حساب مستخدم جديد، أو سكريبت في startup."
+     ],
+     "src": "MITRE ATT&CK — Persistence techniques + CIS Benchmarks"
+    },
+    {
+     "h": "العلامة: حاجة بتشتغل من غير سبب",
+     "p": [
+      "خدمة مفعّلة مش عارفها، أو مهمة كل دقيقة، أو مفتاح SSH مش إنت اللي حطيته، أو حساب اتعمل ومش عارف مين عمله.",
+      "المشكلة إن كل ده أدوات نظام شرعية — مفيش ملف خبيث تتقفش عنده.",
+      "عشان كده مراجعة التغييرات (change review) هي الأداة: أي حاجة جديدة مش متوقعة = تحقيق."
+     ],
+     "src": "NIST SP 800-61 + CISA — Account and Service Monitoring"
+    },
+    {
+     "h": "الحركة الجانبية: أربع طرق",
+     "p": [
+      "إعادة استخدام نفس كلمة السر على أجهزة كتير — أشهر سبب.",
+      "مفاتيح SSH موجودة على أكتر من جهاز، فجهاز واحد بياخد اللي بعده.",
+      "مشاركات شبكة مفتوحة لكل المستخدمين.",
+      "أدوات الإدارة المركزية (Ansible، CI/CD) اللي فيها مفاتيح لكل الأجهزة — لو اتاخدت، اتاخدت الشبكة كلها."
+     ],
+     "src": "MITRE ATT&CK — Lateral Movement + OWASP — Credential Management"
+    },
+    {
+     "h": "الشبكة المسطحة",
+     "p": [
+      "لو كل جهاز شايف كل جهاز، فجهاز واحد مخترق = نقطة انطلاق للكل.",
+      "التقسيم (segmentation) بيحصر الجهاز المخترق في جزئه، فالمهاجم محتاج خطوة زيادة.",
+      "والخطوة الزيادة دي بتدي وقت وفرصة للكشف — ده الفرق بين حادث صغير وحادث شبكة كاملة."
+     ],
+     "src": "NIST SP 800-125B (Network Segmentation) + CISA — Zero Trust"
+    },
+    {
+     "h": "الدفاع",
+     "p": [
+      "segmentation، وأقل صلاحية، وMFA على الحسابات المهمة.",
+      "إدارة مفاتيح منظمة: مين عنده مفتاح فين، وامتى بيتلغي.",
+      "file integrity monitoring على الملفات الحساسة (/etc، authorized_keys، وحدات systemd).",
+      "ومراجعة دورية للحسابات والخدمات المفعّلة."
+     ],
+     "src": "CIS Benchmarks + NIST SP 800-53 (AC, AU, CM controls)"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "الخدمات المفعّلة: مكان ثبات محتمل",
+     "src": "$ systemctl list-unit-files --state=enabled --no-pager | head -6\nUNIT FILE                         STATE   VENDOR PRESET\napport-autoreport.path            enabled enabled\napparmor.service                  enabled enabled\navahi-daemon.service              enabled enabled\nchrony.service                    enabled enabled\nenvd.service                      enabled enabled\n\n# كل سطر = حاجة بتقوم مع الجهاز"
+    },
+    {
+     "lang": "terminal",
+     "title": "الحسابات على الجهاز",
+     "src": "$ getent passwd | tail -4\n_chrony:x:114:122:Chrony daemon,,,:/var/lib/chrony:/usr/sb\n_rpc:x:115:65534::/run/rpcbind:/usr/sbin/nologin\nstatd:x:116:65534::/var/lib/nfs:/usr/sbin/nologin\nuser:x:1001:1001::/home/user:/bin/bash\n\n# أي حساب مش متوقع = تحقيق"
+    },
+    {
+     "lang": "terminal",
+     "title": "ملفات SUID: ترقية صلاحيات محتملة",
+     "src": "$ find /usr/bin -perm -4000 -type f 2>/dev/null | head -4\n/usr/bin/newgrp\n/usr/bin/su\n/usr/bin/passwd\n/usr/bin/fusermount3\n\n# SUID = بيتنفذ بصلاحيات المالك\n# لازم تعرف كل واحد فيهم"
+    }
+   ],
+   "bullets": [
+    "{{persistence}} = يفضل بعد {{reboot}} · {{lateral}} = يوصل لأجهزة تانية.",
+    "الاتنين بيعتمدوا على {{accounts}} و{{permissions}}.",
+    "أماكن الثبات: {{cron}} · {{systemd}} · {{bashrc}} · {{authorized_keys}} · حساب جديد.",
+    "علامته: حاجة بتشتغل من غير سبب واضح.",
+    "كله أدوات نظام شرعية · مفيش ملف خبيث.",
+    "{{lateral}} بأربع طرق: {{password reuse}} · {{SSH keys}} · {{shares}} · {{central tooling}}.",
+    "{{flat network}} = جهاز واحد مخترق يفتح الكل.",
+    "{{segmentation}} بتحصر الضرر وبتدي فرصة للكشف.",
+    "{{least privilege}} بيقلل اللي ممكن ياخده.",
+    "{{MFA}} بتوقف إعادة استخدام الكلمة.",
+    "إدارة المفاتيح: مين عنده مفتاح · وامتى يتلغي.",
+    "{{file integrity monitoring}} = تنبيه على تغيير الملفات الحساسة.",
+    "مراجعة دورية للحسابات والخدمات المفعّلة.",
+    "أي حاجة جديدة مش متوقعة = تحقيق."
+   ],
+   "sum": [
+    "{{persistence}} و{{lateral}} من نفس الشرط",
+    "الثبات في أماكن شرعية",
+    "العلامة: حاجة من غير سبب",
+    "{{reuse}} هو الجسر",
+    "{{segmentation}} بتحصر",
+    "{{MFA}} بتقطع",
+    "راقب التغييرات",
+    "الدرس الجاي: الاكتشاف"
+   ],
+   "terms": [
+    [
+     "persistence",
+     "ثبات",
+     "بيرسيستِنس",
+     "يفضل شغال بعد إعادة التشغيل"
+    ],
+    [
+     "lateral movement",
+     "حركة جانبية",
+     "لاتِرَل موفمِنت",
+     "الانتقال من جهاز لجهاز"
+    ],
+    [
+     "cron",
+     "مهمة مجدولة",
+     "كرون",
+     "جدولة أوامر بتتكرر"
+    ],
+    [
+     "systemd unit",
+     "وحدة خدمة",
+     "سيستِم دي",
+     "خدمة أو مؤقت بيقوم مع الجهاز"
+    ],
+    [
+     "authorized_keys",
+     "مفاتيح الدخول",
+     "أوثورايزد كيز",
+     "ملف مفاتيح SSH المسموح لها تدخل"
+    ],
+    [
+     "SUID",
+     "صلاحية المالك",
+     "إس يو آي دي",
+     "ملف بيتنفذ بصلاحيات مالكه"
+    ],
+    [
+     "segmentation",
+     "تقسيم الشبكة",
+     "سيجمنتيشِن",
+     "فصل أجزاء الشبكة عن بعضها"
+    ],
+    [
+     "least privilege",
+     "أقل صلاحية",
+     "ليست بريفيلِج",
+     "أقل صلاحيات ممكنة"
+    ],
+    [
+     "password reuse",
+     "إعادة استخدام الكلمة",
+     "باسورد ريوز",
+     "نفس الكلمة على أكتر من حساب"
+    ],
+    [
+     "file integrity monitoring",
+     "مراقبة سلامة الملفات",
+     "فايل إنتجريتي",
+     "تنبيه لما ملف حساس يتغير"
+    ],
+    [
+     "credential",
+     "بيانات دخول",
+     "كريدنشيال",
+     "اسم مستخدم وكلمة سر أو مفتاح"
+    ],
+    [
+     "flat network",
+     "شبكة مسطحة",
+     "فلات نيتورك",
+     "كل الأجهزة شايفة بعضها"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does persistence mean?",
+     "q_en": "What does persistence mean?",
+     "q_ar": "الثبات معناه إيه؟",
+     "o": [
+      "Staying logged in",
+      "Surviving reboot and password changes",
+      "Encrypting files",
+      "Deleting logs"
+     ],
+     "o_en": [
+      "Staying logged in",
+      "Surviving reboot and password changes",
+      "Encrypting files",
+      "Deleting logs"
+     ],
+     "a": 1,
+     "e": "Access survives restarts and changes.",
+     "e_en": "Access survives restarts and changes.",
+     "e_ar": "الوصول بيفضل بعد إعادة التشغيل والتغييرات."
+    },
+    {
+     "q": "Which of these is a persistence place?",
+     "q_en": "Which of these is a persistence place?",
+     "q_ar": "أنهي واحد مكان ثبات؟",
+     "o": [
+      "A cron job",
+      "A TLS certificate",
+      "An MX record",
+      "A 301 redirect"
+     ],
+     "o_en": [
+      "A cron job",
+      "A TLS certificate",
+      "An MX record",
+      "A 301 redirect"
+     ],
+     "a": 0,
+     "e": "Cron, systemd, bashrc, SSH keys, new users.",
+     "e_en": "Cron, systemd, bashrc, SSH keys, new users.",
+     "e_ar": "cron وsystemd وbashrc ومفاتيح SSH وحسابات جديدة."
+    },
+    {
+     "q": "Why is persistence hard to spot?",
+     "q_en": "Why is persistence hard to spot?",
+     "q_ar": "ليه الثبات صعب يبان؟",
+     "o": [
+      "It hides in the kernel",
+      "It uses legitimate system tools",
+      "It needs a special file",
+      "It only runs at night"
+     ],
+     "o_en": [
+      "It hides in the kernel",
+      "It uses legitimate system tools",
+      "It needs a special file",
+      "It only runs at night"
+     ],
+     "a": 1,
+     "e": "Nothing looks like malware.",
+     "e_en": "Nothing looks like malware.",
+     "e_ar": "مفيش حاجة شبه المالوير."
+    },
+    {
+     "q": "What most often enables lateral movement?",
+     "q_en": "What most often enables lateral movement?",
+     "q_ar": "إيه أكتر حاجة بتسهّل الحركة الجانبية؟",
+     "o": [
+      "Long passwords",
+      "Reused credentials",
+      "Encrypted disks",
+      "Slow DNS"
+     ],
+     "o_en": [
+      "Long passwords",
+      "Reused credentials",
+      "Encrypted disks",
+      "Slow DNS"
+     ],
+     "a": 1,
+     "e": "One credential opens many hosts.",
+     "e_en": "One credential opens many hosts.",
+     "e_ar": "بيانات دخول واحدة بتفتح أجهزة كتير."
+    },
+    {
+     "q": "Why is a flat network dangerous?",
+     "q_en": "Why is a flat network dangerous?",
+     "q_ar": "ليه الشبكة المسطحة خطر؟",
+     "o": [
+      "It is slow",
+      "One compromised host can reach all",
+      "It uses more IPs",
+      "It blocks MFA"
+     ],
+     "o_en": [
+      "It is slow",
+      "One compromised host can reach all",
+      "It uses more IPs",
+      "It blocks MFA"
+     ],
+     "a": 1,
+     "e": "Segmentation limits the blast radius.",
+     "e_en": "Segmentation limits the blast radius.",
+     "e_ar": "التقسيم بيحد من الضرر."
+    },
+    {
+     "q": "What does segmentation achieve?",
+     "q_en": "What does segmentation achieve?",
+     "q_ar": "التقسيم بيحقق إيه؟",
+     "o": [
+      "Faster network",
+      "Contains the attacker and adds a step",
+      "Stronger passwords",
+      "More logs"
+     ],
+     "o_en": [
+      "Faster network",
+      "Contains the attacker and adds a step",
+      "Stronger passwords",
+      "More logs"
+     ],
+     "a": 1,
+     "e": "One extra step is one extra chance to notice.",
+     "e_en": "One extra step is one extra chance to notice.",
+     "e_ar": "خطوة زيادة = فرصة زيادة للكشف."
+    },
+    {
+     "q": "Where do SSH keys belong in this lesson?",
+     "q_en": "Where do SSH keys belong in this lesson?",
+     "q_ar": "مفاتيح SSH مكانها فين في الدرس ده؟",
+     "o": [
+      "Only encryption",
+      "A persistence and lateral tool",
+      "A DNS record",
+      "A cookie flag"
+     ],
+     "o_en": [
+      "Only encryption",
+      "A persistence and lateral tool",
+      "A DNS record",
+      "A cookie flag"
+     ],
+     "a": 1,
+     "e": "An added key is both persistence and a way across.",
+     "e_en": "An added key is both persistence and a way across.",
+     "e_ar": "مفتاح مضاف = ثبات وطريق للحركة."
+    },
+    {
+     "q": "What is file integrity monitoring for?",
+     "q_en": "What is file integrity monitoring for?",
+     "q_ar": "مراقبة سلامة الملفات ليه؟",
+     "o": [
+      "Backups",
+      "Alerting when sensitive files change",
+      "Speeding reads",
+      "Compressing logs"
+     ],
+     "o_en": [
+      "Backups",
+      "Alerting when sensitive files change",
+      "Speeding reads",
+      "Compressing logs"
+     ],
+     "a": 1,
+     "e": "Changes to /etc or authorized_keys should alert.",
+     "e_en": "Changes to /etc or authorized_keys should alert.",
+     "e_ar": "تغيير /etc أو authorized_keys لازم ينبّه."
+    },
+    {
+     "q": "Why does MFA matter for lateral movement?",
+     "q_en": "Why does MFA matter for lateral movement?",
+     "q_ar": "ليه MFA مهمة للحركة الجانبية؟",
+     "o": [
+      "It encrypts traffic",
+      "It breaks credential reuse",
+      "It speeds login",
+      "It hides the IP"
+     ],
+     "o_en": [
+      "It encrypts traffic",
+      "It breaks credential reuse",
+      "It speeds login",
+      "It hides the IP"
+     ],
+     "a": 1,
+     "e": "A stolen password alone is not enough.",
+     "e_en": "A stolen password alone is not enough.",
+     "e_ar": "كلمة السر لوحدها مش كفاية."
+    },
+    {
+     "q": "A new service you did not install means:",
+     "q_en": "A new service you did not install means:",
+     "q_ar": "خدمة جديدة مش إنت اللي عملتها معناها:",
+     "o": [
+      "Normal update",
+      "Investigate now",
+      "Nothing",
+      "Restart"
+     ],
+     "o_en": [
+      "Normal update",
+      "Investigate now",
+      "Nothing",
+      "Restart"
+     ],
+     "a": 1,
+     "e": "Unexpected change is the core signal.",
+     "e_en": "Unexpected change is the core signal.",
+     "e_ar": "التغيير غير المتوقع هو الإشارة الأساسية."
+    }
+   ]
   }
  ]
 }
