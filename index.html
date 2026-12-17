@@ -268,7 +268,7 @@ table.tb td.l{direction:ltr;text-align:left}
 .bigbtn small{font-size:12px;opacity:.85}
 .bigbtn .chev{margin-inline-start:auto;color:currentColor;opacity:.55}
 /* كارت الزرار المشترك — أي زرار جديد ياخد class="navcard" يبقى بنفس الشكل */
-.navg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 auto 16px;max-width:520px}
+.navg{display:grid;grid-template-columns:1fr;gap:12px;margin:0 auto 16px;max-width:520px}
 .navcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 10px 12px;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,#191a14 0%,#0b0b08 58%,#000 100%);border:2px solid #d8ad33;box-shadow:0 6px 20px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.06);text-decoration:none;color:#f4e3ad;transition:transform .12s ease,box-shadow .12s ease}
 .navcard:active{transform:translateY(1px) scale(.995);box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .navcard .nimg{width:100%;aspect-ratio:1/1;max-height:190px;object-fit:contain;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
@@ -928,22 +928,15 @@ function home(){
    +'</div>'
    +'<div class="navg">'
    +'<a class="navcard" href="courses/"><img class="nimg" src="images/courses-btn.png" alt="كورسات"><b>كورسات</b><small>شرح فيديو + اختبارات</small></a>'
-   +'<a class="navcard" href="#/pray"><img class="nimg" src="images/pray-btn.png" alt="" onerror="this.parentNode.classList.add(\'noicon\');this.remove()"><span class="nicon"><svg class="i" viewBox="0 0 24 24"><path d="M6.6 20.4v-5.1a5.4 5.4 0 0110.8 0v5.1"/><path d="M3 20.4h18"/><path d="M3.6 20.4v-5.6"/><path d="M20.4 20.4v-5.6"/><path d="M12 4.2v2.4"/><circle cx="12" cy="2.9" r="1.2"/><path d="M10.4 20.4v-3.1a1.6 1.6 0 013.2 0v3.1"/></svg></span><b>الصلوات</b><small>'+ar(done)+' من '+ar(PRAYERS.length)+' النهارده</small></a>'
    +'</div>';
-  h+=dayCards()+'<div id="matchwrap" style="display:none"><div class="sec">المباريات</div><div id="mt"></div></div>'+seriesCard();
-  app.innerHTML=h;
-  loadMatches();
-}
-function prayPage(){
-  setBack("#/");document.title="الصلوات";
-  var pr=prayState(),done=PRAYERS.filter(function(x){return pr[x]}).length;
-  var h='<h2 class="pt">الصلوات</h2><div class="card"><h2>'+IC.check+'الصلوات <span class="h2sub" id="praycount"><span dir="ltr">'+ar(done)+' / '+ar(PRAYERS.length)+'</span></span></h2>'
-   +'<div class="nt" style="margin:0 0 10px;font-size:12.5px">دوس على الصلاة لما تخلصها. العدّاد بيتحفظ على الجهاز لوحده.</div><div class="prays">';
+  h+='<div class="card"><h2>'+IC.check+'الصلوات <span class="h2sub"><span dir="ltr">'+ar(done)+' / '+ar(PRAYERS.length)+'</span></span></h2><div class="prays">';
   PRAYERS.forEach(function(x){
     h+='<button class="pray'+(pr[x]?' on':'')+'" data-pray="'+x+'"><span class="pk">'+IC.check+'</span><span>'+x+'</span></button>';
   });
   h+='</div></div>';
+  h+=dayCards()+'<div id="matchwrap" style="display:none"><div class="sec">المباريات</div><div id="mt"></div></div>'+seriesCard();
   app.innerHTML=h;
+  loadMatches();
   app.querySelectorAll(".pray").forEach(function(b){
     b.onclick=function(){
       var st=prayState(),k=b.getAttribute("data-pray");
@@ -951,8 +944,7 @@ function prayPage(){
       lsSet(prayKey(),st);
       b.className="pray"+(st[k]?" on":"");
       var d=PRAYERS.filter(function(x){return st[x]}).length;
-      var sub=document.getElementById("praycount");
-      if(sub)sub.innerHTML='<span dir="ltr">'+ar(d)+" / "+ar(PRAYERS.length)+'</span>';
+      var pcard=b.closest(".card"),sub=pcard?pcard.querySelector(".h2sub"):null;if(sub)sub.innerHTML='<span dir="ltr">'+ar(d)+" / "+ar(PRAYERS.length)+'</span>';
     };
   });
 }
@@ -2042,7 +2034,6 @@ function route(){
   else if(p[0]==="m0")m0Page(p[1]);
   else if(p[0]==="exam")examPage(p[1]);
   else if(p[0]==="bank"&&typeof bankPage==="function")bankPage();
-  else if(p[0]==="pray")prayPage();
   else if(p[0]==="series")seriesPage();
   else if(p[0]==="hatem"){if(window.hatemPage)window.hatemPage();else home()}
   else home();
