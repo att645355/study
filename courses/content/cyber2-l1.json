@@ -2,8 +2,8 @@
  "course": {
   "title": "السايبر · الشبكات والأنظمة",
   "desc": "المستوى ٢: الشبكة من الحزمة للصفحة، والأنظمة من المستخدم للصلاحية — بمرجع كتاب مسمّى في كل درس.",
-  "cover": "media/cy/cover.jpg",
-  "logo": "media/cy/logo.png",
+  "cover": "media/cy2/cover.jpg",
+  "logo": "../images/cyber-level2.png",
   "views": "—"
  },
  "lessons": [

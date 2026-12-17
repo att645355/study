@@ -3,7 +3,7 @@
   "title": "السايبر سيكيورتي · مستوى ١",
   "desc": "من أول مبدأ في الأمن لحد أول تحليل حقيقي — ٧ دروس بأمثلة من حياتك اليومية.",
   "cover": "media/cy/cover.jpg",
-  "logo": "media/cy/logo.png",
+  "logo": "../images/cyber-level1.png",
   "views": "—"
  },
  "lessons": [
