@@ -1265,197 +1265,312 @@
    "ready": true,
    "read": [
     {
-     "h": "التنصت (sniffing)",
+     "h": "sniffing: الترافيك على السلك",
      "p": [
-      "على شبكة مش مشفّرة، أي جهاز يقدر يشوف الحزم اللي بتعدي. ده اسمه sniffing.",
-      "على الواي فاي المفتوح، ده أسهل بكتير: جهاز واحد بيسمع كل الترافيك.",
-      "الحماية الأولى: التشفير. HTTPS بيمنع قراءة المحتوى، بس لسه بيبان مين بتكلم مين."
-     ],
-     "src": "Stallings & Brown, Computer Security: Principles and Practice (4th ed.) — Part IV (Network Security) + Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) Ch.1"
+      "الترافيك بيمشي على سلك أو على هوا. لو حد قادر يقراه، يبقى قراه. ده اسمه sniffing.",
+      "في الشبكة المحلية كل الأجهزة على نفس السلك، وعلى الـ public wifi كل الناس على نفس الهوا.",
+      "الـ HTTP بيبعت الطلب نص مكشوف: المسار والكوكيز وأي حاجة. الـ HTTPS بيشفّر الطلب، وده الفرق الجوهري."
+     ]
     },
     {
-     "h": "انتحال ARP وMITM",
+     "h": "ARP spoofing",
      "p": [
-      "في الشبكة المحلية، الأجهزة بتتعرف بعناوين MAC عن طريق ARP. مفيش تحقق قوي من الردود.",
-      "مهاجم بيبعت رد ARP بيقول «أنا الراوتر»، فالأجهزة تبعت ترافيكها عليه. ده ARP spoofing.",
-      "لما يقف في النص بينك وبين السيرفر، ده MITM — رجل في المنتصف. بيقدر يقرأ ويعدّل، ولو التشفير ضعيف يبقى كارثة."
-     ],
-     "src": "Stallings & Brown, Computer Security: Principles and Practice (4th ed.) — Part IV (Man-in-the-Middle)"
+      "الـ ARP بيربط عنوان IP address بعنوان MAC address على السلك، ومفيهوش أي تحقق.",
+      "المهاجم بيبعت رد ARP كدب: أنا الـ default gateway. بعدها كل الترافيك بيعدّي عليه.",
+      "النتيجة: man in the middle · المهاجم بيقرا ويعدّل وهو في النص."
+     ]
     },
     {
-     "h": "انتحال DNS",
+     "h": "MITM والشهادة",
      "p": [
-      "لو قدرت ترد على استعلام DNS قبل السيرفر الحقيقي، المستخدم بيروح للعنوان اللي إنت عايزه.",
-      "في الشبكات المحلية ده سهل نسبيًا، لأن الاستعلامات UDP ومش موثّقة افتراضيًا.",
-      "النتيجة: نفس الاسم، صفحة مزيّفة، وبيانات تدخل تروح للمهاجم."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) Ch.2 §2.4 + Stallings & Brown, Computer Security: Principles and Practice (4th ed.) Part IV"
+      "الـ MITM بيقدر يقرا ويعدّل، لكن فيه حاجة بتفضحه: الـ certificate.",
+      "المتصفح بيقارن الاسم اللي إنت طالبه بالاسم اللي في الشهادة (CN وSAN)، ولو مش مطابق بيوقفك.",
+      "القاعدة: متعدّيش تحذير الشهادة أبدًا. لو عدّيته، إنت بنفسك سلّمت المفتاح."
+     ]
     },
     {
-     "h": "TLS: إيه اللي بيحميك فعلًا",
+     "h": "DNS poisoning",
      "p": [
-      "TLS بيشفّر الاتصال، وبيتحقق من هوية السيرفر بشهادة موقّعة من جهة موثوقة.",
-      "الشهادة بتربط الاسم بالمفتاح العام. لو الاسم مش مطابق، المتصفح بيحذّرك.",
-      "مهم: شهادة صحيحة على دومين غلط مش حماية. الشهادة بتحمي الاسم، مش الشخص."
-     ],
-     "src": "Stallings & Brown, Computer Security: Principles and Practice (4th ed.) — Part IV (TLS and certificates)"
+      "لو الرد من الـ DNS غلط، بتوصل لجهاز تاني بنفس الاسم، ومش هتلاحظ فرق.",
+      "الحل: DNSSEC بيوقّع الإجابات، وDoH وDoT بيشفّروا الاستعلام.",
+      "ولما تشك، قارن إجابتين من سيرفرين مختلفين، وافحص الشهادة."
+     ]
     },
     {
-     "h": "علامات عملية في الاستخدام اليومي",
+     "h": "إيه اللي يحميك",
      "p": [
-      "تحذير شهادة: متكملش. حتى لو الشكل مألوف.",
-      "شبكة واي فاي مفتوحة في مكان عام: اعتبرها مكشوفة، وخلّي كل حاجة HTTPS.",
-      "لينك جالك في رسالة بيوديك لتسجيل دخول: افتح الموقع بنفسك من المتصفح بدل اللينك."
-     ],
-     "src": "Stallings & Brown, Computer Security: Principles and Practice (4th ed.) — Part IV + Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) Ch.1"
-    },
-    {
-     "h": "الدفاع على مستوى الشبكة",
-     "p": [
-      "تقسيم الشبكة (segmentation) بيمنع المهاجم من رؤية كل حاجة.",
-      "مراقبة ARP وDHCP بتكشف الانتحال في الشبكات المُدارة.",
-      "استخدام DNS موثوق مع DoH/DoT بيقلل فرص التلاعب في الاستعلامات."
-     ],
-     "src": "Stallings & Brown, Computer Security: Principles and Practice (4th ed.) — Part IV (network defense)"
+      "HTTPS في كل حاجة · فحص الشهادة · ومفيش تعدّي لأي تحذير.",
+      "على الـ public wifi: VPN أو mobile hotspot.",
+      "وحدّث البرامج واقفل الخدمات القديمة."
+     ]
     }
    ],
    "code": [
     {
-     "lang": "python",
-     "title": "فحص سجل DNS والبحث عن نطاقات مشبوهة",
-     "src": "# سكربت دفاعي: بيقرأ سجل استعلامات DNS ويعلّم المشبوه\nimport re\n\nLOG = '''\n10:01 query A example.com\n10:02 query A paypa1-secure-login.com\n10:03 query A bank.example\n10:04 query A xn--80ak6aa92e.com\n'''\n\nBRANDS = ['paypal', 'bank', 'microsoft', 'google']\n\ndef suspicious(domain):\n    name = domain.split('.')[0].lower()\n    # أرقام بدل حروف: paypa1\n    if re.search(r'[0-9]', name) and any(b in name for b in BRANDS):\n        return 'رقم بدل حرف'\n    # شرطة زيادة في اسم براند\n    if any(b in name for b in BRANDS) and '-' in name:\n        return 'اسم براند + شرطة'\n    # نطاق مشفر (punycode)\n    if name.startswith('xn--'):\n        return 'نطاق مشفر'\n    return None\n\nfor line in LOG.strip().splitlines():\n    parts = line.split()\n    domain = parts[-1]\n    flag = suspicious(domain)\n    if flag:\n        print('!', domain, '->', flag)\n    else:\n        print(' ', domain, 'ok')\n"
+     "lang": "terminal",
+     "title": "HTTP: الطلب نص مكشوف",
+     "src": "$ curl -s -D - http://example.com -o /dev/null | head -6\nHTTP/1.1 200 OK\nDate: Thu, 17 Dec 2026 03:57:11 GMT\nContent-Type: text/html; charset=utf-8\nTransfer-Encoding: chunked\nConnection: keep-alive\nServer: cloudflare"
+    },
+    {
+     "lang": "terminal",
+     "title": "جدول ARP الحقيقي",
+     "src": "$ arp -a\n? (169.254.0.22) at 02:fc:00:00:00:06 [ether] on eth0\n\n$ ip neigh show\n169.254.0.22 dev eth0 lladdr 02:fc:00:00:00:06 REACHABLE"
+    },
+    {
+     "lang": "terminal",
+     "title": "الشهادة والاسم المطلوب",
+     "src": "$ sh cert2.sh\nsubject=CN = example.com\nX509v3 Subject Alternative Name: \n    DNS:example.com, DNS:*.example.com"
+    },
+    {
+     "lang": "terminal",
+     "title": "مقارنة إجابات DNS من سيرفرات مختلفة",
+     "src": "$ dig @8.8.8.8 example.com A +short\n172.66.147.243\n104.20.23.154\n\n$ dig @1.1.1.1 example.com A +short\n172.66.147.243\n104.20.23.154\n\n$ dig @9.9.9.9 example.com A +short\n104.20.23.154\n172.66.147.243"
     }
    ],
    "bullets": [
-    "الشبكة المفتوحة = كل حزمك مكشوفة لأي جهاز.",
-    "ARP spoofing بيحط المهاجم في نص الطريق.",
-    "DNS انتحال بيوديك لموقع مزيّف بنفس الاسم.",
-    "TLS بيشفّر ويتحقق من الاسم — بشرط تشوف الشهادة صح.",
-    "التقسيم والمراقبة هما دفاع الشبكة الحقيقي."
+    "sniffing = التنصت على الترافيك · على نفس الشبكة أو على المسار",
+    "HTTP مكشوف · HTTPS مشفّر",
+    "ARP بيربط IP address بـMAC address · ومفيش فيه أي تحقّق",
+    "ARP spoofing = المهاجم بيرد على إنه الـ default gateway",
+    "ARP spoofing = MITM · الترافيك بيعدّي على المهاجم",
+    "MITM = قراءة وتعديل في النص",
+    "TLS بيمنع MITM · بشرط فحص الشهادة",
+    "certificate فيها CN وSAN · لازم يطابقوا الاسم المطلوب",
+    "شهادة مش مطابقة = تحذير المتصفح · وممنوع تعدّيه",
+    "DNS poisoning = إجابة غلط · النتيجة wrong IP address بنفس الاسم",
+    "DNSSEC بيوقّع الإجابات · مش كل النطاقات مفعّلاه",
+    "DoH وDoT بيشفّروا استعلام DNS",
+    "VPN أو mobile hotspot على public wifi",
+    "خدمة قديمة أو مش محدّثة = باب مفتوح",
+    "dig @8.8.8.8 وdig @1.1.1.1 · قارن إجابتين",
+    "ردود مختلفة من سيرفرين = مؤشر يستحق الفحص"
    ],
    "sum": [
-    "مفيش تشفير = مفيش خصوصية.",
-    "ARP مش موثّق، فالثقة فيه بتخليك هدف سهل.",
-    "الشهادة بتحمي الاسم مش الشخص.",
-    "أي تحذير شهادة = توقف.",
-    "اللينكات في الرسايل مش مصدر موثوق."
+    "الشبكة المفتوحة = سلك مشترك · الترافيك فيها مقروء",
+    "ARP spoofing بيحطك في النص من غير ما تحس",
+    "الشهادة هي اللي بتفضح MITM",
+    "إجابة DNS غلط = موقع غلط بنفس الاسم",
+    "على public wifi: VPN وفحص شهادة ومفيش تحذير بيتعدّى",
+    "HTTP مكشوف · HTTPS مشفّر"
    ],
    "terms": [
     [
      "sniffing",
-     "تنصت",
-     "سنيفِنج",
-     "قراءة حزم الشبكة"
+     "التنصت",
+     "سنيفينج",
+     "قراءة الترافيك من الشبكة"
+    ],
+    [
+     "ARP",
+     "بروتوكول ربط العناوين",
+     "إيه آر بي",
+     "بيربط IP address بـMAC address"
     ],
     [
      "ARP spoofing",
      "انتحال ARP",
-     "إيه آر بي سفوفِنج",
-     "ردود ARP مزيّفة بتوجّه الترافيك للمهاجم"
+     "إيه آر بي سفوفينج",
+     "رد كدب بيحط المهاجم في النص"
+    ],
+    [
+     "MAC address",
+     "عنوان الجهاز على السلك",
+     "ماك أدرسّ",
+     "عنوان الجهاز في الشبكة المحلية"
     ],
     [
      "MITM",
-     "رجل في المنتصف",
-     "مان إن ذا ميدل",
-     "مهاجم بينك وبين الطرف التاني"
+     "الرجل في النص",
+     "إم آي تي إم",
+     "مهاجم بيقرا ويعدّل في النص"
     ],
     [
      "DNS poisoning",
      "تسميم DNS",
-     "دي إن إس بوازِنِنج",
-     "حقن ردود DNS غلط"
+     "دي إن إس بويزنينج",
+     "رد DNS غلط بيوّديك لجهاز تاني"
+    ],
+    [
+     "cache poisoning",
+     "تسميم الكاش",
+     "كاش بويزنينج",
+     "رد غلط بيفضل يخدم لحد ما TTL يخلص"
     ],
     [
      "TLS",
-     "طبقة النقل الآمنة",
+     "طبقة الأمان",
      "تي إل إس",
-     "تشفير وتحقق من الهوية"
+     "بيشفّر الاتصال"
     ],
     [
      "certificate",
-     "شهادة",
-     "سيرتِفِكِت",
-     "بتربط الاسم بمفتاح عام"
+     "الشهادة",
+     "سيرتيفيكِت",
+     "بتربط الاسم بمفتاح وتفضح MITM"
     ],
     [
-     "segmentation",
-     "تقسيم الشبكة",
-     "سيجمنتَيشِن",
-     "تقسيم الشبكة لمناطق محدودة الوصول"
+     "CN",
+     "الاسم الأساسي",
+     "سي إن",
+     "الاسم في الشهادة"
     ],
     [
-     "punycode",
-     "ترميز النطاق",
-     "بيونيكود",
-     "نطاق بحروف مش لاتينية بيتكتب xn--"
+     "SAN",
+     "الأسماء البديلة",
+     "إس إيه إن",
+     "أسماء إضافية في الشهادة"
+    ],
+    [
+     "DNSSEC",
+     "توقيع DNS",
+     "دي إن إس سيك",
+     "بيوقّع الإجابات"
+    ],
+    [
+     "DoH",
+     "DNS عبر HTTPS",
+     "دي أو إتش",
+     "بيشفّر استعلام DNS"
+    ],
+    [
+     "public wifi",
+     "واي فاي عام",
+     "بابلك واي فاي",
+     "شبكة مفتوحة لأي حد"
+    ],
+    [
+     "VPN",
+     "الشبكة الخاصة الافتراضية",
+     "في بي إن",
+     "نفق مشفّر لكل الترافيك"
     ]
    ],
    "quiz": [
     {
-     "q": "في شبكة واي فاي مفتوحة، المهاجم يقدر:",
+     "q": "Why is plain HTTP dangerous on public wifi?",
+     "q_en": "Why is plain HTTP dangerous on public wifi?",
+     "q_ar": "ليه HTTP خطر على الواي فاي العام؟",
      "o": [
-      "يشوف الـ IP بس",
-      "يقرا الترافيك غير المشفّر",
-      "يغيّر كلمة سرك أوتوماتيك",
-      "يوصل لجهات اتصالك"
+      "It is slower than HTTPS",
+      "The request travels in clear text",
+      "It cannot reach the server",
+      "It uses port 443"
+     ],
+     "o_en": [
+      "It is slower than HTTPS",
+      "The request travels in clear text",
+      "It cannot reach the server",
+      "It uses port 443"
      ],
      "a": 1,
-     "e": "الترافيك غير المشفّر بيبقى مقروء على الشبكة المفتوحة."
+     "e": "HTTP sends the request as clear text, so anyone on the path can read it.",
+     "e_en": "HTTP sends the request as clear text, so anyone on the path can read it.",
+     "e_ar": "الـ HTTP بيبعت الطلب نص مكشوف · أي حد في المسار بيقراه."
     },
     {
-     "q": "انتحال ARP بيستخدم عشان:",
+     "q": "What does ARP map?",
+     "q_en": "What does ARP map?",
+     "q_ar": "الـ ARP بيربط إيه بإيه؟",
      "o": [
-      "يشفّر الترافيك",
-      "يحط المهاجم في النص",
-      "يسرّع الشبكة",
-      "يوزّع عناوين IP"
+      "An IP address to a MAC address",
+      "A domain to an IP address",
+      "A port to a service",
+      "A user to a group"
      ],
-     "a": 1,
-     "e": "بيرد على ARP بشكل مزيّف عشان الترافيك يمر عليه."
-    },
-    {
-     "q": "الشهادة الصحيحة بتحميك من:",
-     "o": [
-      "إيميلات التصيّد",
-      "موقع غلط تحت نفس اسم الدومين",
-      "الاتصالات البطيئة",
-      "كلمات السر الضعيفة"
-     ],
-     "a": 1,
-     "e": "الشهادة بتأكد إن السيرفر بتاع النطاق ده فعلًا."
-    },
-    {
-     "q": "المتصفح بيظهر تحذير شهادة. المفروض:",
-     "o": [
-      "تكمل عادي، غالبًا مش مشكلة",
-      "توقف ومتدخلش أي بيانات",
-      "تحوّل لـ HTTP",
-      "توقف JavaScript"
-     ],
-     "a": 1,
-     "e": "تحذير الشهادة معناه ممكن تكون بتتكلم مع طرف مش موثوق."
-    },
-    {
-     "q": "أنهي واحد علامة دومين تصيّد؟",
-     "o": [
-      "example.com",
-      "paypa1-login.com",
-      "github.com",
-      "wikipedia.org"
-     ],
-     "a": 1,
-     "e": "رقم بدل حرف + شرطة = نمط تصيّد شائع."
-    },
-    {
-     "q": "أحسن دفاع من انتحال DNS على شبكة عامة:",
-     "o": [
-      "استخدام HTTPS في كل حاجة",
-      "إيقاف الواي فاي",
-      "وضع التخفي",
-      "مسح الكوكيز"
+     "o_en": [
+      "An IP address to a MAC address",
+      "A domain to an IP address",
+      "A port to a service",
+      "A user to a group"
      ],
      "a": 0,
-     "e": "حتى لو التوجيه اتلعب فيه، الشهادة بتمنع الاتصال بسيرفر مزيّف."
+     "e": "ARP maps an IP address to a MAC address on the local network.",
+     "e_en": "ARP maps an IP address to a MAC address on the local network.",
+     "e_ar": "بيربط IP address بـMAC address على الشبكة المحلية."
+    },
+    {
+     "q": "ARP spoofing gives the attacker what?",
+     "q_en": "ARP spoofing gives the attacker what?",
+     "q_ar": "الـ ARP spoofing بيدّي المهاجم إيه؟",
+     "o": [
+      "A root shell",
+      "A man-in-the-middle position",
+      "A valid certificate",
+      "A DHCP lease"
+     ],
+     "o_en": [
+      "A root shell",
+      "A man-in-the-middle position",
+      "A valid certificate",
+      "A DHCP lease"
+     ],
+     "a": 1,
+     "e": "By claiming to be the gateway, the attacker becomes the middle of the traffic.",
+     "e_en": "By claiming to be the gateway, the attacker becomes the middle of the traffic.",
+     "e_ar": "لما يدّعي إنه الـ gateway · الترافيك كله بيعدّي عليه."
+    },
+    {
+     "q": "What actually exposes a MITM on HTTPS?",
+     "q_en": "What actually exposes a MITM on HTTPS?",
+     "q_ar": "إيه اللي بيفضح MITM على HTTPS؟",
+     "o": [
+      "The certificate name check",
+      "The port number",
+      "The DNS TTL",
+      "The MAC address"
+     ],
+     "o_en": [
+      "The certificate name check",
+      "The port number",
+      "The DNS TTL",
+      "The MAC address"
+     ],
+     "a": 0,
+     "e": "The certificate must match the requested name, so a fake server fails the check.",
+     "e_en": "The certificate must match the requested name, so a fake server fails the check.",
+     "e_ar": "الشهادة لازم تطابق الاسم المطلوب · والموقع المزيّف بيفشل."
+    },
+    {
+     "q": "You see a certificate warning on a site you need. What is right?",
+     "q_en": "You see a certificate warning on a site you need. What is right?",
+     "q_ar": "طلع تحذير شهادة على موقع محتاجه · الصح إيه؟",
+     "o": [
+      "Click through, the site is fine",
+      "Do not proceed; investigate instead",
+      "Disable HTTPS for that site",
+      "Ignore it if the site looks right"
+     ],
+     "o_en": [
+      "Click through, the site is fine",
+      "Do not proceed; investigate instead",
+      "Disable HTTPS for that site",
+      "Ignore it if the site looks right"
+     ],
+     "a": 1,
+     "e": "Bypassing the warning removes the protection the certificate gives.",
+     "e_en": "Bypassing the warning removes the protection the certificate gives.",
+     "e_ar": "تعدّي التحذير بيلغي الحماية اللي الشهادة بتديها."
+    },
+    {
+     "q": "What does a poisoned DNS answer give you?",
+     "q_en": "What does a poisoned DNS answer give you?",
+     "q_ar": "إجابة DNS مسمومة بتديك إيه؟",
+     "o": [
+      "A wrong IP address for the right name",
+      "A wrong name for the right IP",
+      "A faster connection",
+      "A valid certificate"
+     ],
+     "o_en": [
+      "A wrong IP address for the right name",
+      "A wrong name for the right IP",
+      "A faster connection",
+      "A valid certificate"
+     ],
+     "a": 0,
+     "e": "You get the right name pointing to the wrong machine.",
+     "e_en": "You get the right name pointing to the wrong machine.",
+     "e_ar": "الاسم الصح بيروح لجهاز غلط."
     }
    ],
    "v": "media/cy2/l5.mp4",
@@ -1471,197 +1586,328 @@
    "ready": true,
    "read": [
     {
-     "h": "العملية إيه",
+     "h": "user = uid + gid + groups",
      "p": [
-      "البرنامج ملف على القرص. لما تشغّله، بيبقى عملية (process) ليها رقم اسمه PID.",
-      "كل عملية ليها مستخدم مالك، وصلاحيات، وموارد. لما تقفل البرنامج، العملية بتخلص.",
-      "أمر ps aux بيوريك العمليات الشغالة ومين مالكها. لو شفت عملية مش عارفها شغالة بصلاحيات عالية، ده مؤشر يستحق فحص."
-     ],
-     "src": "Arpaci-Dusseau, Operating Systems: Three Easy Pieces (free online edition) — Processes"
+      "كل مستخدم على النظام ليه هوية بأرقام: uid رقم المستخدم، وgid رقم المجموعة، ومجموعات إضافية.",
+      "uid 0 = root، وده اللي مسموح له بكل حاجة. أي مستخدم تاني صلاحياته محدودة.",
+      "/etc/passwd فيه سطر لكل مستخدم: الاسم، وuid، وgid، والـ home، والـ shell. وده ملف بيقراه أي حد، فمفيهوش password."
+     ]
     },
     {
-     "h": "المستخدم والجذر",
+     "h": "permissions: owner · group · other",
      "p": [
-      "في لينكس كل حاجة ليها مالك. المستخدم root هو صاحب كل الصلاحيات، ومفيش حاجة تقف في طريقه.",
-      "القاعدة الذهبية: أقل صلاحية. اشتغل بمستخدم عادي، واستخدم sudo للحاجة اللي محتاجة بس.",
-      "لو خدمة اتخترقت وهي شغالة بـroot، المهاجم بياخد الجهاز كله. لو شغالة بمستخدم محدود، الخسارة بتقل."
-     ],
-     "src": "Arpaci-Dusseau, Operating Systems: Three Easy Pieces (free online edition) — Processes + NIST SP 800-123 (least privilege)"
+      "كل ملف وكل مجلد ليه صلاحيات بتلات خانات: owner، وgroup، وother.",
+      "كل خانة فيها r للقراية، وw للكتابة، وx للتنفيذ. والأرقام: r = 4 · w = 2 · x = 1.",
+      "rw- = 6 · r-- = 4 · فـ644 معناها owner بيكتب والباقي بيقرا بس."
+     ]
     },
     {
-     "h": "الصلاحيات: rwx والأرقام",
+     "h": "chmod وumask",
      "p": [
-      "كل ملف ليه صلاحيات لثلاث فئات: المالك، المجموعة، والباقي. وكل فئة ليها قراءة (r=4) وكتابة (w=2) وتنفيذ (x=1).",
-      "chmod 644 معناها: المالك يقرا ويكتب (6)، والباقي يقرا بس (4). chmod 755: المالك كله، والباقي قراية وتنفيذ.",
-      "chmod 777 معناها أي حد يعدّل الملف — وده أشهر غلطة أمنية."
-     ],
-     "src": "Arpaci-Dusseau, Operating Systems: Three Easy Pieces (free online edition) — File Systems + Linux permissions"
+      "chmod بيغيّر الصلاحيات: chmod 600 معناه الملف لصاحبه بس.",
+      "umask بيحدد الافتراضي لأي ملف جديد. umask 022 معناها ملفات 644 ومجلدات 755.",
+      "أي ملف فيه أسرار يبقى 600، مش 644."
+     ]
     },
     {
-     "h": "sudo وليه محتاج حذر",
+     "h": "processes",
      "p": [
-      "sudo بيسمح لمستخدم عادي ينفّذ أمر بصلاحيات الجذر.",
-      "أي أمر بتشغّله بـsudo بياخد صلاحية كاملة — بما فيه سكربت نزّلته من النت.",
-      "قاعدة عملية: اقرأ الأمر قبل sudo، ومتشغّلش سكربت مش فاهمه بصلاحيات جذر."
-     ],
-     "src": "NIST SP 800-123 (Guide to General Server Security)"
+      "كل برنامج شغال اسمه process، وليه pid، وppid (الأب)، والأهم user صاحبه.",
+      "العملية بتشتغل بصلاحيات صاحبها. عملية root معناها صلاحيات root.",
+      "ps بيرجّع كل عملية بمستخدمها ورقمها وأبوها. أي عملية غريبة مؤشر يستحق الفحص."
+     ]
     },
     {
-     "h": "الخدمات: اللي بيشتغل لوحده",
+     "h": "SUID",
      "p": [
-      "الخدمة (service) برنامج بيشتغل في الخلفية باستمرار: ويب سيرفر، قاعدة بيانات، SSH.",
-      "systemctl status بيوريك حالة الخدمة، وsystemctl disable بيقفلها من التشغيل التلقائي.",
-      "كل خدمة شغالة = بورت مفتوح = سطح هجوم. الخدمة اللي مش محتاجها، اقفلها."
-     ],
-     "src": "NIST SP 800-123 + Arpaci-Dusseau, Operating Systems: Three Easy Pieces (free online edition)"
+      "لو لقيت حرف s مكان x في خانة المالك، ده SUID: الملف بيشتغل بصلاحيات مالكه مش بصلاحيات اللي شغّله.",
+      "مثال: /usr/bin/passwd أي مستخدم بيشغله، لكنه بيكتب في /etc/shadow اللي ملك root.",
+      "أي ملف SUID غريب = باب خلفي محتمل. افحصهم بـfind -perm -4000."
+     ]
     },
     {
-     "h": "مراجعة صلاحيات جهازك",
+     "h": "least privilege وsudo",
      "p": [
-      "ابحث عن الملفات اللي أي حد يقدر يكتب فيها: دي أول حاجة المهاجم بيدور عليها.",
-      "راجع صلاحيات مجلدات الويب والنسخ الاحتياطية — دي الأماكن اللي بتتخترق أكتر.",
-      "سجّل نتيجة الفحص قبل وبعد أي تعديل، عشان تعرف إنت غيّرت إيه."
-     ],
-     "src": "Arpaci-Dusseau, Operating Systems: Three Easy Pieces (free online edition) — File Systems + NIST SP 800-123"
+      "least privilege = أقل صلاحية تكفي الشغل. مش محتاج root لكل حاجة.",
+      "sudo بيديك أمر واحد بصلاحية root، وبيسجّل مين عمل إيه.",
+      "/etc/sudoers بيحدد مين يعمل إيه، ومقفول 440 على root بس."
+     ]
     }
    ],
    "code": [
     {
-     "lang": "python",
-     "title": "يبحث عن الملفات المفتوحة للكتابة للجميع",
-     "src": "import os\nimport stat\n\nROOT = '/tmp/demo'   # غيّرها للمجلد اللي عايز تفحصه\n\nfor path, dirs, files in os.walk(ROOT):\n    for name in files:\n        full = os.path.join(path, name)\n        try:\n            mode = os.stat(full).st_mode\n        except OSError:\n            continue\n        if mode & stat.S_IWOTH:          # أي حد يقدر يكتب\n            print('خطر:', full, oct(mode & 0o777))\n        elif mode & stat.S_IXOTH:        # أي حد ينفّذ\n            print('راجع:', full, oct(mode & 0o777))\n\n# الإصلاح: chmod o-w <file>  أو  chmod 644 <file>\n"
+     "lang": "terminal",
+     "title": "id: المستخدم والمجموعات",
+     "src": "$ id\nuid=1000(sandbox) gid=1000(sandbox) groups=1000(sandbox)\n$ whoami\nsandbox\n$ getent passwd | head -3\nroot:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nbin:x:2:2:bin:/bin:/usr/sbin/nologin"
+    },
+    {
+     "lang": "terminal",
+     "title": "صلاحيات /etc/passwd و/etc/shadow",
+     "src": "$ ls -l /etc/passwd /etc/shadow\n-rw-r--r-- 1 root root   2028 Dec 16 14:37 /etc/passwd\n-rw-r----- 1 root shadow 1026 Dec 16 14:37 /etc/shadow\n$ stat -c \"%a %U:%G %n\" /etc/shadow\n640 root:shadow /etc/shadow"
+    },
+    {
+     "lang": "terminal",
+     "title": "chmod وumask على ملف حقيقي",
+     "src": "$ touch /tmp/f; ls -l /tmp/f\n-rw-r--r-- 1 sandbox sandbox 0 Dec 17 06:15 /tmp/f\n$ chmod 600 /tmp/f; ls -l /tmp/f\n-rw------- 1 sandbox sandbox 0 Dec 17 06:15 /tmp/f\n$ umask\n0022"
+    },
+    {
+     "lang": "terminal",
+     "title": "ملفات SUID على النظام",
+     "src": "$ find /usr/bin -maxdepth 1 -perm -4000 | head -4\n/usr/bin/newgrp\n/usr/bin/su\n/usr/bin/passwd\n/usr/bin/fusermount3\n$ ls -l /usr/bin/passwd\n-rwsr-xr-x. 1 root root 59976 Feb  6  2024 /usr/bin/passwd"
     }
    ],
    "bullets": [
-    "كل برنامج شغال = عملية ليها PID ومستخدم مالك.",
-    "root بيقدر على كل حاجة — استخدمه بأقل قدر ممكن.",
-    "الصلاحيات أرقام: r=4 وw=2 وx=1 لكل فئة.",
-    "chmod 777 ثغرة، مش حل.",
-    "كل خدمة شغالة هي بورت مفتوح، وكل بورت مفتوح باب."
+    "user = uid + gid + groups · أمر id بيوريك التلاتة",
+    "uid 0 = root · كل الصلاحيات",
+    "/etc/passwd فيه uid وgid وhome وshell",
+    "/etc/shadow فيه password hash · مقفول على root",
+    "permissions = owner + group + other",
+    "r = 4 · w = 2 · x = 1 · والمجموع لكل خانة",
+    "644 = owner writes · others read only",
+    "755 = owner كل حاجة · الباقي read وexecute",
+    "600 = الملف لصاحبه بس",
+    "chmod بيغيّر · umask بيحدد الافتراضي",
+    "umask 022 · ملفات 644 · مجلدات 755",
+    "process = برنامج شغال · ليه pid وppid وuser",
+    "process شغالة بصلاحيات صاحبها · root process = root power",
+    "SUID = s مكان x · العملية بتشتغل بصلاحيات المالك",
+    "find -perm -4000 = كل ملفات SUID على النظام",
+    "least privilege = أقل صلاحية تكفي الشغل",
+    "sudo = أمر واحد بصلاحية root · ومسجّل",
+    "/etc/sudoers = 440 · root بس اللي يقراه"
    ],
    "sum": [
-    "مبدأ أقل صلاحية هو أساس أمان النظام.",
-    "sudo لحاجة واحدة، مش لكل أمر.",
-    "صلاحيات الملفات بتتقرأ من الشمال لليمين: مالك، مجموعة، باقي.",
-    "الخدمات اللي مش محتاجها اقفلها.",
-    "افحص الملفات المفتوحة للكتابة دوريًا."
+    "مين إنت = uid · uid 0 = root",
+    "الصلاحية تلات خانات: owner · group · other",
+    "r = 4 · w = 2 · x = 1",
+    "chmod بيغيّر · umask الافتراضي",
+    "كل process ليها user · وSUID بياخد صلاحية المالك",
+    "أقل صلاحية تكفي · وsudo مش root لكل حاجة"
    ],
    "terms": [
     [
-     "process",
-     "عملية",
-     "بروسِس",
-     "برنامج شغال وله PID"
+     "uid",
+     "رقم المستخدم",
+     "يو آي دي",
+     "رقم بيميز كل مستخدم"
+    ],
+    [
+     "gid",
+     "رقم المجموعة",
+     "جي آي دي",
+     "رقم المجموعة الأساسية"
     ],
     [
      "root",
-     "الجذر",
+     "المستخدم الأعلى",
      "روت",
-     "المستخدم صاحب كل الصلاحيات"
+     "uid 0 · كل الصلاحيات"
+    ],
+    [
+     "/etc/passwd",
+     "ملف المستخدمين",
+     "باسوورد فايل",
+     "فيه uid وgid وhome وshell"
+    ],
+    [
+     "/etc/shadow",
+     "ملف كلمات السر",
+     "شادو",
+     "فيه الـpassword hash · 640"
+    ],
+    [
+     "permission",
+     "صلاحية",
+     "بيرمِشن",
+     "r وw وx لكل خانة"
+    ],
+    [
+     "owner",
+     "المالك",
+     "أونَر",
+     "صاحب الملف"
     ],
     [
      "chmod",
      "تغيير الصلاحيات",
      "تش مود",
-     "بيغيّر صلاحيات ملف"
+     "chmod 600 · chmod 755"
     ],
     [
-     "sudo",
-     "تنفيذ كمسؤول",
-     "سودو",
-     "بينفّذ أمر بصلاحيات الجذر"
+     "umask",
+     "القناع الافتراضي",
+     "يو ماسك",
+     "بيحدد صلاحية الملف الجديد"
     ],
     [
-     "service",
-     "خدمة",
-     "سيرفِس",
-     "برنامج بيشتغل في الخلفية"
+     "process",
+     "عملية",
+     "بروسِس",
+     "برنامج شغال على النظام"
     ],
     [
-     "systemctl",
-     "مدير الخدمات",
-     "سيستم كي إم دي إل",
-     "بيتحكم في تشغيل الخدمات"
+     "pid",
+     "رقم العملية",
+     "بي آي دي",
+     "رقم بيميز العملية"
+    ],
+    [
+     "ppid",
+     "رقم الأب",
+     "بي بي آي دي",
+     "العملية اللي فرّعتها"
+    ],
+    [
+     "SUID",
+     "صلاحية المالك",
+     "إس يو آي دي",
+     "s مكان x · بتشتغل بصلاحيات المالك"
     ],
     [
      "least privilege",
      "أقل صلاحية",
-     "ليست بريفِلِج",
-     "متدّيش أكتر من اللي محتاجه فعلًا"
+     "ليست بريفيلِج",
+     "أقل صلاحية تكفي الشغل"
     ],
     [
-     "umask",
-     "قناع الصلاحيات",
-     "يو ماسك",
-     "بيحدد صلاحيات الملفات الجديدة"
+     "sudo",
+     "تنفيذ بصلاحية root",
+     "سودو",
+     "أمر واحد · ومسجّل"
+    ],
+    [
+     "/etc/sudoers",
+     "ملف صلاحيات sudo",
+     "سودورز",
+     "مين يعمل إيه · 440"
     ]
    ],
    "quiz": [
     {
-     "q": "chmod 644 بيدي المالك:",
+     "q": "What does uid 0 mean?",
+     "q_en": "What does uid 0 mean?",
+     "q_ar": "uid 0 معناه إيه؟",
      "o": [
-      "قراءة بس",
-      "قراءة وكتابة",
-      "تنفيذ بس",
-      "مفيش وصول"
+      "A normal user",
+      "root",
+      "A disabled account",
+      "A group"
+     ],
+     "o_en": [
+      "A normal user",
+      "root",
+      "A disabled account",
+      "A group"
      ],
      "a": 1,
-     "e": "6 = قراءة (4) + كتابة (2)."
+     "e": "uid 0 is root, the account with all permissions.",
+     "e_en": "uid 0 is root, the account with all permissions.",
+     "e_ar": "uid 0 = root · كل الصلاحيات."
     },
     {
-     "q": "مبدأ أقل صلاحية معناه:",
+     "q": "-rw-r--r-- in numeric form is?",
+     "q_en": "-rw-r--r-- in numeric form is?",
+     "q_ar": "-rw-r--r-- بالأرقام؟",
      "o": [
-      "ادّي كل الناس صلاحيات أدمن",
-      "ادّي الصلاحية اللازمة للمهمة بس",
-      "اقفل كل الحسابات",
-      "استخدم كلمة سر واحدة مشتركة"
+      "600",
+      "644",
+      "755",
+      "640"
+     ],
+     "o_en": [
+      "600",
+      "644",
+      "755",
+      "640"
      ],
      "a": 1,
-     "e": "كل مستخدم/خدمة تاخد أقل صلاحية تكفي شغلها."
+     "e": "rw- = 6, r-- = 4, r-- = 4, so 644.",
+     "e_en": "rw- = 6, r-- = 4, r-- = 4, so 644.",
+     "e_ar": "rw- = 6 وr-- = 4 وr-- = 4 · يعني 644."
     },
     {
-     "q": "chmod 777 خطير لأنه:",
+     "q": "Which file holds the password hashes?",
+     "q_en": "Which file holds the password hashes?",
+     "q_ar": "أنهي ملف فيه الـpassword hash؟",
      "o": [
-      "بيشفّر الملفات",
-      "أي حد يقدر يعدّل الملف",
-      "بيمسح الملف",
-      "بيخفي الملف"
+      "/etc/passwd",
+      "/etc/shadow",
+      "/etc/sudoers",
+      "/etc/hosts"
+     ],
+     "o_en": [
+      "/etc/passwd",
+      "/etc/shadow",
+      "/etc/sudoers",
+      "/etc/hosts"
      ],
      "a": 1,
-     "e": "أي حد يقدر يقرا ويكتب وينفّذ."
+     "e": "/etc/shadow holds the hashes and is readable by root only (640).",
+     "e_en": "/etc/shadow holds the hashes and is readable by root only (640).",
+     "e_ar": "/etc/shadow فيه الـhash ومقفول 640 على root."
     },
     {
-     "q": "العملية (process) هي:",
+     "q": "What does chmod 600 do?",
+     "q_en": "What does chmod 600 do?",
+     "q_ar": "chmod 600 بيعمل إيه؟",
      "o": [
-      "ملف على القرص",
-      "برنامج شغال وله PID",
-      "بورت شبكة",
-      "حساب مستخدم"
+      "Owner read/write only",
+      "Everyone can read",
+      "Owner can execute",
+      "Group can write"
      ],
-     "a": 1,
-     "e": "العملية برنامج شغال وله رقم."
+     "o_en": [
+      "Owner read/write only",
+      "Everyone can read",
+      "Owner can execute",
+      "Group can write"
+     ],
+     "a": 0,
+     "e": "600 = rw- for the owner, nothing for group and others.",
+     "e_en": "600 = rw- for the owner, nothing for group and others.",
+     "e_ar": "600 = قراية وكتابة للمالك بس."
     },
     {
-     "q": "أنهي أمر بيتأكد من حالة خدمة؟",
+     "q": "What does SUID do?",
+     "q_en": "What does SUID do?",
+     "q_ar": "الـ SUID بيعمل إيه؟",
      "o": [
-      "ls -l",
-      "systemctl status",
-      "chmod +x",
-      "ss -l"
+      "Runs the file with the owner's permissions",
+      "Encrypts the file",
+      "Hides the file",
+      "Makes the file read-only"
      ],
-     "a": 1,
-     "e": "systemctl status <service> بيرجع الحالة."
+     "o_en": [
+      "Runs the file with the owner's permissions",
+      "Encrypts the file",
+      "Hides the file",
+      "Makes the file read-only"
+     ],
+     "a": 0,
+     "e": "With SUID the process runs with the file owner's permissions, e.g. passwd writing /etc/shadow.",
+     "e_en": "With SUID the process runs with the file owner's permissions, e.g. passwd writing /etc/shadow.",
+     "e_ar": "الملف بيشتغل بصلاحيات مالكه · زي passwd اللي بيكتب في /etc/shadow."
     },
     {
-     "q": "تشغيل سكريبت مش معروف بـ sudo خطر لأنه:",
+     "q": "What is least privilege?",
+     "q_en": "What is least privilege?",
+     "q_ar": "least privilege يعني إيه؟",
      "o": [
-      "بيبطّأ الجهاز",
-      "السكريبت بيشتغل بصلاحيات root كاملة",
-      "بيغيّر الشل",
-      "بيمسح اللوجات"
+      "Giving every user root",
+      "Giving the minimum permission needed for the task",
+      "Removing all permissions",
+      "Sharing one account"
+     ],
+     "o_en": [
+      "Giving every user root",
+      "Giving the minimum permission needed for the task",
+      "Removing all permissions",
+      "Sharing one account"
      ],
      "a": 1,
-     "e": "أي أمر تحت sudo بياخد صلاحية كاملة."
+     "e": "Least privilege means the minimum permission that still does the job.",
+     "e_en": "Least privilege means the minimum permission that still does the job.",
+     "e_ar": "أقل صلاحية تكفي الشغل · مش root لكل حاجة."
     }
    ],
    "v": "media/cy2/l6.mp4",
