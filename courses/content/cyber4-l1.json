@@ -1660,6 +1660,414 @@
      "e_ar": "بتمسح الحالة المحلية، والسلك زي ما هو."
     }
    ]
+  },
+  {
+   "n": 5,
+   "t": "المالوير",
+   "d": "أنواعه · إزاي بيدخل · علاماته على الجهاز · living off the land · الدفاع",
+   "dur": "2:44",
+   "ready": true,
+   "v": "media/cy4/l5.mp4",
+   "poster": "media/cy4/l5-poster.jpg",
+   "cc": "media/cy4/l5.vtt",
+   "thumb": "media/cy4/l5-thumb.jpg",
+   "read": [
+    {
+     "h": "المالوير بيتعرف من هدفه",
+     "p": [
+      "مالوير = أي كود هدفه يضر. مش «فيروس» بس. والنوع بيتحدد من الهدف: سرقة بيانات، أو تشفير وفدية، أو تجسس، أو تعدين.",
+      "لما تعرف الهدف، تعرف العلامة اللي تدوّر عليها. ده أهم من اسم العائلة.",
+      "ومعظم المالوير الحديث بيتبني لأهداف تجارية: ransomware كخدمة، أو بيع وصول، أو سرقة حسابات."
+     ],
+     "src": "MITRE ATT&CK — Software (S0154+) + NIST SP 800-83 (Malware Incident Prevention)"
+    },
+    {
+     "h": "الأنواع الخمسة الأساسية",
+     "p": [
+      "ransomware: بيشفّر الملفات ويطلب فلوس. أخطر أثره إنه بيضرب النسخ الاحتياطية المتصلة الأول.",
+      "trojan: برنامج بيبان شرعي — تحديث، لعبة، أداة — وبيعمل حاجة تانية.",
+      "worm: بينتشر لوحده من جهاز لجهاز من غير تدخل، عن طريق ثغرة أو مشاركة.",
+      "RAT: تحكم عن بعد — شاشة، ملفات، كاميرا، وأوامر.",
+      "miner: بيستخدم المعالج وكارت الشاشة بتاعك في التعدين. علامته: بطء وحرارة واتصال خارج ثابت."
+     ],
+     "src": "NIST SP 800-83 Rev.1 + CISA — Malware Types"
+    },
+    {
+     "h": "إزاي بيدخل",
+     "p": [
+      "مرفق أو ماكرو في مستند — أشهر طريق، وبيحتاج منك تدوس.",
+      "تحديث مزيف أو برنامج من موقع غير رسمي — الكراكات أخطر مثال.",
+      "مكتبة برمجية مخترقة (supply chain): إنت بتعمل update عادي فبيتحمّل كود مش إنت اللي اخترته.",
+      "خدمة مكشوفة عليها ثغرة، أو USB، أو لينك تنزيل من رسالة."
+     ],
+     "src": "MITRE ATT&CK — Initial Access + Supply Chain Compromise (T1195)"
+    },
+    {
+     "h": "العلامات على الجهاز",
+     "p": [
+      "عملية غريبة بتاكل CPU أو شبكة في وقت مفيش فيه شغل.",
+      "اتصال خارج لسيرفر مش معروف، أو DNS بيروح لوجهة غريبة.",
+      "ملفات اتغير امتدادها، أو ملفات ظهرت بأسماء عشوائية.",
+      "الحماية أو التحديثات اتقفلوا من غير تدخل منك.",
+      "حساب مستخدم جديد، أو خدمة جديدة بقت تشتغل مع الإقلاع."
+     ],
+     "src": "CISA — Signs of Malware + NIST SP 800-61 (Detection)"
+    },
+    {
+     "h": "living off the land",
+     "p": [
+      "المالوير الحديث بيستخدم أدوات النظام نفسه: PowerShell، curl، wmic، cron، systemd، schtasks.",
+      "الأدوات دي شرعية وموجودة، فالاسم والمسار مش مريبين — اللي مريب هو النمط: تشغيل سكريبت من الإنترنت، أو خدمة جديدة في وقت غريب.",
+      "عشان كده الكشف الحديث بيراقب السلوك (behavior) مش أسماء الملفات."
+     ],
+     "src": "MITRE ATT&CK — Living Off the Land (LOLBins) + CISA advisories"
+    },
+    {
+     "h": "الدفاع",
+     "p": [
+      "تحديثات منتظمة للنظام والمكتبات — أغلب الدخول من ثغرة معروفة وموجود لها تحديث.",
+      "ماكرو معطّل في المستندات الجاية من بره، وتقليل الصلاحيات (الحساب اليومي مش أدمن).",
+      "EDR أو حماية بتراقب السلوك، مع تحديث تعريفاتها.",
+      "نسخة احتياطية offline أو غير متصلة — ransomware بيضرب المتصل الأول.",
+      "والوعي: الكراك أرخص طريقة للاختراق، والمرفق اللي «مستعجل» أخطر من أي ثغرة."
+     ],
+     "src": "CISA — Cyber Essentials + NIST SP 800-83"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "علامة أولى: عملية بتاكل المعالج",
+     "src": "$ ps -eo pid,user,pcpu,comm --sort=-pcpu | head -6\n    PID USER     %CPU COMMAND\n    547 root      0.4 envd\n      1 root      0.0 systemd\n      2 root      0.0 kthreadd\n\n# عملية غريبة فوق القايمة في وقت مفيش شغل = بص عليها"
+    },
+    {
+     "lang": "terminal",
+     "title": "علامة تانية: اتصال خارج",
+     "src": "$ ss -tnp state established | head -5\nRecv-Q Send-Q   Local Address:Port        Peer Address:Port\n0      0    [::ffff:169.254.0.21]:8080 [::ffff:10.98.242\n\n# وجهة مش متوقعة = تحقيق"
+    },
+    {
+     "lang": "terminal",
+     "title": "علامة تالتة: خدمة واقعة",
+     "src": "$ systemctl list-units --failed --no-pager\n  UNIT                              LOAD   ACTIVE SUB\n● systemd-network-generator.service loaded failed failed\n\n# خدمة اتقفلت أو وقعت من غير سبب = بص"
+    },
+    {
+     "lang": "terminal",
+     "title": "علامة رابعة: ملفات جديدة في /tmp",
+     "src": "$ ls -la /tmp | head -6\ntotal 33980\ndrwxrwxrwt. 100 root root 20480 Dec 17 07:00 .\ndrwxr-xr-x.  23 root root  4096 Dec 17 06:58 ..\ndrwxrwxrwt    2 root root  4096 Dec 16 14:37 .ICE-u\n\n# /tmp مكان شائع للملفات المؤقتة"
+    }
+   ],
+   "bullets": [
+    "{{malware}} = كود هدفه يضر · النوع من الهدف.",
+    "{{ransomware}} بيشفّر · {{trojan}} بيبان شرعي · {{worm}} بينتشر لوحده.",
+    "{{RAT}} تحكم عن بعد · {{miner}} بيستخدم {{CPU}} بتاعك.",
+    "الدخول: {{attachment}} · {{macro}} · {{crack}} · {{dependency}} مخترقة · خدمة مكشوفة.",
+    "العلامات: عملية غريبة · {{CPU}} عالي · اتصال خارج مجهول.",
+    "امتدادات اتغيرت · حماية اتقفلت · حساب جديد.",
+    "{{living off the land}} = أدوات النظام نفسها.",
+    "{{powershell}} · {{curl}} · {{wmic}} · {{cron}} · {{systemd}}.",
+    "الاسم مش مهم · السلوك هو المهم.",
+    "الدفاع: تحديثات · {{least privilege}} · ماكرو معطّل.",
+    "{{EDR}} بيراقب السلوك مش الأسماء.",
+    "{{backup}} offline · لأن ransomware بيضرب المتصل الأول.",
+    "الكراك أرخص طريقة للاختراق.",
+    "علامة واحدة تنبيه · واتنين قف."
+   ],
+   "sum": [
+    "{{malware}} بيتعرف من هدفه",
+    "خمسة أنواع أساسية",
+    "الدخول من عادة · مش من عبقرية",
+    "العلامات على الجهاز واضحة",
+    "{{living off the land}} بيصعّب الاسم",
+    "راقب السلوك مش الاسم",
+    "{{backup}} بعيد عن الشبكة",
+    "الدرس الجاي: الثبات والحركة"
+   ],
+   "terms": [
+    [
+     "malware",
+     "برمجية خبيثة",
+     "مالوير",
+     "أي كود هدفه يضر"
+    ],
+    [
+     "ransomware",
+     "فدية",
+     "رانسوم وير",
+     "بيشفّر الملفات ويطلب فلوس"
+    ],
+    [
+     "trojan",
+     "حصان طروادة",
+     "تروجان",
+     "بيبان شرعي وبيعمل حاجة تانية"
+    ],
+    [
+     "worm",
+     "دودة",
+     "وورم",
+     "بينتشر لوحده بين الأجهزة"
+    ],
+    [
+     "RAT",
+     "تحكم عن بعد",
+     "آر إيه تي",
+     "أداة تحكم كامل في الجهاز"
+    ],
+    [
+     "miner",
+     "معدّن",
+     "ماينَر",
+     "بيستخدم جهازك في التعدين"
+    ],
+    [
+     "macro",
+     "ماكرو",
+     "ماكرو",
+     "كود جوه ملف Office بيتنفذ بأمر"
+    ],
+    [
+     "supply chain",
+     "سلسلة التوريد",
+     "سابلاي تشين",
+     "الاختراق بييجي من مكتبة أو مورد"
+    ],
+    [
+     "LOLBins",
+     "أدوات نظام شرعية",
+     "لول بينز",
+     "أدوات النظام اللي بستخدمها الهجمات"
+    ],
+    [
+     "EDR",
+     "كشف واستجابة",
+     "إي دي آر",
+     "أداة بتراقب سلوك الأجهزة"
+    ],
+    [
+     "extension",
+     "امتداد الملف",
+     "إكستنشن",
+     "آخر جزء من اسم الملف"
+    ],
+    [
+     "offline backup",
+     "نسخة غير متصلة",
+     "أوفلاين باك أب",
+     "نسخة مش موصولة بالشبكة"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What defines the type of malware?",
+     "q_en": "What defines the type of malware?",
+     "q_ar": "إيه اللي بيحدد نوع المالوير؟",
+     "o": [
+      "Its file size",
+      "Its goal",
+      "Its colour",
+      "Its language"
+     ],
+     "o_en": [
+      "Its file size",
+      "Its goal",
+      "Its colour",
+      "Its language"
+     ],
+     "a": 1,
+     "e": "Goal first: steal, encrypt, spy, mine.",
+     "e_en": "Goal first: steal, encrypt, spy, mine.",
+     "e_ar": "الهدف الأول: سرقة، تشفير، تجسس، تعدين."
+    },
+    {
+     "q": "Which type spreads by itself?",
+     "q_en": "Which type spreads by itself?",
+     "q_ar": "أنهي نوع بينتشر لوحده؟",
+     "o": [
+      "Trojan",
+      "Worm",
+      "Ransomware",
+      "Miner"
+     ],
+     "o_en": [
+      "Trojan",
+      "Worm",
+      "Ransomware",
+      "Miner"
+     ],
+     "a": 1,
+     "e": "A worm needs no click to move between hosts.",
+     "e_en": "A worm needs no click to move between hosts.",
+     "e_ar": "الـworm مش محتاج ضغطة عشان ينتقل."
+    },
+    {
+     "q": "What does ransomware hit first?",
+     "q_en": "What does ransomware hit first?",
+     "q_ar": "الـransomware بيضرب إيه الأول؟",
+     "o": [
+      "The firewall",
+      "Connected backups",
+      "The keyboard",
+      "The DNS"
+     ],
+     "o_en": [
+      "The firewall",
+      "Connected backups",
+      "The keyboard",
+      "The DNS"
+     ],
+     "a": 1,
+     "e": "It targets connected backups so recovery is impossible.",
+     "e_en": "It targets connected backups so recovery is impossible.",
+     "e_ar": "بيستهدف النسخ المتصلة عشان يمنع الاسترجاع."
+    },
+    {
+     "q": "What is a supply chain attack here?",
+     "q_en": "What is a supply chain attack here?",
+     "q_ar": "هجوم سلسلة التوريد إيه؟",
+     "o": [
+      "A poisoned dependency in an update",
+      "A stolen laptop",
+      "A weak password",
+      "An open port"
+     ],
+     "o_en": [
+      "A poisoned dependency in an update",
+      "A stolen laptop",
+      "A weak password",
+      "An open port"
+     ],
+     "a": 0,
+     "e": "You run a normal update and get someone else's code.",
+     "e_en": "You run a normal update and get someone else's code.",
+     "e_ar": "بتعمل update عادي فبيتحمّل كود حد تاني."
+    },
+    {
+     "q": "Which is a sign of malware?",
+     "q_en": "Which is a sign of malware?",
+     "q_ar": "أنهي علامة على مالوير؟",
+     "o": [
+      "High CPU with no work running",
+      "A scheduled OS update",
+      "A DNS query",
+      "A 200 response"
+     ],
+     "o_en": [
+      "High CPU with no work running",
+      "A scheduled OS update",
+      "A DNS query",
+      "A 200 response"
+     ],
+     "a": 0,
+     "e": "Unexplained load is a classic sign.",
+     "e_en": "Unexplained load is a classic sign.",
+     "e_ar": "حمل غير مفسّر علامة كلاسيكية."
+    },
+    {
+     "q": "What does 'living off the land' mean?",
+     "q_en": "What does 'living off the land' mean?",
+     "q_ar": "living off the land معناها إيه؟",
+     "o": [
+      "Using the system's own tools",
+      "Living without updates",
+      "Using only cloud tools",
+      "Hiding in the BIOS"
+     ],
+     "o_en": [
+      "Using the system's own tools",
+      "Living without updates",
+      "Using only cloud tools",
+      "Hiding in the BIOS"
+     ],
+     "a": 0,
+     "e": "PowerShell, curl, wmic — legit tools used for bad things.",
+     "e_en": "PowerShell, curl, wmic — legit tools used for bad things.",
+     "e_ar": "أدوات شرعية بتستخدم في حاجة وحشة."
+    },
+    {
+     "q": "Why is behaviour-based detection better here?",
+     "q_en": "Why is behaviour-based detection better here?",
+     "q_ar": "ليه الكشف بالسلوك أفضل هنا؟",
+     "o": [
+      "It is cheaper",
+      "File names and paths look legitimate",
+      "It needs no updates",
+      "It blocks all malware"
+     ],
+     "o_en": [
+      "It is cheaper",
+      "File names and paths look legitimate",
+      "It needs no updates",
+      "It blocks all malware"
+     ],
+     "a": 1,
+     "e": "The tool is legit; only the pattern is suspicious.",
+     "e_en": "The tool is legit; only the pattern is suspicious.",
+     "e_ar": "الأداة شرعية، والنمط هو المشبوه."
+    },
+    {
+     "q": "Which backup protects against ransomware?",
+     "q_en": "Which backup protects against ransomware?",
+     "q_ar": "أنهي نسخة بتحمي من ransomware؟",
+     "o": [
+      "One on the same disk",
+      "One offline or disconnected",
+      "One in the same folder",
+      "One encrypted on the server"
+     ],
+     "o_en": [
+      "One on the same disk",
+      "One offline or disconnected",
+      "One in the same folder",
+      "One encrypted on the server"
+     ],
+     "a": 1,
+     "e": "Connected backups get encrypted with everything else.",
+     "e_en": "Connected backups get encrypted with everything else.",
+     "e_ar": "النسخ المتصلة بتتشفر مع الباقي."
+    },
+    {
+     "q": "What makes cracks dangerous?",
+     "q_en": "What makes cracks dangerous?",
+     "q_ar": "إيه اللي بيخلي الكراكات خطر؟",
+     "o": [
+      "They are slow",
+      "They run code from an untrusted source",
+      "They are large files",
+      "They break the licence only"
+     ],
+     "o_en": [
+      "They are slow",
+      "They run code from an untrusted source",
+      "They are large files",
+      "They break the licence only"
+     ],
+     "a": 1,
+     "e": "You are executing a stranger's binary with your rights.",
+     "e_en": "You are executing a stranger's binary with your rights.",
+     "e_ar": "بتنفّذ ملف حد غريب بصلاحياتك."
+    },
+    {
+     "q": "Two weak signs together mean:",
+     "q_en": "Two weak signs together mean:",
+     "q_ar": "إشارتين ضعيفين مع بعض معناهم:",
+     "o": [
+      "Ignore them",
+      "Investigate now",
+      "Restart the machine",
+      "Reinstall the OS"
+     ],
+     "o_en": [
+      "Ignore them",
+      "Investigate now",
+      "Restart the machine",
+      "Reinstall the OS"
+     ],
+     "a": 1,
+     "e": "Combination raises confidence above any single sign.",
+     "e_en": "Combination raises confidence above any single sign.",
+     "e_ar": "الاجتماع بيرفع الثقة فوق أي إشارة لوحدها."
+    }
+   ]
   }
  ]
 }
