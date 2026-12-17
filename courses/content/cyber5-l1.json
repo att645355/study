@@ -403,6 +403,397 @@
      "e_ar": "الطول والشكل ليهم حلول مختلفة."
     }
    ]
+  },
+  {
+   "n": 2,
+   "t": "الأسرار في الكود",
+   "d": "hash · salt · pbkdf2 · env · rotate",
+   "dur": "2:30",
+   "ready": true,
+   "v": "media/cy5/l2.mp4",
+   "poster": "media/cy5/l2-poster.jpg",
+   "cc": "media/cy5/l2.vtt",
+   "thumb": "media/cy5/l2-thumb.jpg",
+   "read": [
+    {
+     "h": "السر مفتاح",
+     "p": [
+      "السر هنا أي حاجة لو حد شافها يبقى عنده مفتاحك: كلمة سر مستخدم، أو API key، أو مفتاح توقيع.",
+      "تسريب سر مش باج بسيط — ده نسخة من المفتاح بقت في إيد حد تاني.",
+      "وعشان كده التعامل مع الأسرار مختلف عن أي بيانات تانية: مبتتحطش في الكود، ومبتتخزنش زي ما هي."
+     ],
+     "src": "OWASP Secrets Management Cheat Sheet + CWE-798 (Hard-coded Credentials)"
+    },
+    {
+     "h": "hash اتجاه واحد · encrypt اتجاهين",
+     "p": [
+      "الهاش (hash): بتاخد المدخل وتطلع كود ثابت الطول، ومفيش طريق ترجع منه للمدخل.",
+      "التشفير (encrypt): اتجاهين، بيتفك بمفتاح — والمفتاح اللي يتسرّب بيسرّب كل حاجة.",
+      "كلمة السر بتتخزن هاش: انت مش محتاج تعرفها تاني، انت محتاج بس تتأكد إنها صح."
+     ],
+     "src": "OWASP Password Storage Cheat Sheet"
+    },
+    {
+     "h": "salt بيمنع الجدول الجاهز",
+     "p": [
+      "من غير salt: نفس كلمة السر بتطلع نفس الهاش عند كل الناس، فجدول واحد جاهز (rainbow table) بيفكها.",
+      "الـsalt قيمة عشوائية لكل مستخدم، بتتضاف قبل الهاش، فبتخلي نفس كلمة السر تطلع هاش مختلف لكل واحد.",
+      "الـsalt بيتخزن جنب الهاش، ومش سر — وظيفته إنه يمنع التطابق، مش إنه يتخبّى."
+     ],
+     "src": "OWASP Password Storage Cheat Sheet + NIST SP 800-63B"
+    },
+    {
+     "h": "بطء متعمد",
+     "p": [
+      "دالة هاش سريعة بتخلي اللي بيخمّن يجرب بلايين في الثانية.",
+      "عشان كده بنستخدم pbkdf2 (أو argon2 / bcrypt) بعدد لفات كبير — ميتين ألف لفة مثلاً.",
+      "انت بتستنى أجزاء من الثانية عند تسجيل الدخول، لكن التكلفة بتقع على كل تخمين في القايمة.",
+      "والعدد ده بيتخزن مع الهاش، عشان تقدر تزوّده بعدين من غير ما تكسر القديم."
+     ],
+     "src": "NIST SP 800-63B + RFC 8018 (PBKDF2)"
+    },
+    {
+     "h": "المفاتيح بره الكود",
+     "p": [
+      "المفتاح بيتقرا من متغير بيئة (env var)، مش من الملف.",
+      "وملف الإعدادات بيتحط في .gitignore قبل أول commit — لأن git بيفتكر كل حاجة، حتى لو مسحتها بعدين.",
+      "والمفتاح اللي اتسرّب بيتغير فورًا (rotate)، مش بيتخبّى.",
+      "ومفتاح لكل وظيفة: مفتاح القراءة مش مفتاح الكتابة، ومفتاح التطوير مش مفتاح الإنتاج."
+     ],
+     "src": "OWASP Secrets Management Cheat Sheet + CWE-798"
+    },
+    {
+     "h": "الأداة: make و check",
+     "p": [
+      "make(pw): بتعمل salt عشوائي، وبتحسب الهاش بـhashlib.pbkdf2_hmac، وبترجّع الاتنين.",
+      "check(pw, salt, hash): بتعيد الحساب بنفس الـsalt وبتقارن.",
+      "والمقارنة بـhmac.compare_digest مش بـ==، عشان وقت المقارنة مايفضحش الفرق.",
+      "الناتج الحقيقي: نفس كلمة السر طلعت هاشين مختلفين، والباسورد الصح اتقبل، والغلط اترفض."
+     ],
+     "src": "Python docs — hashlib.pbkdf2_hmac + hmac.compare_digest"
+    }
+   ],
+   "code": [
+    {
+     "lang": "python",
+     "title": "c5l2_hash.py — تخزين كلمة السر",
+     "src": "# c5l2_hash.py - store a password, never the password\nimport hashlib, secrets, hmac\n\nITER = 200_000\n\ndef make(pw, salt=None):\n    salt = salt or secrets.token_bytes(16)\n    dk = hashlib.pbkdf2_hmac(\"sha256\", pw.encode(), salt, ITER)\n    return salt.hex(), dk.hex()\n\ndef check(pw, salt_hex, dk_hex):\n    dk = hashlib.pbkdf2_hmac(\"sha256\", pw.encode(), bytes.fromhex(salt_hex), ITER)\n    return hmac.compare_digest(dk.hex(), dk_hex)\n\ns1, h1 = make(\"hunter2\")\ns2, h2 = make(\"hunter2\")\nprint(\"salt1\", s1)\nprint(\"hash1\", h1[:40])\nprint(\"salt2\", s2)\nprint(\"hash2\", h2[:40])\nprint(\"same password, same hash?\", h1 == h2)\nprint(\"check right password:\", check(\"hunter2\", s1, h1))\nprint(\"check wrong password:\", check(\"hunter3\", s1, h1))"
+    },
+    {
+     "lang": "terminal",
+     "title": "الناتج — تشغيل حقيقي",
+     "src": "$ python3 c5l2_hash.py\nsalt1 e21b7cc4d0a38276ec04a158b3ab2dac\nhash1 2d84454e3083decbe7552203e2635b68116237a4\nsalt2 284bd54c3c844b7c8a00fa8d35b12448\nhash2 74cad57637e3fcca3adabdcc43640ce4fa2599c0\nsame password, same hash? False\ncheck right password: True\ncheck wrong password: False"
+    }
+   ],
+   "bullets": [
+    "السر مفتاح · تسريبه نسخة من المفتاح في إيد حد تاني",
+    "{{hash}} اتجاه واحد · {{encrypt}} اتجاهين",
+    "كلمة السر بتتخزن {{hash}} · مش بتتشفّر",
+    "{{salt}} لكل مستخدم · نفس كلمة السر = هاش مختلف",
+    "{{salt}} بيتخزن جنب الهاش · ومش سر",
+    "{{pbkdf2}} + {{iterations}} · بطء متعمد",
+    "التكلفة بتقع على كل تخمين · مش عليك",
+    "عدد اللفات بيتخزن مع الهاش · عشان تزوّده بعدين",
+    "{{hmac.compare_digest}} للمقارنة · مش ==",
+    "المفاتيح في {{env}} · مش في الملف",
+    "{{gitignore}} قبل أول {{commit}} · لأن {{git}} بيفتكر",
+    "المفتاح المسرّب بيتغيّر · مش بيتخبّى",
+    "مفتاح لكل وظيفة · قراءة ≠ كتابة · تطوير ≠ إنتاج"
+   ],
+   "sum": [
+    "الأسرار مفاتيح",
+    "{{hash}} مش {{encrypt}}",
+    "{{salt}} لكل مستخدم",
+    "بطء متعمد",
+    "المفاتيح في {{env}}",
+    "تسريب = تغيير"
+   ],
+   "terms": [
+    [
+     "hash",
+     "بصمة أحادية",
+     "هاش",
+     "تحويل اتجاه واحد لمخرَج ثابت الطول"
+    ],
+    [
+     "salt",
+     "ملح عشوائي",
+     "سولت",
+     "قيمة عشوائية لكل مستخدم قبل الهاش"
+    ],
+    [
+     "pbkdf2",
+     "اشتقاق مفتاح بطيء",
+     "بي كي دي إف تو",
+     "دالة هاش بعدد لفات لزيادة التكلفة"
+    ],
+    [
+     "iterations",
+     "عدد اللفات",
+     "إيتيريشِنز",
+     "قد إيه الدالة بتعيد الحساب"
+    ],
+    [
+     "encrypt",
+     "تشفير",
+     "إنكريبت",
+     "تحويل اتجاهين بمفتاح"
+    ],
+    [
+     "api key",
+     "مفتاح واجهة",
+     "إيه بي آي كي",
+     "سر بيفتح خدمة أو حساب"
+    ],
+    [
+     "env var",
+     "متغير بيئة",
+     "إنفايَر",
+     "قيمة بره الكود بيتقرا منها السر"
+    ],
+    [
+     "rotate",
+     "تغيير المفتاح",
+     "روتيت",
+     "استبدال سر مسرّب بواحد جديد"
+    ],
+    [
+     "rainbow table",
+     "جدول جاهز",
+     "رينبو تيبل",
+     "جدول هاشات محسوبة مسبقًا لفك كلمات السر"
+    ],
+    [
+     "compare_digest",
+     "مقارنة ثابتة الوقت",
+     "كومبَيَر دَيجِست",
+     "مقارنة مابتسرّبش الفرق بالوقت"
+    ],
+    [
+     "leak",
+     "تسريب",
+     "ليك",
+     "خروج سر لحد مش مسموح له"
+    ],
+    [
+     "credential stuffing",
+     "تجريب بيانات مسربة",
+     "كرِدِنشِل ستافِنج",
+     "استخدام كلمات سر مسربة على مواقع تانية"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why is a leaked secret worse than a bug?",
+     "q_en": "Why is a leaked secret worse than a bug?",
+     "q_ar": "ليه السر المسرّب أخطر من باج؟",
+     "o": [
+      "It is harder to fix",
+      "It is a working copy of your key in someone else's hands",
+      "It slows the app",
+      "It breaks the tests"
+     ],
+     "o_en": [
+      "It is harder to fix",
+      "It is a working copy of your key in someone else's hands",
+      "It slows the app",
+      "It breaks the tests"
+     ],
+     "a": 1,
+     "e": "A bug is a flaw; a leak is access.",
+     "e_en": "A bug is a flaw; a leak is access.",
+     "e_ar": "الباج عيب، والتسريب وصول."
+    },
+    {
+     "q": "Why store a password as a hash?",
+     "q_en": "Why store a password as a hash?",
+     "q_ar": "ليه بنخزن كلمة السر هاش؟",
+     "o": [
+      "It is shorter",
+      "You never need it back, only to check it",
+      "It is faster",
+      "It hides the length"
+     ],
+     "o_en": [
+      "It is shorter",
+      "You never need it back, only to check it",
+      "It is faster",
+      "It hides the length"
+     ],
+     "a": 1,
+     "e": "One-way is enough for verification.",
+     "e_en": "One-way is enough for verification.",
+     "e_ar": "الاتجاه الواحد كافي للتحقق."
+    },
+    {
+     "q": "What does a salt change?",
+     "q_en": "What does a salt change?",
+     "q_ar": "الـsalt بيغيّر إيه؟",
+     "o": [
+      "The algorithm",
+      "The hash of the same password per user",
+      "The password",
+      "The network"
+     ],
+     "o_en": [
+      "The algorithm",
+      "The hash of the same password per user",
+      "The password",
+      "The network"
+     ],
+     "a": 1,
+     "e": "Same password, different hash.",
+     "e_en": "Same password, different hash.",
+     "e_ar": "نفس كلمة السر، هاش مختلف."
+    },
+    {
+     "q": "Where is the salt stored?",
+     "q_en": "Where is the salt stored?",
+     "q_ar": "الـsalt بيتخزن فين؟",
+     "o": [
+      "Nowhere",
+      "Next to the hash",
+      "In the browser",
+      "In the code"
+     ],
+     "o_en": [
+      "Nowhere",
+      "Next to the hash",
+      "In the browser",
+      "In the code"
+     ],
+     "a": 1,
+     "e": "It is not a secret; it prevents matching.",
+     "e_en": "It is not a secret; it prevents matching.",
+     "e_ar": "هو مش سر، وظيفته منع التطابق."
+    },
+    {
+     "q": "Why use 200000 iterations?",
+     "q_en": "Why use 200000 iterations?",
+     "q_ar": "ليه ميتين ألف لفة؟",
+     "o": [
+      "To make hashing faster",
+      "To make every guess expensive",
+      "To compress data",
+      "To encrypt traffic"
+     ],
+     "o_en": [
+      "To make hashing faster",
+      "To make every guess expensive",
+      "To compress data",
+      "To encrypt traffic"
+     ],
+     "a": 1,
+     "e": "The attacker pays per guess.",
+     "e_en": "The attacker pays per guess.",
+     "e_ar": "المهاجم بيدفع التمن لكل تخمين."
+    },
+    {
+     "q": "Which algorithm fits password storage?",
+     "q_en": "Which algorithm fits password storage?",
+     "q_ar": "أنهي خوارزمية تناسب تخزين كلمات السر؟",
+     "o": [
+      "MD5",
+      "PBKDF2, bcrypt or argon2",
+      "Base64",
+      "XOR"
+     ],
+     "o_en": [
+      "MD5",
+      "PBKDF2, bcrypt or argon2",
+      "Base64",
+      "XOR"
+     ],
+     "a": 1,
+     "e": "Fast hashes are the wrong tool here.",
+     "e_en": "Fast hashes are the wrong tool here.",
+     "e_ar": "الهاش السريع أداة غلط هنا."
+    },
+    {
+     "q": "Where do API keys belong?",
+     "q_en": "Where do API keys belong?",
+     "q_ar": "الـAPI keys مكانها فين؟",
+     "o": [
+      "In the source file",
+      "In environment variables, out of the code",
+      "In the HTML",
+      "In the URL"
+     ],
+     "o_en": [
+      "In the source file",
+      "In environment variables, out of the code",
+      "In the HTML",
+      "In the URL"
+     ],
+     "a": 1,
+     "e": "Code gets committed; env vars do not.",
+     "e_en": "Code gets committed; env vars do not.",
+     "e_ar": "الكود بيتعمل commit، والمتغيرات لأ."
+    },
+    {
+     "q": "Why is .gitignore needed before the first commit?",
+     "q_en": "Why is .gitignore needed before the first commit?",
+     "q_ar": "ليه gitignore قبل أول commit؟",
+     "o": [
+      "Git is slow",
+      "Git keeps the file in history even after you delete it",
+      "Git needs it to compile",
+      "Git encrypts files"
+     ],
+     "o_en": [
+      "Git is slow",
+      "Git keeps the file in history even after you delete it",
+      "Git needs it to compile",
+      "Git encrypts files"
+     ],
+     "a": 1,
+     "e": "History remembers the key.",
+     "e_en": "History remembers the key.",
+     "e_ar": "التاريخ بيفتكر المفتاح."
+    },
+    {
+     "q": "What do you do with a leaked key?",
+     "q_en": "What do you do with a leaked key?",
+     "q_ar": "المفتاح المسرّب تعمل فيه إيه؟",
+     "o": [
+      "Hide it",
+      "Rotate it",
+      "Rename it",
+      "Comment it out"
+     ],
+     "o_en": [
+      "Hide it",
+      "Rotate it",
+      "Rename it",
+      "Comment it out"
+     ],
+     "a": 1,
+     "e": "Assume it is already used.",
+     "e_en": "Assume it is already used.",
+     "e_ar": "افترض إنه اتستخدم."
+    },
+    {
+     "q": "Why compare_digest instead of ==?",
+     "q_en": "Why compare_digest instead of ==?",
+     "q_ar": "ليه compare_digest مش ==؟",
+     "o": [
+      "It is shorter",
+      "It compares in constant time",
+      "It is faster",
+      "It works on numbers only"
+     ],
+     "o_en": [
+      "It is shorter",
+      "It compares in constant time",
+      "It is faster",
+      "It works on numbers only"
+     ],
+     "a": 1,
+     "e": "== can leak how much matched.",
+     "e_en": "== can leak how much matched.",
+     "e_ar": "الـ== ممكن تسرّب قد إيه اتطابق."
+    }
+   ]
   }
  ]
 }
