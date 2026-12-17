@@ -1,0 +1,496 @@
+{
+ "course": {
+  "title": "السايبر · أمن الويب والتطبيقات",
+  "desc": "المستوى ٣: من الطلب والرد لحد أمن التطبيق — الكوكي والـTLS وتسجيل الدخول والحقن والتصيّد، بأوامر حقيقية في كل درس.",
+  "cover": "media/cy3/cover.jpg",
+  "logo": "../images/cyber-level3.png",
+  "views": "—"
+ },
+ "lessons": [
+  {
+   "n": 1,
+   "t": "HTTP: الطلب والرد",
+   "d": "الطلب والرد · الحالات · الهيدرز · الكوكي · إزاي تشوف الطلب الحقيقي",
+   "dur": "3:27",
+   "ready": true,
+   "v": "media/cy3/l1.mp4",
+   "poster": "media/cy3/l1-poster.jpg",
+   "cc": "media/cy3/l1.vtt",
+   "thumb": "media/cy3/l1-thumb.jpg",
+   "read": [
+    {
+     "h": "قبل أي أمن: إيه اللي بيعدي على السلك؟",
+     "p": [
+      "في المستوى اللي فات كنا في الشبكة والجهاز. المستوى ده بيبدأ من فوقهم: المتصفح، والطلب، والتطبيق اللي بيرد.",
+      "أي حاجة بتعملها على أي موقع — تسجيل دخول، بحث، رفع صورة، ضغط زرار — بتتحول في الآخر لحاجة واحدة: طلب بيخرج من جهازك، ورد بيرجع. البروتوكول اللي بيحدد شكلهم اسمه HTTP.",
+      "والأهم في الدرس ده: الطلب والرد نص عادي، مش شفرة. لو مسكته تقدر تقراه سطر سطر. وده سلاح ذو حدين: إنت تقدر تفهم، وغيرك يقدر يعدّل — لو الطريق مش مشفّر.",
+      "وعشان كده الأمن في الويب كله بيبدأ من نفس السؤال: إيه اللي في الطلب ده بالظبط، ومين كتبه؟"
+     ],
+     "src": "RFC 9110 — HTTP Semantics (IETF, 2022) — §3 (Messages)"
+    },
+    {
+     "h": "تشريح الطلب: أربع حاجات بس",
+     "p": [
+      "الطلب بيتكوّن من أربع أجزاء. الأول الـ method: كلمة بتقول إنت عايز تعمل إيه. GET معناها هاتلي حاجة، POST معناها خد البيانات دي وسجّلها، PUT وPATCH للتعديل، DELETE للحذف، وHEAD زي GET بس من غير الجسم.",
+      "التاني الـ path: الجزء اللي بعد اسم الموقع، زي /login أو /course/cyber3. التالت نسخة البروتوكول: HTTP/1.1 أو HTTP/2.",
+      "الرابع الـ headers: سطور على شكل اسم وقيمة، كل سطر بيوصف حاجة في الطلب. بعد الهيدرز ممكن يكون فيه body — وده اللي بيشيل البيانات في POST.",
+      "ملاحظة أمنية من أول لحظة: GET مينفعش يغيّر حاجة على السيرفر. لو موقع بيحذف حسابك بطلب GET، أي صورة في أي صفحة تقدر تخلي المتصفح يبعته — وده أساس هجوم CSRF اللي جاي في الدرس السابع."
+     ],
+     "src": "RFC 9110 — §9 (Methods)"
+    },
+    {
+     "h": "تشريح الرد: الحالة والهيدرز والجسم",
+     "p": [
+      "الرد نفس الشكل بالعكس. أول سطر اسمه status line وفيه رقم الحالة، وبعده هيدرز الرد، وبعده الجسم — الصفحة أو الصورة أو JSON.",
+      "أرقام الحالة مقسومة عائلات. 2xx تمام: 200 ok، و204 مفيش جسم. 3xx تحويل: 301 دائم، 302 مؤقت، 304 من الكاش. 4xx غلط من العميل: 400 طلب غلط، 401 محتاج تسجيل دخول، 403 ممنوع، 404 مش موجود، 429 كتير أوي. 5xx غلط من السيرفر: 500 خطأ داخلي، 503 مش جاهز.",
+      "الـ 3xx هي اللي بتخليك تتابع لينك من غير ما تحس. وده بالظبط اللي بيستغله التصيّد: لينك قصير يوديك على تحويلة، والتحويلة توديك على موقع تاني خالص.",
+      "وفيه هيدرز رد بتهمك في الأمن: Strict-Transport-Security اللي بيجبر المتصفح على HTTPS، وContent-Security-Policy اللي بيحدد السكريبتات المسموحة، وSet-Cookie اللي بيتكلم عنه الدرس ده."
+     ],
+     "src": "RFC 9110 — §15 (Status Codes) + MDN — HTTP response status codes"
+    },
+    {
+     "h": "الهيدرز اللي لازم تعرفهم بالاسم",
+     "p": [
+      "Host: الموقع المطلوب. على سيرفر واحد بيشيل مواقع كتير، الهيدر ده هو اللي بيحدد أنهي موقع.",
+      "User-Agent: اسم البرنامج ونسخته. Referer: الصفحة اللي جيت منها. Content-Type: نوع البيانات. Content-Length: طولها. Authorization: بيانات الدخول أو التوكن.",
+      "والنقطة الأمنية المهمة: User-Agent وReferer بيتكتبوا من العميل. يعني أي حد يقدر يبعت أي قيمة فيهم. السيرفر يقدر يستخدمهم كمؤشر، مش كدليل.",
+      "وكمان: الهيدرز بتتسجل في السيرفرات والـ proxies. لو حطيت توكن أو رقم في هيدر، اعرف إنه بيتسجل في أماكن كتير."
+     ],
+     "src": "MDN Web Docs — HTTP headers (Request headers, Response headers)"
+    },
+    {
+     "h": "الكوكي: الذاكرة الوحيدة في HTTP",
+     "p": [
+      "HTTP مش بيفتكر. كل طلب جديد بيوصل للسيرفر من غير أي ذكر للطلب اللي قبله. عشان كده السيرفر محتاج طريقة يعرف بيها إن الطلب ده إنت.",
+      "الحل: في أول رد بعد تسجيل الدخول، السيرفر بيبعت هيدر Set-Cookie فيه قيمة عشوائية. المتصفح بيحفظها، وبيبعتها مع كل طلب لاحق لنفس الموقع في هيدر Cookie.",
+      "يعني هويتك في الويب مش كلمة السر — هي الكوكي. واللي ياخد الكوكي بتاعك يدخل مكانك من غير ما يعرف كلمة السر أصلاً. وده اللي بيخلي حماية الكوكي أهم من حماية الفورم نفسه.",
+      "والكوكي ليها صفات بتحدد حمايتها: HttpOnly معناها إن جافاسكريبت مش هيقدر يقراها، Secure معناها متتبعتش إلا على HTTPS، SameSite بتحدد هل تتبعت مع طلبات جاية من موقع تاني (Strict أو Lax أو None)، وPath وDomain بيحددوا نطاقها.",
+      "وقاعدة عملية: كوكي جلسة من غير HttpOnly وSecure وSameSite تعتبر مكشوفة. أي سكريبت يدخل صفحتك بيقدر يقراها ويبعتها لغيره."
+     ],
+     "src": "RFC 6265 — HTTP State Management Mechanism + MDN — Set-Cookie"
+    },
+    {
+     "h": "إزاي تشوف الطلب الحقيقي بنفسك",
+     "p": [
+      "أداتين بس تكفّوا. الأولى curl في التيرمنال: curl -v بيعرض الطلب والرد كاملين — سطور الطلب بتبدأ بـ > وسطور الرد بـ <. وcurl -I بيجيب هيدرز الرد لوحدها من غير الجسم.",
+      "التانية في المتصفح: افتح أدوات المطوّر (F12) وروح على تبويب Network. كل طلب خارج من الصفحة بيتسجل هناك، وبالهيدرز والكوكي والوقت.",
+      "اللي تدوّر عليه أول حاجة: أنهي method، وأنهي path، وإيه اللي في الهيدرز، وفيه كوكي ولا لأ، والرد رجع بكام.",
+      "والقاعدة اللي هتمشي عليها في المستوى كله: متخمّنش. شوف الطلب الحقيقي. أغلب الأخطاء الأمنية بتبدأ من تخمين إزاي التطبيق شغال، مش من نقص أدوات."
+     ],
+     "src": "OWASP WSTG — WSTG-INFO-01/02 (Information Gathering) + curl manual"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "الطلب الحقيقي: curl -v",
+     "src": "$ curl -v -o /dev/null https://example.com\n> GET / HTTP/2\n> Host: example.com\n> user-agent: curl/7.81.0\n> accept: */*\n\n# كل سطر بيبدأ بـ > هو سطر من طلبك. الأول:\n# method = GET، path = /، version = HTTP/2."
+    },
+    {
+     "lang": "terminal",
+     "title": "الحالات: 200 و301 و404 من مواقع حقيقية",
+     "src": "$ curl -sI https://example.com\nHTTP/2 200\ndate: Thu, 17 Dec 2026 04:37:04 GMT\ncontent-type: text/html; charset=utf-8\n\n$ curl -sI http://github.com\nHTTP/1.1 301 Moved Permanently\nContent-Length: 0\nLocation: https://github.com/\n\n$ curl -sI https://example.com/nope\nHTTP/2 404"
+    },
+    {
+     "lang": "terminal",
+     "title": "الكوكي: السيرفر بيحطها والمتصفح بيرجّعها",
+     "src": "$ curl -c jar -sI https://en.wikipedia.org/wiki/Main_Page\nset-cookie: WMF-Last-Access=17-Dec-2026;Path=/;HttpOnly;se\nset-cookie: WMF-Last-Access-Global=17-Dec-2026;Path=/;Doma\nset-cookie: WMF-DP=972;Path=/;HttpOnly;secure;Expires=Thu,\n\n$ curl -b jar -v -o /dev/null ...\n> cookie: NetworkProbeLimit=0.001; WMF-Last-Access=17-Dec-"
+    },
+    {
+     "lang": "terminal",
+     "title": "curl -I: الرد لوحده",
+     "src": "$ curl -sI https://example.com\nHTTP/2 200\ndate: Thu, 17 Dec 2026 04:37:09 GMT\ncontent-type: text/html; charset=utf-8\nserver: cloudflare\nlast-modified: Thu, 10 Dec 2026 21:00:20 GMT\n\n$ curl -s -o /dev/null -w \"%{http_code}\"\n200  577 bytes"
+    }
+   ],
+   "bullets": [
+    "{{HTTP}} = request وresponse، والاتنين نص مكشوف على السلك.",
+    "الطلب = {{method + path + version + headers}}، وممكن يكون معاه {{body}}.",
+    "{{GET}} بيطلب · {{POST}} بيبعت بيانات · {{PUT/PATCH}} بيعدّلوا · {{DELETE}} بيحذف.",
+    "{{GET}} مينفعش يغيّر حاجة على السيرفر — لو غيّر، أي لينك يبعته بدالك.",
+    "الرد = {{status line + headers + body}}.",
+    "{{2xx}} تمام · {{3xx}} تحويل · {{4xx}} غلط من العميل · {{5xx}} غلط من السيرفر.",
+    "{{200}} تمام · {{301/302}} تحويل · {{401}} محتاج دخول · {{403}} ممنوع · {{404}} مش موجود · {{429}} كتير أوي · {{500}} السيرفر وقع.",
+    "{{Host}} = الموقع المطلوب · {{User-Agent}} = مين بيسأل · {{Referer}} = جيت من فين.",
+    "{{Content-Type}} = نوع البيانات · {{Content-Length}} = طولها · {{Authorization}} = بيانات الدخول.",
+    "{{User-Agent}} و{{Referer}} بيتكتبوا من العميل، فمينفعش يتوثق فيهم كحقيقة.",
+    "{{Strict-Transport-Security}} بيجبر {{HTTPS}} · {{Content-Security-Policy}} بيحدد السكريبتات المسموحة.",
+    "{{HTTP}} بلا ذاكرة · {{cookie}} هي الذاكرة الوحيدة.",
+    "{{Set-Cookie}} في الرد · {{Cookie}} في الطلب.",
+    "{{cookie}} = {{name=value}} + صفات · والصفات هي اللي بتحمي.",
+    "{{HttpOnly}} = مفيش قراية من {{JavaScript}} · {{Secure}} = {{HTTPS}} بس.",
+    "{{SameSite}} = {{Strict / Lax / None}} · بتحدد الكوكي تتبعت مع طلبات من موقع تاني ولا لأ.",
+    "{{cookie}} = الهوية · اللي ياخدها يبقى إنت من غير كلمة سر.",
+    "{{curl -v}} = الطلب والرد · {{curl -I}} = الرد بس · {{DevTools → Network}} = كل طلب خارج.",
+    "القاعدة: متخمّنش — شوف الطلب الحقيقي."
+   ],
+   "sum": [
+    "كل ويب = {{request}} و{{response}}، والاتنين نص.",
+    "أي حد في الطريق يقدر يقرا النص ده لو مش مشفّر.",
+    "الهوية كلها في {{headers}} و{{cookies}}.",
+    "{{3xx}} بتحوّلك من موقع لموقع من غير ما تحس — وده بيستخدم في التصيّد.",
+    "{{cookie}} = الهوية · اللي ياخدها يبقى إنت.",
+    "{{HttpOnly + Secure + SameSite}} = أقل حماية مقبولة لأي كوكي جلسة.",
+    "{{curl -v}} و{{DevTools}} = عينك على الطلب الحقيقي.",
+    "الدرس الجاي: {{session}} وإزاي بتتحمي."
+   ],
+   "terms": [
+    [
+     "HTTP",
+     "بروتوكول الويب",
+     "إتش تي تي بي",
+     "شكل الطلب والرد بين المتصفح والسيرفر"
+    ],
+    [
+     "request",
+     "طلب",
+     "ريكويست",
+     "اللي بيخرج من المتصفح للسيرفر"
+    ],
+    [
+     "response",
+     "رد",
+     "ريسبونس",
+     "اللي بيرجع من السيرفر للمتصفح"
+    ],
+    [
+     "method",
+     "نوع الطلب",
+     "ميثود",
+     "كلمة بتقول عايز تعمل إيه: GET أو POST"
+    ],
+    [
+     "GET",
+     "طلب قراية",
+     "جيت",
+     "بيجيب حاجة من غير ما يغيّرها"
+    ],
+    [
+     "POST",
+     "طلب إرسال",
+     "بوست",
+     "بيبعت بيانات للسيرفر"
+    ],
+    [
+     "path",
+     "مسار",
+     "باث",
+     "الجزء اللي بعد اسم الموقع زي /login"
+    ],
+    [
+     "header",
+     "هيدر",
+     "هيدَر",
+     "سطر اسم وقيمة بيوصف الطلب أو الرد"
+    ],
+    [
+     "status code",
+     "رقم الحالة",
+     "ستاتس كود",
+     "رقم في أول الرد: 200 أو 404 أو 500"
+    ],
+    [
+     "Host",
+     "الموقع المطلوب",
+     "هوست",
+     "هيدر بيقول لأي موقع الطلب ده"
+    ],
+    [
+     "User-Agent",
+     "هوية العميل",
+     "يوزر إيجنت",
+     "اسم البرنامج ونسخته، وبيتكتب من العميل"
+    ],
+    [
+     "Referer",
+     "الصفحة اللي جيت منها",
+     "ريفيرَر",
+     "هيدر بيقول مصدر الطلب، وبيتكتب من العميل"
+    ],
+    [
+     "Content-Type",
+     "نوع البيانات",
+     "كونتنت تايب",
+     "هيدر بيوصف نوع الجسم"
+    ],
+    [
+     "Authorization",
+     "بيانات الدخول",
+     "أوثورايزيشِن",
+     "هيدر شايل التوكن أو بيانات الدخول"
+    ],
+    [
+     "cookie",
+     "كوكي",
+     "كوكي",
+     "قطعة بيانات المتصفح بيحفظها ويبعتها كل طلب"
+    ],
+    [
+     "Set-Cookie",
+     "أمر تخزين كوكي",
+     "سِت كوكي",
+     "هيدر في الرد بيخلي المتصفح يحفظ كوكي"
+    ],
+    [
+     "HttpOnly",
+     "مقفولة عن السكريبت",
+     "إتش تي تي بي أونلي",
+     "صفة بتمنع JavaScript يقرا الكوكي"
+    ],
+    [
+     "Secure",
+     "HTTPS بس",
+     "سيكيور",
+     "صفة بتخلي الكوكي تتبعت على HTTPS بس"
+    ],
+    [
+     "SameSite",
+     "نطاق الإرسال",
+     "سيم سايت",
+     "صفة بتحدد الكوكي تتبعت مع طلبات موقع تاني ولا لأ"
+    ],
+    [
+     "stateless",
+     "بلا ذاكرة",
+     "ستيتليس",
+     "السيرفر مش فاكر الطلب اللي قبله"
+    ],
+    [
+     "session",
+     "جلسة",
+     "سيشِن",
+     "فترة معروفة بيعرف فيها السيرفر إنك إنت"
+    ],
+    [
+     "DevTools",
+     "أدوات المطور",
+     "ديف تولز",
+     "أدوات في المتصفح فيها تبويب Network لكل الطلبات"
+    ],
+    [
+     "redirect",
+     "تحويل",
+     "ريديركت",
+     "رد 3xx بيوديك على عنوان تاني"
+    ],
+    [
+     "payload",
+     "الحمولة",
+     "بيلود",
+     "البيانات نفسها اللي جو الطلب أو الرد"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which four parts make up an HTTP request?",
+     "q_en": "Which four parts make up an HTTP request?",
+     "q_ar": "الطلب بيتكوّن من أنهي أربع حاجات؟",
+     "o": [
+      "method, path, version, headers",
+      "status, headers, body, cookie",
+      "IP, port, MAC, hostname",
+      "user, password, token, session"
+     ],
+     "o_en": [
+      "method, path, version, headers",
+      "status, headers, body, cookie",
+      "IP, port, MAC, hostname",
+      "user, password, token, session"
+     ],
+     "a": 0,
+     "e": "A request line is method + path + version, then the headers, then an optional body.",
+     "e_en": "A request line is method + path + version, then the headers, then an optional body.",
+     "e_ar": "سطر الطلب = method + path + version، وبعده الهيدرز، وبعده body اختياري."
+    },
+    {
+     "q": "What does a 301 status code mean?",
+     "q_en": "What does a 301 status code mean?",
+     "q_ar": "رقم الحالة 301 معناه إيه؟",
+     "o": [
+      "The page is missing",
+      "The resource moved permanently",
+      "The server crashed",
+      "The request was too large"
+     ],
+     "o_en": [
+      "The page is missing",
+      "The resource moved permanently",
+      "The server crashed",
+      "The request was too large"
+     ],
+     "a": 1,
+     "e": "301 is a permanent redirect; 302 is temporary. Both live in the 3xx family.",
+     "e_en": "301 is a permanent redirect; 302 is temporary. Both live in the 3xx family.",
+     "e_ar": "301 تحويل دائم و302 مؤقت، والاتنين في عائلة 3xx."
+    },
+    {
+     "q": "Which family means the client made the mistake?",
+     "q_en": "Which family means the client made the mistake?",
+     "q_ar": "أنهي عائلة معناها الغلط من العميل؟",
+     "o": [
+      "2xx",
+      "3xx",
+      "4xx",
+      "5xx"
+     ],
+     "o_en": [
+      "2xx",
+      "3xx",
+      "4xx",
+      "5xx"
+     ],
+     "a": 2,
+     "e": "4xx is a client error (403, 404, 429); 5xx is the server's own failure.",
+     "e_en": "4xx is a client error (403, 404, 429); 5xx is the server's own failure.",
+     "e_ar": "4xx غلط من العميل زي 403 و404، و5xx غلط من السيرفر."
+    },
+    {
+     "q": "Which header carries the login token?",
+     "q_en": "Which header carries the login token?",
+     "q_ar": "أنهي هيدر بيشيل توكن الدخول؟",
+     "o": [
+      "Referer",
+      "Host",
+      "Authorization",
+      "Content-Length"
+     ],
+     "o_en": [
+      "Referer",
+      "Host",
+      "Authorization",
+      "Content-Length"
+     ],
+     "a": 2,
+     "e": "Authorization carries the credentials or token; Host only names the site.",
+     "e_en": "Authorization carries the credentials or token; Host only names the site.",
+     "e_ar": "Authorization هو اللي شايل التوكن، أما Host فبيقول اسم الموقع بس."
+    },
+    {
+     "q": "Why can't the server trust User-Agent and Referer?",
+     "q_en": "Why can't the server trust User-Agent and Referer?",
+     "q_ar": "ليه السيرفر مينفعش يثق في User-Agent وReferer؟",
+     "o": [
+      "They are encrypted",
+      "The client writes them and can send anything",
+      "They expire after one hour",
+      "They are removed by HTTPS"
+     ],
+     "o_en": [
+      "They are encrypted",
+      "The client writes them and can send anything",
+      "They expire after one hour",
+      "They are removed by HTTPS"
+     ],
+     "a": 1,
+     "e": "Both are written by the client, so any value can be sent. Use them as hints, not proof.",
+     "e_en": "Both are written by the client, so any value can be sent. Use them as hints, not proof.",
+     "e_ar": "الاتنين بيتكتبوا من العميل، فأي قيمة ممكن تتبعت. مؤشر مش دليل."
+    },
+    {
+     "q": "What actually identifies you to the server after login?",
+     "q_en": "What actually identifies you to the server after login?",
+     "q_ar": "إيه اللي بيعرّف السيرفر بيك بعد تسجيل الدخول؟",
+     "o": [
+      "Your password, sent every time",
+      "The cookie the server set",
+      "Your IP address",
+      "The User-Agent"
+     ],
+     "o_en": [
+      "Your password, sent every time",
+      "The cookie the server set",
+      "Your IP address",
+      "The User-Agent"
+     ],
+     "a": 1,
+     "e": "HTTP is stateless; the cookie is what the server uses to recognise the session.",
+     "e_en": "HTTP is stateless; the cookie is what the server uses to recognise the session.",
+     "e_ar": "الـHTTP بلا ذاكرة، والكوكي هي اللي السيرفر بيعرف بيها الجلسة."
+    },
+    {
+     "q": "Which cookie flag stops JavaScript from reading it?",
+     "q_en": "Which cookie flag stops JavaScript from reading it?",
+     "q_ar": "أنهي صفة في الكوكي بتمنع JavaScript يقراها؟",
+     "o": [
+      "Secure",
+      "SameSite",
+      "HttpOnly",
+      "Path"
+     ],
+     "o_en": [
+      "Secure",
+      "SameSite",
+      "HttpOnly",
+      "Path"
+     ],
+     "a": 2,
+     "e": "HttpOnly hides the cookie from scripts; Secure only limits it to HTTPS.",
+     "e_en": "HttpOnly hides the cookie from scripts; Secure only limits it to HTTPS.",
+     "e_ar": "HttpOnly بتمنع قراءة السكريبت، وSecure بتخليها على HTTPS بس."
+    },
+    {
+     "q": "What does the Secure flag do?",
+     "q_en": "What does the Secure flag do?",
+     "q_ar": "صفة Secure بتعمل إيه؟",
+     "o": [
+      "Encrypts the cookie value",
+      "Sends the cookie only over HTTPS",
+      "Makes the cookie expire",
+      "Blocks other domains"
+     ],
+     "o_en": [
+      "Encrypts the cookie value",
+      "Sends the cookie only over HTTPS",
+      "Makes the cookie expire",
+      "Blocks other domains"
+     ],
+     "a": 1,
+     "e": "Secure does not encrypt anything; it only stops the cookie from travelling over plain HTTP.",
+     "e_en": "Secure does not encrypt anything; it only stops the cookie from travelling over plain HTTP.",
+     "e_ar": "Secure مش بتشفّر حاجة، بس بتمنع الكوكي تخرج على HTTP غير مشفّر."
+    },
+    {
+     "q": "Where does the cookie appear in a request?",
+     "q_en": "Where does the cookie appear in a request?",
+     "q_ar": "الكوكي بتظهر فين في الطلب؟",
+     "o": [
+      "In the status line",
+      "In a Cookie header",
+      "In the body only",
+      "In the URL fragment"
+     ],
+     "o_en": [
+      "In the status line",
+      "In a Cookie header",
+      "In the body only",
+      "In the URL fragment"
+     ],
+     "a": 1,
+     "e": "The browser sends a Cookie header; the server sets it with Set-Cookie in the response.",
+     "e_en": "The browser sends a Cookie header; the server sets it with Set-Cookie in the response.",
+     "e_ar": "المتصفح بيبعت هيدر Cookie، والسيرفر بيحطها بهيدر Set-Cookie في الرد."
+    },
+    {
+     "q": "Which command shows both the request and the response?",
+     "q_en": "Which command shows both the request and the response?",
+     "q_ar": "أنهي أمر بيوريك الطلب والرد الاتنين؟",
+     "o": [
+      "curl -I",
+      "curl -v",
+      "curl -s",
+      "curl -o"
+     ],
+     "o_en": [
+      "curl -I",
+      "curl -v",
+      "curl -s",
+      "curl -o"
+     ],
+     "a": 1,
+     "e": "curl -v is verbose: request lines with > and response lines with <. curl -I shows response headers only.",
+     "e_en": "curl -v is verbose: request lines with > and response lines with <. curl -I shows response headers only.",
+     "e_ar": "curl -v بيوري الاتنين: الطلب بـ > والرد بـ <. أما curl -I فبالرد بس."
+    }
+   ]
+  }
+ ]
+}
