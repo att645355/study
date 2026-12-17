@@ -2142,73 +2142,108 @@
    "terms": [
     {
      "en": "Nodal analysis",
-     "ar": "تحليل nodes",
+     "ar": "طريقة تحل بيها الدايرة بإنك تطلع الـ voltage عند كل node",
      "say": "نودال أناليسيس"
     },
     {
-     "en": "Node voltage",
-     "ar": "voltage الnodesة",
-     "say": "نود فولتج"
-    },
-    {
-     "en": "Reference node",
-     "ar": "الnodesة المرجعية",
-     "say": "ريفيرنس نود"
-    },
-    {
-     "en": "Ground",
-     "ar": "األرضي",
-     "say": "جراوند"
-    },
-    {
-     "en": "Chassis ground",
-     "ar": "أرضي الشاسيه",
-     "say": "شاسي جراوند"
-    },
-    {
-     "en": "Simultaneous equations",
-     "ar": "معادالت آنية (متزامنة)",
-     "say": "سيملتينيوس إكويشنز"
-    },
-    {
-     "en": "Supernode",
-     "ar": "الnodesة الكبرى",
-     "say": "سوبرنود"
-    },
-    {
-     "en": "Voltage source",
-     "ar": "voltage source",
-     "say": "فولتج سورس"
-    },
-    {
-     "en": "Branch",
-     "ar": "فرع",
-     "say": "برانش"
-    },
-    {
-     "en": "Generalized node",
-     "ar": "nodesة معممة",
-     "say": "جنرااليزد نود"
-    },
-    {
-     "en": "Constraint equation",
-     "ar": "معادلة القيد",
-     "say": "كونستراينت إكويشن"
-    },
-    {
-     "en": ".KCLالنقطة",
-     "ar": "KVLبدل",
-     "say": "وبعد nodal analysis ،الطريقة التانية :mesh analysis طريقة عامة تانية لتحليل الدواير ،وهي مبنية عىل"
-    },
-    {
      "en": "Mesh analysis",
-     "ar": "mesh analysis",
+     "ar": "طريقة تحل بيها الدايرة بإنك تطلع الـ current في كل mesh",
      "say": "ميش أناليسيس"
     },
     {
+     "en": "Node",
+     "ar": "نقطة في الدايرة بيجتمع عندها أكتر من عنصر",
+     "say": "نود"
+    },
+    {
+     "en": "Reference node",
+     "ar": "الـ node اللي بنعتبرها صفر وبنقيس عليها الباقي",
+     "say": "رفرنس نود"
+    },
+    {
+     "en": "Ground",
+     "ar": "الرمز اللي بيمثل الـ reference node في الدايرة",
+     "say": "جراوند"
+    },
+    {
+     "en": "Node voltage",
+     "ar": "الفرق بين voltage الـ node وvoltage الأرضي",
+     "say": "نود فولتج"
+    },
+    {
+     "en": "Supernode",
+     "ar": "الـ nodeين اللي بينهم voltage source بنعاملهم كأنهم node واحدة",
+     "say": "سوبر نود"
+    },
+    {
      "en": "Mesh",
-     "ar": "mesh (loop بسيطة)",
+     "ar": "حلقة مقفولة ومفيش جوّاها حلقة تانية",
      "say": "ميش"
+    },
+    {
+     "en": "Mesh current",
+     "ar": "الـ current اللي بيلف جوه الـ mesh",
+     "say": "ميش كارنت"
+    },
+    {
+     "en": "Supermesh",
+     "ar": "الـ meshين اللي بينهم current source بنلف حواليهم من برّه",
+     "say": "سوبر ميش"
+    },
+    {
+     "en": "KCL",
+     "ar": "الـ current الداخل لأي node = الـ current الخارج منه",
+     "say": "كي سي إل"
+    },
+    {
+     "en": "KVL",
+     "ar": "مجموع الـ voltage حول أي حلقة مقفولة = صفر",
+     "say": "كي في إل"
+    },
+    {
+     "en": "Conductance",
+     "ar": "سهولة مرور الـ current في العنصر، ومقلوب الـ resistance",
+     "say": "كونداكتنس"
+    },
+    {
+     "en": "Voltage source",
+     "ar": "عنصر بيدي voltage ثابت مهما حصل",
+     "say": "فولتج سورس"
+    },
+    {
+     "en": "Current source",
+     "ar": "عنصر بيدي current ثابت مهما حصل",
+     "say": "كارنت سورس"
+    },
+    {
+     "en": "Dependent source",
+     "ar": "مصدر قيمته بتتحدد بحاجة تانية في الدايرة",
+     "say": "ديبندنت سورس"
+    },
+    {
+     "en": "By inspection",
+     "ar": "تكتب المعادلات من شكل الدايرة على طول من غير خطوات",
+     "say": "باي انسبكشن"
+    },
+    {
+     "en": "Cramer's rule",
+     "ar": "طريقة تحل بيها معادلات كتير ببعض باستخدام محددات",
+     "say": "كرامر رول"
+    },
+    {
+     "en": "Substitution",
+     "ar": "تحل معادلة وتستبدل نتيجتها في التانية",
+     "say": "سبستيتيوشن"
+    },
+    {
+     "en": "DC",
+     "ar": "تيار ثابت في الاتجاه والقيمة مع الزمن",
+     "say": "دي سي"
+    },
+    {
+     "en": "Transistor",
+     "ar": "عنصر بثلاثة أطراف بيتحكم في التيار وبيشتغل مفتاح أو مكبّر",
+     "say": "ترانزستور"
     }
    ],
    "summary": [
