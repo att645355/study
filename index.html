@@ -257,14 +257,18 @@ table.tb td.l{direction:ltr;text-align:left}
 .pfplay .ytp svg{width:18px;height:18px;fill:#fff}
 .pfplay .ytt{font-size:12px}
 
-.bigbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px auto 12px;max-width:520px}
-.bigbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px 10px;border-radius:18px;text-decoration:none;color:#fff;background:#1f7a1f;text-align:center}
-.bigbtn .bic{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+.bigbtns{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 16px}
+.bigbtn{display:flex;flex-direction:row;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;text-decoration:none;color:#fff;background:#1f7a1f}
+.bigbtn .bic{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
 .bigbtn .bic svg{width:24px;height:24px}
 .bigbtn .bic svg:not(.i){fill:currentColor}
+.bigbtn .bic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bigbtn .btx{display:flex;flex-direction:column;gap:2px;min-width:0}
 .bigbtn b{font-size:19px}
 .bigbtn small{font-size:12px;opacity:.85}
+.bigbtn .chev{margin-inline-start:auto;color:currentColor;opacity:.55}
 /* كارت الزرار المشترك — أي زرار جديد ياخد class="navcard" يبقى بنفس الشكل */
+.navg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 auto 16px;max-width:520px}
 .navcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 10px 12px;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,#191a14 0%,#0b0b08 58%,#000 100%);border:2px solid #d8ad33;box-shadow:0 6px 20px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.06);text-decoration:none;color:#f4e3ad;transition:transform .12s ease,box-shadow .12s ease}
 .navcard:active{transform:translateY(1px) scale(.995);box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .navcard .nimg{width:100%;aspect-ratio:1/1;max-height:190px;object-fit:contain;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
@@ -273,11 +277,6 @@ table.tb td.l{direction:ltr;text-align:left}
 .navcard .nicon svg{width:64%;height:64%;filter:drop-shadow(0 0 10px rgba(216,173,51,.35))}
 .navcard b{font-size:17px}
 .navcard small{font-size:11.5px;color:#b6e23a;opacity:.92;text-align:center}
-.navcard.praytile{justify-content:center;padding:14px 10px}
-.navcard.praytile .nimg,.navcard.praytile .nicon{max-height:118px;max-width:118px;margin:0 auto}
-.navcard.wide{flex-direction:row;align-items:center;justify-content:center;gap:14px;padding:12px 16px;margin:0 auto 16px;max-width:520px}
-.navcard.wide .nimg{width:118px;height:118px;flex:0 0 118px;max-height:none}
-.navcard.wide .wtx{display:flex;flex-direction:column;gap:2px;text-align:right}
 .prays{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pray{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:12px;border:1px solid #e6e6e6;background:#fafafa;font:inherit;font-size:14px;color:#333;cursor:pointer}
 .pray .pk{width:18px;height:18px;border-radius:50%;border:1px solid #cfcfcf;display:inline-flex;align-items:center;justify-content:center;color:transparent}
@@ -925,10 +924,12 @@ function home(){
   setBack(null);document.title="دراسة";document.body.classList.add("nohead");
   var pr=prayState(), done=PRAYERS.filter(function(x){return pr[x]}).length;
   var h='<div class="bigbtns">'
-   +'<a class="bigbtn study" href="#/study"><span class="bic">'+IC.book+'</span><b>دراسة</b><small>المواد والمحاضرات</small></a>'
-   +'<a class="navcard praytile" href="#/pray"><img class="nimg" src="images/pray-btn.png" alt="" onerror="this.parentNode.classList.add(\'noicon\');this.remove()"><span class="nicon"><svg class="i" viewBox="0 0 24 24"><path d="M6.6 20.4v-5.1a5.4 5.4 0 0110.8 0v5.1"/><path d="M3 20.4h18"/><path d="M3.6 20.4v-5.6"/><path d="M20.4 20.4v-5.6"/><path d="M12 4.2v2.4"/><circle cx="12" cy="2.9" r="1.2"/><path d="M10.4 20.4v-3.1a1.6 1.6 0 013.2 0v3.1"/></svg></span><b>الصلوات</b><small>'+ar(done)+' من '+ar(PRAYERS.length)+' النهارده</small></a>'
+   +'<a class="bigbtn study" href="#/study"><span class="bic">'+IC.book+'</span><span class="btx"><b>دراسة</b><small>المواد والمحاضرات</small></span>'+IC.chev+'</a>'
    +'</div>'
-   +'<a class="navcard wide" href="courses/"><img class="nimg" src="images/courses-btn.png" alt="كورسات"><span class="wtx"><b>كورسات</b><small>شرح فيديو + اختبارات</small></span></a>';
+   +'<div class="navg">'
+   +'<a class="navcard" href="courses/"><img class="nimg" src="images/courses-btn.png" alt="كورسات"><b>كورسات</b><small>شرح فيديو + اختبارات</small></a>'
+   +'<a class="navcard" href="#/pray"><img class="nimg" src="images/pray-btn.png" alt="" onerror="this.parentNode.classList.add(\'noicon\');this.remove()"><span class="nicon"><svg class="i" viewBox="0 0 24 24"><path d="M6.6 20.4v-5.1a5.4 5.4 0 0110.8 0v5.1"/><path d="M3 20.4h18"/><path d="M3.6 20.4v-5.6"/><path d="M20.4 20.4v-5.6"/><path d="M12 4.2v2.4"/><circle cx="12" cy="2.9" r="1.2"/><path d="M10.4 20.4v-3.1a1.6 1.6 0 013.2 0v3.1"/></svg></span><b>الصلوات</b><small>'+ar(done)+' من '+ar(PRAYERS.length)+' النهارده</small></a>'
+   +'</div>';
   h+=dayCards()+'<div id="matchwrap" style="display:none"><div class="sec">المباريات</div><div id="mt"></div></div>'+seriesCard();
   app.innerHTML=h;
   loadMatches();
