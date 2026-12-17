@@ -640,7 +640,7 @@ const COURSES = {
        cover:"media/tr/cover.jpg", logo:"media/tr/logo.png", views:"—",
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
   tr2: {id:"tr2", title:"التداول من الصفر · مستوى ٢", desc:"المستوى التاني: الأوامر والتنفيذ، بنية السوق، المناطق، المؤشرات، الجلسات والأخبار، خطة التداول، ورياضيات الحجم. تعليم بس — مفيش نصايح مالية ولا وعود ربح.",
-       cover:"media/tr2/cover.jpg", logo:"media/tr2/logo.png", views:"—", prewatched:[1,2,3,4,5,6,7],
+       cover:"media/tr2/cover.jpg", logo:"media/tr2/logo.png", views:"—", prewatched:[7], completed:true,
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
   trp: {id:"trp", title:"إزاي بيشتغل تطبيق التداول من جوه", desc:"وحدة من كورس التداول: مين مين في المنظومة، رحلة الأوردر، المنصة بتكسب منين، بروكر حقيقي ولا CFD، شغل المالك، ومخاطر ومصايد. تعليم بس — مش نصيحة استثمارية.",
        cover:"media/trp/cover.jpg", logo:"media/trp/logo.png", views:"—",
@@ -664,7 +664,7 @@ function prog(){
   const ls=cstate().lessons, LS=CUR.lessons;
   const tot=LS.length||1;
   const done=LS.filter(l=>l.ready&&((ls[l.n]||{}).passed||preDone(CUR,l.n))).length;
-  return {done,tot,pct:Math.round(done/tot*100)};
+  return {done: CUR.completed?tot:done, tot, pct: CUR.completed?100:Math.round(done/tot*100)};
 }
 function nextLesson(){
   const ls=cstate().lessons, LS=CUR.lessons;
@@ -726,14 +726,14 @@ function hub(){
   const cards = Object.values(COURSES).map(c=>{
     const ls=c.lessons||[], rd=ls.filter(l=>l.ready);
     const st=cstate(c.id), done=ls.filter(l=>((st.lessons[l.n]||{}).passed||preDone(c,l.n))).length;
-    const pct=c.done_no_quiz?100:(ls.length?Math.round(done/ls.length*100):0);
+    const pct=(c.done_no_quiz||c.completed)?100:(ls.length?Math.round(done/ls.length*100):0);
     const first=rd.find(l=>!((st.lessons[l.n]||{}).passed||preDone(c,l.n)))||rd[0];
     const img=c.cover?`<img src="${c.cover}" alt="" onerror="this.style.display='none'">`
       :`<div style="text-align:center;color:#fff"><div style="font-size:44px">${c.emoji||"📘"}</div>
          <div style="color:#b6e23a;font-weight:800">${c.short||""}</div></div>`;
     const hasVid=ls.some(l=>l.v);
     const allDone=ls.length>0 && ls.every(l=>((st.lessons[l.n]||{}).passed||preDone(c,l.n)));
-    const tag=c.done_no_quiz||allDone?`<span class="badge-done">خلصت ✓</span>`:(rd.length?`<span class="soon">${ar(rd.length)} ${hasVid?'فيديو':'درس جاهز'}</span>`:`<span class="soon">قريباً</span>`);
+    const tag=c.done_no_quiz||c.completed||allDone?`<span class="badge-done">خلصت ✓</span>`:(rd.length?`<span class="soon">${ar(rd.length)} ${hasVid?'فيديو':'درس جاهز'}</span>`:`<span class="soon">قريباً</span>`);
     const cta=rd.length
       ? `<a class="btn wide" href="#/${c.id}/${first.n}">${done?'كمّل الكورس':'ابدأ الدرس الأول'}</a>`
       : `<button class="btn ghost wide" disabled>لسه مش جاهز</button>`;
@@ -742,7 +742,7 @@ function hub(){
       <div class="cimg" style="display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#1d2a0c,#0b0b0b 70%)">${img}${tag}</div>
       <div class="cbody"><h3>${c.title}</h3><p>${meta}</p>
         <div class="cbar"><i style="width:${pct}%"></i></div>
-        <div style="font-size:11.5px;color:#7b8172">${ar(done)} من ${ar(ls.length||0)} دروس مكتملة</div>
+        <div style="font-size:11.5px;color:#7b8172">${ar(c.completed?(ls.length||0):done)} من ${ar(ls.length||0)} دروس مكتملة</div>
         <div class="cfoot">${cta}</div></div></div>`;
   }).join("");
   app.innerHTML=`<div class="hub">
