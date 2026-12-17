@@ -3285,6 +3285,415 @@
      "e_ar": "واجب الإبلاغ جزء من التحضير مش حاجة بعدية."
     }
    ]
+  },
+  {
+   "n": 9,
+   "t": "دفاع متعدد الطبقات",
+   "d": "طبقات · تعرض أقل · هوية · كشف · حدود ضرر · استعداد",
+   "dur": "2:35",
+   "ready": true,
+   "v": "media/cy4/l9.mp4",
+   "poster": "media/cy4/l9-poster.jpg",
+   "cc": "media/cy4/l9.vtt",
+   "thumb": "media/cy4/l9-thumb.jpg",
+   "read": [
+    {
+     "h": "الدفاع طبقات مش باب واحد",
+     "p": [
+      "المستوى ده كله كان عن الهجوم كسلسلة: استطلاع، مسح، ترافيك، مالوير، ثبات، حركة جانبية، كشف، واستجابة.",
+      "الدرس ده بيرجّعهم لنموذج دفاع واحد: طبقات، وافتراض إن فيه طبقة هتنكسر.",
+      "السؤال مش «إزاي أمنع كل حاجة» — السؤال «لما حاجة تفشل، إيه اللي هيمسكها»."
+     ],
+     "src": "NIST Cybersecurity Framework + NIST SP 800-53 (Defense in Depth)"
+    },
+    {
+     "h": "الطبقة 1: تقليل التعرض",
+     "p": [
+      "أقل خدمات شغالة، وأقل بورتات مفتوحة — كل بورت مفتوح باب.",
+      "تحديثات منتظمة: الثغرة المعروفة اللي مس patch هي أسهل طريق دخول.",
+      "هيدرز وإصدارات مش بتعلن عن نفسها، وملفات قديمة ونسخ تجريبية متمسوحة من السيرفر.",
+      "والقاعدة: اللي مش محتاج يشتغل، ميشغلش."
+     ],
+     "src": "CIS Benchmarks + OWASP ASVS (Attack Surface)"
+    },
+    {
+     "h": "الطبقة 2: الهوية والصلاحيات",
+     "p": [
+      "MFA على كل حساب مهم — بيلغي كتير من هجمات كلمة السر المسربة.",
+      "least privilege: أقل صلاحية تكفي الشغل، وده اللي بيحدد الضرر بعد الدخول.",
+      "حساب أدمن مش بيستخدم للشغل اليومي (مبدأ الفصل).",
+      "إدارة مفاتيح منظمة، ومراجعة دورية للحسابات القديمة والمتروكة."
+     ],
+     "src": "NIST SP 800-63B (Digital Identity) + MITRE ATT&CK — Credential Access"
+    },
+    {
+     "h": "الطبقة 3: الكشف",
+     "p": [
+      "سجلات من كل جهاز، وتوقيت موحد بـNTP — من غير توقيت موحد مفيش ربط.",
+      "خط أساس للسلوك الطبيعي، وتنبيهات قليلة مضبوطة، ومراجعة بشرية.",
+      "الكشف هو اللي بيحوّل الهجوم من خفي لظاهر، وأكتر طبقة بتتساب.",
+      "اللي مش بيتشاف مش بيتوقف."
+     ],
+     "src": "NIST SP 800-92 (Log Management) + NIST SP 800-137"
+    },
+    {
+     "h": "الطبقة 4: الحد من الضرر",
+     "p": [
+      "segmentation: الجهاز المخترق يتحصر في شبكة صغيرة، فمفيش حركة جانبية سهلة.",
+      "نسخ احتياطي بنظام 3-2-1: تلات نسخ، على وسيطين مختلفين، وواحدة بعيدة أو غير متصلة.",
+      "والنسخة اللي مش متجربة مش نسخة — لازم استرجاع حقيقي مرة على الأقل.",
+      "الطبقة دي بتحدد حجم الخسارة لما اللي قبلها يفشل."
+     ],
+     "src": "NIST SP 800-34 + CISA — Data Backup Options"
+    },
+    {
+     "h": "الطبقة 5: الاستعداد",
+     "p": [
+      "خطة استجابة مكتوبة، وأدوار معروفة: مين يعزل، ومين يتكلم مع الإدارة، ومين بيتعامل مع الأدلة.",
+      "تمرين tabletop مرة في السنة على الأقل: سيناريو والفريق يمشي عليه من غير أدوات.",
+      "ومراجعة بعد أي حادث أو تمرين — الخطة بتتعدل، مش بتتقرا بس.",
+      "والاستعداد هو اللي بيمنع التردد وقت الأزمة."
+     ],
+     "src": "NIST SP 800-61 Rev 2 (Preparation) + CISA Tabletop Exercises"
+    },
+    {
+     "h": "القايمة مش أداة بتشتريها",
+     "p": [
+      "الخمس طبقات ترتيب أولويات، مش منتج. مش لازم كل حاجة من أول يوم.",
+      "ابدأ بالتعرض والهوية، بعدها الكشف، وبعدها الحد من الضرر والاستعداد.",
+      "وكل بند في المستوى ده اتجرب بأمر حقيقي على جهاز — نفس الأوامر اللي فوق في الشرح."
+     ],
+     "src": "NIST CSF — Identify, Protect, Detect, Respond, Recover"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "تعرض أقل: إيه اللي سامع فعلاً",
+     "src": "$ ss -tulpn | head -8\nNetid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nudp   UNCONN 0      0         127.0.0.53:53         0.0.0.0:*\nudp   UNCONN 0      0            0.0.0.0:111        0.0.0.0:*\nudp   UNCONN 0      0            0.0.0.0:5353       0.0.0.0:*\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*\nudp   UNCONN 0      0            0.0.0.0:60176      0.0.0.0:*\nudp   UNCONN 0      0                  *:111              *:*\nudp   UNCONN 0      0                  *:5353             *:*"
+    },
+    {
+     "lang": "terminal",
+     "title": "الهوية: الحسابات اللي على الجهاز",
+     "src": "$ getent passwd | tail -4\n_chrony:x:114:122:Chrony daemon,,,:/var/lib/chrony:/usr/sb\n_rpc:x:115:65534::/run/rpcbind:/usr/sbin/nologin\nstatd:x:116:65534::/var/lib/nfs:/usr/sbin/nologin\nuser:x:1001:1001::/home/user:/bin/bash"
+    },
+    {
+     "lang": "terminal",
+     "title": "الكشف: سجل التغييرات الحقيقي",
+     "src": "$ grep -c \" install \" /var/log/dpkg.log\n1414\n\n$ grep \" install \" /var/log/dpkg.log | tail -3\n2026-12-16 12:36:49 install iptables:amd64 <none> 1.8.7-\n2026-12-16 12:36:49 install libnftables1:amd64 <none> 1.\n2026-12-16 12:36:49 install nftables:amd64 <none> 1.0.2-"
+    }
+   ],
+   "bullets": [
+    "الدفاع {{layers}} · وافترض إن طبقة هتنكسر",
+    "1 · {{reduce exposure}}: خدمات أقل · بورتات أقل · تحديثات · ملفات قديمة متمسوحة",
+    "2 · {{identity}}: {{MFA}} · {{least privilege}} · أدمن مش للشغل اليومي · إدارة مفاتيح · مراجعة حسابات",
+    "3 · {{detection}}: سجلات · {{NTP}} · {{baseline}} · تنبيهات مضبوطة · مراجعة بشرية",
+    "4 · {{limit damage}}: {{segmentation}} · نسخ {{3-2-1}} · استرجاع متجرب",
+    "5 · {{readiness}}: خطة مكتوبة · أدوار · {{tabletop}} · مراجعة بعد كل حادث",
+    "كل طبقة بتغطي فشل اللي جنبها",
+    "{{detection}} أكتر طبقة بتتساب · واللي مش بيتشاف مش بيتوقف",
+    "{{backup}} مش متجربة = مش نسخة",
+    "{{3-2-1}} = تلات نسخ · وسيطين · واحدة بعيدة",
+    "الخطة بتتكتب قبل · والتدريب قبل",
+    "القايمة ترتيب أولويات مش أداة بتشتريها",
+    "كل بند اتجرب في المستوى ده بأمر حقيقي"
+   ],
+   "sum": [
+    "خمس طبقات دفاع",
+    "{{reduce exposure}} الأول",
+    "{{identity}} بيحدد الضرر",
+    "{{detection}} بيحوّل الخفي لظاهر",
+    "{{segmentation}} و{{backup}} بيحدوا الخسارة",
+    "{{readiness}} مش رفاهية",
+    "طبقة تنكسر · التانية تمسك",
+    "القايمة بتتمشي قبل كل تسليم"
+   ],
+   "terms": [
+    [
+     "defense in depth",
+     "دفاع متعدد الطبقات",
+     "ديفينس إن دِبث",
+     "طبقات متعددة كل واحدة بتغطي التانية"
+    ],
+    [
+     "attack surface",
+     "سطح الهجوم",
+     "أتاك سيرفِس",
+     "كل حاجة مكشوفة يمكن الهجوم منها"
+    ],
+    [
+     "least privilege",
+     "أقل صلاحية",
+     "ليست بريفيلِج",
+     "إعطاء أقل صلاحية تكفي الشغل"
+    ],
+    [
+     "MFA",
+     "مصادقة متعددة",
+     "إم إف إيه",
+     "أكتر من عامل للتحقق من الهوية"
+    ],
+    [
+     "segmentation",
+     "تقسيم الشبكة",
+     "سيجمنتيشن",
+     "عزل الشبكة لأجزاء تحد الحركة"
+    ],
+    [
+     "3-2-1 backup",
+     "نسخ احتياطي 3-2-1",
+     "ثري تو ون باك أب",
+     "تلات نسخ على وسيطين وواحدة بعيدة"
+    ],
+    [
+     "tabletop",
+     "تمرين على الورق",
+     "تيبل توب",
+     "تمرين سيناريو للفريق قبل الحادث"
+    ],
+    [
+     "hardening",
+     "تقوية النظام",
+     "هاردِنينج",
+     "تقليل الخدمات والإعدادات غير اللازمة"
+    ],
+    [
+     "baseline",
+     "خط أساس",
+     "بيزلاين",
+     "السلوك الطبيعي اللي بتقارن بيه"
+    ],
+    [
+     "patching",
+     "ترقيع",
+     "باتشِنغ",
+     "تحديث النظام لإغلاق ثغرات معروفة"
+    ],
+    [
+     "offsite",
+     "نسخة بعيدة",
+     "أوف سايت",
+     "نسخة محفوظة خارج الموقع أو غير متصلة"
+    ],
+    [
+     "readiness",
+     "الاستعداد",
+     "ريدينِس",
+     "جاهزية الفريق والخطة قبل الحادث"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why does defence use layers?",
+     "q_en": "Why does defence use layers?",
+     "q_ar": "ليه الدفاع بيستخدم طبقات؟",
+     "o": [
+      "To sell more products",
+      "Because one layer will fail and the next catches it",
+      "To slow the network",
+      "To replace logs"
+     ],
+     "o_en": [
+      "To sell more products",
+      "Because one layer will fail and the next catches it",
+      "To slow the network",
+      "To replace logs"
+     ],
+     "a": 1,
+     "e": "Assume a layer breaks; the next one holds.",
+     "e_en": "Assume a layer breaks; the next one holds.",
+     "e_ar": "افترض إن طبقة تنكسر، والتانية تمسك."
+    },
+    {
+     "q": "What is the first layer about?",
+     "q_en": "What is the first layer about?",
+     "q_ar": "الطبقة الأولى عن إيه؟",
+     "o": [
+      "Buying a SIEM",
+      "Reducing exposure: fewer services and ports",
+      "Hiring analysts",
+      "Encrypting backups"
+     ],
+     "o_en": [
+      "Buying a SIEM",
+      "Reducing exposure: fewer services and ports",
+      "Hiring analysts",
+      "Encrypting backups"
+     ],
+     "a": 1,
+     "e": "Less to find and less to try.",
+     "e_en": "Less to find and less to try.",
+     "e_ar": "حاجة أقل تتلاقى وحاجة أقل تتجرب."
+    },
+    {
+     "q": "Which command shows what is listening?",
+     "q_en": "Which command shows what is listening?",
+     "q_ar": "أنهي أمر بيوضح إيه اللي سامع؟",
+     "o": [
+      "sha256sum",
+      "ss -tulpn",
+      "date -u",
+      "grep"
+     ],
+     "o_en": [
+      "sha256sum",
+      "ss -tulpn",
+      "date -u",
+      "grep"
+     ],
+     "a": 1,
+     "e": "ss lists sockets and ports.",
+     "e_en": "ss lists sockets and ports.",
+     "e_ar": "ss بيعرض السوكيتس والبورتات."
+    },
+    {
+     "q": "What does least privilege control?",
+     "q_en": "What does least privilege control?",
+     "q_ar": "الـleast privilege بيتحكم في إيه؟",
+     "o": [
+      "Network speed",
+      "What an intruder can do after getting in",
+      "Backup size",
+      "Log format"
+     ],
+     "o_en": [
+      "Network speed",
+      "What an intruder can do after getting in",
+      "Backup size",
+      "Log format"
+     ],
+     "a": 1,
+     "e": "Permissions cap the damage.",
+     "e_en": "Permissions cap the damage.",
+     "e_ar": "الصلاحيات بتحدد سقف الضرر."
+    },
+    {
+     "q": "Why is MFA a strong layer?",
+     "q_en": "Why is MFA a strong layer?",
+     "q_ar": "ليه MFA طبقة قوية؟",
+     "o": [
+      "It is cheap",
+      "It defeats many stolen-password attacks",
+      "It blocks ports",
+      "It encrypts disks"
+     ],
+     "o_en": [
+      "It is cheap",
+      "It defeats many stolen-password attacks",
+      "It blocks ports",
+      "It encrypts disks"
+     ],
+     "a": 1,
+     "e": "A stolen password alone stops working.",
+     "e_en": "A stolen password alone stops working.",
+     "e_ar": "كلمة السر المسربة لوحدها بتبقى بلا فايدة."
+    },
+    {
+     "q": "Which layer is most often skipped?",
+     "q_en": "Which layer is most often skipped?",
+     "q_ar": "أنهي طبقة أكتر واحدة بتتساب؟",
+     "o": [
+      "Reduce exposure",
+      "Detection",
+      "Backups",
+      "Patching"
+     ],
+     "o_en": [
+      "Reduce exposure",
+      "Detection",
+      "Backups",
+      "Patching"
+     ],
+     "a": 1,
+     "e": "Nobody reads the logs.",
+     "e_en": "Nobody reads the logs.",
+     "e_ar": "محدش بيقرا السجلات."
+    },
+    {
+     "q": "What is 3-2-1?",
+     "q_en": "What is 3-2-1?",
+     "q_ar": "إيه هو 3-2-1؟",
+     "o": [
+      "Three firewalls",
+      "Three copies, two media, one offsite",
+      "Three admins",
+      "Three scans"
+     ],
+     "o_en": [
+      "Three firewalls",
+      "Three copies, two media, one offsite",
+      "Three admins",
+      "Three scans"
+     ],
+     "a": 1,
+     "e": "It is the backup rule.",
+     "e_en": "It is the backup rule.",
+     "e_ar": "ده قانون النسخ الاحتياطي."
+    },
+    {
+     "q": "When is a backup worth anything?",
+     "q_en": "When is a backup worth anything?",
+     "q_ar": "امتى النسخة الاحتياطية ليها قيمة؟",
+     "o": [
+      "When it exists",
+      "When a restore was actually tested",
+      "When it is encrypted",
+      "When it is large"
+     ],
+     "o_en": [
+      "When it exists",
+      "When a restore was actually tested",
+      "When it is encrypted",
+      "When it is large"
+     ],
+     "a": 1,
+     "e": "An untested backup is not a backup.",
+     "e_en": "An untested backup is not a backup.",
+     "e_ar": "النسخة اللي مش متجربة مش نسخة."
+    },
+    {
+     "q": "What does segmentation do?",
+     "q_en": "What does segmentation do?",
+     "q_ar": "الـsegmentation بيعمل إيه؟",
+     "o": [
+      "Speeds the LAN",
+      "Limits lateral movement",
+      "Blocks email",
+      "Compresses traffic"
+     ],
+     "o_en": [
+      "Speeds the LAN",
+      "Limits lateral movement",
+      "Blocks email",
+      "Compresses traffic"
+     ],
+     "a": 1,
+     "e": "A trapped host cannot roam the network.",
+     "e_en": "A trapped host cannot roam the network.",
+     "e_ar": "الجهاز المحصور مش بيتحرك في الشبكة."
+    },
+    {
+     "q": "What does readiness mean?",
+     "q_en": "What does readiness mean?",
+     "q_ar": "الاستعداد معناه إيه؟",
+     "o": [
+      "Buying tools",
+      "A written plan, named roles and rehearsals",
+      "More logs",
+      "A bigger firewall"
+     ],
+     "o_en": [
+      "Buying tools",
+      "A written plan, named roles and rehearsals",
+      "More logs",
+      "A bigger firewall"
+     ],
+     "a": 1,
+     "e": "Decisions are made before, not during.",
+     "e_en": "Decisions are made before, not during.",
+     "e_ar": "القرارات بتتاخد قبل مش وقت الحادث."
+    }
+   ]
   }
  ]
 }
