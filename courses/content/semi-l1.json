@@ -1033,35 +1033,23 @@
   {
    "n": 3,
    "t": "قانون أوم وقوانين كيرشوف وتبسيط المقاومات",
-   "d": "محاضرة 2 · المقاومة والمقاومية، قانون أوم، الـ power، الفروع والعقد والحلقات، KCL وKVL، التوالي والتوازي، تقسيم الـ voltage والـ current، وتحويل Delta–Wye.",
-   "dur": "3:48",
+   "d": "محاضرة 2 · المقاومة والمقاومية، قانون أوم، الفروع والعقد والحلقات، KCL وKVL، والتوالي والتوازي.",
+   "dur": "8:50",
    "ready": true,
    "v": "media/uni/semi/l2.mp4",
    "poster": "media/uni/semi/l2.jpg",
    "cc": "media/uni/semi/l2.vtt",
    "thumb": "media/uni/semi/l2.jpg",
    "bullets": [
-    "Resistance: R = ρL/A — ohm (Ω) · resistivity ρ in Ω·m · conductance G = 1/R in siemens (S).",
-    "R rises with length and falls with cross-sectional area.",
-    "Ohm's law: v = iR, with the current entering the + terminal (passive sign convention).",
-    "Short circuit: R = 0 → v = 0 · open circuit: R = ∞ → i = 0.",
-    "Power in a resistor: p = vi = i²R = v²/R — always absorbed, never supplied.",
-    "Branch = one element between two nodes · node = a junction of three or more elements · loop = any closed path · mesh = a loop with no loop inside it.",
-    "KCL: the algebraic sum of the currents at a node = 0 (what enters must leave).",
-    "KVL: the algebraic sum of the voltages around a closed loop = 0.",
-    "Series: same current · R_eq = R₁ + R₂ + … · parallel: same voltage · 1/R_eq = 1/R₁ + 1/R₂ + …",
-    "Two resistors in parallel: R_eq = R₁R₂ / (R₁ + R₂).",
-    "Voltage division: v₂ = v · R₂/(R₁ + R₂) — the bigger resistance takes the bigger share.",
-    "Current division: i₁ = i · R₂/(R₁ + R₂) — the smaller resistance takes the bigger share.",
-    "Series voltage sources add · parallel current sources add.",
-    "Delta–wye: R_ab = (R_aR_b + R_bR_c + R_cR_a)/R_c — use it when no series or parallel pair is left."
+    "R = ρL/A و G = 1/R.",
+    "v = iR، والقصر والمفتوح حالات خاصة.",
+    "KCL: التيارات عند العقدة = صفر. KVL: الجهود حول الحلقة = صفر.",
+    "توالي: R بتجمع · توازي: 1/R بتجمع.",
+    "فرع/عقدة/حلقة/شبكة — لازم تفرق بينهم قبل أي تحليل."
    ],
    "sum": [
-    "الـ resistance بتيجي من المادة والشكل، وقانون أوم بيربطها بالـ voltage والـ current.",
-    "الـ power في الـ resistance بتتصرف دايماً ومش بتتولّد.",
-    "الـ branch والـ node والـ loop هما اللي بتتكلم بيهم في أي دايرة.",
-    "KCL على الـ nodes و KVL على الـ loops — أدواتك في أي تحليل.",
-    "التوالي والتوازي والتقسيم والتحويل بيبسّطوا الدايرة قبل الحساب."
+    "قانون أوم v = iR وقوانين كيرشوف (KCL للعقد وKVL للحلقات) هما أدواتك لحل أي دايرة.",
+    "وتبسيط المقاومات على التوالي والتوازي بيحوّل الدايرة المعقدة لمقاومة واحدة قبل الحساب."
    ],
    "terms": [
     [
@@ -1133,283 +1121,130 @@
      "Branch",
      "عنصر واحد بين نقطتين في الدايرة",
      "برانش"
-    ],
-    [
-     "Power in a resistor",
-     "الـ power اللي بتتصرف في المقاومة، وبتتكتب بأربع صور",
-     "باوَر إن أَ ريزيستَر"
-    ],
-    [
-     "Node",
-     "النقطة اللي بيقابل فيها تلات عناصر أو أكتر",
-     "نود"
-    ],
-    [
-     "Loop",
-     "أي مسار مقفول في الدايرة",
-     "لووب"
-    ],
-    [
-     "Mesh",
-     "loop جواه مفيش loop تاني",
-     "ميش"
-    ],
-    [
-     "KCL (Kirchhoff's current law)",
-     "مجموع التيارات عند العقدة بصفر — اللي بيدخل بيساوي اللي بيطلع",
-     "كيه سي إل"
-    ],
-    [
-     "KVL (Kirchhoff's voltage law)",
-     "مجموع الجهود حوالين loop مقفول بصفر",
-     "كيه في إل"
-    ],
-    [
-     "Series connection",
-     "عناصر ورا بعض، نفس التيار بيعدي فيهم",
-     "سيريز"
-    ],
-    [
-     "Parallel connection",
-     "عناصر على نفس الطرفين، نفس الجهد عليهم",
-     "باراليل"
-    ],
-    [
-     "Voltage divider",
-     "تقسيم الجهد بين مقاومات على التوالي",
-     "فولتيدج ديفايدر"
-    ],
-    [
-     "Current divider",
-     "تقسيم التيار بين فروع على التوازي",
-     "كيرنت ديفايدر"
-    ],
-    [
-     "Delta (Δ) network",
-     "تلات مقاومات متوصلة في شكل مثلث",
-     "دلتا"
-    ],
-    [
-     "Wye (Y) network",
-     "تلات مقاومات بتقابل في نقطة واحدة",
-     "واي"
-    ],
-    [
-     "Delta–wye transformation",
-     "تحويل المثلث لنجمة أو العكس بقوانين محددة",
-     "دلتا واي ترانسفورميشين"
     ]
    ],
    "quiz": [
     {
-     "q": "Which law gives the current in a resistor?",
-     "q_en": "Which law gives the current in a resistor?",
-     "q_ar": "أنهي قانون بيدي الـ current في الـ resistance؟",
+     "q": "قانون أوم بيقول إيه؟",
      "o": [
-      "Ohm's law, i = v/R",
-      "KVL",
-      "KCL",
-      "The power law"
-     ],
-     "o_en": [
-      "Ohm's law, i = v/R",
-      "KVL",
-      "KCL",
-      "The power law"
+      "$v = i × R$",
+      "$p = v × i$",
+      "$i = q × t$",
+      "$v = q ÷ i$"
      ],
      "a": 0,
-     "e": "Ohm's law links v, i and R: i = v/R.",
-     "e_en": "Ohm's law links v, i and R: i = v/R.",
-     "e_ar": "قانون أوم بيربط الـ voltage والـ current والـ resistance.",
-     "why": "Ohm's law links v, i and R: i = v/R."
+     "why": "قانون أوم بيربط الجهد بالتيار والمقاومة: $v = i × R$"
     },
     {
-     "q": "A wire is made twice as long with the same cross-section. Its resistance…",
-     "q_en": "A wire is made twice as long with the same cross-section. Its resistance…",
-     "q_ar": "سلك طوله اتضاعف ومساحة مقطعه زي ما هي. الـ resistance بتاعته…",
+     "q": "KVL بيتكلم عن إيه؟",
      "o": [
-      "doubles",
-      "halves",
-      "stays the same",
-      "becomes zero"
-     ],
-     "o_en": [
-      "doubles",
-      "halves",
-      "stays the same",
-      "becomes zero"
+      "مجموع الجهود حول مسار مغلق = صفر",
+      "مجموع التيارات عند عقدة",
+      "القدرة الكلية",
+      "المقاومة المكافئة"
      ],
      "a": 0,
-     "e": "R = ρL/A, so doubling L doubles R.",
-     "e_en": "R = ρL/A, so doubling L doubles R.",
-     "e_ar": "الـ resistance بتزيد مع الطول، فالطول لما يتضاعف المقاومة تتضاعف.",
-     "why": "R = ρL/A, so doubling L doubles R."
+     "why": "KVL عن الجهود حول المسارات، وKCL عن التيارات عند العقد."
     },
     {
-     "q": "In a short circuit (R = 0), the voltage across it is…",
-     "q_en": "In a short circuit (R = 0), the voltage across it is…",
-     "q_ar": "في الـ short circuit الـ voltage عبره…",
+     "q": "مقاومتين 4 و4 أوم على التوازي، المقاومة الكلية؟",
      "o": [
-      "0 V",
-      "equal to the source",
-      "infinite",
-      "undefined"
-     ],
-     "o_en": [
-      "0 V",
-      "equal to the source",
-      "infinite",
-      "undefined"
+      "2 أوم",
+      "4 أوم",
+      "8 أوم",
+      "16 أوم"
      ],
      "a": 0,
-     "e": "v = iR with R = 0 gives v = 0.",
-     "e_en": "v = iR with R = 0 gives v = 0.",
-     "e_ar": "الـ voltage = الـ current × الـ resistance، ولو المقاومة صفر يبقى الـ voltage صفر.",
-     "why": "v = iR with R = 0 gives v = 0."
+     "why": "$(4 × 4) ÷ (4 + 4) = 2$ أوم."
     },
     {
-     "q": "KCL says what about a node?",
-     "q_en": "KCL says what about a node?",
-     "q_ar": "KCL بيقول إيه عن الـ node؟",
+     "q": "دايرة فيها مقاومة 10 أوم وجهد 20 فولت، التيار كام؟",
      "o": [
-      "What enters must leave — the algebraic sum is zero",
-      "The voltages add to zero",
-      "The power is constant",
-      "The resistance is constant"
-     ],
-     "o_en": [
-      "What enters must leave — the algebraic sum is zero",
-      "The voltages add to zero",
-      "The power is constant",
-      "The resistance is constant"
+      "2 أمبير",
+      "0.5 أمبير",
+      "200 أمبير",
+      "20 أمبير"
      ],
      "a": 0,
-     "e": "Charge does not pile up at a node, so Σi = 0.",
-     "e_en": "Charge does not pile up at a node, so Σi = 0.",
-     "e_ar": "الشحنة ما بتتراكمش في الـ node، فمجموع الـ currents بصفر.",
-     "why": "Charge does not pile up at a node, so Σi = 0."
+     "why": "i = v/R = 20/10 = 2A."
     },
     {
-     "q": "KVL applies to which path?",
-     "q_en": "KVL applies to which path?",
-     "q_ar": "KVL بيتطبق على أنهي مسار؟",
+     "q": "مصدر جهد مثالي اتقفل تمامًا (R=0) — التيار بيبقى إيه؟",
      "o": [
-      "Any closed loop",
-      "A single node",
-      "A single branch",
-      "Only a mesh with a source"
-     ],
-     "o_en": [
-      "Any closed loop",
-      "A single node",
-      "A single branch",
-      "Only a mesh with a source"
+      "مش محدد (أي قيمة) والجهد صفر",
+      "صفر",
+      "لا نهائي والجهد لا نهائي",
+      "يساوي الجهد"
      ],
      "a": 0,
-     "e": "KVL is the sum of voltages around any closed loop = 0.",
-     "e_en": "KVL is the sum of voltages around any closed loop = 0.",
-     "e_ar": "KVL مجموع الـ voltages حوالين أي loop مقفول = صفر.",
-     "why": "KVL is the sum of voltages around any closed loop = 0."
-    },
-    {
-     "q": "Two 6 Ω resistors in parallel give…",
-     "q_en": "Two 6 Ω resistors in parallel give…",
-     "q_ar": "مقاومتين 6 أوم على التوازي بيدّوا…",
-     "o": [
-      "3 Ω",
-      "12 Ω",
-      "6 Ω",
-      "36 Ω"
-     ],
-     "o_en": [
-      "3 Ω",
-      "12 Ω",
-      "6 Ω",
-      "36 Ω"
-     ],
-     "a": 0,
-     "e": "6×6/(6+6) = 3 Ω.",
-     "e_en": "6×6/(6+6) = 3 Ω.",
-     "e_ar": "6×6/(6+6) = 3 أوم.",
-     "why": "6×6/(6+6) = 3 Ω."
+     "why": "v = iR؛ لو R = 0 يبقى v = 0 والتيار تحدده الدايرة الخارجية."
     }
    ],
    "chapters": [
     {
      "t": 0,
      "time": "0:00",
-     "title": "الـ resistance والـ resistivity"
+     "title": "من المفاهيم للقوانين"
     },
     {
-     "t": 24.2,
-     "time": "0:24",
-     "title": "قانون أوم — Ohm's law"
+     "t": 55.0,
+     "time": "0:55",
+     "title": "المقاومة والمقاومية"
     },
     {
-     "t": 45.3,
-     "time": "0:45",
-     "title": "الـ power في الـ resistance"
+     "t": 116.2,
+     "time": "1:56",
+     "title": "قانون أوم"
     },
     {
-     "t": 60.9,
-     "time": "1:00",
-     "title": "الـ branch والـ node والـ loop"
+     "t": 173.8,
+     "time": "2:53",
+     "title": "أمثلة محلولة من الملف"
     },
     {
-     "t": 76.6,
-     "time": "1:16",
-     "title": "KCL — قانون كيرشوف للتيار"
+     "t": 225.2,
+     "time": "3:45",
+     "title": "الفروع والعقد والحلقات"
     },
     {
-     "t": 89.0,
-     "time": "1:28",
-     "title": "KVL — قانون كيرشوف للـ voltage"
-    },
-    {
-     "t": 100.1,
-     "time": "1:40",
+     "t": 287.8,
+     "time": "4:47",
      "title": "التوالي والتوازي"
     },
     {
-     "t": 113.1,
-     "time": "1:53",
-     "title": "تقسيم الـ voltage والـ current"
+     "t": 347.0,
+     "time": "5:46",
+     "title": "قانون كيرشوف للتيار — KCL"
     },
     {
-     "t": 130.8,
-     "time": "2:10",
-     "title": "تحويل Delta–Wye والخلاصة"
+     "t": 399.4,
+     "time": "6:39",
+     "title": "قانون كيرشوف للجهد — KVL"
     },
     {
-     "t": 150.8,
-     "time": "2:30",
-     "title": "أهم النقاط (1/4)"
+     "t": 445.9,
+     "time": "7:25",
+     "title": "تبسيط المقاومات وقسمة الجهد والتيار"
     },
     {
-     "t": 167.6,
-     "time": "2:47",
-     "title": "أهم النقاط (2/4)"
-    },
-    {
-     "t": 184.4,
-     "time": "3:04",
-     "title": "أهم النقاط (3/4)"
-    },
-    {
-     "t": 201.2,
-     "time": "3:21",
-     "title": "أهم النقاط (4/4)"
-    },
-    {
-     "t": 213.2,
-     "time": "3:33",
-     "title": "الخلاصة"
+     "t": 501.6,
+     "time": "8:21",
+     "title": "أسئلة نهاية المحاضرة (من الملف)"
     }
    ],
    "read": [
     {
-     "h": "الـ resistance والـ resistivity",
+     "h": "من المفاهيم للقوانين",
      "p": [
+      "الملف بيبدأ بربط الفصل اللي فات باللي جاي: \"Chapter 1 introduced basic concepts such as current, voltage, and power in an electric circuit. To actually determine the values of these variables in a given circuit requires that we understand some fundamental laws that govern electric circuits. These laws, known as Ohm's law and Kirchhoff's laws, form the foundation upon which electric circuit analysis is built.\" يعني الفصل الأول عرّفنا التيار والجهد والقدرة، وعشان نعرف قيمهم بالأرقام في دايرة معينة محتاجين قوانين تحكم الدايرة، وهي قانون أوم وقوانين كيرشوف، وعليهم مبني تحليل الدواير كله. النقطة: الفصل ده هو أساس كل اللي جاي.",
+      "وبيكمل ويقول إيه اللي هناخده كمان: \"we shall discuss some techniques commonly applied in circuit design and analysis. These techniques include combining resistors in series or parallel, voltage division, current division, and delta-to-wye and wye-to-delta transformations.\" يعني هنتكلم عن تقنيات شائعة في التصميم والتحليل: دمج المقاومات على التوالي أو التوازي، وقسمة الجهد، وقسمة التيار، وتحويل دلتا إلى نجم ونجم إلى دلتا. النقطة: القوانين تحليل، والتقنيات دي اختصارات توفر عليك وقت."
+     ],
+     "src": "ملف المحاضرة — Chapter 2 — Basic Laws"
+    },
+    {
+     "h": "المقاومة والمقاومية",
+     "p": [
+      "وبعدين المقاومة: \"the ability to resist current, is known as resistance and is represented by the symbol R. The resistance of any material with a uniform cross-sectional area A depends on A and its length l... where ρ is known as the resistivity of the material in ohm-meters.\" يعني خاصية مقاومة التيار اسمها المقاومة ورمزها R، وبتعتمد على مساحة المقطع A والطول l، والعلاقة فيها ρ وهي المقاومية بوحدة أوم متر. النقطة اللي تثبتها: طول أكتر يعني مقاومة أكتر، ومساحة أكتر يعني مقاومة أقل.",
       "وبعدين المقاومة: \"the ability to resist current, is known as resistance and is represented by the symbol R. The resistance of any material with a uniform cross-sectional area A depends on A and its length l... where ρ is known as the resistivity of the material in ohm-meters.\" يعني خاصية مقاومة التيار اسمها المقاومة ورمزها R، وبتعتمد على مساحة المقطع A والطول l، والعلاقة فيها ρ وهي المقاومية بوحدة أوم متر. النقطة اللي تثبتها: طول أكتر يعني مقاومة أكتر، ومساحة أكتر يعني مقاومة أقل.",
       "وبيقولك مين موصل ومين عازل: \"Good conductors, such as copper and aluminum, have low resistivities, while insulators, such as mica and paper, have high resistivities.\" يعني الموصلات الكويسة زي النحاس والألومنيوم مقاوميتها النوعية قليلة، والعوازل زي الميكا والورق مقاوميتها النوعية عالية. والملف بيدي جدول ٢.١ فيه قيم المواد.",
       "وبعدها العنصر اللي بيمثل المقاومة: \"The circuit element used to model the current-resisting behavior of a material is the resistor... The resistor is the simplest passive element.\" يعني العنصر اللي بنمثل بيه مقاومة المادة هو المقاومة، وأبسط عنصر passive. النقطة: المقاومة عنصر passive، مش مصدر."
@@ -1417,7 +1252,7 @@
      "src": "ملف المحاضرة — Chapter 2 — Basic Laws"
     },
     {
-     "h": "قانون أوم — Ohm's law",
+     "h": "قانون أوم",
      "p": [
       "وقانون أوم نفسه: \"Ohm's law... which is the mathematical form of Ohm's law. R in Eq. (2.3) is measured in the unit of ohms.\" يعني قانون أوم بشكل رياضي: الجهد بيساوي التيار في المقاومة، والمقاومة وحدتها الأوم. وده أهم قانون في المادة، وقانون واحد بسيط: v = i × R.",
       "بس فيه شرط: \"To apply Ohm's law... we must pay careful attention to the current direction and voltage polarity. The direction of current i and the polarity of voltage v must conform with the passive sign convention.\" يعني عشان تطبق قانون أوم صح لازم تراعي اتجاه التيار وقطبية الجهد، والاتنين لازم يمشوا على اتفاق الإشارة السلبي اللي خدناه في المحاضرة اللي فاتت. النقطة: نفس اتفاق الإشارة، ومن غيره الإشارة هتقلب.",
@@ -1429,43 +1264,22 @@
      "src": "ملف المحاضرة — Chapter 2 — Basic Laws"
     },
     {
-     "h": "الـ power في الـ resistance",
+     "h": "أمثلة محلولة من الملف",
      "p": [
       "وأول مثال في الملف: \"An electric iron draws 2 A at 120 V. Find its resistance.\" يعني مكواة بتسحب ٢ أمبير على ١٢٠ فولت، هات المقاومة. والحل بقانون أوم: المقاومة = الجهد ÷ التيار = ١٢٠ ÷ ٢ = ٦٠ أوم. راجع الرقم: ١٢٠ على ٢ بيساوي ٦٠.",
       "والمثال التاني: \"The essential component of a toaster is an electrical element (a resistor) that converts electrical energy to heat energy. How much current [does it draw]...\" يعني مكوّن التوستر الأساسي مقاومة بتحوّل الكهربا لحرارة، والمطلوب التيار. الحل: التيار = الجهد ÷ المقاومة، وبنفس القانون اللي خدناه.",
-      "والمثال التالت مهم لأنه بيجمع كل حاجة: \"In the circuit shown in Fig. 2.8, calculate the current i, the conductance G, and the power p... The voltage across the resistor is the same as the source voltage (30 V) because the resistor and the voltage source are connected to the same [terminals].\" يعني في دايرة الشكل ٢.٨ احسب التيار والتوصيلية والقدرة، والجهد على المقاومة هو نفسه جهد المصدر ٣٠ فولت لأنهم متوصلين على نفس الطرفين. تيار = ٣٠ ÷ ٥٠٠٠ = ٦ مللي أمبير، وتوصيلية = ١ ÷ ٥٠٠٠ = ٠.٢ مللي سيمنز، وقدرة = ٣٠ × ٠.٠٠٦ = ٠.١٨ وات. النقطة: الجهد واحد لأنهما على نفس الطرفين.",
-      "وبيحدد قانونين مهمين للـ power: \"1. The power dissipated in a resistor is a nonlinear function of either current or voltage. 2. Since R and G are positive quantities, the power dissipated in a resistor is always positive. Thus, a resistor always absorbs power.\" يعني الـ power دالة غير خطية في الـ current أو الـ voltage، وبما إن R و G موجبين فالـ power دايمًا موجبة — الـ resistance بياخد power ومش بيديها أبدًا."
+      "والمثال التالت مهم لأنه بيجمع كل حاجة: \"In the circuit shown in Fig. 2.8, calculate the current i, the conductance G, and the power p... The voltage across the resistor is the same as the source voltage (30 V) because the resistor and the voltage source are connected to the same [terminals].\" يعني في دايرة الشكل ٢.٨ احسب التيار والتوصيلية والقدرة، والجهد على المقاومة هو نفسه جهد المصدر ٣٠ فولت لأنهم متوصلين على نفس الطرفين. تيار = ٣٠ ÷ ٥٠٠٠ = ٦ مللي أمبير، وتوصيلية = ١ ÷ ٥٠٠٠ = ٠.٢ مللي سيمنز، وقدرة = ٣٠ × ٠.٠٠٦ = ٠.١٨ وات. النقطة: الجهد واحد لأنهما على نفس الطرفين."
      ],
      "src": "ملف المحاضرة — Chapter 2 — Basic Laws"
     },
     {
-     "h": "الـ branch والـ node والـ loop",
+     "h": "الفروع والعقد والحلقات",
      "p": [
       "وبعد قانون أوم، الملف بيدخل على شكل الدايرة: \"Since the elements of an electric circuit can be interconnected in several ways, we need to understand some basic concepts of network topology... we may regard a network as an interconnection of elements or devices, whereas a circuit is a network providing one or more closed paths.\" يعني العناصر بتتوصل بطرق كتير، فلازم نفهم طوبولوجيا الشبكة: الشبكة هي عناصر متوصلة، والدايرة شبكة فيها مسار مقفول واحد أو أكتر. النقطة: كل دايرة شبكة، مش كل شبكة دايرة.",
       "وبعدين التعريفات: \"a branch represents any two-terminal element... A node is usually indicated by a dot in a circuit. If a short circuit (a connecting wire) connects two nodes, the two nodes constitute a single node.\" يعني الفرع هو أي عنصر بطرفين، والعقدة بتتعلم بنقطة، ولو سلك بيوصل عقدتين يبقوا عقدة واحدة. النقطة اللي تثبتها: السلك بيجمع العقد، فمتعدّش العقد بالشكل، عدّها بعد ما تدمج الأسلاك.",
       "وبيوضح بمثال: \"The circuit in Fig. 2.10 has three nodes a, b, and c. Notice that the three points that form node b are connected by perfectly conducting wires and therefore constitute a single point.\" يعني دايرة الشكل ٢.١٠ فيها تلات عقد بس، لأن التلات نقط اللي بيعملوا العقدة b متوصلين بأسلاك مثالية فبيبقوا نقطة واحدة. تاني مرة: السلك المثالي مش عنصر، هو نفس العقدة.",
       "وبعدها الحلقة: \"A loop is a closed path formed by starting at a node, passing through a set of nodes, and returning to the starting node without passing through any node more than once. A loop is said to be independent if it contains at least one branch which is not a part of any other independent loop.\" يعني الحلقة مسار مقفول بيبدأ وينتهي عند نفس العقدة من غير ما يعدّي على عقدة أكتر من مرة، ومستقلة لو فيها فرع مش موجود في أي حلقة تانية. النقطة: الحلقات المستقلة هي اللي بتديك معادلات مستقلة.",
       "والقاعدة اللي بتحسب بيها: \"A network with b branches, n nodes, and l independent loops will satisfy the fundamental theorem of network topology: b = l + n − 1.\" يعني لو عندك b فرع وn عقدة وl حلقة مستقلة، العلاقة بينهم إن عدد الفروع يساوي عدد الحلقات المستقلة زائد عدد العقد ناقص واحد. النقطة: المعادلة دي بتوريك عدد المعادلات اللي محتاجها، ومنها بتعرف تختار طريقة الحل."
-     ],
-     "src": "ملف المحاضرة — Chapter 2 — Basic Laws"
-    },
-    {
-     "h": "KCL — قانون كيرشوف للتيار",
-     "p": [
-      "وبعد الطوبولوجيا، القانون الأول: \"Kirchhoff's current law (KCL)... where N is the number of branches connected to the node... the algebraic sum of currents at the node is zero.\" يعني قانون كيرشوف للتيار: مجموع التيارات الداخلة والخارجة من العقدة جبريًا يساوي صفر، وأساسه إن الشحنة محفوظة والعقدة مش بتخزن شحنة. النقطة: اللي داخل لازم يساوي اللي خارج، مش أكتر ولا أقل.",
-      "وبيديك المثال: \"since currents i1, i3, and i4 are entering the node, while currents i2 and i5 are leaving it... By rearranging the terms, we get i1 + i3 + i4 = i2 + i5.\" يعني التيارات الداخلة بنعتبرها موجبة والخارجة سالبة، وبإعادة الترتيب: مجموع الداخل يساوي مجموع الخارج. النقطة اللي تثبتها: اختار إشارة قبل ما تبدأ وامشي عليها.",
-      "وملاحظة مهمة: \"KCL also applies to a closed boundary. This may be regarded as a generalized case, because a node may be regarded as a closed surface shrunk to a point... the total current entering the closed surface is equal to the [total current leaving it].\" يعني القانون مش بس على عقدة، ده على أي سطح مقفول كمان: التيار الداخل للسطح كله يساوي التيار الخارج منه. النقطة: تقدر تعتبر أي جزء من الدايرة كأنه عقدة كبيرة.",
-      "وتطبيق عملي: \"A simple application of KCL is combining current sources in parallel. The combined current is the algebraic sum of the current supplied by the individual sources.\" يعني المصادر التيار المتوازية بتتجمع جبريًا في مصدر واحد مكافئ. وبيقول كمان إن الدايرة مش ممكن تحتوي على مصدرين تيار مختلفين على التوالي، لأن ده يخالف القانون. النقطة: توازي مصادر التيار بيتجمع، وتواليها ممنوع."
-     ],
-     "src": "ملف المحاضرة — Chapter 2 — Basic Laws"
-    },
-    {
-     "h": "KVL — قانون كيرشوف للـ voltage",
-     "p": [
-      "وبعدها القانون التاني: \"Kirchhoff's second law is based on the principle of conservation [of energy]... the algebraic sum of all voltages around a closed path (or loop) is zero.\" يعني قانون كيرشوف للجهد مبني على حفظ الطاقة: مجموع الجهود حول أي مسار مقفول جبريًا يساوي صفر. النقطة: الطاقة اللي بتطلع في لفة كاملة لازم ترجع زي ما هي.",
-      "وبعدها طريقة الإشارات: \"To illustrate KVL, consider the circuit in Fig. 2.19. The sign on each voltage is the polarity of the terminal encountered first as we travel around the loop. We can start with any branch and go around the loop either clockwise or counterclockwise.\" يعني إشارة كل جهد بتتحدد من القطبية اللي تقابلها الأول وإنت ماشي في اللوop، وتقدر تبدأ من أي فرع وتلف مع عقارب الساعة أو عكسها. النقطة: اختار اتجاه اللفة وابدأ، والنتيجة واحدة.",
-      "وتطبيقها على المصادر: \"When voltage sources are connected in series, KVL can be applied to obtain the total voltage. The combined voltage is the algebraic sum of the voltages of the individual sources... a circuit cannot contain two different voltages [in parallel].\" يعني مصادر الجهد على التوالي بتتجمع جبريًا، وممنوع مصدرين جهد مختلفين على التوازي. النقطة: عكس قاعدة التيار بالظبط: الجهد بيتجمع توالي، والتيار بيتجمع توازي.",
-      "والمثال المحلول في الملف: \"Find currents and voltages in the circuit shown in Fig. 2.27(a). We apply Ohm's law and Kirchhoff's laws.\" يعني المطلوب التيارات والجهود في دايرة الشكل ٢.٢٧، وبنحلها بقانون أوم مع قوانين كيرشوف: Ohm's law على كل مقاومة، وKVL على الحلقة، وKCL على العقدة، وبنطلع التيارات. النقطة: مفيش طريقة جديدة، نفس التلات قوانين بالترتيب."
      ],
      "src": "ملف المحاضرة — Chapter 2 — Basic Laws"
     },
@@ -1478,7 +1292,27 @@
      "src": "ملف المحاضرة — Chapter 2 — Basic Laws"
     },
     {
-     "h": "تقسيم الـ voltage والـ current",
+     "h": "قانون كيرشوف للتيار — KCL",
+     "p": [
+      "وبعد الطوبولوجيا، القانون الأول: \"Kirchhoff's current law (KCL)... where N is the number of branches connected to the node... the algebraic sum of currents at the node is zero.\" يعني قانون كيرشوف للتيار: مجموع التيارات الداخلة والخارجة من العقدة جبريًا يساوي صفر، وأساسه إن الشحنة محفوظة والعقدة مش بتخزن شحنة. النقطة: اللي داخل لازم يساوي اللي خارج، مش أكتر ولا أقل.",
+      "وبيديك المثال: \"since currents i1, i3, and i4 are entering the node, while currents i2 and i5 are leaving it... By rearranging the terms, we get i1 + i3 + i4 = i2 + i5.\" يعني التيارات الداخلة بنعتبرها موجبة والخارجة سالبة، وبإعادة الترتيب: مجموع الداخل يساوي مجموع الخارج. النقطة اللي تثبتها: اختار إشارة قبل ما تبدأ وامشي عليها.",
+      "وملاحظة مهمة: \"KCL also applies to a closed boundary. This may be regarded as a generalized case, because a node may be regarded as a closed surface shrunk to a point... the total current entering the closed surface is equal to the [total current leaving it].\" يعني القانون مش بس على عقدة، ده على أي سطح مقفول كمان: التيار الداخل للسطح كله يساوي التيار الخارج منه. النقطة: تقدر تعتبر أي جزء من الدايرة كأنه عقدة كبيرة.",
+      "وتطبيق عملي: \"A simple application of KCL is combining current sources in parallel. The combined current is the algebraic sum of the current supplied by the individual sources.\" يعني المصادر التيار المتوازية بتتجمع جبريًا في مصدر واحد مكافئ. وبيقول كمان إن الدايرة مش ممكن تحتوي على مصدرين تيار مختلفين على التوالي، لأن ده يخالف القانون. النقطة: توازي مصادر التيار بيتجمع، وتواليها ممنوع."
+     ],
+     "src": "ملف المحاضرة — Chapter 2 — Basic Laws"
+    },
+    {
+     "h": "قانون كيرشوف للجهد — KVL",
+     "p": [
+      "وبعدها القانون التاني: \"Kirchhoff's second law is based on the principle of conservation [of energy]... the algebraic sum of all voltages around a closed path (or loop) is zero.\" يعني قانون كيرشوف للجهد مبني على حفظ الطاقة: مجموع الجهود حول أي مسار مقفول جبريًا يساوي صفر. النقطة: الطاقة اللي بتطلع في لفة كاملة لازم ترجع زي ما هي.",
+      "وبعدها طريقة الإشارات: \"To illustrate KVL, consider the circuit in Fig. 2.19. The sign on each voltage is the polarity of the terminal encountered first as we travel around the loop. We can start with any branch and go around the loop either clockwise or counterclockwise.\" يعني إشارة كل جهد بتتحدد من القطبية اللي تقابلها الأول وإنت ماشي في اللوop، وتقدر تبدأ من أي فرع وتلف مع عقارب الساعة أو عكسها. النقطة: اختار اتجاه اللفة وابدأ، والنتيجة واحدة.",
+      "وتطبيقها على المصادر: \"When voltage sources are connected in series, KVL can be applied to obtain the total voltage. The combined voltage is the algebraic sum of the voltages of the individual sources... a circuit cannot contain two different voltages [in parallel].\" يعني مصادر الجهد على التوالي بتتجمع جبريًا، وممنوع مصدرين جهد مختلفين على التوازي. النقطة: عكس قاعدة التيار بالظبط: الجهد بيتجمع توالي، والتيار بيتجمع توازي.",
+      "والمثال المحلول في الملف: \"Find currents and voltages in the circuit shown in Fig. 2.27(a). We apply Ohm's law and Kirchhoff's laws.\" يعني المطلوب التيارات والجهود في دايرة الشكل ٢.٢٧، وبنحلها بقانون أوم مع قوانين كيرشوف: Ohm's law على كل مقاومة، وKVL على الحلقة، وKCL على العقدة، وبنطلع التيارات. النقطة: مفيش طريقة جديدة، نفس التلات قوانين بالترتيب."
+     ],
+     "src": "ملف المحاضرة — Chapter 2 — Basic Laws"
+    },
+    {
+     "h": "تبسيط المقاومات وقسمة الجهد والتيار",
      "p": [
       "وبعد كده تبسيط المقاومات: \"The need to combine resistors in series or in parallel occurs so frequently that it warrants special attention. The process of combining the resistors is facilitated by combining two of them at a time... If we apply KVL to the loop... implying that the two resistors can be replaced by an equivalent resistor Req.\" يعني دمج المقاومات بيحصل كتير، وبنسهّل العملية بدمج اتنين اتنين، والمقاومتين على التوالي بيتستبدلوا بمقاومة مكافئة واحدة = مجموعهم. النقطة: توالي المقاومات بيجمع عادي.",
       "وبعدها قسمة الجهد: الملف بيقول إن من نفس الدايرة بتطلع قاعدة قسمة الجهد: \"voltage division\" يعني الجهد على أي مقاومة في التوالي بيتوزع بنسبة مقاومتها للمجموع. النقطة اللي تثبتها: في التوالي الجهد بيتوزع، والتيار واحد للكل.",
@@ -1488,20 +1322,41 @@
      "src": "ملف المحاضرة — Chapter 2 — Basic Laws"
     },
     {
-     "h": "تحويل Delta–Wye",
+     "h": "أسئلة نهاية المحاضرة (من الملف)",
      "p": [
-      "الفصل بيقفل على شكلين للشبكة الثلاثية: \"the wye (Y) or tee (T) network shown in Fig. 2.47 and the delta (Δ) or pi (π) network shown in Fig. 2.48.\" يعني نفس التلات مقاومات ممكن تتركب نجمة (Y) أو T، وممكن تتركب مثلث (Δ) أو π.",
-      "وبيقول فين بتقابلك: \"These networks occur by themselves or as part of a larger network. They are used in three-phase networks, electrical filters, and matching networks.\" يعني بتظهر لوحدها أو جوه دايرة أكبر، وبتستخدم في شبكات التلاتة فاز والفلترات وشبكات المطابقة.",
-      "والفكرة: \"Suppose it is more convenient to work with a wye network in a place where the circuit contains a delta configuration.\" يعني لو المثلث مش مساعدك، حوّله نجمة والعكس.",
-      "والشرط اللي التحويل بيقوم عليه: \"we compare the two networks and make sure that the resistance between each pair of nodes in the delta network is the same as the resistance between the same pair of nodes in the Y network.\" يعني المقاومة بين أي طرفين لازم تفضل زي ما هي قبل وبعد التحويل.",
-      "والقانون النهائي في الملف: R₁ = R_b R_c / (R_a + R_b + R_c) — يعني مقاومة فرع في النجمة = حاصل ضرب المقاومتين اللي قصاده في المثلث على مجموع التلاتة."
+      "Q: State Ohm's law. A: v = iR, the voltage across a resistor equals the current through it times its resistance.",
+      "Q: State Ohm's law. A: v = iR, the voltage across a resistor equals the current through it times its resistance.",
+      "Q: What is a branch, a node and a loop? A: A branch is any two-terminal element, a node is the junction of two or more branches, and a loop is a closed path that passes no node more than once.",
+      "Q: State the fundamental theorem of network topology. A: b = l + n − 1, where b is branches, l is independent loops and n is nodes.",
+      "Q: State the fundamental theorem of network topology. A: b = l + n − 1, where b is branches, l is independent loops and n is nodes.",
+      "Q: State Kirchhoff's current law. A: The algebraic sum of currents entering a node is zero, because charge is conserved.",
+      "Q: State Kirchhoff's current law. A: The algebraic sum of currents entering a node is zero, because charge is conserved.",
+      "Q: State Kirchhoff's voltage law. A: The algebraic sum of all voltages around a closed loop is zero, because energy is conserved.",
+      "Q: State Kirchhoff's voltage law. A: The algebraic sum of all voltages around a closed loop is zero, because energy is conserved.",
+      "والتوازي: \"Elements in parallel are connected to the same pair of terminals\" يعني المقاومات على التوازي على نفس الطرفين، فالجهد عليهم واحد، والتيار بيتوزع بينهم، والمكافئة بمقلوب مجموع المقلوبات. وللمقاومتين بس: المكافئة = حاصل الضرب ÷ المجموع. النقطة: توازي يعني جهد واحد وتيار متقسم.",
+      "Q: How do you combine resistors in series and in parallel? A: In series R_eq = R1 + R2 + ...; in parallel 1/R_eq = 1/R1 + 1/R2 + ...",
+      "Q: What is voltage division and what is current division? A: In series the voltage divides in proportion to resistance; in parallel the current divides in inverse proportion to resistance.",
+      "Q: Why is the power in a resistor always positive? A: Because R and G are positive, so the resistor always absorbs power and never supplies it."
      ],
-     "src": "ملف المحاضرة ص 25 — Sec. 2.7 Wye-Delta Transformations"
+     "src": "ملف المحاضرة — Chapter 2 — Basic Laws"
     }
    ],
    "board": [
     {
-     "h": "الـ resistance والـ resistivity",
+     "h": "من المفاهيم للقوانين",
+     "vis": {
+      "k": "map"
+     },
+     "notes": [
+      "الفصل الأول عرّف الكميات، الفصل ده بيديك <b>القوانين</b> اللي بتحكمها: أوم وكيرشوف.",
+      "من غيرهم مستحيل تحسب جهد أو تيار في دايرة حقيقية."
+     ],
+     "formula": "",
+     "photo": null,
+     "clip": null
+    },
+    {
+     "h": "المقاومة والمقاومية",
      "vis": {
       "k": "resistor"
      },
@@ -1518,7 +1373,7 @@
      "clip": null
     },
     {
-     "h": "قانون أوم — Ohm's law",
+     "h": "قانون أوم",
      "vis": {
       "k": "ohm"
      },
@@ -1535,21 +1390,20 @@
      }
     },
     {
-     "h": "الـ power في الـ resistance",
+     "h": "أمثلة محلولة من الملف",
      "vis": {
       "k": "compare"
      },
      "notes": [
       "الملف بيديك أمثلة زي مكواة بتسحب 2A على 120V — المطلوب مقاومتها.",
-      "الحل دائمًا: اكتب المعطى، طبّق v = iR، وبعدها احسب القدرة لو مطلوبة.",
-      "الـ resistance <b>دايمًا بياخد</b> power ومش بيديها: p موجب دايمًا."
+      "الحل دائمًا: اكتب المعطى، طبّق v = iR، وبعدها احسب القدرة لو مطلوبة."
      ],
-     "formula": "p = vi = i²R = v²/R",
+     "formula": "",
      "photo": null,
      "clip": null
     },
     {
-     "h": "الـ branch والـ node والـ loop",
+     "h": "الفروع والعقد والحلقات",
      "vis": {
       "k": "mesh"
      },
@@ -1559,35 +1413,6 @@
       "الدايرة المترابطة: كل عقدة ليها مسار لـ أي عقدة تانية."
      ],
      "formula": "",
-     "photo": null,
-     "clip": null
-    },
-    {
-     "h": "KCL — قانون كيرشوف للتيار",
-     "vis": {
-      "k": "kcl"
-     },
-     "notes": [
-      "مجموع التيارات الداخلة على عقدة = مجموع الخارجة (أو Σi = 0).",
-      "أساسه إن الشحنة مش بتتجمع في نقطة — اللي بيدخل لازم يخرج."
-     ],
-     "formula": "Σ i_in = Σ i_out",
-     "photo": null,
-     "clip": {
-      "id": "53eQJ6sIof8",
-      "title": "مقطع حقيقي: قانون كيرشوف"
-     }
-    },
-    {
-     "h": "KVL — قانون كيرشوف للـ voltage",
-     "vis": {
-      "k": "kvl"
-     },
-     "notes": [
-      "مجموع فروق الجهد حول أي مسار مغلق = صفر.",
-      "أساسه قانون حفظ الطاقة: رجعت لنفس النقطة يبقى صافي الشغل صفر."
-     ],
-     "formula": "Σ v = 0",
      "photo": null,
      "clip": null
     },
@@ -1605,7 +1430,36 @@
      "clip": null
     },
     {
-     "h": "تقسيم الـ voltage والـ current",
+     "h": "قانون كيرشوف للتيار — KCL",
+     "vis": {
+      "k": "kcl"
+     },
+     "notes": [
+      "مجموع التيارات الداخلة على عقدة = مجموع الخارجة (أو Σi = 0).",
+      "أساسه إن الشحنة مش بتتجمع في نقطة — اللي بيدخل لازم يخرج."
+     ],
+     "formula": "Σ i_in = Σ i_out",
+     "photo": null,
+     "clip": {
+      "id": "53eQJ6sIof8",
+      "title": "مقطع حقيقي: قانون كيرشوف"
+     }
+    },
+    {
+     "h": "قانون كيرشوف للجهد — KVL",
+     "vis": {
+      "k": "kvl"
+     },
+     "notes": [
+      "مجموع فروق الجهد حول أي مسار مغلق = صفر.",
+      "أساسه قانون حفظ الطاقة: رجعت لنفس النقطة يبقى صافي الشغل صفر."
+     ],
+     "formula": "Σ v = 0",
+     "photo": null,
+     "clip": null
+    },
+    {
+     "h": "تبسيط المقاومات وقسمة الجهد والتيار",
      "vis": {
       "k": "seriespar"
      },
@@ -1618,23 +1472,32 @@
      "clip": null
     },
     {
-     "h": "تحويل Delta–Wye",
+     "h": "أسئلة نهاية المحاضرة (من الملف)",
      "vis": {
-      "k": "u3c_deltawye"
+      "k": "compare",
+      "p": {
+       "title": "راجع نفسك",
+       "rows": []
+      }
      },
      "notes": [
-      "الشكلين: <b>Δ</b> تلات مقاومات في مثلث، و<b>Y</b> تلات مقاومات بتقابل في نقطة واحدة.",
-      "بنحوّل لما الدايرة تبقى من غير أي توالي أو توازي واضح.",
-      "شرط التحويل: المقاومة بين أي طرفين تفضل زي ما هي."
+      "دول أسئلة الملف نفسه في آخر المحاضرة — اقفل الملف وجاوبهم بصوت عالي قبل ما تفتح الإجابات."
      ],
-     "formula": "R₁ = R_b R_c / (R_a + R_b + R_c)",
+     "formula": "",
      "photo": null,
      "clip": null
     }
    ],
    "file": [
     {
-     "h": "الـ resistance والـ resistivity",
+     "h": "من المفاهيم للقوانين",
+     "en": [
+      "Chapter 1 introduced basic concepts such as current, voltage, and power in an electric circuit. To actually determine the values of these variables in a given circuit requires that we understand some fundamental laws that govern electric circuits. These laws, known as Ohm's law and Kirchhoff's laws, form the foundation upon which electric circuit analysis is built.",
+      "we shall discuss some techniques commonly applied in circuit design and analysis. These techniques include combining resistors in series or parallel, voltage division, current division, and delta-to-wye and wye-to-delta transformations."
+     ]
+    },
+    {
+     "h": "المقاومة والمقاومية",
      "en": [
       "the ability to resist current, is known as resistance and is represented by the symbol R. The resistance of any",
       "of the material in ohm-meters.",
@@ -1643,7 +1506,7 @@
      ]
     },
     {
-     "h": "قانون أوم — Ohm's law",
+     "h": "قانون أوم",
      "en": [
       "Ohm's law... which is the mathematical form of Ohm's law. R in Eq. (2.3) is measured in the unit of ohms.",
       "To apply Ohm's law... we must pay careful attention to the current direction and voltage polarity. The direction of current i and the polarity of voltage v must conform with the passive sign convention.",
@@ -1654,40 +1517,21 @@
      ]
     },
     {
-     "h": "الـ power في الـ resistance",
+     "h": "أمثلة محلولة من الملف",
      "en": [
       "An electric iron draws 2 A at 120 V. Find its resistance.",
       "The essential component of a toaster is an electrical element (a resistor) that converts electrical energy to heat energy. How much current [does it draw]...",
-      "In the circuit shown in Fig. 2.8, calculate the current i, the conductance G, and the power p... The voltage across the resistor is the same as the source voltage (30 V) because the resistor and the voltage source are connected to the same [terminals].",
-      "The power dissipated in a resistor is a nonlinear function of either current or voltage... a resistor always absorbs power"
+      "In the circuit shown in Fig. 2.8, calculate the current i, the conductance G, and the power p... The voltage across the resistor is the same as the source voltage (30 V) because the resistor and the voltage source are connected to the same [terminals]."
      ]
     },
     {
-     "h": "الـ branch والـ node والـ loop",
+     "h": "الفروع والعقد والحلقات",
      "en": [
       "Since the elements of an electric circuit can be interconnected in several ways, we need to understand some basic concepts of network topology... we may regard a network as an interconnection of elements or devices, whereas a circuit is a network providing one or more closed paths.",
       "a branch represents any two-terminal element... A node is usually indicated by a dot in a circuit. If a short circuit (a connecting wire) connects two nodes, the two nodes constitute a single node.",
       "The circuit in Fig. 2.10 has three nodes a, b, and c. Notice that the three points that form node b are connected by perfectly conducting wires and therefore constitute a single point.",
       "A loop is a closed path formed by starting at a node, passing through a set of nodes, and returning to the starting node without passing through any node more than once. A loop is said to be independent if it contains at least one branch which is not a part of any other independent loop.",
       "A network with b branches, n nodes, and l independent loops will satisfy the fundamental theorem of network"
-     ]
-    },
-    {
-     "h": "KCL — قانون كيرشوف للتيار",
-     "en": [
-      "Kirchhoff's current law (KCL)... where N is the number of branches connected to the node... the algebraic sum of currents at the node is zero.",
-      "since currents i1, i3, and i4 are entering the node, while currents i2 and i5 are leaving it... By rearranging the terms, we get i1 + i3 + i4 = i2 + i5.",
-      "KCL also applies to a closed boundary. This may be regarded as a generalized case, because a node may be regarded as a closed surface shrunk to a point... the total current entering the closed surface is equal to the [total current leaving it].",
-      "A simple application of KCL is combining current sources in parallel. The combined current is the algebraic sum of the current supplied by the individual sources."
-     ]
-    },
-    {
-     "h": "KVL — قانون كيرشوف للـ voltage",
-     "en": [
-      "Kirchhoff's second law is based on the principle of conservation [of energy]... the algebraic sum of all voltages around a closed path (or loop) is zero.",
-      "To illustrate KVL, consider the circuit in Fig. 2.19. The sign on each voltage is the polarity of the terminal encountered first as we travel around the loop. We can start with any branch and go around the loop either clockwise or counterclockwise.",
-      "When voltage sources are connected in series, KVL can be applied to obtain the total voltage. The combined voltage is the algebraic sum of the voltages of the individual sources... a circuit cannot contain two different voltages [in parallel].",
-      "Find currents and voltages in the circuit shown in Fig. 2.27(a). We apply Ohm's law and Kirchhoff's laws."
      ]
     },
     {
@@ -1698,7 +1542,25 @@
      ]
     },
     {
-     "h": "تقسيم الـ voltage والـ current",
+     "h": "قانون كيرشوف للتيار — KCL",
+     "en": [
+      "Kirchhoff's current law (KCL)... where N is the number of branches connected to the node... the algebraic sum of currents at the node is zero.",
+      "since currents i1, i3, and i4 are entering the node, while currents i2 and i5 are leaving it... By rearranging the terms, we get i1 + i3 + i4 = i2 + i5.",
+      "KCL also applies to a closed boundary. This may be regarded as a generalized case, because a node may be regarded as a closed surface shrunk to a point... the total current entering the closed surface is equal to the [total current leaving it].",
+      "A simple application of KCL is combining current sources in parallel. The combined current is the algebraic sum of the current supplied by the individual sources."
+     ]
+    },
+    {
+     "h": "قانون كيرشوف للجهد — KVL",
+     "en": [
+      "Kirchhoff's second law is based on the principle of conservation [of energy]... the algebraic sum of all voltages around a closed path (or loop) is zero.",
+      "To illustrate KVL, consider the circuit in Fig. 2.19. The sign on each voltage is the polarity of the terminal encountered first as we travel around the loop. We can start with any branch and go around the loop either clockwise or counterclockwise.",
+      "When voltage sources are connected in series, KVL can be applied to obtain the total voltage. The combined voltage is the algebraic sum of the voltages of the individual sources... a circuit cannot contain two different voltages [in parallel].",
+      "Find currents and voltages in the circuit shown in Fig. 2.27(a). We apply Ohm's law and Kirchhoff's laws."
+     ]
+    },
+    {
+     "h": "تبسيط المقاومات وقسمة الجهد والتيار",
      "en": [
       "The need to combine resistors in series or in parallel occurs so frequently that it warrants special attention. The process of combining the resistors is facilitated by combining two of them at a time... If we apply KVL to the loop... implying that the two resistors can be replaced by an equivalent resistor Req.",
       "voltage division",
@@ -1707,13 +1569,22 @@
      ]
     },
     {
-     "h": "تحويل Delta–Wye",
+     "h": "أسئلة نهاية المحاضرة (من الملف)",
      "en": [
-      "the wye (Y) or tee (T) network shown in Fig. 2.47 and the delta (Δ) or pi (π) network shown in Fig. 2.48.",
-      "These networks occur by themselves or as part of a larger network. They are used in three-phase networks, electrical filters, and matching networks.",
-      "Suppose it is more convenient to work with a wye network in a place where the circuit contains a delta configuration.",
-      "we compare the two networks and make sure that the resistance between each pair of nodes in the delta network is the same as the resistance between the same pair of nodes in the Y network.",
-      "R₁ = R_b R_c / (R_a + R_b + R_c)"
+      "Q: State Ohm's law.",
+      "A: v = iR: the voltage across a resistor equals the current through it multiplied by its resistance.",
+      "so the current is zero and the voltage could be anything.",
+      "A: A branch is any two-terminal element. A node is the junction of two or more branches; nodes joined by a wire are one node. A loop is a closed path that passes through no node more than once.",
+      "Q: State the fundamental theorem of network topology.",
+      "nodes.",
+      "Q: State Kirchhoff's current law.",
+      "A: The algebraic sum of the currents at a node is zero, because charge is conserved and a node cannot store charge.",
+      "Q: State Kirchhoff's voltage law.",
+      "A: The algebraic sum of all voltages around a closed loop is zero, because energy is conserved.",
+      "A: Elements in series are connected end to end and carry the same current. Elements in parallel are connected to the same pair of terminals and have the same voltage.",
+      "A: In series Req = R1 + R2 + ... ; in parallel 1/Req = 1/R1 + 1/R2 + ... , and for two resistors Req = R1R2/(R1 + R2).",
+      "A: In series the voltage divides in proportion to the resistances. In parallel the current divides in inverse proportion to the resistances, so the smaller resistance takes more current.",
+      "A: Because R and G are positive quantities, so the power dissipated in a resistor is always positive and the resistor always absorbs power."
      ]
     }
    ]
