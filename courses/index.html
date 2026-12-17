@@ -345,7 +345,7 @@ body.playing .cols{padding-top:10px}
 
 <script>
 /* نسخة البناء — بتتغير مع كل نشر عشان الكاش */
-var BUILD='20261218C';
+var BUILD='20261218D';
 function asset(x){ if(!x) return ''; return x.indexOf('?')<0 ? x+'?v='+BUILD : x; }
 /* اتجاه النص: أي سطر إنجليزي يتعرض LTR معزول، والعربي يفضل RTL */
 const HAS_AR=/[\u0600-\u06FF]/;
@@ -902,7 +902,7 @@ function renderUnified(sel){
   const quiz=(CUR.quiz[L.n]||[]);
   const readSecs=(CUR.read&&CUR.read[L.n])||[];
   const codeSecs=(CUR.code&&CUR.code[L.n])||[];
-  const readHtml=readSecs.length?('<div class="m0read">'+readSecs.map(sc=>`<div class="rsec"><h3>${sc.h}</h3>${(sc.p||[]).map(x=>`<p>${x}</p>`).join('')}${sc.src?`<div class="src">المصدر: ${sc.src}</div>`:''}</div>`).join('')+'</div>'):'';
+  const readHtml=readSecs.length?('<div class="m0read">'+readSecs.map(sc=>`<div class="rsec"><h3>${sc.h}</h3>${(sc.p||[]).map(x=>`<p ${bidiAttr(x)}>${x}</p>`).join('')}${sc.src?`<div class="src">المصدر: ${sc.src}</div>`:''}</div>`).join('')+'</div>'):'';
   const codeHtml=codeSecs.length?codeSecs.map(cd=>`<div class="m0code"><div class="bar"><b>${cd.title||cd.lang||'code'}</b><button type="button" data-copy>نسخ</button></div><pre><code>${hl(cd.src||'')}</code></pre></div>`).join(''):'';
   const chips=LS.map(l=>`<a class="m0chip ${l.n===sel?'on':''}${l.ready?'':' off'}" href="#/${CUR.id}/${l.n}">${ar(l.n)}</a>`).join('');
   const rows=LS.map(l=>`<a class="m0row ${l.n===sel?'on':''}" href="#/${CUR.id}/${l.n}"><span class="n">${l.ready?ar(l.n):'—'}</span><span>${l.t}</span></a>`).join('');
@@ -1120,7 +1120,7 @@ function course(sel){
           <div class="card"><h2><span class="dot"></span>إيه اللي هتفهمه في الدرس ده</h2>
             <ul class="sum">${((CUR.text[L.n]||{}).bullets||[]).map(b=>bidiLi(b)).join('')}</ul>
           </div>
-          ${((CUR.read||{})[L.n]||[]).length?((CUR.read||{})[L.n]).map(sc=>`<div class="card rsec"><h2><span class="dot"></span>${sc.h}</h2>${(sc.p||[]).map(x=>`<p>${x}</p>`).join('')}${sc.src?`<div class="src">المصدر: ${sc.src}</div>`:''}</div>`).join(''):''}
+          ${((CUR.read||{})[L.n]||[]).length?((CUR.read||{})[L.n]).map(sc=>`<div class="card rsec"><h2><span class="dot"></span>${sc.h}</h2>${(sc.p||[]).map(x=>`<p ${bidiAttr(x)}>${x}</p>`).join('')}${sc.src?`<div class="src">المصدر: ${sc.src}</div>`:''}</div>`).join(''):''}
           ${((CUR.ex||{})[L.n]||[]).length?`<div class="card rsec"><h2><span class="dot"></span>أمثلة من الدرس</h2><div class="exlist">${((CUR.ex||{})[L.n]).map(x=>`<div class="exrow"><button class="vspk" type="button" data-say="${String(x.es).replace(/"/g,'&quot;')}" aria-label="اسمع النطق"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><div class="extx"><b>${x.es}</b><span>${x.ar||''}</span></div></div>`).join('')}</div></div>`:''}
           ${((CUR.code||{})[L.n]||[]).length?((CUR.code||{})[L.n]).map(cd=>`<div class="m0code"><div class="bar"><b>${cd.title||cd.lang||'code'}</b><button type="button" data-copy>نسخ</button></div><pre><code>${hl(cd.src||'')}</code></pre></div>`).join(''):''}
           ${((CUR.chapters||{})[L.n]||[]).length?`<div class="card"><h2><span class="dot"></span>محطات الفيديو</h2><div class="chips" id="chapters"></div></div>`:''}
@@ -1310,6 +1310,6 @@ render();
 </script>
 <script src="../resume.js?v=20261217b"></script>
 <script src="../assets/media-src.js?v=20261217b"></script>
-<script src="semi-split.js?v=20261218C"></script>
+<script src="semi-split.js?v=20261218D"></script>
 </body>
 </html>
