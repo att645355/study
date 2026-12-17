@@ -17,7 +17,7 @@ self.addEventListener('fetch',function(e){
   var url=new URL(req.url);
   if(url.origin!==self.location.origin)return;
   var isDoc=req.mode==='navigate';
-  var isCore=/\/(data\.js|index\.html|ver\.txt|reminders\.json|plan\.json)$/.test(url.pathname);
+  var isCore=/\/(data\.js|index\.html|ver\.txt|plan\.json)$/.test(url.pathname);
   if(!isDoc&&!isCore)return;
   e.respondWith((async function(){
     try{
