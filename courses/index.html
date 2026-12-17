@@ -345,7 +345,7 @@ body.playing .cols{padding-top:10px}
 
 <script>
 /* نسخة البناء — بتتغير مع كل نشر عشان الكاش */
-var BUILD='20261218D';
+var BUILD='20261218E';
 function asset(x){ if(!x) return ''; return x.indexOf('?')<0 ? x+'?v='+BUILD : x; }
 /* اتجاه النص: أي سطر إنجليزي يتعرض LTR معزول، والعربي يفضل RTL */
 const HAS_AR=/[\u0600-\u06FF]/;
@@ -1247,7 +1247,7 @@ function paintDone(n){
 function renderChapters(n){
   const box=document.getElementById('chapters'); if(!box) return;
   const CH=CUR.chapters[n]||[];
-  box.innerHTML=CH.map(c=>`<button onclick="(function(){var v=document.getElementById('v');v.currentTime=${c.t};v.play()})()"><b>${c.time}</b>${c.title}</button>`).join('');
+  box.innerHTML=CH.map(c=>`<button ${bidiAttr(c.title)} onclick="(function(){var v=document.getElementById('v');v.currentTime=${c.t};v.play()})()"><b>${c.time}</b>${c.title}</button>`).join('');
 }
 
 /* ================= quiz ================= */
@@ -1310,6 +1310,6 @@ render();
 </script>
 <script src="../resume.js?v=20261217b"></script>
 <script src="../assets/media-src.js?v=20261217b"></script>
-<script src="semi-split.js?v=20261218D"></script>
+<script src="semi-split.js?v=20261218E"></script>
 </body>
 </html>
