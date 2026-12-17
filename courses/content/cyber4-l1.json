@@ -1,0 +1,432 @@
+{
+ "course": {
+  "title": "السايبر · مكافحة الاختراق والدفاع",
+  "desc": "المستوى ٤: الهجوم كسلسلة، والاستطلاع، والمسح، والترافيك، والمالوير، والكشف والاستجابة — بأوامر حقيقية على جهازك.",
+  "cover": "media/cy4/cover.jpg",
+  "logo": "../images/cyber-level4.png",
+  "views": "—"
+ },
+ "lessons": [
+  {
+   "n": 1,
+   "t": "عقلية المهاجم: kill chain",
+   "d": "سبع خطوات · recon · persistence · lateral · exfiltration · الدفاع طبقات",
+   "dur": "3:10",
+   "ready": true,
+   "v": "media/cy4/l1.mp4",
+   "poster": "media/cy4/l1-poster.jpg",
+   "cc": "media/cy4/l1.vtt",
+   "thumb": "media/cy4/l1-thumb.jpg",
+   "read": [
+    {
+     "h": "ليه نبدأ بعقلية المهاجم",
+     "p": [
+      "مستوى ٤ اسمه مكافحة الاختراق والدفاع. الفرق عن اللي فات إننا بنبص للهجوم ككل، مش لثغرة واحدة.",
+      "المهاجم مابيدخلش ضربة واحدة. بيمشي خطوات مرتبة: يشوف، يدخل، ينفّذ، يثبت، يكبّر صلاحياته، يتنقل، ويخرج. الخطوات دي اسمها kill chain، وأول من صاغها بصيغة عسكرية كانوا في Lockheed Martin سنة 2011.",
+      "والفايدة العملية: كل خطوة من السلسلة دي فرصة اعتراض. لو دفاعك كله على الباب، ست خطوات بتفضل مفتوحة."
+     ],
+     "src": "Lockheed Martin — Intelligence-Driven Computer Network Defense (Kill Chain, 2011) + MITRE ATT&CK"
+    },
+    {
+     "h": "1–2 · الاستطلاع والدخول",
+     "p": [
+      "الاستطلاع: جمع معلومات من غير لمس. أسماء دومينات، بورتات، إصدارات، إيميلات موظفين، ملفات قديمة. كل معلومة بتضيّق اختيارات المهاجم.",
+      "الدخول: تلات طرق بتغطي أغلب الحالات — رسالة تصيّد لموظف، خدمة قديمة على بورت مكشوف، أو كلمة سر من تسريب.",
+      "ولاحظ إن التلاتة مالهمش علاقة بأداة متقدمة. كلهم معلومات وعادة سيئة، مش استغلال صفر-يوم."
+     ],
+     "src": "MITRE ATT&CK — Reconnaissance (TA0043) + Initial Access (TA0001)"
+    },
+    {
+     "h": "3–4 · التنفيذ والثبات",
+     "p": [
+      "التنفيذ: الكود اشتغل — سكريبت، ماكرو، أمر، أو خدمة.",
+      "الثبات: إنه يفضل شغال بعد restart أو بعد تغيير كلمة السر. الوسائل عادية: cron job، خدمة systemd، مفتاح SSH مضاف في authorized_keys، حساب مستخدم جديد، أو سكريبت في startup.",
+      "الخطورة في البساطة: سطر واحد في المكان الصح بيكفي، ومش محتاج برنامج خبيث معقد."
+     ],
+     "src": "MITRE ATT&CK — Execution (TA0002) + Persistence (TA0003)"
+    },
+    {
+     "h": "5–6 · الترقّي والحركة الجانبية",
+     "p": [
+      "الترقّي (privilege escalation): من مستخدم عادي لصلاحيات أعلى. بيكتشف إن الحساب في مجموعة أدمن، أو ملف بيكتب في مسار بيتنفذ، أو برنامج بـSUID.",
+      "الحركة الجانبية (lateral movement): من الجهاز ده لأجهزة تانية. وأكبر سبب هو إعادة استخدام نفس كلمة السر، وبعدها الشبكات المسطحة اللي كل الأجهزة شايفة بعضها.",
+      "الدفاع: least privilege (أقل صلاحية)، segmentation (تقسيم الشبكة)، وMFA على الحسابات المهمة."
+     ],
+     "src": "MITRE ATT&CK — Privilege Escalation (TA0004) + Lateral Movement (TA0008)"
+    },
+    {
+     "h": "7 · الخروج والأثر",
+     "p": [
+      "الإخراج (exfiltration): سحب بيانات. أو الأثر المباشر: ransomware بيشفّر الملفات، أو تدمير النسخ الاحتياطية قبل التشفير.",
+      "الخطوة دي بتحصل عادة بعد ساعات أو أيام من الدخول. يعني كان فيه وقت تلاحظ — لو فيه مراقبة.",
+      "والدرس المتكرر في الحوادث الكبيرة: الهجوم مكانش خفي، لكن محدش كان بيبص على السجلات."
+     ],
+     "src": "MITRE ATT&CK — Exfiltration (TA0010) + Impact (TA0040)"
+    },
+    {
+     "h": "الدفاع طبقات على طول السلسلة",
+     "p": [
+      "prevent: تعرض أقل (خدمات أقل، تحديثات، تصيّد أقل)، وMFA، وكلمات سر قوية.",
+      "detect: سجلات، تنبيهات، baseline للسلوك الطبيعي، ومراقبة الحسابات والخدمات الجديدة.",
+      "limit: least privilege، segmentation، نسخ احتياطي متجرب (3-2-1)، وEDR على الأجهزة.",
+      "القاعدة: أي طبقة لوحدها بتنكسر. الطبقات مع بعض بتخلي الهجوم يبان قبل ما يوصل للخطوة الأخيرة."
+     ],
+     "src": "NIST SP 800-53 (Defense in depth) + CISA — Layered Defense"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "سطح الهجوم: إيه اللي بيسمع على الجهاز",
+     "src": "$ ss -tulpn | head -8\nNetid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nudp   UNCONN 0      0         127.0.0.53:53         0.0.0.0:*\nudp   UNCONN 0      0            0.0.0.0:111        0.0.0.0:*\nudp   UNCONN 0      0            0.0.0.0:5353       0.0.0.0:*\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*\n\n# كل سطر = خدمة بتسمع · وده سطح الهجوم"
+    },
+    {
+     "lang": "terminal",
+     "title": "معلومات عامة: DNS",
+     "src": "$ host example.com\nexample.com has address 172.66.147.243\nexample.com has address 104.20.23.154\nexample.com has IPv6 address 2606:4700:10::6814:179a\n\n# معلومة عامة · من غير أي لمس للسيرفر"
+    },
+    {
+     "lang": "terminal",
+     "title": "الثبات: حاجات مجدولة على الجهاز",
+     "src": "$ systemctl list-timers --no-pager | head -4\nNEXT                        LEFT          LAST\nThu 2026-12-17 07:00:00 EET 1min 23s left Thu 2026-12-17 0\nThu 2026-12-17 08:28:49 EET 1h 30min left Wed 2026-12-16 1\n\n$ ls -1 /etc/cron.d\ne2scrub_all\nsysstat\n\n# نفس الأماكن اللي بتتحط فيها مهام الثبات"
+    },
+    {
+     "lang": "terminal",
+     "title": "الصلاحيات: إنت مين",
+     "src": "$ id\nuid=1000(sandbox) gid=1000(sandbox) groups=1000(sandbox)\n\n$ groups\nsandbox\n\n# عضوية المجموعات = الصلاحيات · وأول مكان يدوّر فيه المهاجم"
+    },
+    {
+     "lang": "terminal",
+     "title": "الاتصالات المفتوحة",
+     "src": "$ ss -tnp | head -6\nState Recv-Q Send-Q  Local Address:Port      Peer Address:Port\nESTAB 0      0   [::ffff:169.254.0.21]:8080 [::ffff:10.98.242\n\n# كل اتصال خارج = خط في خريطة الحركة الجانبية"
+    }
+   ],
+   "bullets": [
+    "{{kill chain}} = سبع خطوات · مش ضربة واحدة.",
+    "الخطوات: {{recon}} · {{initial access}} · {{execution}} · {{persistence}} · {{privilege}} · {{lateral}} · {{exfiltration}}.",
+    "{{recon}} = معلومات من غير لمس · {{DNS}} · بورتات · إصدارات · إيميلات.",
+    "{{initial access}} = {{phishing}} أو خدمة مكشوفة أو كلمة سر مسربة.",
+    "{{execution}} = الكود اشتغل · {{persistence}} = يفضل بعد {{reboot}}.",
+    "{{persistence}}: {{cron}} · {{systemd}} · {{SSH key}} · {{new user}} · {{startup script}}.",
+    "{{privilege escalation}} = من مستخدم عادي لصلاحيات أعلى.",
+    "{{lateral movement}} = من جهاز لجهاز · بيكسب من {{password reuse}} و{{flat network}}.",
+    "{{exfiltration}} = سحب بيانات أو {{ransomware}} أو تدمير {{backup}}.",
+    "الخطوة الأخيرة بتحصل بعد ساعات أو أيام · فيه وقت تلاحظ.",
+    "الدفاع مش نقطة واحدة · طبقات على طول السلسلة.",
+    "{{prevent}} = تعرض أقل · تحديثات · {{MFA}}.",
+    "{{detect}} = {{logs}} · تنبيهات · {{baseline}}.",
+    "{{limit}} = {{least privilege}} · {{segmentation}} · {{backup}}.",
+    "طبقة واحدة بتنكسر · الطبقات مع بعض بتبان.",
+    "أغلب الاختراقات اتكشفت متأخر · مش لأنها كانت خفية · لأن محدش كان بيبص."
+   ],
+   "sum": [
+    "الهجوم سلسلة مش ضربة",
+    "{{recon}} قبل أي لمس",
+    "{{persistence}} بيفضل بعد الـ{{reboot}}",
+    "{{lateral}} بيكسب من {{reuse}}",
+    "{{exfiltration}} بتحصل متأخر",
+    "الدفاع {{prevent + detect + limit}}",
+    "كل حلقة فرصة توقفها",
+    "الدرس الجاي: {{recon}} من بره"
+   ],
+   "terms": [
+    [
+     "kill chain",
+     "سلسلة الهجوم",
+     "كيل تشين",
+     "خطوات الهجوم من الاستطلاع للخروج"
+    ],
+    [
+     "recon",
+     "استطلاع",
+     "ريكون",
+     "جمع معلومات من غير لمس"
+    ],
+    [
+     "initial access",
+     "الدخول الأول",
+     "إنِشَل أكسس",
+     "أول طريقة يدخل بيها المهاجم"
+    ],
+    [
+     "execution",
+     "تنفيذ",
+     "إكسيوكيوشِن",
+     "الكود بيشتغل على الجهاز"
+    ],
+    [
+     "persistence",
+     "ثبات",
+     "بيرسيستِنس",
+     "يفضل شغال بعد إعادة التشغيل"
+    ],
+    [
+     "privilege escalation",
+     "ترقّي الصلاحيات",
+     "بريفيلِج إسكاليشِن",
+     "من مستخدم عادي لصلاحيات أعلى"
+    ],
+    [
+     "lateral movement",
+     "حركة جانبية",
+     "لاتِرَل موفمِنت",
+     "الانتقال من جهاز لجهاز"
+    ],
+    [
+     "exfiltration",
+     "إخراج البيانات",
+     "إكسفيلتريشِن",
+     "سحب البيانات بره الشبكة"
+    ],
+    [
+     "ransomware",
+     "فدية",
+     "رانسوم وير",
+     "برنامج بيشفّر الملفات ويطلب فلوس"
+    ],
+    [
+     "baseline",
+     "خط الأساس",
+     "بيزلاين",
+     "السلوك الطبيعي اللي بتقارن بيه"
+    ],
+    [
+     "segmentation",
+     "تقسيم الشبكة",
+     "سيجمنتيشِن",
+     "فصل أجزاء الشبكة عن بعضها"
+    ],
+    [
+     "least privilege",
+     "أقل صلاحية",
+     "ليست بريفيلِج",
+     "أقل صلاحيات ممكنة"
+    ],
+    [
+     "EDR",
+     "كشف واستجابة",
+     "إي دي آر",
+     "أداة بتراقب سلوك الأجهزة"
+    ],
+    [
+     "MITRE ATT&CK",
+     "مكتبة تكتيكات",
+     "مايتَر أتاك",
+     "مرجع لتكتيكات المهاجمين الحقيقية"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is the kill chain?",
+     "q_en": "What is the kill chain?",
+     "q_ar": "الـkill chain إيه؟",
+     "o": [
+      "A single exploit",
+      "The ordered steps of an intrusion",
+      "A firewall rule set",
+      "A password policy"
+     ],
+     "o_en": [
+      "A single exploit",
+      "The ordered steps of an intrusion",
+      "A firewall rule set",
+      "A password policy"
+     ],
+     "a": 1,
+     "e": "It describes the stages from recon to exfiltration.",
+     "e_en": "It describes the stages from recon to exfiltration.",
+     "e_ar": "بيوصف المراحل من الاستطلاع للإخراج."
+    },
+    {
+     "q": "Which step comes before initial access?",
+     "q_en": "Which step comes before initial access?",
+     "q_ar": "أنهي خطوة قبل الدخول الأول؟",
+     "o": [
+      "Persistence",
+      "Recon",
+      "Exfiltration",
+      "Lateral movement"
+     ],
+     "o_en": [
+      "Persistence",
+      "Recon",
+      "Exfiltration",
+      "Lateral movement"
+     ],
+     "a": 1,
+     "e": "Recon gathers information before anything is touched.",
+     "e_en": "Recon gathers information before anything is touched.",
+     "e_ar": "الاستطلاع بيجمع معلومات قبل أي لمس."
+    },
+    {
+     "q": "What does persistence mean?",
+     "q_en": "What does persistence mean?",
+     "q_ar": "الثبات معناه إيه؟",
+     "o": [
+      "Staying logged in",
+      "Surviving reboot and password changes",
+      "Encrypting files",
+      "Deleting logs"
+     ],
+     "o_en": [
+      "Staying logged in",
+      "Surviving reboot and password changes",
+      "Encrypting files",
+      "Deleting logs"
+     ],
+     "a": 1,
+     "e": "The attacker keeps access after restarts.",
+     "e_en": "The attacker keeps access after restarts.",
+     "e_ar": "المهاجم بيفضل داخل بعد إعادة التشغيل."
+    },
+    {
+     "q": "Which of these is a persistence mechanism?",
+     "q_en": "Which of these is a persistence mechanism?",
+     "q_ar": "أنهي واحد وسيلة ثبات؟",
+     "o": [
+      "A cron job",
+      "A DNS MX record",
+      "A TLS certificate",
+      "An HTTP 301"
+     ],
+     "o_en": [
+      "A cron job",
+      "A DNS MX record",
+      "A TLS certificate",
+      "An HTTP 301"
+     ],
+     "a": 0,
+     "e": "Cron, systemd units, SSH keys and new users are all persistence.",
+     "e_en": "Cron, systemd units, SSH keys and new users are all persistence.",
+     "e_ar": "cron وsystemd ومفاتيح SSH وحسابات جديدة كلها ثبات."
+    },
+    {
+     "q": "What is lateral movement?",
+     "q_en": "What is lateral movement?",
+     "q_ar": "الحركة الجانبية إيه؟",
+     "o": [
+      "Moving data to the cloud",
+      "Moving from one machine to another inside the network",
+      "Changing the password",
+      "Restarting a service"
+     ],
+     "o_en": [
+      "Moving data to the cloud",
+      "Moving from one machine to another inside the network",
+      "Changing the password",
+      "Restarting a service"
+     ],
+     "a": 1,
+     "e": "The first machine is a stepping stone, not the target.",
+     "e_en": "The first machine is a stepping stone, not the target.",
+     "e_ar": "الجهاز الأول وسيلة للوصول، مش الهدف."
+    },
+    {
+     "q": "What most often enables lateral movement?",
+     "q_en": "What most often enables lateral movement?",
+     "q_ar": "إيه أكتر حاجة بتسهّل الحركة الجانبية؟",
+     "o": [
+      "Long passwords",
+      "Reused credentials and flat networks",
+      "Slow patching only",
+      "Encrypted disks"
+     ],
+     "o_en": [
+      "Long passwords",
+      "Reused credentials and flat networks",
+      "Slow patching only",
+      "Encrypted disks"
+     ],
+     "a": 1,
+     "e": "Reuse plus a flat network lets one credential open many machines.",
+     "e_en": "Reuse plus a flat network lets one credential open many machines.",
+     "e_ar": "إعادة استخدام الكلمة مع شبكة مسطحة بتفتح أجهزة كتير."
+    },
+    {
+     "q": "When does exfiltration usually happen?",
+     "q_en": "When does exfiltration usually happen?",
+     "q_ar": "الإخراج بيحصل عادةً إمتى؟",
+     "o": [
+      "Before recon",
+      "Hours or days after entry",
+      "Only at login",
+      "During the scan"
+     ],
+     "o_en": [
+      "Before recon",
+      "Hours or days after entry",
+      "Only at login",
+      "During the scan"
+     ],
+     "a": 1,
+     "e": "There is a window to detect it, if anyone is watching.",
+     "e_en": "There is a window to detect it, if anyone is watching.",
+     "e_ar": "فيه نافذة لكشفه، لو فيه حد بيبص."
+    },
+    {
+     "q": "What does 'detect' add to defence?",
+     "q_en": "What does 'detect' add to defence?",
+     "q_ar": "الـdetect بيضيف إيه للدفاع؟",
+     "o": [
+      "Less exposure",
+      "Logs, alerts and a baseline",
+      "Longer passwords",
+      "Faster disks"
+     ],
+     "o_en": [
+      "Less exposure",
+      "Logs, alerts and a baseline",
+      "Longer passwords",
+      "Faster disks"
+     ],
+     "a": 1,
+     "e": "Detection turns an invisible intrusion into a visible one.",
+     "e_en": "Detection turns an invisible intrusion into a visible one.",
+     "e_ar": "الكشف بيحوّل الهجوم من خفي لظاهر."
+    },
+    {
+     "q": "Why is one defence layer not enough?",
+     "q_en": "Why is one defence layer not enough?",
+     "q_ar": "ليه طبقة دفاع واحدة مش كفاية؟",
+     "o": [
+      "It is expensive",
+      "It breaks and the attack continues unnoticed",
+      "It slows the site",
+      "It needs a licence"
+     ],
+     "o_en": [
+      "It is expensive",
+      "It breaks and the attack continues unnoticed",
+      "It slows the site",
+      "It needs a licence"
+     ],
+     "a": 1,
+     "e": "Layers cover each other's failure.",
+     "e_en": "Layers cover each other's failure.",
+     "e_ar": "الطبقات بتغطي فشل بعضها."
+    },
+    {
+     "q": "What is a common reason big breaches are found late?",
+     "q_en": "What is a common reason big breaches are found late?",
+     "q_ar": "إيه السبب الشائع لتأخر كشف الاختراقات الكبيرة؟",
+     "o": [
+      "The attack was invisible",
+      "Nobody was watching the logs",
+      "The attackers were insiders",
+      "The tools were new"
+     ],
+     "o_en": [
+      "The attack was invisible",
+      "Nobody was watching the logs",
+      "The attackers were insiders",
+      "The tools were new"
+     ],
+     "a": 1,
+     "e": "The signs were there; the monitoring was not.",
+     "e_en": "The signs were there; the monitoring was not.",
+     "e_ar": "الإشارات كانت موجودة، والمراقبة مش موجودة."
+    }
+   ]
+  }
+ ]
+}
