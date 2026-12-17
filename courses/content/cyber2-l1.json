@@ -1923,197 +1923,281 @@
    "ready": false,
    "read": [
     {
-     "h": "السجل إيه وليه أساسي",
+     "h": "logs: كل حاجة بتتسجل",
      "p": [
-      "السجل (log) سطر بيتكتب تلقائيًا كل ما يحصل حدث: دخول، فشل دخول، تشغيل خدمة، طلب ويب.",
-      "من غير سجلات، أي هجوم بيمر ومحدش بيعرف. السجل هو اللي بيحوّل «حاجة غريبة» لـ«حاجة مثبتة».",
-      "القاعدة: السجل لازم يكون مفعّل، محفوظ، ومحمي من التعديل."
-     ],
-     "src": "NIST SP 800-92, Guide to Computer Security Log Management"
+      "كل نظام بيسجّل اللي بيحصل فيه: مين دخل، وأنهي خدمة اشتغلت، وأنهي خطأ حصل.",
+      "journalctl لسجلات systemd، و/var/log للسجلات التقليدية، وكل ملف ليه نوع.",
+      "أول شرط في أي log إنه يكون فيه time. سجل من غير وقت مالوش قيمة في التحقيق."
+     ]
     },
     {
-     "h": "أنواع السجلات اللي بتهمك",
+     "h": "auth log: النجاح والفشل",
      "p": [
-      "سجل المصادقة (auth): مين دخل، ومن فين، ونجح ولا فشل.",
-      "سجل النظام: تشغيل الخدمات وأعطالها. سجل الويب: الطلبات والأخطاء. سجل الجدار الناري: الاتصالات المسموحة والمرفوضة.",
-      "كل نوع بيجاوب سؤال مختلف. التحقيق الحقيقي بيجمعهم مع بعض بالوقت."
-     ],
-     "src": "NIST SP 800-92, Guide to Computer Security Log Management"
+      "/var/log/wtmp فيه كل تسجيل دخول ناجح، وlast بيقراه. /var/log/btmp فيه المحاولات الفاشلة، وlastb بيقراه.",
+      "الملفين ملك root وutmp وبصلاحية 660، لأن اللي يعرف مين دخل امتى يعرف كتير.",
+      "عشرين محاولة فاشلة ورا بعض على نفس المستخدم = brute force."
+     ]
     },
     {
-     "h": "إيه اللي يتسجل ومدة الاحتفاظ",
+     "h": "من السجل للإشارة",
      "p": [
-      "سجّل: نجاح وفشل الدخول، تغيير الصلاحيات، تشغيل الخدمات، والأخطاء الحرجة.",
-      "مدة الاحتفاظ قرار: مدة قصيرة = مش هتلاقي أثر لما تحتاجه. مدة طويلة = مساحة وتكلفة.",
-      "المهم إنك تعرف المدة وتوثّقها، مش إنك تجمع كل حاجة للأبد."
-     ],
-     "src": "NIST SP 800-92, Guide to Computer Security Log Management"
+      "الطبيعي: نفس المستخدم في نفس الساعات من نفس المكان. غير الطبيعي: دخول 3 الفجر، أو من source IP غريب، أو فشل كتير وبعده نجاح.",
+      "التنبيه = فرق عن السلوك الطبيعي، مش حدث لوحده.",
+      "IDS بيراقب ويبلّغ، IPS بيوقف، وfail2ban بيحظر الـIP بعد عدد محاولات."
+     ]
     },
     {
-     "h": "علامات في السجل",
+     "h": "خمس خانات لكل سطر سجل",
      "p": [
-      "محاولات دخول فاشلة متكررة من نفس العنوان في وقت قصير: تخمين كلمات سر.",
-      "دخول ناجح من بلد أو عنوان غريب بعد محاولات فاشلة: مؤشر خطر عالي.",
-      "تغيير صلاحيات أو إنشاء مستخدم جديد في وقت غريب: لازم يتفسر."
-     ],
-     "src": "NIST SP 800-92, Guide to Computer Security Log Management — intrusion detection indicators"
-    },
-    {
-     "h": "حماية السجلات نفسها",
-     "p": [
-      "مهاجم شاطر بيمسح السجل بعد ما يدخل. لو السجل على نفس الجهاز بس، ممكن يضيع.",
-      "الحل: إرسال السجلات لجهاز تاني (centralized logging) في الوقت الحقيقي.",
-      "كمان: صلاحيات قراءة فقط للسجلات، وتوقيع أو checksum عشان تعرف لو اتعدّلت."
-     ],
-     "src": "NIST SP 800-92, Guide to Computer Security Log Management"
-    },
-    {
-     "h": "قراءة عملية",
-     "p": [
-      "ابدأ بالوقت: حدد الفترة اللي حصل فيها الحدث.",
-      "بعدها فلتر بنوع الحدث (فشل دخول، تغيير صلاحية) وشوف التكرار.",
-      "التحليل مش قراءة كل سطر — ده سؤال بتدوّر على إجابته في الأرقام."
-     ],
-     "src": "NIST SP 800-92, Guide to Computer Security Log Management"
+      "أي سطر سجل مفيد لازم يجاوب: time · user · source IP · action · result.",
+      "الخمسة مع بعض بيبقوا قصة كاملة تصلح للتحقيق.",
+      "الوقت بيتوحّد بـNTP، والسجل المهم بيتحفظ على جهاز تاني عشان المهاجم ميمسحهوش."
+     ]
     }
    ],
    "code": [
     {
-     "lang": "python",
-     "title": "يعدّ محاولات الدخول الفاشلة لكل عنوان",
-     "src": "# نموذج مبسّط لسجل auth\nLOG = '''\nJan 12 03:11:02 sshd: Failed password for root from 45.13.22.9\nJan 12 03:11:09 sshd: Failed password for root from 45.13.22.9\nJan 12 03:11:15 sshd: Failed password for admin from 45.13.22.9\nJan 12 03:12:40 sshd: Accepted password for ahmed from 192.168.1.7\nJan 12 03:13:01 sshd: Failed password for test from 45.13.22.9\n'''\n\nfrom collections import Counter\n\nfails = Counter()\nok = []\nfor line in LOG.strip().splitlines():\n    if 'Failed password' in line:\n        ip = line.split('from')[-1].strip()\n        fails[ip] += 1\n    elif 'Accepted password' in line:\n        ok.append(line)\n\nfor ip, n in fails.most_common():\n    mark = '  <-- مشبوه' if n >= 3 else ''\n    print(f'{ip}: {n} محاولة فاشلة{mark}')\n\nprint('\\nدخول ناجح:')\nfor l in ok:\n    print(' ', l)\n"
+     "lang": "terminal",
+     "title": "journalctl: سجل النظام",
+     "src": "$ journalctl -q -n 4 --no-pager\nNo journal files were opened due to insufficient permissions."
+    },
+    {
+     "lang": "terminal",
+     "title": "last: آخر عمليات الدخول",
+     "src": "$ last -n 3\nreboot   system boot  6.1.190+         Wed Dec 16 14:37   still running\nreboot   system boot  6.1.190+         Wed Dec 16 14:36   still running\n\nwtmp begins Wed Dec 16 14:36:53 2026\n$ who"
+    },
+    {
+     "lang": "terminal",
+     "title": "wtmp وbtmp وصلاحياتهم",
+     "src": "$ ls -l /var/log/wtmp /var/log/btmp\n-rw-rw----. 1 root utmp    0 Feb 17  2026 /var/log/btmp\n-rw-rw-r--. 1 root utmp 3072 Dec 16 14:37 /var/log/wtmp\n$ lastb -n 3 2>/dev/null | head -3"
     }
    ],
    "bullets": [
-    "السجل هو دليل الحدث — من غيره مفيش تحقيق.",
-    "auth log بيقول مين حاول يدخل ومن فين.",
-    "محاولات فاشلة متكررة من IP واحد = تخمين.",
-    "السجلات لازم تتبعت لجهاز تاني، وإلا المهاجم يمسحها.",
-    "التحليل بالأرقام والتكرار، مش بقراءة كل سطر."
+    "log = سجل بوقت · مين عمل إيه وامتى ومن فين",
+    "journalctl لسجلات systemd · /var/log للسجلات القديمة",
+    "/var/log/wtmp = تسجيل دخول ناجح · last بيقراه",
+    "/var/log/btmp = محاولات فاشلة · lastb بيقراه",
+    "wtmp وbtmp ملك root وutmp · الصلاحية 660",
+    "auth log = النجاح والفشل · أهم سجل في التحقيق",
+    "محاولات فاشلة كتير ورا بعض = brute force",
+    "فشل كتير وبعده نجاح = أخطر نمط",
+    "IDS بيراقب ويبلّغ · IPS بيوقف",
+    "fail2ban بيحظر الـIP بعد محاولات فاشلة",
+    "التنبيه = فرق عن السلوك الطبيعي · مش حدث لوحده",
+    "كل سجل لازم فيه time · user · source IP · action · result",
+    "NTP بيوحّد الوقت · من غيره السجل بلا قيمة",
+    "السجل نفسه بيتقفل · 600 · root بس",
+    "المهاجم بيمسح السجل · عشان كده بيتحفظ على جهاز تاني",
+    "إشارة واحدة مش دليل · النمط هو الدليل"
    ],
    "sum": [
-    "فعّل السجلات قبل ما تحتاجها.",
-    "حدد مدة احتفاظ واكتبها.",
-    "راقب فشل الدخول المتكرر.",
-    "centralized logging بيحمي الدليل.",
-    "السجل اللي مش محمي مش دليل."
+    "مفيش سجل = مفيش تحقيق",
+    "wtmp للنجاح · btmp للفشل",
+    "محاولات فاشلة كتير = brute force",
+    "IDS يراقب · IPS يوقف",
+    "خمس خانات: time · user · source · action · result",
+    "وقت موحّد بـNTP · وسجل محفوظ بره الجهاز"
    ],
    "terms": [
     [
      "log",
-     "سجل",
+     "السجل",
      "لوج",
-     "ملف أحداث بيتكتب تلقائيًا"
+     "ملف بيسجّل الأحداث بالوقت"
+    ],
+    [
+     "journalctl",
+     "أداة سجلات systemd",
+     "جورنال كونتيرول",
+     "بتقرا سجل النظام"
+    ],
+    [
+     "/var/log",
+     "مجلد السجلات",
+     "فار لوج",
+     "كل السجلات التقليدية"
+    ],
+    [
+     "wtmp",
+     "سجل الدخول الناجح",
+     "دبليو تي إم بي",
+     "last بيقراه"
+    ],
+    [
+     "btmp",
+     "سجل الفشل",
+     "بي تي إم بي",
+     "lastb بيقراه"
     ],
     [
      "auth log",
      "سجل المصادقة",
      "أوث لوج",
-     "سجل محاولات الدخول"
-    ],
-    [
-     "retention",
-     "مدة الاحتفاظ",
-     "ريتنشِن",
-     "قد إيه السجل بيفضل محفوظ"
-    ],
-    [
-     "centralized logging",
-     "تجميع السجلات",
-     "سينترالايزد لوجِنج",
-     "إرسال السجلات لجهاز مركزي"
-    ],
-    [
-     "indicator",
-     "مؤشر",
-     "إنديكيتَر",
-     "علامة بترجّح حدوث هجوم"
+     "النجاح والفشل"
     ],
     [
      "brute force",
-     "تخمين متكرر",
+     "تخمين بالقوة",
      "بروت فورس",
-     "محاولات كتير لتخمين كلمة السر"
+     "محاولات كتير ورا بعض"
     ],
     [
-     "integrity",
-     "سلامة",
-     "إنتِجرِتي",
-     "ضمان إن السجل ما اتعدّلش"
+     "IDS",
+     "نظام كشف التسلل",
+     "آي دي إس",
+     "بيراقب ويبلّغ"
     ],
     [
-     "baseline",
-     "خط الأساس",
-     "بيزلاين",
-     "السلوك الطبيعي اللي بتقارن بيه"
+     "IPS",
+     "نظام منع التسلل",
+     "آي بي إس",
+     "بيراقب ويوقف"
+    ],
+    [
+     "fail2ban",
+     "حظر المحاولات الفاشلة",
+     "فيل تو بان",
+     "بيحظر الـIP بعد محاولات"
+    ],
+    [
+     "NTP",
+     "تزامن الوقت",
+     "إن تي بي",
+     "بيوحّد الوقت على الأجهزة"
+    ],
+    [
+     "alert",
+     "التنبيه",
+     "أليرت",
+     "إشارة على فرق عن الطبيعي"
     ]
    ],
    "quiz": [
     {
-     "q": "أنفع فلتر أول في التحقيق في حادثة:",
+     "q": "Which file records failed login attempts?",
+     "q_en": "Which file records failed login attempts?",
+     "q_ar": "أنهي ملف فيه المحاولات الفاشلة؟",
      "o": [
-      "أسماء الملفات",
-      "المدى الزمني",
-      "الألوان",
-      "نسخة المتصفح"
+      "/var/log/wtmp",
+      "/var/log/btmp",
+      "/etc/passwd",
+      "/etc/shadow"
+     ],
+     "o_en": [
+      "/var/log/wtmp",
+      "/var/log/btmp",
+      "/etc/passwd",
+      "/etc/shadow"
      ],
      "a": 1,
-     "e": "الوقت بيضيّق البحث قبل أي حاجة."
+     "e": "btmp holds failed attempts and is read with lastb.",
+     "e_en": "btmp holds failed attempts and is read with lastb.",
+     "e_ar": "btmp فيه المحاولات الفاشلة · وlastb بيقراه."
     },
     {
-     "q": "محاولات دخول فاشلة كتير من IP واحد في وقت قصير معناها:",
+     "q": "Which command reads successful logins?",
+     "q_en": "Which command reads successful logins?",
+     "q_ar": "أنهي أمر بيقرا الدخول الناجح؟",
      "o": [
-      "سلوك طبيعي",
-      "محاولة brute force",
-      "فشل DNS",
-      "مشكلة في القرص"
+      "last",
+      "lastb",
+      "id",
+      "ps"
      ],
-     "a": 1,
-     "e": "التكرار السريع من نفس العنوان = تخمين."
+     "o_en": [
+      "last",
+      "lastb",
+      "id",
+      "ps"
+     ],
+     "a": 0,
+     "e": "last reads wtmp, which holds successful logins.",
+     "e_en": "last reads wtmp, which holds successful logins.",
+     "e_ar": "last بيقرا wtmp اللي فيه الدخول الناجح."
     },
     {
-     "q": "تجميع اللوجات في مكان واحد بيحميك من:",
+     "q": "Many failed logins then a success is?",
+     "q_en": "Many failed logins then a success is?",
+     "q_ar": "فشل كتير وبعده نجاح = ؟",
      "o": [
-      "الأقراص البطيئة",
-      "إن المهاجم يمسح اللوجات المحلية",
-      "كلمات السر الضعيفة",
-      "أخطاء DNS"
+      "Normal noise",
+      "A strong signal to investigate",
+      "A DNS problem",
+      "A firewall rule"
+     ],
+     "o_en": [
+      "Normal noise",
+      "A strong signal to investigate",
+      "A DNS problem",
+      "A firewall rule"
      ],
      "a": 1,
-     "e": "لو السجل متبعت لجهاز تاني، مسحه محليًا مش بيضيّع الدليل."
+     "e": "Repeated failures followed by success is one of the strongest signals.",
+     "e_en": "Repeated failures followed by success is one of the strongest signals.",
+     "e_ar": "فشل متكرر وبعده نجاح = أقوى المؤشرات."
     },
     {
-     "q": "دخول ناجح بعد محاولات فاشلة كتير من نفس الـ IP بيرجّح:",
+     "q": "What are the five fields of a useful log line?",
+     "q_en": "What are the five fields of a useful log line?",
+     "q_ar": "الخمس خانات في سطر السجل المفيد؟",
      "o": [
-      "مستخدم محظوظ",
-      "احتمال اختراق",
-      "باتش",
-      "نسخة احتياطية"
+      "time, user, source IP, action, result",
+      "user, password, email, phone, note",
+      "port, protocol, TTL, MAC, DNS",
+      "file, size, owner, group, mode"
      ],
-     "a": 1,
-     "e": "نمط كلاسيكي: تخمين نجح في الآخر."
+     "o_en": [
+      "time, user, source IP, action, result",
+      "user, password, email, phone, note",
+      "port, protocol, TTL, MAC, DNS",
+      "file, size, owner, group, mode"
+     ],
+     "a": 0,
+     "e": "Time, user, source IP, action and result tell the whole story.",
+     "e_en": "Time, user, source IP, action and result tell the whole story.",
+     "e_ar": "الوقت والمستخدم والمصدر والعمل والنتيجة."
     },
     {
-     "q": "مدة الاحتفاظ باللوجات لازم تكون:",
+     "q": "Why does NTP matter for logs?",
+     "q_en": "Why does NTP matter for logs?",
+     "q_ar": "ليه NTP مهم للسجلات؟",
      "o": [
-      "أقصر مدة ممكنة",
-      "محددة وموثقة",
-      "عشوائية",
-      "للأبد لكل اللوجات"
+      "It speeds up the system",
+      "It keeps one clock across machines so events line up",
+      "It encrypts the logs",
+      "It compresses the logs"
+     ],
+     "o_en": [
+      "It speeds up the system",
+      "It keeps one clock across machines so events line up",
+      "It encrypts the logs",
+      "It compresses the logs"
      ],
      "a": 1,
-     "e": "المهم إنها محددة وموثّقة حسب الحاجة."
+     "e": "Without a shared clock, events from different machines cannot be ordered.",
+     "e_en": "Without a shared clock, events from different machines cannot be ordered.",
+     "e_ar": "من غير وقت موحّد · مفيش ترتيب للأحداث."
     },
     {
-     "q": "أنهي نوع لوج بيسجل مين دخل؟",
+     "q": "What is the difference between IDS and IPS?",
+     "q_en": "What is the difference between IDS and IPS?",
+     "q_ar": "الفرق بين IDS وIPS؟",
      "o": [
-      "لوج الويب",
-      "لوج المصادقة (auth)",
-      "لوج الفايروول",
-      "لوج الكيرنل"
+      "IDS detects and alerts, IPS blocks",
+      "IDS blocks, IPS only logs",
+      "They are the same",
+      "IPS is a firewall rule"
      ],
-     "a": 1,
-     "e": "auth log هو سجل المصادقة."
+     "o_en": [
+      "IDS detects and alerts, IPS blocks",
+      "IDS blocks, IPS only logs",
+      "They are the same",
+      "IPS is a firewall rule"
+     ],
+     "a": 0,
+     "e": "IDS detects and alerts; IPS also blocks.",
+     "e_en": "IDS detects and alerts; IPS also blocks.",
+     "e_ar": "IDS بيكشف ويبلّغ · IPS بيوقف."
     }
    ]
   },
@@ -2125,188 +2209,252 @@
    "ready": false,
    "read": [
     {
-     "h": "أقل سطح هجوم",
+     "h": "hardening: أقل سطح ممكن",
      "p": [
-      "كل برنامج متثبّت، وكل خدمة شغالة، وكل بورت مفتوح — دول أبواب. التحصين معناه تقليل الأبواب لأقل عدد ممكن.",
-      "اسأل عن كل حاجة: محتاجها فعلًا؟ لو لأ، شيلها. الحاجة اللي مش موجودة مش بتتخترق.",
-      "ده أرخص وأقوى إجراء أمني، وقليل اللي بيعمله."
-     ],
-     "src": "NIST SP 800-123, Guide to General Server Security"
+      "التحصين مش برنامج، ده إعدادات: اقفل الخدمات اللي مش محتاجها، وحدّث البرامج، وأقل صلاحية، وسجّل كل حاجة.",
+      "كل port شغال هو باب. الخدمة اللي مش محتاجها لازم تتقفل.",
+      "مش عارف البورت ليه شغال؟ يبقى اقفله."
+     ]
     },
     {
-     "h": "التحديثات",
+     "h": "close what you do not need",
      "p": [
-      "معظم الاختراقات بتستغل ثغرات معروفة وليها تحديث من زمان.",
-      "حدّث النظام والحزم بانتظام، وحدّث التطبيقات كمان — مش بس نظام التشغيل.",
-      "لو التحديث بيكسر حاجة، اعمل اختبار على جهاز تاني الأول بدل ما تأجّله شهر."
-     ],
-     "src": "NIST SP 800-123, Guide to General Server Security"
+      "ss -tulpn بيوريك كل خدمة سامعة. لكل بورت اسأل: مين محتاجه؟",
+      "resolver على 53 وssh على 22 محتاجين، لكن rpcbind على 111 غالبًا مش محتاج.",
+      "خدمة قديمة أو مش محدّثة على بورت مفتوح = ثغرة جاهزة."
+     ]
     },
     {
-     "h": "إعداد SSH صح",
+     "h": "updates + permissions",
      "p": [
-      "SSH هو أشهر باب إدارة على لينكس. إعداده الغلط بيبقى دعوة مفتوحة.",
-      "استخدم مفاتيح بدل كلمات السر، وامنع دخول root مباشرة.",
-      "غيّر البورت وقلّل عدد المحاولات (MaxAuthTries) بيقللوا الضجيج، بس الأهم هو المفاتيح ومنع root."
-     ],
-     "src": "NIST SP 800-123, Guide to General Server Security — remote administration"
+      "/etc/shadow لازم 640 على root وshadow. ملفات الأسرار 600 مش 644.",
+      "ملفات SUID تتراجع كلها: find -perm -4000، وأي ملف مش معروف = باب خلفي محتمل.",
+      "إعدادات النظام بتفرق: ASLR (kernel.randomize_va_space = 2)، وip_forward = 0 على جهاز مش router."
+     ]
     },
     {
-     "h": "النسخ الاحتياطي واختبار الاسترجاع",
+     "h": "checklist",
      "p": [
-      "النسخة اللي مش متجرّبة مش نسخة. لازم تجرّب الاسترجاع فعليًا.",
-      "قاعدة 3-2-1: ثلاث نسخ، على وسيطين مختلفين، وواحدة بره الجهاز.",
-      "النسخة لازم تكون محمية كمان — لو المهاجم بيعرف يوصلها، بيمسحها."
-     ],
-     "src": "NIST SP 800-123, Guide to General Server Security — backup and recovery"
-    },
-    {
-     "h": "قائمة تحقق عملية",
-     "p": [
-      "شوف البورتات: ss -tulpn. شوف التحديثات المتاحة. شوف المستخدمين وصلاحياتهم.",
-      "راجع إعداد SSH. راجع صلاحيات المجلدات المهمة. راجع آخر نسخة احتياطية وامتى اتجرّبت.",
-      "سجّل نتيجة كل بند بتاريخ — عشان المرة الجاية تعرف إيه اللي اتغيّر."
-     ],
-     "src": "NIST SP 800-123, Guide to General Server Security"
+      "اقفل البورتات · حدّث البرامج · صلاحيات الملفات الحساسة · راجع SUID · مستخدم عادي بدل root · سجل شغال ووقت مظبوط.",
+      "وزوّد: ssh بمفتاح بدل password، وقفل دخول root.",
+      "وbackup بره الجهاز، ومتأكد إنه بترجع."
+     ]
     }
    ],
    "code": [
     {
-     "lang": "bash",
-     "title": "فحص سريع لحالة التحصين",
-     "src": "# البورتات السامعة\nsudo ss -tulpn\n\n# التحديثات المتاحة (ديبيان/أوبونتو)\nsudo apt update && apt list --upgradable\n\n# إعداد SSH: هل root مسموح؟ هل المفاتيح مفعّلة؟\nsudo sshd -T | grep -E 'permitrootlogin|passwordauthentication|maxauthtries'\n\n# آخر نسخة احتياطية ووقتها\nls -lt /var/backups | head -5\n"
+     "lang": "terminal",
+     "title": "البورتات السامعة على الجهاز",
+     "src": "$ ss -tulpn | awk \"NR>1{print \\$1, \\$2, \\$5}\" | head -5\nudp UNCONN 127.0.0.53:53\nudp UNCONN 0.0.0.0:111\nudp UNCONN 0.0.0.0:5353\nudp UNCONN 127.0.0.1:323\nudp UNCONN 0.0.0.0:60176"
+    },
+    {
+     "lang": "terminal",
+     "title": "إعدادات النظام: ip_forward وASLR",
+     "src": "$ sysctl net.ipv4.ip_forward kernel.randomize_va_space\nnet.ipv4.ip_forward = 0\nkernel.randomize_va_space = 2\n$ id\nuid=1000(sandbox) gid=1000(sandbox) groups=1000(sandbox)"
     }
    ],
    "bullets": [
-    "أقل عدد برامج وخدمات = أقل أبواب.",
-    "الثغرة المعروفة اللي متحدثتهاش هي اللي بتتخترق.",
-    "SSH: مفاتيح، ومنع root، ومحاولات محدودة.",
-    "نسخة مش متجرّبة = مش نسخة.",
-    "قائمة تحقق مكتوبة بتتحسن كل مرة."
+    "hardening = تقليل سطح الهجوم · مش تعقيد",
+    "كل port شغال = باب · اقفل اللي مش محتاجه",
+    "مش عارف البورت ليه شغال؟ اقفله",
+    "update بيسدّ الثغرات المعروفة",
+    "أقل خدمة شغالة = أقل attack surface",
+    "/etc/shadow = 640 · الـpassword hash مش مفتوح",
+    "/etc/sudoers = 440 · root بس",
+    "ملفات الأسرار = 600 · مش 644",
+    "SUID = find -perm -4000 · راجع كل ملف",
+    "ASLR = kernel.randomize_va_space = 2",
+    "ip_forward = 0 على جهاز مش router",
+    "مستخدم عادي للشغل · root للحاجات اللي محتاجاه بس",
+    "ssh بمفتاح بدل password · وقفل root login",
+    "log شغال ووقت مظبوط بـNTP",
+    "backup = نسخة بره الجهاز · ومتأكد إنها بترجع",
+    "الإعداد الافتراضي مش آمن · الأمان إعداد"
    ],
    "sum": [
-    "شيل اللي مش محتاجه.",
-    "حدّث النظام والتطبيقات.",
-    "اقفل SSH للجذر واستخدم مفاتيح.",
-    "3-2-1 للنسخ، وجرّب الاسترجاع.",
-    "سجّل الفحص بتاريخه."
+    "hardening = أقل خدمات · أحدث نسخ · أقل صلاحيات",
+    "كل بورت مفتوح = باب · واقفله لو مش محتاجه",
+    "الملفات الحساسة 600/640 · root بس",
+    "SUID وASLR وip_forward إعدادات بتتفحص",
+    "مستخدم عادي بدل root · sudo للحاجة بس",
+    "سجل شغال + backup بره الجهاز"
    ],
    "terms": [
     [
      "hardening",
-     "تحصين",
-     "هاردِنِنج",
-     "تقليل نقاط الضعف في النظام"
+     "تحصين النظام",
+     "هاردنينج",
+     "تقليل سطح الهجوم بإعدادات"
     ],
     [
      "attack surface",
      "سطح الهجوم",
      "أتاك سيرفِس",
-     "مجموع الأبواب المتاحة للمهاجم"
+     "كل باب مفتوح للمهاجم"
+    ],
+    [
+     "update",
+     "تحديث",
+     "أبديت",
+     "بيسدّ الثغرات المعروفة"
     ],
     [
      "patch",
-     "تحديث أمني",
+     "تصحيح",
      "باتش",
-     "إصلاح لثغرة معروفة"
+     "إصلاح ثغرة في برنامج"
     ],
     [
-     "SSH key",
-     "مفتاح SSH",
+     "ASLR",
+     "عشوائية الذاكرة",
+     "إيه إس إل آر",
+     "بيغيّر عنوان الذاكرة كل مرة"
+    ],
+    [
+     "ip_forward",
+     "تمرير الحزم",
+     "آي بي فوروورد",
+     "0 = مش router"
+    ],
+    [
+     "ssh key",
+     "مفتاح ssh",
      "إس إس إتش كي",
-     "بديل أقوى لكلمة السر"
+     "بديل أقوى من password"
     ],
     [
      "backup",
      "نسخة احتياطية",
      "باك أب",
-     "نسخة للاسترجاع عند الفقد"
-    ],
-    [
-     "restore test",
-     "اختبار استرجاع",
-     "ريستور تيست",
-     "التأكد إن النسخة بترجع فعلًا"
-    ],
-    [
-     "baseline",
-     "خط أساس",
-     "بيزلاين",
-     "الحالة الطبيعية اللي بتقارن بيها"
-    ],
-    [
-     "root login",
-     "دخول الجذر",
-     "روت لوجِن",
-     "دخول مباشر بصلاحيات كاملة"
+     "نسخة بره الجهاز"
     ]
    ],
    "quiz": [
     {
-     "q": "أقوى خطوة تحصين رخيصة:",
+     "q": "What is hardening?",
+     "q_en": "What is hardening?",
+     "q_ar": "التحصين يعني إيه؟",
      "o": [
-      "تغيير خلفية الشاشة",
-      "شيل الخدمات اللي مش محتاجها",
-      "زيادة المستخدمين",
-      "كلمات سر أطول بس"
+      "Installing antivirus",
+      "Reducing attack surface with settings",
+      "Encrypting the disk",
+      "Changing the IP address"
+     ],
+     "o_en": [
+      "Installing antivirus",
+      "Reducing attack surface with settings",
+      "Encrypting the disk",
+      "Changing the IP address"
      ],
      "a": 1,
-     "e": "الخدمة اللي مش موجودة مش بتتخترق."
+     "e": "Hardening is configuration: fewer services, updated software, least privilege, logging.",
+     "e_en": "Hardening is configuration: fewer services, updated software, least privilege, logging.",
+     "e_ar": "التحصين إعدادات: خدمات أقل ونسخ محدّثة وأقل صلاحية وسجل."
     },
     {
-     "q": "أغلب الاختراقات الناجحة بتستغل:",
+     "q": "You find a port open with an unknown service. What is right?",
+     "q_en": "You find a port open with an unknown service. What is right?",
+     "q_ar": "لقيت بورت مفتوح لخدمة مش عارفها · الصح إيه؟",
      "o": [
-      "ثغرات صفرية مش معروفة",
-      "ثغرات معروفة ومش متحدّثة (unpatched)",
-      "تشفير قوي",
-      "فايروول"
+      "Leave it open",
+      "Identify the service and close it if not needed",
+      "Open more ports",
+      "Change the port number"
+     ],
+     "o_en": [
+      "Leave it open",
+      "Identify the service and close it if not needed",
+      "Open more ports",
+      "Change the port number"
      ],
      "a": 1,
-     "e": "ثغرات معروفة وليها تحديث متسطّبش."
+     "e": "Unknown open ports are attack surface; identify and close.",
+     "e_en": "Unknown open ports are attack surface; identify and close.",
+     "e_ar": "البورت المجهول سطح هجوم · اعرفه واقفله."
     },
     {
-     "q": "بالنسبة لـ SSH المفروض:",
+     "q": "Which permission should /etc/shadow have?",
+     "q_en": "Which permission should /etc/shadow have?",
+     "q_ar": "/etc/shadow المفروض صلاحيته إيه؟",
      "o": [
-      "تسمح بدخول root",
-      "تستخدم مفاتيح وتوقف دخول root",
-      "تشارك كلمة سر واحدة",
-      "تفتحه للعالم كله"
+      "644",
+      "640",
+      "777",
+      "755"
+     ],
+     "o_en": [
+      "644",
+      "640",
+      "777",
+      "755"
      ],
      "a": 1,
-     "e": "مفاتيح + منع root = إعداد أساسي."
+     "e": "/etc/shadow must be 640, owned by root:shadow.",
+     "e_en": "/etc/shadow must be 640, owned by root:shadow.",
+     "e_ar": "640 · مالك root ومجموعة shadow."
     },
     {
-     "q": "قاعدة 3-2-1 معناها:",
+     "q": "What does ASLR do?",
+     "q_en": "What does ASLR do?",
+     "q_ar": "الـ ASLR بيعمل إيه؟",
      "o": [
-      "٣ مستخدمين، ٢ كلمة سر، ١ أدمن",
-      "٣ نسخ، ٢ أنواع وسائط، ١ بره المكان",
-      "٣ سيرفرات، ٢ شبكات، ١ فايروول",
-      "٣ لوجات، ٢ يوم، ١ تنبيه"
+      "Randomizes memory addresses",
+      "Blocks all ports",
+      "Encrypts passwords",
+      "Logs every command"
      ],
-     "a": 1,
-     "e": "ثلاث نسخ على وسيطين، واحدة بره الموقع."
-    },
-    {
-     "q": "النسخة الاحتياطية اللي متجربتش:",
-     "o": [
-      "كفاية",
-      "مش نسخة احتياطية",
-      "أسرع",
-      "مشفّرة"
-     ],
-     "a": 1,
-     "e": "الاسترجاع هو اللي بيثبت إنها نسخة."
-    },
-    {
-     "q": "أنهي أمر بيعرض البورتات اللي بتستقبل؟",
-     "o": [
-      "ss -tulpn",
-      "chmod 777",
-      "apt update",
-      "ls -la"
+     "o_en": [
+      "Randomizes memory addresses",
+      "Blocks all ports",
+      "Encrypts passwords",
+      "Logs every command"
      ],
      "a": 0,
-     "e": "ss -tulpn بيعرض البورتات السامعة."
+     "e": "ASLR randomizes memory layout, which makes exploits harder.",
+     "e_en": "ASLR randomizes memory layout, which makes exploits harder.",
+     "e_ar": "بيغيّر عنوان الذاكرة عشان يصعّب الاستغلال."
+    },
+    {
+     "q": "Which is better for ssh?",
+     "q_en": "Which is better for ssh?",
+     "q_ar": "الأفضل لـssh؟",
+     "o": [
+      "Password login as root",
+      "Key-based login with root login disabled",
+      "Telnet",
+      "A shared password"
+     ],
+     "o_en": [
+      "Password login as root",
+      "Key-based login with root login disabled",
+      "Telnet",
+      "A shared password"
+     ],
+     "a": 1,
+     "e": "Keys plus no root login is the standard hardening for ssh.",
+     "e_en": "Keys plus no root login is the standard hardening for ssh.",
+     "e_ar": "مفتاح بدل password · وقفل دخول root."
+    },
+    {
+     "q": "A backup that has never been restored is?",
+     "q_en": "A backup that has never been restored is?",
+     "q_ar": "نسخة احتياطية متجربتش ترجع · إيه حكمها؟",
+     "o": [
+      "Definitely safe",
+      "Unverified, so it is not a backup yet",
+      "Faster",
+      "Encrypted"
+     ],
+     "o_en": [
+      "Definitely safe",
+      "Unverified, so it is not a backup yet",
+      "Faster",
+      "Encrypted"
+     ],
+     "a": 1,
+     "e": "An untested backup is unverified: you do not know it can restore.",
+     "e_en": "An untested backup is unverified: you do not know it can restore.",
+     "e_ar": "نسخة متجربتش = مش متأكد إنها بترجع."
     }
    ]
   },
@@ -2318,197 +2466,295 @@
    "ready": false,
    "read": [
     {
-     "h": "الجدار الناري إيه",
+     "h": "firewall: فلتر على البوابات",
      "p": [
-      "الجدار الناري بيفلتر الترافيك عند حدود الشبكة: يسمح أو يمنع حسب قواعد.",
-      "القرار بيتم على خمسة حاجات: عنوان المصدر، عنوان الوجهة، البورت، البروتوكول، والحالة.",
-      "الجدار الناري مش بديل عن تحصين الأجهزة — هو طبقة واحدة في الدفاع."
-     ],
-     "src": "NIST SP 800-41 Rev.1, Guidelines on Firewalls and Firewall Policy"
+      "الـ firewall بيشوف كل حزمة داخلة وخارجة، وبيقرر يسمح أو يرفض، قبل ما الخدمة تشوف الحزمة.",
+      "القواعد على مستوى النظام، وتعديلها محتاج root.",
+      "الجدار بيفلتر مش بيصلّح: خدمة قديمة فيها ثغرة، الجدار مش هينقذك."
+     ]
     },
     {
-     "h": "أنواعه",
+     "h": "default deny + allow list",
      "p": [
-      "بسيط (stateless): بيفحص كل حزمة لوحدها من غير ذاكرة.",
-      "stateful: بيفتكر حالة الاتصال، فبيرد على الاتصالات الخارجة تلقائيًا من غير قاعدة لكل رد.",
-      "الحديث (NGFW) بيضيف فحص للتطبيقات وكشف تهديدات — لكن الفكرة الأساسية واحدة: قواعد وسياسة."
-     ],
-     "src": "NIST SP 800-41 Rev.1, Guidelines on Firewalls and Firewall Policy"
+      "السياسة الصح: default deny، يعني أي حاجة مش مسموحة صراحةً مرفوضة.",
+      "بعدها allow للحاجات اللي محتاجها بس: 443 و22 و53.",
+      "allow list أقوى من deny list، لأن الـdeny list بتفضل ناقصة."
+     ]
     },
     {
-     "h": "السياسة: امنع الأول",
+     "h": "stateful: الحالة بتتتبع",
      "p": [
-      "القاعدة الأساسية: امنع كل حاجة، واسمح باللي محتاجه بس. العكس (اسمح بالكل وامنع بعضه) بيبقى ثقوب.",
-      "كل قاعدة لازم ليها سبب ومكتوبة: مين محتاج إيه، وليه، ومن إمتى.",
-      "راجع القواعد دوريًا — القاعدة القديمة اللي محدش فاكرها باب مفتوح."
-     ],
-     "src": "NIST SP 800-41 Rev.1, Guidelines on Firewalls and Firewall Policy"
+      "الجدار الحديث stateful: بيتتبّع حالة كل اتصال.",
+      "NEW أول حزمة · ESTABLISHED اتصال شغال · RELATED تابع · INVALID مش منطقي.",
+      "لما تسمح بـestablished، الرد بيعدّي من غير قاعدة جديدة."
+     ]
     },
     {
-     "h": "قواعد عملية",
+     "h": "VPN: نفق مشفّر",
      "p": [
-      "اسمح بـSSH من عناوين محددة بس، مش من الإنترنت كله.",
-      "اسمح بـ٤٤٣ للعالم لو الموقع عام، وامنع الباقي.",
-      "سجّل الترافيك المرفوض — ده أول مكان تدور فيه لما تحس بمشكلة."
-     ],
-     "src": "NIST SP 800-41 Rev.1, Guidelines on Firewalls and Firewall Policy"
+      "الـ VPN بيفتح نفق مشفّر من جهازك للسيرفر، وكل الترافيك بيمشي جوه النفق.",
+      "الشبكة المحلية بتشوف حزم مشفّرة، ومش شايفة المحتوى ولا الـ DNS.",
+      "بس الـVPN مش بيخليك مجهول، ولا بيحميك من ملف خبيث نزّلته."
+     ]
     },
     {
-     "h": "DMZ والمناطق",
+     "h": "checklist",
      "p": [
-      "تقسيم الشبكة لمناطق بيقلل الأثر: منطقة للخدمات العامة (DMZ)، ومنطقة داخلية، ومنطقة إدارة.",
-      "لو خدمة في DMZ اتخترقت، الوصول للداخلية بيفضل مقيّد بقواعد.",
-      "ده نفس مبدأ least privilege، بس على الشبكة."
-     ],
-     "src": "NIST SP 800-41 Rev.1, Guidelines on Firewalls and Firewall Policy — firewall architectures"
-    },
-    {
-     "h": "VPN: النفق المشفّر",
-     "p": [
-      "VPN بيعمل نفق مشفّر بين جهازك وشبكة تانية، فترافيكك يبان كأنه جوه الشبكة.",
-      "نوعين: remote access (جهاز فردي للشبكة) وsite-to-site (بين مكتبين).",
-      "VPN بيحمي من التنصت على الطريق، بس مش بيحميك من موقع مزيّف ولا من جهازك نفسه."
-     ],
-     "src": "NIST SP 800-41 Rev.1, Guidelines on Firewalls and Firewall Policy — VPN and perimeter security"
+      "default deny للداخل · allow 443 و22 · allow established · سجّل المرفوض · VPN على public wifi · راجع القواعد كل فترة.",
+      "القواعد على root، ولازم تتسجل.",
+      "أقل قواعد · أوضح نتيجة."
+     ]
     }
    ],
    "code": [
     {
-     "lang": "bash",
-     "title": "قواعد جدار ناري بسيطة (nftables)",
-     "src": "# سياسة: امنع كل حاجة داخلة، اسمح بالخارج\nnft add table inet filter\nnft add chain inet filter input { type filter hook input priority 0 \\; policy drop \\; }\n\n# اسمح بالاتصالات اللي بدأناها\nnft add rule inet filter input ct state established,related accept\nnft add rule inet filter input iif lo accept\n\n# SSH من شبكة الإدارة بس\nnft add rule inet filter input ip saddr 192.168.1.0/24 tcp dport 22 accept\n\n# الويب للعالم\nnft add rule inet filter input tcp dport 443 accept\n\n# سجّل المرفوض\nnft add rule inet filter input log prefix \\\"DROP: \\\" drop\n\nnft list ruleset\n"
+     "lang": "terminal",
+     "title": "قراءة القواعد محتاجة root",
+     "src": "$ iptables -L -n 2>&1 | head -4\niptables v1.8.7 (nf_tables): Could not fetch rule set generation id: Permission denied (you must be root)\n\n$ nft list ruleset 2>&1 | head -4\nOperation not permitted (you must be root)"
+    },
+    {
+     "lang": "terminal",
+     "title": "مسار الشبكة على الجهاز",
+     "src": "$ ip route\ndefault via 169.254.0.22 dev eth0 \n169.254.0.20/30 dev eth0 proto kernel scope link src 169.254.0.21 \n$ cat /etc/resolv.conf | grep -v \"^#\"\nnameserver 8.8.8.8"
+    },
+    {
+     "lang": "terminal",
+     "title": "نفق مشفّر: TLS باختصار",
+     "src": "$ sh brief.sh\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: CN = example.com\nHash used: SHA256\nSignature type: ECDSA"
     }
    ],
    "bullets": [
-    "الجدار الناري بيفلتر عند الحدود بقواعد.",
-    "stateful بيفتكر الاتصال، stateless لأ.",
-    "السياسة الصح: امنع الكل واسمح باللازم.",
-    "المناطق (DMZ) بتحد من انتشار الاختراق.",
-    "VPN بيشفّر الطريق، مش بيصلّح الثقة."
+    "firewall = فلتر على الحزم · قبل ما الخدمة تشوفها",
+    "default deny = كل حاجة مرفوضة إلا اللي مسموحة صراحةً",
+    "allow list أقوى من deny list",
+    "كل قاعدة ليها اتجاه · in أو out",
+    "stateful = بيتتبّع حالة الاتصال",
+    "NEW · ESTABLISHED · RELATED · INVALID",
+    "allow established = الرد يعدّي من غير ما تفتح باب",
+    "الجدار مش بديل عن update · بيفلتر مش بيصلّح",
+    "nft list ruleset · القواعد على root بس",
+    "VPN = نفق مشفّر لكل الترافيك",
+    "VPN بيحمي المحتوى على الشبكة المحلية · مش الوجهة",
+    "VPN مش بيخليك مجهول · ومش بيحمي من ملف خبيث",
+    "على public wifi · VPN أو hotspot",
+    "ss -tan state established = الاتصالات المفتوحة دلوقتي",
+    "كل اتصال خارجي غريب = مؤشر يستحق الفحص",
+    "القواعد تتسجل · والمرفوض يتسجل كمان"
    ],
    "sum": [
-    "القاعدة الافتراضية هي أهم قرار في الجدار الناري.",
-    "كل قاعدة مفتوحة محتاجة سبب مكتوب.",
-    "سجل المرفوض = أداة تشخيص.",
-    "التقسيم بيقلل الأثر.",
-    "VPN طبقة حماية للطريق، مش للطرفين."
+    "default deny · وبعدها allow للحاجة بس",
+    "stateful بيسمح بالرد من غير باب مفتوح",
+    "الجدار بيفلتر · مش بيصلّح · التحديث مكمل له",
+    "VPN = نفق مشفّر · مش إخفاء هوية",
+    "القواعد على root · ومسجّلة",
+    "أقل قواعد · أوضح نتيجة"
    ],
    "terms": [
     [
      "firewall",
-     "جدار ناري",
+     "الجدار الناري",
      "فايروول",
-     "بيفلتر الترافيك بقواعد"
+     "بيفلتر الحزم قبل الخدمة"
     ],
     [
      "rule",
      "قاعدة",
      "رول",
-     "شرط ونتيجة للفلترة"
-    ],
-    [
-     "stateful",
-     "بيتابع الحالة",
-     "ستيتفُل",
-     "بيفتكر حالة الاتصال"
+     "قرار allow أو deny"
     ],
     [
      "default deny",
-     "منع افتراضي",
+     "الرفض الافتراضي",
      "ديفولت ديناي",
-     "كل حاجة ممنوعة إلا المسموح صراحة"
+     "كل حاجة مرفوضة إلا المسموح"
     ],
     [
-     "DMZ",
-     "منطقة معزولة",
-     "دي إم زد",
-     "منطقة للخدمات العامة معزولة عن الداخل"
+     "allow list",
+     "قايمة المسموح",
+     "ألو ليست",
+     "بتسمح باللي محتاجه بس"
+    ],
+    [
+     "stateful",
+     "بتتبّع الحالة",
+     "ستيتفول",
+     "بيتتبّع حالة كل اتصال"
+    ],
+    [
+     "NEW",
+     "اتصال جديد",
+     "نيو",
+     "أول حزمة"
+    ],
+    [
+     "ESTABLISHED",
+     "اتصال قائم",
+     "إستابليشد",
+     "اتصال شغال"
+    ],
+    [
+     "RELATED",
+     "اتصال تابع",
+     "ريلِتِد",
+     "تابع لاتصال موجود"
+    ],
+    [
+     "INVALID",
+     "غير صالح",
+     "إنڤالِد",
+     "حزمة مش منطقية"
+    ],
+    [
+     "nft",
+     "أداة القواعد",
+     "إن إف تي",
+     "بتقرا وتكتب قواعد الجدار"
     ],
     [
      "VPN",
-     "شبكة خاصة افتراضية",
+     "الشبكة الخاصة الافتراضية",
      "في بي إن",
-     "نفق مشفّر بين جهازك وشبكة"
+     "نفق مشفّر لكل الترافيك"
     ],
     [
      "tunnel",
-     "نفق",
-     "تَناَل",
-     "المسار المشفّر اللي بيمشي فيه الترافيك"
+     "النفق",
+     "تَنِل",
+     "المسار المشفّر بينك وبين السيرفر"
     ],
     [
-     "ingress",
-     "داخل",
-     "إن جرس",
-     "الترافيك الداخل للشبكة"
+     "IPsec",
+     "بروتوكول VPN",
+     "آي بي سيك",
+     "تشفير على مستوى الشبكة"
     ]
    ],
    "quiz": [
     {
-     "q": "أأمن سياسة افتراضية للفايروول:",
+     "q": "What is the right default policy for a firewall?",
+     "q_en": "What is the right default policy for a firewall?",
+     "q_ar": "السياسة الافتراضية الصح للجدار؟",
      "o": [
-      "اسمح بكل حاجة",
-      "ارفض كل حاجة واسمح باللي محتاجه بس",
-      "اسمح بـ HTTP بس",
-      "اقفل الـ IPs السيئة المعروفة بس"
+      "Default allow",
+      "Default deny",
+      "Allow everything on 22",
+      "No rules"
+     ],
+     "o_en": [
+      "Default allow",
+      "Default deny",
+      "Allow everything on 22",
+      "No rules"
      ],
      "a": 1,
-     "e": "deny by default مع استثناءات محددة."
+     "e": "Default deny: everything is blocked unless explicitly allowed.",
+     "e_en": "Default deny: everything is blocked unless explicitly allowed.",
+     "e_ar": "default deny · كل حاجة مرفوضة إلا المسموح صراحةً."
     },
     {
-     "q": "الفايروول الـ stateful:",
+     "q": "Why is an allow list stronger than a deny list?",
+     "q_en": "Why is an allow list stronger than a deny list?",
+     "q_ar": "ليه allow list أقوى من deny list؟",
      "o": [
-      "بينسى الاتصالات",
-      "بيتتبع حالة الاتصال",
-      "بيعد الحزم بس",
-      "بيشفّر الترافيك"
+      "It is faster",
+      "A deny list is always incomplete",
+      "It needs no root",
+      "It blocks DNS"
+     ],
+     "o_en": [
+      "It is faster",
+      "A deny list is always incomplete",
+      "It needs no root",
+      "It blocks DNS"
      ],
      "a": 1,
-     "e": "بيتابع حالة الاتصال ويسمح بالردود تلقائيًا."
+     "e": "A deny list tries to enumerate everything bad, so it stays incomplete.",
+     "e_en": "A deny list tries to enumerate everything bad, so it stays incomplete.",
+     "e_ar": "deny list بتحاول تحصر كل الوحش · فبتفضل ناقصة."
     },
     {
-     "q": "الـ DMZ بتستخدم عشان:",
+     "q": "What does ESTABLISHED allow?",
+     "q_en": "What does ESTABLISHED allow?",
+     "q_ar": "ESTABLISHED بتسمح بإيه؟",
      "o": [
-      "تسرّع DNS",
-      "تعزل الخدمات المفتوحة للعامة",
-      "تخزن النسخ الاحتياطية",
-      "تستبدل الـ VPN"
+      "New inbound connections",
+      "Replies on connections that already exist",
+      "Any port",
+      "DNS only"
+     ],
+     "o_en": [
+      "New inbound connections",
+      "Replies on connections that already exist",
+      "Any port",
+      "DNS only"
      ],
      "a": 1,
-     "e": "عزل الخدمات العامة عن الشبكة الداخلية."
+     "e": "Allowing established lets replies through without opening a new door.",
+     "e_en": "Allowing established lets replies through without opening a new door.",
+     "e_ar": "بتسمح بالرد على اتصال موجود من غير باب جديد."
     },
     {
-     "q": "الـ VPN بيحمي:",
+     "q": "A firewall protects you from?",
+     "q_en": "A firewall protects you from?",
+     "q_ar": "الجدار الناري بيحميك من إيه؟",
      "o": [
-      "من التصيّد",
-      "الترافيك في الطريق من التنصت",
-      "جهازك من البرمجيات الخبيثة",
-      "من كلمات السر الضعيفة"
+      "A vulnerable service you run",
+      "Unwanted inbound traffic",
+      "A downloaded malware file",
+      "Weak passwords"
+     ],
+     "o_en": [
+      "A vulnerable service you run",
+      "Unwanted inbound traffic",
+      "A downloaded malware file",
+      "Weak passwords"
      ],
      "a": 1,
-     "e": "بيشفّر الطريق، مش بيحمي من موقع مزيّف."
+     "e": "The firewall filters traffic; it does not fix a vulnerable service or malware.",
+     "e_en": "The firewall filters traffic; it does not fix a vulnerable service or malware.",
+     "e_ar": "بيفلتر الترافيك · مش بيصلّح خدمة فيها ثغرة."
     },
     {
-     "q": "تسجيل الترافيك المرفوض بيساعد في:",
+     "q": "What does a VPN actually give you?",
+     "q_en": "What does a VPN actually give you?",
+     "q_ar": "الـVPN بيديك إيه فعليًا؟",
      "o": [
-      "تصفح أسرع",
-      "التشخيص والاكتشاف",
-      "CPU أقل",
-      "جرافيك أحسن"
+      "Anonymity",
+      "An encrypted tunnel for your traffic",
+      "Antivirus",
+      "Faster internet"
+     ],
+     "o_en": [
+      "Anonymity",
+      "An encrypted tunnel for your traffic",
+      "Antivirus",
+      "Faster internet"
      ],
      "a": 1,
-     "e": "سجل المرفوض بيكشف محاولات ومشاكل الاتصال."
+     "e": "A VPN gives an encrypted tunnel; it is not anonymity and not device protection.",
+     "e_en": "A VPN gives an encrypted tunnel; it is not anonymity and not device protection.",
+     "e_ar": "نفق مشفّر · مش إخفاء هوية ولا حماية جهاز."
     },
     {
-     "q": "قاعدة فايروول قديمة محدش فاكرها:",
+     "q": "Where do firewall rules live and who can change them?",
+     "q_en": "Where do firewall rules live and who can change them?",
+     "q_ar": "القواعد فين ومين يغيّرها؟",
      "o": [
-      "مش مضرة",
-      "ممكن تكون باب مفتوح",
-      "مطلوبة",
-      "مشفّرة"
+      "In /etc/passwd, any user",
+      "On the system level, root only",
+      "In DNS, the resolver",
+      "In the browser"
+     ],
+     "o_en": [
+      "In /etc/passwd, any user",
+      "On the system level, root only",
+      "In DNS, the resolver",
+      "In the browser"
      ],
      "a": 1,
-     "e": "قاعدة قديمة = باب مفتوح منسي."
+     "e": "Firewall rules are system-level and need root.",
+     "e_en": "Firewall rules are system-level and need root.",
+     "e_ar": "القواعد على مستوى النظام · وتعديلها محتاج root."
     }
    ]
   }
