@@ -3483,22 +3483,34 @@
    "n": 7,
    "t": "ثيفينين ونورتون ونقل أقصى قدرة",
    "d": "محاضرة 6 · تحوّل أي دايرة معقدة لمصدر + مقاومة، وتحسب امتى الحمل بياخد أقصى قدرة.",
-   "dur": "4:59",
+   "dur": "5:16",
    "ready": true,
    "v": "media/uni/semi/l6.mp4",
    "poster": "media/uni/semi/l6.jpg",
    "cc": "media/uni/semi/l6.vtt",
    "thumb": "media/uni/semi/l6.jpg",
    "bullets": [
-    "VTH = جهد الدائرة المفتوحة.",
-    "RTH: اقفل المصادر المستقلة (أو مصدر اختبار لو فيه تابع).",
-    "IN = تيار القصر، وRN = RTH.",
-    "أقصى قدرة عند RL = RTH، وPmax = VTH²/4RTH.",
-    "عند أقصى قدرة الكفاءة 50%."
+    "Thevenin: any linear two-terminal circuit = a voltage source VTH in series with RTH.",
+    "VTH is the open-circuit voltage across the terminals.",
+    "RTH is the input resistance at the terminals with all independent sources turned off.",
+    "Case 1 (no dependent sources): RTH is the resistance looking into a-b with the sources off.",
+    "Case 2 (dependent sources present): keep them on, apply a test source, RTH = v₀ / i₀.",
+    "Fig. 4.27: VTH = 12(0.5 + 2) = 30 V; IL = VTH / (RTH + RL) = 1.5, 0.75 and 0.5 A for 6, 16 and 36 Ω.",
+    "Norton: any linear two-terminal circuit = a current source IN in parallel with RN.",
+    "IN is the short-circuit current through the terminals; RN = RTH.",
+    "VTH = IN × RN, so the two equivalents convert into each other.",
+    "Fig. 4.39: RN found like RTH; IN is the current through the short across a-b.",
+    "IN can also be found as VTH / RN.",
+    "Maximum power transfer: P = i²RL = (VTH / (RTH + RL))² RL.",
+    "Maximum power is delivered when RL = RTH.",
+    "Then Pmax = VTH² / (4 RTH); in Fig. 4.50, RL = 9 Ω."
    ],
    "sum": [
-    "ثيفينين: VTH (جهد الدائرة المفتوحة) وRTH (المقاومة المكافئة بعد إقفال المصادر المستقلة) بيمثلوا أي دايرة خطية.",
-    "ونورتون نفس الحقيقة بمصدر تيار IN على التوازي مع RN = RTH، وأقصى قدرة للحمل عند RL = RTH."
+    "ثيفينين: مصدر جهد VTH على توالي مع RTH.",
+    "VTH جهد الدايرة المفتوحة، وRTH المقاومة والمصادر مقفولة.",
+    "المصدر التابع مبيتقفلش، وفي الحالة دي بنقيس RTH = v0/i0.",
+    "نورتون: IN تيار القصر على توازي مع RN، وRN = RTH، وVTH = IN RN.",
+    "أقصى قدرة لما RL = RTH، والقدرة القصوى VTH² على ٤ RTH."
    ],
    "terms": [
     [
@@ -3569,91 +3581,208 @@
    ],
    "quiz": [
     {
-     "q": "RTH بتتحسب إزاي لو مفيش مصادر تابعة؟",
+     "q": "Thevenin’s equivalent of a linear two-terminal circuit is:",
+     "q_ar": "مكافئ ثيفينين عبارة عن إيه؟",
      "o": [
-      "تقفل المصادر المستقلة وتحسب المقاومة المكافئة",
-      "تقيس جهد الدائرة المفتوحة",
-      "تقيس تيار القصر",
-      "تجمع كل المقاومات"
+      "VTH in series with RTH",
+      "IN in parallel with RN",
+      "a current source in series with a resistor",
+      "only a resistor"
      ],
      "a": 0,
-     "why": "جهد=سلك وتيار=قطع، وبعدها مقاومة مكافئة."
+     "e": "A voltage source in series with a resistance.",
+     "e_ar": "مصدر جهد على توالي مع مقاومة.",
+     "q_en": "Thevenin’s equivalent of a linear two-terminal circuit is:",
+     "o_en": [
+      "VTH in series with RTH",
+      "IN in parallel with RN",
+      "a current source in series with a resistor",
+      "only a resistor"
+     ],
+     "e_en": "A voltage source in series with a resistance.",
+     "why": "A voltage source in series with a resistance."
     },
     {
-     "q": "علاقة RN بـ RTH إيه؟",
+     "q": "VTH is:",
+     "q_ar": "VTH هي إيه؟",
      "o": [
-      "RN = RTH",
-      "RN = 1/RTH",
-      "RN = VTH/IN²",
-      "مفيش علاقة"
+      "the open-circuit voltage at the terminals",
+      "the short-circuit current",
+      "the resistance with sources off",
+      "the load voltage"
      ],
      "a": 0,
-     "why": "نورتون وثيفينين نفس الدايرة بشكلين."
+     "e": "Measured with the terminals open.",
+     "e_ar": "بتتقاس والطرفين مفتوحين.",
+     "q_en": "VTH is:",
+     "o_en": [
+      "the open-circuit voltage at the terminals",
+      "the short-circuit current",
+      "the resistance with sources off",
+      "the load voltage"
+     ],
+     "e_en": "Measured with the terminals open.",
+     "why": "Measured with the terminals open."
     },
     {
-     "q": "أقصى قدرة للحمل امتى؟",
+     "q": "With dependent sources present, RTH is found by:",
+     "q_ar": "لو فيه مصادر تابعة، RTH بتتجاب إزاي؟",
      "o": [
-      "لما RL = RTH",
-      "لما RL أكبر ما يمكن",
-      "لما RL = 0",
-      "لما RL = 2RTH"
+      "applying a test source and using RTH = v₀/i₀",
+      "turning the dependent sources off",
+      "shorting the terminals",
+      "using only the resistor values"
      ],
      "a": 0,
-     "why": "أقصى نقل قدرة عند تساوي الحمل مع مقاومة المصدر."
+     "e": "Dependent sources stay on; a test source gives the ratio.",
+     "e_ar": "التابعة بتفضل، وبنقيس النسبة.",
+     "q_en": "With dependent sources present, RTH is found by:",
+     "o_en": [
+      "applying a test source and using RTH = v₀/i₀",
+      "turning the dependent sources off",
+      "shorting the terminals",
+      "using only the resistor values"
+     ],
+     "e_en": "Dependent sources stay on; a test source gives the ratio.",
+     "why": "Dependent sources stay on; a test source gives the ratio."
     },
     {
-     "q": "IN في نورتون بتساوي إيه؟",
+     "q": "IN in the Norton equivalent is:",
+     "q_ar": "IN في مكافئ نورتون هي إيه؟",
      "o": [
-      "تيار القصر بين الطرفين",
-      "جهد الدائرة المفتوحة",
-      "تيار الحمل",
-      "صفر"
+      "the short-circuit current through the terminals",
+      "the open-circuit voltage",
+      "equal to RTH",
+      "the load current"
      ],
      "a": 0,
-     "why": "نورتون مصدر تيار قيمته تيار القصر."
+     "e": "It is the current through a short across the terminals.",
+     "e_ar": "تيار القصر بين الطرفين.",
+     "q_en": "IN in the Norton equivalent is:",
+     "o_en": [
+      "the short-circuit current through the terminals",
+      "the open-circuit voltage",
+      "equal to RTH",
+      "the load current"
+     ],
+     "e_en": "It is the current through a short across the terminals.",
+     "why": "It is the current through a short across the terminals."
     },
     {
-     "q": "عند أقصى قدرة، كفاءة النقل كام؟",
+     "q": "The relation between the two equivalents is:",
+     "q_ar": "العلاقة بين المكافئين؟",
      "o": [
-      "50%",
-      "100%",
-      "75%",
-      "25%"
+      "VTH = IN × RN",
+      "VTH = IN / RN",
+      "IN = VTH × RN",
+      "RN = 2 RTH"
      ],
      "a": 0,
-     "why": "نص القدرة بتضيع في RTH."
+     "e": "And RN = RTH.",
+     "e_ar": "وRN = RTH.",
+     "q_en": "The relation between the two equivalents is:",
+     "o_en": [
+      "VTH = IN × RN",
+      "VTH = IN / RN",
+      "IN = VTH × RN",
+      "RN = 2 RTH"
+     ],
+     "e_en": "And RN = RTH.",
+     "why": "And RN = RTH."
+    },
+    {
+     "q": "Maximum power is transferred to the load when:",
+     "q_ar": "أقصى قدرة بتنتقل للحمل إمتى؟",
+     "o": [
+      "RL = RTH",
+      "RL = 2 RTH",
+      "RL = 0",
+      "RL >> RTH"
+     ],
+     "a": 0,
+     "e": "Then Pmax = VTH²/(4RTH).",
+     "e_ar": "وساعتها Pmax = VTH² على ٤RTH.",
+     "q_en": "Maximum power is transferred to the load when:",
+     "o_en": [
+      "RL = RTH",
+      "RL = 2 RTH",
+      "RL = 0",
+      "RL >> RTH"
+     ],
+     "e_en": "Then Pmax = VTH²/(4RTH).",
+     "why": "Then Pmax = VTH²/(4RTH)."
     }
    ],
    "chapters": [
     {
      "t": 0,
      "time": "0:00",
-     "title": "نظرية ثيفينين"
+     "title": "تلات أدوات"
     },
     {
-     "t": 55.9,
-     "time": "0:55",
-     "title": "إزاي تحسب RTH — حالتين"
+     "t": 19.8,
+     "time": "0:19",
+     "title": "نص ثيفينين"
     },
     {
-     "t": 110.5,
-     "time": "1:50",
-     "title": "فايدة النظرية والمثال المحلول"
+     "t": 36.3,
+     "time": "0:36",
+     "title": "VTH و RTH"
     },
     {
-     "t": 162.9,
-     "time": "2:42",
-     "title": "نظرية نورتون"
+     "t": 57.5,
+     "time": "0:57",
+     "title": "الحالة الأولى"
     },
     {
-     "t": 213.3,
-     "time": "3:33",
-     "title": "نقل أقصى قدرة"
+     "t": 73.9,
+     "time": "1:13",
+     "title": "الحالة التانية"
     },
     {
-     "t": 269.4,
-     "time": "4:29",
-     "title": "أسئلة نهاية المحاضرة (من الملف)"
+     "t": 103.4,
+     "time": "1:43",
+     "title": "مثال شكل ٤٫٢٧"
+    },
+    {
+     "t": 147.3,
+     "time": "2:27",
+     "title": "نورتون"
+    },
+    {
+     "t": 175.4,
+     "time": "2:55",
+     "title": "مثال نورتون"
+    },
+    {
+     "t": 207.1,
+     "time": "3:27",
+     "title": "أقصى قدرة"
+    },
+    {
+     "t": 238.8,
+     "time": "3:58",
+     "title": "أهم النقاط (1/4)"
+    },
+    {
+     "t": 255.6,
+     "time": "4:15",
+     "title": "أهم النقاط (2/4)"
+    },
+    {
+     "t": 272.4,
+     "time": "4:32",
+     "title": "أهم النقاط (3/4)"
+    },
+    {
+     "t": 289.2,
+     "time": "4:49",
+     "title": "أهم النقاط (4/4)"
+    },
+    {
+     "t": 301.2,
+     "time": "5:01",
+     "title": "الخلاصة"
     }
    ],
    "read": [
