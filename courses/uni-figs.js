@@ -1387,3 +1387,118 @@ u8_example:()=>wrap(`
  ${T(320,486,'(v_a \u2212 6)/20k + (v_a \u2212 v_o)/40k = 0',C.wh,16)}
  ${T(320,506,'v_o = \u2212 12 V',C.ok,20)}`,640,540)
 });
+
+/* ===== Ch.5 — Op-amp circuits: summing, difference, instrumentation, cascaded ===== */
+Object.assign(FIG,{
+u9_sum:()=>wrap(`
+ ${T(320,40,'Summing amplifier — a weighted sum',C.am,19)}
+ ${P('M250,130 L250,310 L380,220 Z',C.cy,3)}
+ ${T(282,206,'\u2212',C.wh,24)}${T(282,266,'+',C.wh,24)}
+ ${L(200,170,250,170,C.wh)}${L(200,290,250,290,C.wh)}
+ ${L(120,170,200,170,C.wh)}${RES(140,170,52,C.wh)}${T(166,148,'R\u2081',C.wh,15)}${T(100,206,'v\u2081',C.cy,16)}
+ ${L(120,290,200,290,C.wh)}${RES(140,290,52,C.wh)}${T(166,268,'R\u2082',C.wh,15)}${T(100,326,'v\u2082',C.cy,16)}
+ ${L(200,170,200,290,C.wh)}
+ ${L(200,170,330,170,C.wh)}${RES(330,170,60,C.wh)}${L(390,170,470,170,C.wh)}
+ ${L(470,170,470,220,C.wh)}${L(380,220,470,220,C.wh)}${Ci(470,220,7,C.wh)}
+ ${T(358,148,'R_f',C.wh,15)}${T(498,206,'v_o',C.ok,17)}
+ ${T(320,378,'v_o = \u2212 R_f ( v\u2081/R\u2081 + v\u2082/R\u2082 + \u2026 )',C.wh,19)}
+ ${T(320,422,'one input resistor per input',C.gr,15)}
+ ${T(320,462,'the inverting input is a virtual ground (0 V)',C.cy,15)}
+ ${T(320,504,'more inputs \u2192 more resistors, same two rules',C.dim,14)}`,640,540),
+u9_super:()=>wrap(`
+ ${T(320,40,'Superposition solves it: one source at a time',C.am,18)}
+ ${R(50,80,240,120,C.cy,2.4,'#0b1a26',12)}${T(170,120,'v\u2081 on',C.cy,17)}${T(170,150,'v\u2082 = 0',C.gr,14)}
+ ${R(350,80,240,120,C.vi,2.4,'#150f26',12)}${T(470,120,'v\u2082 on',C.wh,17)}${T(470,150,'v\u2081 = 0',C.gr,14)}
+ ${AR(170,215,170,255,C.ok,2.6)}${AR(470,215,470,255,C.ok,2.6)}
+ ${R(50,270,240,100,C.ok,2.4,'#0f2016',12)}${T(170,308,'v_o\u2032',C.ok,18)}${T(170,340,'due to v\u2081',C.gr,13)}
+ ${R(350,270,240,100,C.ok,2.4,'#0f2016',12)}${T(470,308,'v_o\u2033',C.ok,18)}${T(470,340,'due to v\u2082',C.gr,13)}
+ ${T(320,420,'v_o = v_o\u2032 + v_o\u2033',C.wh,22)}
+ ${T(320,466,'turn a source off: voltage \u2192 short, current \u2192 open',C.gr,15)}
+ ${T(320,504,'the dependent sources stay on',C.dim,14)}`,640,540),
+u9_kcl:()=>wrap(`
+ ${T(320,40,'KCL at node a — the current into the inputs is zero',C.am,17)}
+ ${Ci(320,150,10,C.am)}${T(320,124,'a',C.am,17)}
+ ${AR(200,150,280,150,C.cy,2.8)}${T(180,138,'i\u2081',C.cy,16)}
+ ${AR(200,230,280,230,C.vi,2.8)}${T(180,218,'i\u2082',C.vi,16)}
+ ${AR(360,150,440,150,C.ok,2.8)}${T(470,138,'i_f',C.ok,16)}
+ ${L(320,160,320,240,C.wh)}
+ ${T(320,300,'i\u2081 + i\u2082 = i_f',C.wh,22)}
+ ${T(320,346,'(v\u2081 \u2212 0)/R\u2081 + (v\u2082 \u2212 0)/R\u2082 = (0 \u2212 v_o)/R_f',C.cy,16)}
+ ${T(320,404,'v_a = 0 because the inverting input is at virtual ground',C.gr,15)}
+ ${T(320,446,'no new tool: the same two golden rules',C.wh,15)}
+ ${T(320,492,'solve for v_o and you get the summing formula',C.dim,14)}`,640,540),
+u9_diff:()=>wrap(`
+ ${T(320,40,'Difference amplifier — amplifies only the difference',C.am,17)}
+ ${P('M250,120 L250,300 L380,210 Z',C.cy,3)}
+ ${T(282,196,'\u2212',C.wh,24)}${T(282,256,'+',C.wh,24)}
+ ${L(200,160,250,160,C.wh)}${L(130,160,200,160,C.wh)}${RES(140,160,50,C.wh)}${T(165,138,'R\u2081',C.wh,14)}
+ ${T(108,196,'v\u2081',C.cy,16)}
+ ${L(200,160,330,160,C.wh)}${RES(330,160,58,C.wh)}${L(388,160,470,160,C.wh)}
+ ${L(470,160,470,210,C.wh)}${L(380,210,470,210,C.wh)}${Ci(470,210,7,C.wh)}
+ ${T(358,138,'R\u2082',C.wh,14)}${T(498,196,'v_o',C.ok,17)}
+ ${L(200,260,250,260,C.wh)}${L(200,260,200,320,C.wh)}${RESV(200,320,52,C.wh)}
+ ${L(200,372,200,396,C.wh)}${L(188,396,212,396,C.wh,3)}${L(180,408,220,408,C.wh,3)}
+ ${T(166,346,'R\u2083',C.wh,14)}${T(120,300,'v\u2082',C.cy,16)}
+ ${L(200,260,140,260,C.wh)}${RES(80,260,50,C.wh)}${T(105,238,'R\u2084',C.wh,14)}
+ ${T(320,440,'v_o = (R\u2082/R\u2081)(v\u2082 \u2212 v\u2081)',C.wh,20)}
+ ${T(320,482,'the common signal cancels out',C.ok,16)}
+ ${T(320,516,'used for small signals riding on noise',C.dim,14)}`,640,540),
+u9_cond:()=>wrap(`
+ ${T(320,40,'The design condition: reject the common signal',C.am,18)}
+ ${R(60,80,520,110,C.cy,2.4,'#0b1a26',12)}
+ ${T(320,122,'v_o = 0   when   v\u2081 = v\u2082',C.cy,22)}
+ ${T(320,164,'that is what "reject common" means',C.gr,14)}
+ ${R(60,220,520,110,C.ok,2.4,'#0f2016',12)}
+ ${T(320,262,'R\u2081 / R\u2082  =  R\u2083 / R\u2084',C.ok,24)}
+ ${T(320,304,'the resistor ratio, not the values',C.gr,14)}
+ ${T(320,380,'pick R\u2081 and R\u2082 \u2192 the ratio fixes R\u2083 and R\u2084',C.wh,17)}
+ ${T(320,422,'equal ratios with R\u2081 = R\u2082 \u2192 v_o = v\u2082 \u2212 v\u2081',C.wh,17)}
+ ${T(320,470,'any four resistors will not do',C.dim,14)}
+ ${T(320,508,'the ratio is the design',C.dim,14)}`,640,540),
+u9_ex:()=>wrap(`
+ ${T(320,40,'Example — difference amplifier with numbers',C.am,18)}
+ ${T(320,110,'v\u2081 = 1.5 V',C.cy,20)}${T(320,158,'v\u2082 = 1.2 V',C.cy,20)}
+ ${T(320,222,'R\u2082/R\u2081 = 40k / 20k = 2',C.wh,19)}
+ ${T(320,272,'v_o = 2 (1.2 \u2212 1.5) = \u2212 0.6 V',C.wh,19)}
+ ${R(60,310,520,90,C.ok,2.4,'#0f2016',12)}
+ ${T(320,352,'answer in the file:  \u2212 3.8 V  and  \u2212 1.425 mA',C.ok,19)}
+ ${T(320,380,'',C.wh,10)}
+ ${T(320,440,'the minus sign is the direction you assumed wrong',C.wh,16)}
+ ${T(320,482,'it is part of the answer, not a mistake',C.gr,15)}
+ ${T(320,516,'always state the direction with the current',C.dim,14)}`,640,540),
+u9_inst:()=>wrap(`
+ ${T(320,40,'Instrumentation amplifier — three op amps',C.am,18)}
+ ${[0,1,2].map(i=>{const x=110+i*210;
+   return P(`M${x-40},100 L${x-40},220 L${x+40},160 Z`,C.cy,2.6)}).join('')}
+ ${T(110,246,'A\u2081',C.cy,15)}${T(320,246,'A\u2082',C.cy,15)}${T(530,246,'A\u2083',C.cy,15)}
+ ${L(70,160,150,160,C.wh)}${L(280,160,490,160,C.wh)}${L(570,160,610,160,C.ok)}
+ ${T(60,120,'v\u2081',C.wh,15)}${T(590,120,'v_o',C.ok,15)}
+ ${T(320,300,'R_G sets the gain',C.wh,18)}
+ ${T(320,342,'very high input impedance',C.ok,16)}
+ ${T(320,382,'strong common-mode rejection',C.ok,16)}
+ ${T(320,430,'built for measuring small signals from sensors',C.gr,15)}
+ ${T(320,472,'it is a difference amplifier, refined',C.wh,15)}
+ ${T(320,512,'expensive to build, worth it in measurement',C.dim,14)}`,640,540),
+u9_casc:()=>wrap(`
+ ${T(320,40,'Cascaded stages — output of one feeds the next',C.am,18)}
+ ${R(60,110,200,120,C.cy,2.6,'#0b1a26',12)}${T(160,166,'stage 1',C.cy,17)}${T(160,196,'A_v1',C.gr,14)}
+ ${AR(275,170,325,170,C.ok,2.6)}
+ ${R(340,110,200,120,C.ok,2.6,'#0f2016',12)}${T(440,166,'stage 2',C.ok,17)}${T(440,196,'A_v2',C.gr,14)}
+ ${L(40,170,60,170,C.wh)}${T(36,206,'v_i',C.wh,14)}${L(540,170,580,170,C.wh)}${T(596,176,'v_o',C.ok,16)}
+ ${T(320,300,'v_o = A_v1 \u00d7 A_v2 \u00d7 v_i',C.wh,22)}
+ ${T(320,352,'multiply the gains \u2014 never add them',C.ok,17)}
+ ${T(320,404,'solve stage by stage: v\u2081 out, then v\u2082 out',C.gr,15)}
+ ${T(320,446,'check every stage against its supply limits',C.wh,15)}
+ ${T(320,492,'a stage that saturates ruins the total gain',C.dim,14)}`,640,540),
+u9_cex:()=>wrap(`
+ ${T(320,40,'Example — two stages, one gain',C.am,19)}
+ ${R(60,100,220,110,C.cy,2.4,'#0b1a26',12)}${T(170,146,'v\u2081 = 1 V',C.cy,17)}${T(170,180,'A_v1 = \u2212 2',C.gr,14)}
+ ${R(340,100,220,110,C.ok,2.4,'#0f2016',12)}${T(450,146,'v\u2082 = 2 V',C.ok,17)}${T(450,180,'A_v2 = \u2212 3',C.gr,14)}
+ ${AR(295,155,325,155,C.wh,2.4)}
+ ${T(320,262,'v_o = A_v1 v\u2081 + A_v2 v\u2082',C.wh,20)}
+ ${T(320,312,'= (\u2212 2)(1) + (\u2212 3)(2)',C.wh,18)}
+ ${T(320,362,'= \u2212 8 V',C.ok,22)}
+ ${T(320,420,'simulation (PSpice) confirms the arithmetic',C.gr,15)}
+ ${T(320,462,'it confirms, it does not replace the hand solution',C.wh,15)}
+ ${T(320,506,'check the sign and the supply range at the end',C.dim,14)}`,640,540)
+});

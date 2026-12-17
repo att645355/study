@@ -4317,22 +4317,34 @@
    "n": 9,
    "t": "المضخم التشغيلي: تكملة وتطبيقات",
    "d": "محاضرة 8 · غير العاكس وتابع الجهد والجامع والفرق والدواير المتتالية.",
-   "dur": "3:21",
+   "dur": "4:41",
    "ready": true,
    "v": "media/uni/semi/l8.mp4",
    "poster": "media/uni/semi/l8.jpg",
    "cc": "media/uni/semi/l8.vtt",
    "thumb": "media/uni/semi/l8.jpg",
    "bullets": [
-    "غير عاكس: Av = 1 + Rf/R₁.",
-    "تابع الجهد: Av = 1 لعزل المراحل.",
-    "الجامع: مجموع الإشارات بمقاومات دخل مختلفة.",
-    "مضخم الفرق بيشيل الضوضاء المشتركة.",
-    "المتتالية: A = A₁ × A₂."
+    "Summing amplifier: v_o = −R_f (v₁/R₁ + v₂/R₂ + … + v_n/R_n) — one input resistor per input.",
+    "The summing point is a virtual ground: the inverting input sits at 0 V.",
+    "Current into each op amp input = 0, so KCL at node a: i₁ + i₂ + … = i_f.",
+    "Superposition solves a summing amplifier: one source on, the rest off, then add.",
+    "Difference amplifier: v_o = (R₂/R₁)(v₂ − v₁) when R₁ = R₃ and R₂ = R₄.",
+    "Design condition: v_o = 0 when v₁ = v₂ (the common signal is rejected) → R₁/R₂ = R₃/R₄.",
+    "If R₁ = R₂ and R₃ = R₄ the difference amplifier becomes a subtractor: v_o = v₂ − v₁.",
+    "Instrumentation amplifier: three op amps, very high input impedance, gain set by one resistor.",
+    "Cascaded op amp circuits: v_o of the first stage is the input of the second.",
+    "Total gain of cascaded stages: A_v = A_v1 × A_v2 × … (multiply, do not add).",
+    "Every stage must stay inside its supply limits — check each output, not only the last.",
+    "The difference amplifier rejects the signal common to both inputs and amplifies only the difference.",
+    "Gain of the instrumentation amplifier is set by the single resistor R_G between the two input op amps.",
+    "A second way to check a cascaded design is simulation (PSpice) — a confirmation, not a replacement."
    ],
    "sum": [
-    "غير العاكس Av=1+Rf/R₁، وتابع الجهد Av=1 بيعزل المراحل، والجامع بيجمع إشارات كتير على الطرف السالب.",
-    "ومضخم الفرق بياخد الفرق بين إشارتين، والدواير المتتالية تكبيرها حاصل ضرب التكبيرات."
+    "مضخم الجمع: الخرج مجموع مساهمات كل دخل، وكل دخل ليه مقاومة.",
+    "بيتحل بالتراكب، ونفس القاعدتين الذهبيتين.",
+    "مضخم الفرق: بيضخم الفرق ويرفض المشترك، وشرطه نسبة المقاومات.",
+    "مضخم الأجهزة: تلات مضخمات، مقاومة دخل عالية، وكسب بمقاومة واحدة.",
+    "المتتالية: خرج مرحلة دخل اللي بعدها، والكسب الكلي حاصل الضرب."
    ],
    "terms": [
     [
@@ -4404,100 +4416,262 @@
      "Input resistor",
      "المقاومة اللي على كل دخل وبتحدد وزنه",
      "إنبت ريزيستور"
+    ],
+    [
+     "Summing amplifier",
+     "مضخم الجمع: الخرج مجموع مرجّح لكل الدخل",
+     "سامنج أمبليفاير"
+    ],
+    [
+     "Virtual ground",
+     "العقدة العاكسة بتتعد صفر فولت وهي مش موصولة بالأرضي",
+     "فيرتشوال جراند"
+    ],
+    [
+     "Difference amplifier",
+     "مضخم بيضخم الفرق بين إشارتين",
+     "ديفرنس أمبليفاير"
+    ],
+    [
+     "Common-mode signal",
+     "الإشارة المشتركة بين الطرفين، وبيتشال",
+     "كومون مود سيجنال"
+    ],
+    [
+     "Common-mode rejection",
+     "رفض الإشارة المشتركة",
+     "كومون مود ريجكشن"
+    ],
+    [
+     "Subtractor",
+     "مضخم فرق بمقاومات متساوية: الخرج = فرق الدخلين",
+     "سبتراكتور"
+    ],
+    [
+     "Instrumentation amplifier",
+     "مضخم دقيق من تلات مضخمات لقياس الإشارات الصغيرة",
+     "إنسترومنتيشن أمبليفاير"
+    ],
+    [
+     "Gain resistor (R_G)",
+     "المقاومة الواحدة اللي بتحدد كسب مضخم الأجهزة",
+     "جين ريزيستَر"
+    ],
+    [
+     "Cascaded stages",
+     "دواير مضخم ورا بعض، كل واحدة بتغذي اللي بعدها",
+     "كاسكيدد ستيجز"
+    ],
+    [
+     "Overall gain",
+     "الكسب الكلي = حاصل ضرب كسب المراحل",
+     "أوفر أول جين"
     ]
    ],
    "quiz": [
     {
-     "q": "كسب مكبر غير العكس؟",
+     "q": "The output of a summing amplifier is:",
+     "q_ar": "خرج مضخم الجمع إيه؟",
      "o": [
-      "$1 + Rf ÷ R1$",
-      "سالب $Rf ÷ R1$",
-      "$Rf ÷ R1$",
-      "$R1 ÷ Rf$"
+      "A weighted sum of the inputs",
+      "The difference of the inputs",
+      "Always zero",
+      "The largest input only"
      ],
      "a": 0,
-     "why": "غير العكس كسبه $1 + Rf ÷ R1$"
+     "e": "Each input enters through its own resistor, so v_o = −R_f(v₁/R₁ + v₂/R₂ + …).",
+     "e_ar": "كل دخل ليه مقاومة، فالخرج مجموع مرجّح.",
+     "q_en": "The output of a summing amplifier is:",
+     "o_en": [
+      "A weighted sum of the inputs",
+      "The difference of the inputs",
+      "Always zero",
+      "The largest input only"
+     ],
+     "e_en": "Each input enters through its own resistor, so v_o = −R_f(v₁/R₁ + v₂/R₂ + …).",
+     "why": "Each input enters through its own resistor, so v_o = −R_f(v₁/R₁ + v₂/R₂ + …)."
     },
     {
-     "q": "مكبرين كسبهم 5 و4 على التوالي، الكسب الكلي؟",
+     "q": "The condition for a difference amplifier to reject the common signal is:",
+     "q_ar": "شرط رفض الإشارة المشتركة في مضخم الفرق؟",
      "o": [
-      "20",
-      "9",
-      "1.25",
-      "45"
+      "R₁/R₂ = R₃/R₄",
+      "R₁ = R₂ = R₃ = R₄ always",
+      "R_f = 0",
+      "v₁ = v₂ = 0"
      ],
      "a": 0,
-     "why": "الكسب الكلي حاصل الضرب: $5 × 4 = 20$"
+     "e": "The ratio makes v_o = 0 when v₁ = v₂, so only the difference survives.",
+     "e_ar": "النسبة دي بتخلي الخرج صفر لما الدخلين متساويين.",
+     "q_en": "The condition for a difference amplifier to reject the common signal is:",
+     "o_en": [
+      "R₁/R₂ = R₃/R₄",
+      "R₁ = R₂ = R₃ = R₄ always",
+      "R_f = 0",
+      "v₁ = v₂ = 0"
+     ],
+     "e_en": "The ratio makes v_o = 0 when v₁ = v₂, so only the difference survives.",
+     "why": "The ratio makes v_o = 0 when v₁ = v₂, so only the difference survives."
     },
     {
-     "q": "مكبر الفرق بيعمل إيه؟",
+     "q": "An instrumentation amplifier is built from:",
+     "q_ar": "مضخم الأجهزة بيتبني من كام مضخم؟",
      "o": [
-      "بيطلع فرق بين دخلين",
-      "بيجمع كل الدخلات",
-      "بيقلب الإشارة",
-      "بيحوّل تيار لجهد"
+      "Three op amps",
+      "One op amp",
+      "Two resistors",
+      "A single transistor"
      ],
      "a": 0,
-     "why": "بيطلع فرق الجهد بين الدخلين مضروب في الكسب."
+     "e": "Three op amps give very high input impedance, and one resistor sets the gain.",
+     "e_ar": "تلات مضخمات، ومقاومة واحدة بتظبط الكسب.",
+     "q_en": "An instrumentation amplifier is built from:",
+     "o_en": [
+      "Three op amps",
+      "One op amp",
+      "Two resistors",
+      "A single transistor"
+     ],
+     "e_en": "Three op amps give very high input impedance, and one resistor sets the gain.",
+     "why": "Three op amps give very high input impedance, and one resistor sets the gain."
     },
     {
-     "q": "المضخم الجامع بيعمل إيه؟",
+     "q": "In cascaded op amp stages the total gain is:",
+     "q_ar": "الكسب الكلي للمراحل المتتالية؟",
      "o": [
-      "يجمع أكتر من إشارة ويكبّرها",
-      "يطرح إشارتين",
-      "يعزل المراحل",
-      "يشبع الإشارة"
+      "The product of the stage gains",
+      "The sum of the stage gains",
+      "The gain of the last stage",
+      "Always 1"
      ],
      "a": 0,
-     "why": "كل دخل عبر مقاومته، والخرج مجموعهم بتكبير Rf."
+     "e": "Each stage multiplies the signal, so A_v = A_v1 × A_v2 × …",
+     "e_ar": "كل مرحلة بتضرب، فالكسب الكلي حاصل الضرب.",
+     "q_en": "In cascaded op amp stages the total gain is:",
+     "o_en": [
+      "The product of the stage gains",
+      "The sum of the stage gains",
+      "The gain of the last stage",
+      "Always 1"
+     ],
+     "e_en": "Each stage multiplies the signal, so A_v = A_v1 × A_v2 × …",
+     "why": "Each stage multiplies the signal, so A_v = A_v1 × A_v2 × …"
     },
     {
-     "q": "في الدواير المتتالية، التكبير الكلي إيه؟",
+     "q": "When solving a summing amplifier by superposition you:",
+     "q_ar": "حل مضخم الجمع بالتراكب إزاي؟",
      "o": [
-      "حاصل ضرب التكبيرات",
-      "مجموع التكبيرات",
-      "متوسطهم",
-      "أكبر تكبير"
+      "Turn on one source at a time, then add the contributions",
+      "Turn off all sources",
+      "Use only the largest source",
+      "Ignore the feedback resistor"
      ],
      "a": 0,
-     "why": "A = A₁ × A₂."
+     "e": "One source active per pass, the others set to zero, then add algebraically.",
+     "e_ar": "مصدر واحد شغال في كل مرة، وبعدين نجمع جبريًا.",
+     "q_en": "When solving a summing amplifier by superposition you:",
+     "o_en": [
+      "Turn on one source at a time, then add the contributions",
+      "Turn off all sources",
+      "Use only the largest source",
+      "Ignore the feedback resistor"
+     ],
+     "e_en": "One source active per pass, the others set to zero, then add algebraically.",
+     "why": "One source active per pass, the others set to zero, then add algebraically."
+    },
+    {
+     "q": "A difference amplifier with R₁ = R₂ and R₃ = R₄ gives:",
+     "q_ar": "لو المقاومات متساوية، مضخم الفرق بيدي إيه؟",
+     "o": [
+      "v_o = v₂ − v₁",
+      "v_o = v₁ + v₂",
+      "v_o = 0",
+      "v_o = −v₁"
+     ],
+     "a": 0,
+     "e": "With equal ratios the gain factor becomes 1 and the circuit subtracts.",
+     "e_ar": "النسبة بتساوي واحد فبيطرح بس.",
+     "q_en": "A difference amplifier with R₁ = R₂ and R₃ = R₄ gives:",
+     "o_en": [
+      "v_o = v₂ − v₁",
+      "v_o = v₁ + v₂",
+      "v_o = 0",
+      "v_o = −v₁"
+     ],
+     "e_en": "With equal ratios the gain factor becomes 1 and the circuit subtracts.",
+     "why": "With equal ratios the gain factor becomes 1 and the circuit subtracts."
     }
    ],
    "chapters": [
     {
      "t": 0,
      "time": "0:00",
-     "title": "القاعدتين اللي بنبني عليهم"
+     "title": "مضخم الجمع"
     },
     {
-     "t": 38.5,
-     "time": "0:38",
-     "title": "المضخم غير العاكس"
+     "t": 26.8,
+     "time": "0:26",
+     "title": "الجمع بالتراكب"
     },
     {
-     "t": 64.8,
-     "time": "1:04",
-     "title": "تابع الجهد"
+     "t": 44.9,
+     "time": "0:44",
+     "title": "KCL عند العقدة"
     },
     {
-     "t": 80.8,
-     "time": "1:20",
-     "title": "المضخم الجامع"
-    },
-    {
-     "t": 108.6,
-     "time": "1:48",
+     "t": 62.3,
+     "time": "1:02",
      "title": "مضخم الفرق"
     },
     {
-     "t": 135.1,
-     "time": "2:15",
+     "t": 79.7,
+     "time": "1:19",
+     "title": "شرط التصميم"
+    },
+    {
+     "t": 102.9,
+     "time": "1:42",
+     "title": "مثال الملف"
+    },
+    {
+     "t": 126.2,
+     "time": "2:06",
+     "title": "مضخم الأجهزة"
+    },
+    {
+     "t": 151.6,
+     "time": "2:31",
      "title": "الدواير المتتالية"
     },
     {
-     "t": 163.3,
-     "time": "2:43",
-     "title": "أسئلة نهاية المحاضرة (من الملف)"
+     "t": 180.4,
+     "time": "3:00",
+     "title": "مثال المتتالية والقاعدة الأخيرة"
+    },
+    {
+     "t": 203.9,
+     "time": "3:23",
+     "title": "أهم النقاط (1/4)"
+    },
+    {
+     "t": 220.7,
+     "time": "3:40",
+     "title": "أهم النقاط (2/4)"
+    },
+    {
+     "t": 237.5,
+     "time": "3:57",
+     "title": "أهم النقاط (3/4)"
+    },
+    {
+     "t": 254.3,
+     "time": "4:14",
+     "title": "أهم النقاط (4/4)"
+    },
+    {
+     "t": 266.3,
+     "time": "4:26",
+     "title": "الخلاصة"
     }
    ],
    "read": [
