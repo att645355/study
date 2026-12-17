@@ -109,6 +109,17 @@ h1.pt{font-size:22px;line-height:1.35;margin:14px 14px 6px;font-weight:800}
   font-family:inherit;font-weight:800;color:#6b7260;cursor:pointer}
 .tabs button.on{background:#fff;color:#14170f;box-shadow:0 1px 4px #0001}
 .pane{display:none;padding:0 14px}
+.tabrow{display:grid;grid-template-columns:1.6fr .82fr;gap:16px;align-items:start}
+.tabrow>.tabmain{min-width:0}
+.tabrow .pane{padding:0}
+.termcol{position:sticky;top:10px}
+.termcol .card{padding:14px 14px 10px}
+.termcol h2{font-size:15px}
+.termcol .tlist{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.termcol .titem{border:1px solid #e7ebdc;border-radius:10px;padding:8px 10px;background:#fbfcf6}
+.termcol .titem b{display:block;font-size:13px;color:#2f3a22}
+.termcol .titem span{display:block;font-size:12px;color:#6f7767;line-height:1.6}
+@media(max-width:760px){.tabrow{grid-template-columns:1fr}.termcol{position:static}}
 .pane.on{display:block}
 .card{background:var(--card);border-radius:var(--r);padding:16px;margin:14px 0;box-shadow:var(--sh)}
 .card h2{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
@@ -325,7 +336,7 @@ body.playing .cols{padding-top:10px}
 
 <script>
 /* نسخة البناء — بتتغير مع كل نشر عشان الكاش */
-var BUILD='20261217g';
+var BUILD='20261217h';
 function asset(x){ if(!x) return ''; return x.indexOf('?')<0 ? x+'?v='+BUILD : x; }
 /* ================= data ================= */
 const COURSE = {
@@ -943,6 +954,26 @@ function renderUnified(sel){
 
   const v=document.getElementById('v')||app.querySelector('video');
   if(v){ v.addEventListener('timeupdate',()=>{ if(v.duration&&v.currentTime/v.duration>.92) markWatched(L.n); }); }
+  if(/^cy/.test(CUR.id) && L && L.ready){
+    const pc=app.querySelector('.playcol');
+    const panes=['p-vid','p-sum','p-quiz'].map(id=>document.getElementById(id)).filter(Boolean);
+    if(pc && panes.length){
+      const row=document.createElement('div'); row.className='tabrow';
+      const main=document.createElement('div'); main.className='tabmain';
+      panes[0].parentNode.insertBefore(row,panes[0]);
+      main.appendChild(panes[0]);
+      panes.slice(1).forEach(p=>main.appendChild(p));
+      row.appendChild(main);
+      const T=(((CUR.termsByLesson||{})[L.n])||[]).filter(t=>t&&t[0]);
+      if(T.length){
+        const col=document.createElement('aside'); col.className='termcol';
+        col.innerHTML='<div class="card"><h2><span class="dot"></span>أهم الكلمات</h2>'+
+          '<div style="font-size:12px;color:#7b8172;margin:4px 0 6px">'+ar(T.length)+' كلمة من الدرس — ظاهرة جنب الشرح والخلاصة والاختبار.</div>'+
+          '<div class="tlist">'+T.map(t=>'<div class="titem"><b>'+t[0]+'</b><span>'+(t[1]||'')+(t[2]?' · '+t[2]:'')+'</span></div>').join('')+'</div></div>';
+        row.appendChild(col);
+      }
+    }
+  }
   const bl=document.getElementById('booklink');
   if(bl){ fetch(bl.getAttribute('href'),{method:'HEAD'}).then(r=>{ if(!r.ok){ bl.classList.add('soon'); bl.removeAttribute('href'); const sm=bl.querySelector('small'); if(sm)sm.textContent='الكتاب لسه بيترفع — هيتحط هنا أول ما يخلص'; } }).catch(()=>{}); }
   app.querySelectorAll('.m0q').forEach(card=>{
@@ -1116,6 +1147,26 @@ function course(sel){
       <div class="plist">${rows}${CUR.id==="db"?bookCard():""}</div>`;
   }
 
+  if(/^cy/.test(CUR.id) && L && L.ready){
+    const pc=app.querySelector('.playcol');
+    const panes=['p-vid','p-sum','p-quiz'].map(id=>document.getElementById(id)).filter(Boolean);
+    if(pc && panes.length){
+      const row=document.createElement('div'); row.className='tabrow';
+      const main=document.createElement('div'); main.className='tabmain';
+      panes[0].parentNode.insertBefore(row,panes[0]);
+      main.appendChild(panes[0]);
+      panes.slice(1).forEach(p=>main.appendChild(p));
+      row.appendChild(main);
+      const T=(((CUR.termsByLesson||{})[L.n])||[]).filter(t=>t&&t[0]);
+      if(T.length){
+        const col=document.createElement('aside'); col.className='termcol';
+        col.innerHTML='<div class="card"><h2><span class="dot"></span>أهم الكلمات</h2>'+
+          '<div style="font-size:12px;color:#7b8172;margin:4px 0 6px">'+ar(T.length)+' كلمة من الدرس — ظاهرة جنب الشرح والخلاصة والاختبار.</div>'+
+          '<div class="tlist">'+T.map(t=>'<div class="titem"><b>'+t[0]+'</b><span>'+(t[1]||'')+(t[2]?' · '+t[2]:'')+'</span></div>').join('')+'</div></div>';
+        row.appendChild(col);
+      }
+    }
+  }
   const bl=document.getElementById('booklink');
   if(bl){ fetch(bl.getAttribute('href'),{method:'HEAD'}).then(r=>{ if(!r.ok){ bl.classList.add('soon'); bl.removeAttribute('href'); const sm=bl.querySelector('small'); if(sm)sm.textContent='الكتاب لسه بيترفع — هيتحط هنا أول ما يخلص'; } }).catch(()=>{}); }
   app.querySelectorAll('.prow').forEach(el=>el.addEventListener('click',()=>{
