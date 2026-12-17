@@ -19,11 +19,35 @@
      "k": "atom"
     },
     "note": [
-     "كل ذرة ليها <b>إلكترونات تكافؤ</b> في المدار الأخير. لو عندها ١–٣ بتسيبهم بسهولة → موصل.",
-     "ولو عندها ٧–٨ بتمسكهم جامد → عازل.",
+     "كل ذرة ليها <b>إلكترونات تكافؤ</b> في المدار الأخير. لو عندها من ١ لـ ٣ بتسيبهم بسهولة → موصل.",
+     "ولو عندها من ٧ لـ ٨ بتمسكهم جامد → عازل.",
      "<b>السيليكون</b> عنده ٤ — في النص: مش موصل ولا عازل، وده سرّ المادة كلها."
     ],
-    "blocks": []
+    "blocks": [],
+    "beats": [
+     {
+      "f": 0.0,
+      "fig": {
+       "k": "u1_valence"
+      },
+      "notes": [
+       "<b>من ١ لـ ٣</b> إلكترونات → موصل",
+       "<b>من ٧ لـ ٨</b> → عازل"
+      ],
+      "on": "board"
+     },
+     {
+      "f": 0.55,
+      "fig": {
+       "k": "u1_valence"
+      },
+      "notes": [
+       "<b>السيليكون ٤</b> → في النص",
+       "وده سرّ المادة كلها"
+      ],
+      "on": "board"
+     }
+    ]
    },
    {
     "h": "السيليكون النقي وبِلورة",
@@ -35,7 +59,32 @@
      "في الصفر المطلق مفيش إلكترونات حرة → مش بيوصّل. مع الحرارة، بعض الروابط بتتكسر وبيظهر إلكترون حر و«فجوة».",
      "عشان كده الموصلية بتزيد بالحرارة — عكس المعادن."
     ],
-    "blocks": []
+    "blocks": [],
+    "beats": [
+     {
+      "f": 0.0,
+      "fig": {
+       "k": "u1_lattice"
+      },
+      "notes": [
+       "<b>شبكة بلورية</b>",
+       "كل ذرة بتشارك ٤ إلكترونات"
+      ],
+      "on": "board"
+     },
+     {
+      "f": 0.48,
+      "fig": {
+       "k": "u1_heat"
+      },
+      "notes": [
+       "الحرارة بتكسر رابطة",
+       "<b>إلكترون حر + فجوة</b>",
+       "الموصلية بتزيد بالحرارة"
+      ],
+      "on": "board"
+     }
+    ]
    },
    {
     "h": "التطعيم: نوع p ونوع n",
@@ -47,7 +96,44 @@
      "<b>تطعيم p:</b> نضيف ذرة بثلاثة إلكترونات (زي البورون) → فجوة زيادة → حاملات موجبة.",
      "المادة لسه متعادلة كهربيًا — اللي اتغير هو نوع الحاملات السائدة."
     ],
-    "blocks": []
+    "blocks": [],
+    "beats": [
+     {
+      "f": 0.0,
+      "fig": {
+       "k": "u1_dopen"
+      },
+      "notes": [
+       "<b>تطعيم n</b>",
+       "فوسفور: إلكترون زيادة",
+       "حاملات سالبة"
+      ],
+      "on": "board"
+     },
+     {
+      "f": 0.42,
+      "fig": {
+       "k": "u1_dopep"
+      },
+      "notes": [
+       "<b>تطعيم p</b>",
+       "بورون: فجوة زيادة",
+       "حاملات موجبة"
+      ],
+      "on": "board"
+     },
+     {
+      "f": 0.78,
+      "fig": {
+       "k": "u1_dopep"
+      },
+      "notes": [
+       "المادة <b>متعادلة</b>",
+       "اللي اتغير نوع الحاملات"
+      ],
+      "on": "board"
+     }
+    ]
    },
    {
     "h": "وصلة PN = الدايود",
@@ -59,7 +145,31 @@
      "المنطقة دي بتعمل <b>حاجز جهد</b> بيمنع المرور لحد ما نوصل جهد العتبة (~0.7V للسيليكون).",
      "النتيجة: قطعة بتسمح بالتيار في اتجاه واحد بس = الدايود."
     ],
-    "blocks": []
+    "blocks": [],
+    "beats": [
+     {
+      "f": 0.0,
+      "fig": {
+       "k": "u1_junction"
+      },
+      "notes": [
+       "p جنب n → <b>منطقة استنزاف</b>",
+       "الإلكترونات بتعبر الوصلة"
+      ],
+      "on": "board"
+     },
+     {
+      "f": 0.55,
+      "fig": {
+       "k": "u1_junction"
+      },
+      "notes": [
+       "<b>حاجز جهد</b> ≈ ٠٫٧ فولت",
+       "بيمنع المرور لحد العتبة"
+      ],
+      "on": "board"
+     }
+    ]
    },
    {
     "h": "منحنى التيار وليه مهم",
@@ -71,7 +181,31 @@
      "الدايود هو أبسط عنصر شبه موصل، وبعديه الترانزستور اللي بيعمل عليه كل الإلكترونيات.",
      "في محاضراتك: الدايود في المحاضرة ٩، والمكثف والملف في ١٠ — والباقي أساسيات الدواير اللي بتبني عليها."
     ],
-    "blocks": []
+    "blocks": [],
+    "beats": [
+     {
+      "f": 0.0,
+      "fig": {
+       "k": "u1_iv"
+      },
+      "notes": [
+       "أمامي: بعد العتبة بسرعة",
+       "عكسي: تيار صغير جدًا"
+      ],
+      "on": "board"
+     },
+     {
+      "f": 0.55,
+      "fig": {
+       "k": "u1_next"
+      },
+      "notes": [
+       "الدايود أبسط عنصر",
+       "بعده الترانزستور وكل الإلكترونيات"
+      ],
+      "on": "board"
+     }
+    ]
    }
   ],
   "terms": [
@@ -262,6 +396,44 @@
        "en": "The best approach is to work as many problems as possible in all of your courses. Taking time to think about the problem and how you should solve it will always save you time and frustration in the end.",
        "ar": "الملف بيبدأ بمقدمة عن طريقة المذاكرة نفسها. بيقول: \"The best approach is to work as many problems as possible in all of your courses.\" يعني أحسن طريقة إنك تحل مسائل كتير في كل موادك. وبيضيف: \"Taking time to think about the problem and how you should solve it will always save you time and frustration in the end.\" يعني خد وقتك تفكر في المسألة وفي طريقة حلها، ده هيوفر عليك وقت ووجع دماغ في الآخر. النقطة اللي تثبتها: الفهم قبل الحل، والحل الكتير هو اللي بيثبّت."
       }
+     ],
+     "beats": [
+      {
+       "f": 0.0,
+       "fig": {
+        "k": "u1_study"
+       },
+       "notes": [
+        "<b>افهم قبل الحل</b>",
+        "اعرف المطلوب قبل ما تبدأ تكتب"
+       ],
+       "on": "board"
+      },
+      {
+       "f": 0.44,
+       "fig": {
+        "k": "u1_quote"
+       },
+       "notes": [
+        "الملف: أكبر عدد مسائل في كل موادك",
+        "خد وقتك تفكر = وقت أقل في الآخر"
+       ],
+       "on": "file",
+       "hl": [
+        0
+       ]
+      },
+      {
+       "f": 0.8,
+       "fig": {
+        "k": "u1_study"
+       },
+       "notes": [
+        "<b>النقطة:</b> الفهم قبل الحل",
+        "والحل الكتير هو اللي يثبّت"
+       ],
+       "on": "board"
+      }
      ]
     },
     {
@@ -299,7 +471,47 @@
      "clip": {
       "id": "Q2DgDYVRaRk",
       "title": "محاضرة ١ — د. أشرف (نفس ترتيب ملفك)"
-     }
+     },
+     "beats": [
+      {
+       "f": 0.0,
+       "fig": {
+        "k": "u1_theories"
+       },
+       "notes": [
+        "<b>نظريتين</b> بس: الدوائر + المجالات",
+        "عليهم كل فروع الكهربا"
+       ],
+       "on": "board"
+      },
+      {
+       "f": 0.42,
+       "fig": {
+        "k": "u1_fig11"
+       },
+       "notes": [
+        "الشكل ١.١: <b>بطارية + لمبة + أسلاك</b>",
+        "الدايرة = عناصر موصولة ببعض"
+       ],
+       "on": "file",
+       "hl": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "f": 0.78,
+       "fig": {
+        "k": "u1_analysis"
+       },
+       "notes": [
+        "هدف المادة: <b>تحليل الدواير</b>",
+        "نفهم سلوكها مع الدخل"
+       ],
+       "on": "board"
+      }
+     ]
     },
     {
      "h": "نظام الوحدات SI",
@@ -326,6 +538,45 @@
       {
        "en": "The SI units are used... the power of 10 to relate larger and smaller units to the basic unit.",
        "ar": "وبعدين يتكلم عن المضاعفات: \"The SI units are used... the power of 10 to relate larger and smaller units to the basic unit.\" يعني بتربط الوحدات الكبيرة والصغيرة بالوحدة الأساسية بقوى العشرة. وده اللي بيخليك تكتب ١٠ أس ١٨ إكزا، و١٠ أس ١٢ تيرا، و١٠ أس سالب ١٢ بيكو. النقطة: كل التحويلات في المادة دي قوى عشرة، مش حفظ."
+      }
+     ],
+     "beats": [
+      {
+       "f": 0.0,
+       "fig": {
+        "k": "u1_si"
+       },
+       "notes": [
+        "<b>SI</b> سنة ١٩٦٠",
+        "لغة قياس واحدة يفهمها أي مهندس"
+       ],
+       "on": "board"
+      },
+      {
+       "f": 0.4,
+       "fig": {
+        "k": "units"
+       },
+       "notes": [
+        "<b>ست وحدات أساسية</b> بس",
+        "طول · كتلة · زمن · تيار · حرارة · إضاءة"
+       ],
+       "on": "file",
+       "hl": [
+        2,
+        3
+       ]
+      },
+      {
+       "f": 0.74,
+       "fig": {
+        "k": "u1_derived"
+       },
+       "notes": [
+        "الباقي <b>مشتق</b> منها",
+        "فولت · وات · أوم بقوى العشرة"
+       ],
+       "on": "board"
       }
      ]
     },
@@ -364,6 +615,44 @@
        "en": "According to experimental observations, the only charges that occur in nature are integral multiples of the electronic charge. The law of conservation of charge states that charge can neither be created nor destroyed, only transferred. Thus the algebraic sum of the electric charges in a system does not change.",
        "ar": "الملاحظة التانية: \"According to experimental observations, the only charges that occur in nature are integral multiples of the electronic charge.\" يعني الشحنات اللي بتوجد في الطبيعة مضاعفات صحيحة لشحنة الإلكترون، مش أي كسر. والملاحظة التالتة: \"The law of conservation of charge states that charge can neither be created nor destroyed, only transferred. Thus the algebraic sum of the electric charges in a system does not change.\" يعني الشحنة لا تُخلق ولا تفنى، بتتنقل بس، والمجموع الجبري للشحنات في أي نظام ثابت. النقطتين دول قانونين، مش معلومات."
       }
+     ],
+     "beats": [
+      {
+       "f": 0.0,
+       "fig": {
+        "k": "u1_charge"
+       },
+       "notes": [
+        "الشحنة <b>q</b> — وحدتها الكولوم C",
+        "شحنة الإلكترون <span dir=\"ltr\" style=\"unicode-bidi:isolate;display:inline-block\">1.602 × 10⁻¹⁹ C (−)</span>"
+       ],
+       "on": "board"
+      },
+      {
+       "f": 0.42,
+       "fig": {
+        "k": "u1_quant"
+       },
+       "notes": [
+        "كل الشحنات <b>مضاعفات صحيحة</b>",
+        "مفيش نص شحنة"
+       ],
+       "on": "file",
+       "hl": [
+        5
+       ]
+      },
+      {
+       "f": 0.72,
+       "fig": {
+        "k": "u1_conserve"
+       },
+       "notes": [
+        "الشحنة <b>محفوظة</b>",
+        "بتنتقل · مش بتتخلق ولا بتفنى"
+       ],
+       "on": "board"
+      }
      ]
     },
     {
@@ -397,7 +686,34 @@
      "clip": {
       "id": "iwaOpwrive0",
       "title": "مقطع حقيقي: مفهوم الشحنة والتيار"
-     }
+     },
+     "beats": [
+      {
+       "f": 0.0,
+       "fig": {
+        "k": "u1_current"
+       },
+       "notes": [
+        "<b>i = dq/dt</b>",
+        "الأمبير = كولوم/ثانية"
+       ],
+       "on": "board"
+      },
+      {
+       "f": 0.46,
+       "fig": {
+        "k": "u1_conv"
+       },
+       "notes": [
+        "الشحنات بتتحرك في السلك",
+        "<b>الاصطلاح:</b> اتجاه التيار عكس الإلكترونات"
+       ],
+       "on": "file",
+       "hl": [
+        1
+       ]
+      }
+     ]
     },
     {
      "h": "الجهد والتيار المستمر والمتردد",
@@ -421,6 +737,45 @@
       {
        "en": "a constant voltage is called a dc voltage and is represented by V, whereas a sinusoidally time- varying voltage is called an ac voltage and is represented by v. A dc voltage is commonly produced by a battery; ac [by generators].",
        "ar": "وزي التيار، الجهد ليه نوعين: \"a constant voltage is called a dc voltage and is represented by V, whereas a sinusoidally time-varying voltage is called an ac voltage and is represented by v. A dc voltage is commonly produced by a battery; ac [by generators].\" يعني الجهد الثابت مستمر ورمزه V كبير، والمتغير الجيبي متردد ورمزه v صغير، والمستمر بتنتجه البطارية. نفس قاعدة الحروف اللي خدناها في التيار."
+      }
+     ],
+     "beats": [
+      {
+       "f": 0.0,
+       "fig": {
+        "k": "u1_vab"
+       },
+       "notes": [
+        "<b>v_ab</b> = شغل لنقل وحدة شحنة من a لـ b",
+        "الوحدة: الفولت V"
+       ],
+       "on": "board"
+      },
+      {
+       "f": 0.44,
+       "fig": {
+        "k": "u1_vab2"
+       },
+       "notes": [
+        "<b>v_ab = −v_ba</b>",
+        "الإشارة بتعتمد على اتجاه القياس"
+       ],
+       "on": "file",
+       "hl": [
+        0,
+        1
+       ]
+      },
+      {
+       "f": 0.76,
+       "fig": {
+        "k": "u1_dcac"
+       },
+       "notes": [
+        "ثابت مع الزمن = <b>DC</b>",
+        "متغير جيبي = <b>AC</b>"
+       ],
+       "on": "board"
       }
      ]
     },
@@ -452,7 +807,57 @@
        "ar": "وبعدها قانون حفظ الطاقة: \"the law of conservation of energy must be obeyed in any electric circuit. For this reason, the algebraic sum of power in a circuit, at any instant of time, must be zero.\" يعني مجموع القدرات في أي دايرة في أي لحظة = صفر. اللي عنصر بياخده، عنصر تاني بيديه. النقطة: الطاقة مش بتضيع، بتتنقل."
       }
      ],
-     "formula": "p = v i    ·    w = p t"
+     "formula": "p = v i    ·    w = p t",
+     "beats": [
+      {
+       "f": 0.0,
+       "fig": {
+        "k": "u1_power"
+       },
+       "notes": [
+        "<b>p = v × i</b>",
+        "الوحدة: الوات W"
+       ],
+       "on": "board"
+      },
+      {
+       "f": 0.38,
+       "fig": {
+        "k": "u1_energy"
+       },
+       "notes": [
+        "<b>w = p × t</b>",
+        "الكهربا بتتحاسب بالكيلووات·ساعة"
+       ],
+       "on": "file",
+       "hl": [
+        1,
+        2
+       ]
+      },
+      {
+       "f": 0.62,
+       "fig": {
+        "k": "u1_bulbs"
+       },
+       "notes": [
+        "لمبة ١٠٠ وات بتنور أكتر من ٦٠",
+        "لازم نعرف الجهاز بيستحمل قد إيه"
+       ],
+       "on": "board"
+      },
+      {
+       "f": 0.84,
+       "fig": {
+        "k": "u1_sign"
+       },
+       "notes": [
+        "إشارة القدرة: <b>+ بيستهلك</b>",
+        "<b>− بيولّد</b>"
+       ],
+       "on": "board"
+      }
+     ]
     },
     {
      "h": "عناصر الدايرة والمصادر",
@@ -484,6 +889,55 @@
       {
        "en": "Dependent sources are usually designated by diamond-shaped symbols... there are four [types]: 1. A voltage-controlled voltage source (VCVS). 2. A current-controlled voltage source (CCVS). 3. A voltage- controlled current source (VCCS). 4. A current-controlled current source (CCCS).",
        "ar": "والمصادر التابعة: \"Dependent sources are usually designated by diamond-shaped symbols... there are four [types]: 1. A voltage-controlled voltage source (VCVS). 2. A current-controlled voltage source (CCVS). 3. A voltage-controlled current source (VCCS). 4. A current-controlled current source (CCCS).\" يعني تابعة معناها قيمتها بتعتمد على جهد أو تيار في مكان تاني في الدايرة، ورمزها معيّن، ولها أربع أنواع. احفظ الأربعة بالحروف: VCVS و CCVS و VCCS و CCCS."
+      }
+     ],
+     "beats": [
+      {
+       "f": 0.0,
+       "fig": {
+        "k": "u1_passive"
+       },
+       "notes": [
+        "<b>سلبية:</b> مقاومة · مكثف · ملف",
+        "مش بتولّد طاقة"
+       ],
+       "on": "board"
+      },
+      {
+       "f": 0.36,
+       "fig": {
+        "k": "u1_active"
+       },
+       "notes": [
+        "<b>نشطة:</b> مصادر جهد وتيار",
+        "بتولّد طاقة للدايرة"
+       ],
+       "on": "file",
+       "hl": [
+        1,
+        2
+       ]
+      },
+      {
+       "f": 0.64,
+       "fig": {
+        "k": "u1_indep"
+       },
+       "notes": [
+        "<b>مستقل:</b> قيمته ثابتة",
+        "<b>تابع:</b> بيعتمد على الدايرة (المعين)"
+       ],
+       "on": "board"
+      },
+      {
+       "f": 0.86,
+       "fig": {
+        "k": "u1_analysis2"
+       },
+       "notes": [
+        "التحليل = <b>جهود وتيارات</b> على كل عنصر"
+       ],
+       "on": "board"
       }
      ]
     },
@@ -535,6 +989,54 @@
       {
        "en": "A: dc current does not change with time and is denoted I; ac current varies sinusoidally with time and is denoted i.",
        "ar": "Q: What is the difference between dc and ac current? A: dc current does not change with time and is denoted I; ac current varies sinusoidally with time and is denoted i."
+      }
+     ],
+     "beats": [
+      {
+       "f": 0.0,
+       "fig": {
+        "k": "u1_qa",
+        "p": {
+         "rows": [
+          [
+           "إيه أهم كمية في الدايرة؟",
+           "الشحنة الكهربية — بالكولوم C"
+          ],
+          [
+           "التيار بيتعرف إزاي؟",
+           "i = dq/dt — بالأمبير A"
+          ]
+         ]
+        }
+       },
+       "notes": [
+        "أسئلة <b>الملف</b> نفسه",
+        "اقفل الملف وجاوب بصوت عالي"
+       ],
+       "on": "board"
+      },
+      {
+       "f": 0.52,
+       "fig": {
+        "k": "u1_qa",
+        "p": {
+         "rows": [
+          [
+           "الجهد إيه؟",
+           "شغل لنقل وحدة شحنة — v = dw/dq — بالفولت"
+          ],
+          [
+           "الفرق بين DC و AC؟",
+           "DC ثابت مع الزمن · AC متغير جيبي"
+          ]
+         ]
+        }
+       },
+       "notes": [
+        "كمّل الأسئلة",
+        "الإجابة في آخر الملف"
+       ],
+       "on": "board"
       }
      ]
     }
