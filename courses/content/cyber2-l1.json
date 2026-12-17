@@ -97,23 +97,48 @@
    "code": [
     {
      "lang": "terminal",
-     "title": "مثال: طريق الحزمة من جهازك للسيرفر (traceroute)",
-     "src": "$ traceroute example.com\n 1  192.168.1.1      2.1 ms   router البيت\n 2  10.10.0.1        9.4 ms   شبكة المزوّد\n 3  197.32.14.9     12.8 ms   ISP\n 4  * * *                      جهاز مش بيرد على traceroute\n 5  93.184.216.34   38.6 ms   السيرفر\n\n# كل سطر = hop واحد. النجوم معناها إن الجهاز ده مش بيرد\n# على رسايل traceroute (عادي ومش مشكلة)."
+     "title": "dig: الاسم بيتحوّل لعنوان IP",
+     "src": "$ dig example.com +noall +answer\nexample.com.\t\t293\tIN\tA\t104.20.23.154\nexample.com.\t\t293\tIN\tA\t172.66.147.243\n\n# الاسم اتجاب منه عنوانين A (IPv4) — نفس الاسم، أكتر من سيرفر."
+    },
+    {
+     "lang": "terminal",
+     "title": "curl -v: الاتصال والطلب الحقيقي",
+     "src": "$ curl -v -o /dev/null https://example.com\n*   Trying 172.66.147.243:443...\n* Connected to example.com (172.66.147.243) port 443 (#0)\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384\n*  subject: CN=example.com\n*  SSL certificate verify ok.\n> GET / HTTP/2\n> Host: example.com\n< HTTP/2 200\n< content-type: text/html; charset=utf-8\n< server: cloudflare"
+    },
+    {
+     "lang": "terminal",
+     "title": "curl -w: كل مرحلة ووقتها",
+     "src": "$ curl -w ... -o /dev/null https://example.com\ndns      0.022796s\nconnect  0.022947s\ntls      0.067690s\nfirst    0.079321s\ntotal    0.079371s\nhttp     200\n\n# dns = تحويل الاسم، connect = TCP، tls = التشفير،\n# first = أول بايت من الرد. كل رقم ده طبقة."
     }
    ],
    "bullets": [
-    "الشبكة خمس طبقات: فيزيائية، ربط بيانات، شبكة، نقل، تطبيق.",
-    "كل طبقة بتحط رأسها على البيانات — ده اسمه تغليف.",
-    "المسار من جهازك للسيرفر بيمر بأجهزة وسيطة، وكل حزمة بتقرر طريقها لوحدها.",
-    "OSI سبع طبقات للتعليم والمصطلحات، والتطبيق الفعلي TCP/IP خمس.",
-    "الأمن بيبدأ من معرفة الطبقة: كل طبقة ليها هجومها ودفاعها."
+    "الشبكة في الموديل العملي خمس طبقات: Physical، Link، Network، Transport، Application.",
+    "OSI سبع طبقات: Physical، Data Link، Network، Transport، Session، Presentation، Application.",
+    "عنوان IP في طبقة Network، وعنوان MAC في طبقة Link.",
+    "الـ IP بيعرّف الجهاز، والـ port بيعرّف البرنامج اللي على الجهاز.",
+    "TCP وUDP في Transport، وHTTP وDNS وSMTP في Application.",
+    "الراوتر بيشتغل في Network، والسويتش في Link.",
+    "encapsulation = كل طبقة بتحط رأسها على اللي جاي من فوق؛ decapsulation = المستقبل بيفكها بالعكس.",
+    "أسماء الوحدات: Application = message، Transport = segment، Network = packet، Link = frame.",
+    "MTU = أكبر حجم PDU طبقة الشبكة تقدر تشيله الطبقة اللي تحتها، والأكبر منه بيتقسّم (fragmentation).",
+    "فتح موقع = DNS يحوّل الاسم لعنوان IP، ثم TCP three-way handshake (SYN، SYN-ACK، ACK)، ثم طلب HTTP ورد.",
+    "DNS ممكن يرجع أكتر من عنوان لنفس الاسم — زي IPv4 وIPv6 في نفس النتيجة.",
+    "كل حزمة بتتقرر لوحدها عند كل راوتر (routing)، عشان كده حزمتين لنفس الموقع ممكن ياخدوا طريقين مختلفين.",
+    "hop = جهاز وسيط واحد في الطريق، وtraceroute بيوريك الـ hops واحد واحد.",
+    "البورتات اللي لازم تحفظها: 80 = HTTP، 443 = HTTPS، 53 = DNS، 22 = SSH.",
+    "كل طبقة ليها هجومها: ARP spoofing في Link، IP spoofing في Network، بورتات مفتوحة في Transport، تصيّد وDNS poisoning في Application.",
+    "قاعدة التعامل مع أي هجوم: عرّفه بطبقتيه — بيضرب فين، وبيستغل إيه — وبعدين اختار الدفاع من نفس الطبقة.",
+    "البورت المفتوح على الإنترنت بيتلقط بالمسح (scan) في دقايق، مش أيام.",
+    "التقسيم لطبقات بيخلي التغيير موضعي: تغيير الكابل أو الواي فاي مش بيغيّر التطبيقات."
    ],
    "sum": [
-    "افتح موقع = DNS + اتصال TCP + طلب HTTP — كل واحد في طبقة.",
+    "افتح موقع = DNS ثم اتصال TCP ثم طلب HTTP — كل واحد في طبقة.",
     "التقسيم لطبقات بيخلي التغيير موضعي والفهم ممكن.",
     "التغليف: كل طبقة بتحط رأسها، والمستقبل بيشيله بالعكس.",
-    "الراوتر بيشتغل في طبقة الشبكة، والسويتش في طبقة الربط.",
-    "الهجوم بيتعرّف بطبقتيه: فين بيضرب، وبيستغل إيه."
+    "الراوتر في طبقة الشبكة، والسويتش في طبقة الربط.",
+    "الهجوم بيتعرّف بطبقتيه: فين بيضرب، وبيستغل إيه.",
+    "OSI سبع للتعليم، وTCP/IP خمس للشغل الحقيقي.",
+    "كل حزمة بتقرر طريقها لوحدها، والـ hop هو الجهاز الوسيط."
    ],
    "terms": [
     [
@@ -129,16 +154,70 @@
      "معلومات التحكم اللي بتتحط قبل البيانات"
     ],
     [
+     "payload",
+     "الحمولة",
+     "بيلود",
+     "البيانات الأصلية نفسها بعد ما الطبقات بتحط رؤوسها"
+    ],
+    [
      "encapsulation",
      "تغليف",
      "إنكابسوليشِن",
      "كل طبقة بتحط رأسها على بيانات اللي فوقها"
     ],
     [
+     "decapsulation",
+     "فك التغليف",
+     "دي كابسوليشِن",
+     "المستقبل بيشيل الرؤوس بالترتيب العكسي"
+    ],
+    [
      "protocol",
      "بروتوكول",
      "بروتوكول",
      "قواعد متفق عليها للتواصل"
+    ],
+    [
+     "layer",
+     "طبقة",
+     "لَيَر",
+     "مستوى في موديل الشبكة، لكل واحد وظيفة"
+    ],
+    [
+     "PDU",
+     "وحدة بيانات البروتوكول",
+     "بي دي يو",
+     "الاسم العام لوحدة البيانات في أي طبقة"
+    ],
+    [
+     "segment",
+     "مقطع",
+     "سيجمنت",
+     "وحدة بيانات طبقة النقل زي TCP"
+    ],
+    [
+     "frame",
+     "إطار",
+     "فريم",
+     "وحدة بيانات طبقة الربط"
+    ],
+    [
+     "MAC address",
+     "عنوان MAC",
+     "ماك أدرسّ",
+     "عنوان فيزيائي للكارت داخل الشبكة المحلية"
+    ],
+    [
+     "IP address",
+     "عنوان IP",
+     "آي بي أدرسّ",
+     "هوية الجهاز في طبقة الشبكة"
+    ],
+    [
+     "port",
+     "بورت",
+     "بورت",
+     "رقم بيعرّف البرنامج جوه الجهاز"
     ],
     [
      "router",
@@ -151,6 +230,12 @@
      "سويتش",
      "سويتش",
      "بيوصّل أجهزة داخل نفس الشبكة المحلية"
+    ],
+    [
+     "routing",
+     "التوجيه",
+     "راوتينج",
+     "قرار كل راوتر يبعت الحزمة فين"
     ],
     [
      "hop",
@@ -171,78 +256,240 @@
      "الشركة اللي بتوصلك بالإنترنت"
     ],
     [
-     "layer",
-     "طبقة",
-     "لَيَر",
-     "مستوى في موديل الشبكة، لكل واحد وظيفة"
+     "three-way handshake",
+     "مصافحة ثلاثية",
+     "ثري واي هاندشيك",
+     "SYN ثم SYN-ACK ثم ACK قبل أي بيانات في TCP"
+    ],
+    [
+     "ARP spoofing",
+     "انتحال ARP",
+     "إيه آر بي سبوفينج",
+     "جهاز في نفس الشبكة يقول «أنا الراوتر» وياخد الترافيك"
+    ],
+    [
+     "OSI model",
+     "موديل OSI",
+     "أو إس آي",
+     "موديل سبع طبقات للتعليم والمصطلحات"
+    ],
+    [
+     "TCP/IP model",
+     "موديل TCP/IP",
+     "تي سي بي آي بي",
+     "الموديل العملي للإنترنت، خمس طبقات"
     ]
    ],
    "quiz": [
     {
-     "q": "أنهي طبقة مسؤولة عن عناوين IP؟",
+     "q": "Which layer is responsible for IP addresses?",
+     "q_en": "Which layer is responsible for IP addresses?",
+     "q_ar": "أنهي طبقة مسؤولة عن عناوين IP؟",
      "o": [
-      "التطبيقات (Application)",
-      "النقل (Transport)",
-      "الشبكة (Network)",
-      "الوصلة (Link)"
+      "Link",
+      "Transport",
+      "Network",
+      "Application"
+     ],
+     "o_en": [
+      "Link",
+      "Transport",
+      "Network",
+      "Application"
      ],
      "a": 2,
-     "e": "طبقة الشبكة (Network) هي اللي فيها عنوان IP والراوتنج."
+     "e": "The Network layer carries the IP address and does routing.",
+     "e_en": "The Network layer carries the IP address and does routing.",
+     "e_ar": "طبقة Network هي اللي فيها عنوان IP والراوتنج."
     },
     {
-     "q": "الـ encapsulation معناه إيه؟",
+     "q": "What does encapsulation mean?",
+     "q_en": "What does encapsulation mean?",
+     "q_ar": "الـ encapsulation معناه إيه؟",
      "o": [
-      "تشفير البيانات",
-      "إضافة هيدر الطبقة للبيانات اللي جاية من فوق",
-      "ضغط الحزم",
-      "تقسيم الملف لأجزاء"
+      "Encrypting the data",
+      "Each layer adds its header to the data from above",
+      "Compressing packets",
+      "Splitting a file into parts"
+     ],
+     "o_en": [
+      "Encrypting the data",
+      "Each layer adds its header to the data from above",
+      "Compressing packets",
+      "Splitting a file into parts"
      ],
      "a": 1,
-     "e": "التغليف = كل طبقة بتحط رأسها على البيانات الجاية من الطبقة اللي فوقها."
+     "e": "Encapsulation: each layer puts its own header on the data coming from the layer above.",
+     "e_en": "Encapsulation: each layer puts its own header on the data coming from the layer above.",
+     "e_ar": "التغليف = كل طبقة بتحط رأسها على البيانات الجاية من الطبقة اللي فوقها."
     },
     {
-     "q": "الراوتر بيقرر يبعت الحزمة فين بناءً على:",
+     "q": "A router decides where to send a packet based on:",
+     "q_en": "A router decides where to send a packet based on:",
+     "q_ar": "الراوتر بيقرر يبعت الحزمة فين بناءً على:",
      "o": [
-      "عنوان MAC",
-      "رقم البورت",
-      "عنوان IP",
-      "اسم الملف"
+      "MAC address",
+      "Port number",
+      "IP address",
+      "File name"
+     ],
+     "o_en": [
+      "MAC address",
+      "Port number",
+      "IP address",
+      "File name"
      ],
      "a": 2,
-     "e": "الراوتر بيشتغل في طبقة الشبكة، فقراره على عنوان IP."
+     "e": "The router works at the Network layer, so it decides on the IP address.",
+     "e_en": "The router works at the Network layer, so it decides on the IP address.",
+     "e_ar": "الراوتر بيشتغل في طبقة الشبكة، فقراره على عنوان IP."
     },
     {
-     "q": "موديل TCP/IP في الكورس ده كام طبقة؟",
+     "q": "How many layers does the TCP/IP model have in this course?",
+     "q_en": "How many layers does the TCP/IP model have in this course?",
+     "q_ar": "موديل TCP/IP في الكورس ده كام طبقة؟",
      "o": [
-      "٤",
-      "٥",
-      "٦",
-      "٧"
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "o_en": [
+      "4",
+      "5",
+      "6",
+      "7"
      ],
      "a": 1,
-     "e": "خمس طبقات: فيزيائية، ربط، شبكة، نقل، تطبيق. سبعة دي OSI."
+     "e": "Five: Physical, Link, Network, Transport, Application. Seven is OSI.",
+     "e_en": "Five: Physical, Link, Network, Transport, Application. Seven is OSI.",
+     "e_ar": "خمس طبقات: Physical، Link، Network، Transport، Application. سبعة دي OSI."
     },
     {
-     "q": "أنهي واحد بروتوكول طبقة تطبيقات؟",
+     "q": "Which one is an Application layer protocol?",
+     "q_en": "Which one is an Application layer protocol?",
+     "q_ar": "أنهي واحد بروتوكول طبقة تطبيقات؟",
      "o": [
       "Ethernet",
       "TCP",
       "HTTP",
       "IP"
      ],
+     "o_en": [
+      "Ethernet",
+      "TCP",
+      "HTTP",
+      "IP"
+     ],
      "a": 2,
-     "e": "HTTP بروتوكول تطبيق. Ethernet ربط، TCP نقل، IP شبكة."
+     "e": "HTTP is an application protocol. Ethernet is Link, TCP is Transport, IP is Network.",
+     "e_en": "HTTP is an application protocol. Ethernet is Link, TCP is Transport, IP is Network.",
+     "e_ar": "HTTP بروتوكول تطبيق. Ethernet ربط، TCP نقل، IP شبكة."
     },
     {
-     "q": "ليه حزمتين لنفس السيرفر بياخدوا مسارين مختلفين؟",
+     "q": "Why can two packets to the same server take different paths?",
+     "q_en": "Why can two packets to the same server take different paths?",
+     "q_ar": "ليه حزمتين لنفس السيرفر بياخدوا مسارين مختلفين؟",
      "o": [
-      "لأن السيرفر بيغيّر الـ IP",
-      "لأن كل حزمة بتتوجه لوحدها",
-      "لأن DNS بيرجع عنوان جديد كل مرة",
-      "لأن TCP بيقسمهم بالحجم"
+      "The server changes its IP",
+      "Each packet is routed on its own",
+      "DNS returns a new address every time",
+      "TCP splits them by size"
+     ],
+     "o_en": [
+      "The server changes its IP",
+      "Each packet is routed on its own",
+      "DNS returns a new address every time",
+      "TCP splits them by size"
      ],
      "a": 1,
-     "e": "كل حزمة بتتقرر لوحدها عند كل راوتر، فالطريق ممكن يختلف."
+     "e": "Every router decides each packet separately, so the path can differ.",
+     "e_en": "Every router decides each packet separately, so the path can differ.",
+     "e_ar": "كل حزمة بتتقرر لوحدها عند كل راوتر، فالطريق ممكن يختلف."
+    },
+    {
+     "q": "What is a PDU at the Link layer called?",
+     "q_en": "What is a PDU at the Link layer called?",
+     "q_ar": "وحدة البيانات في طبقة Link اسمها إيه؟",
+     "o": [
+      "Segment",
+      "Packet",
+      "Frame",
+      "Message"
+     ],
+     "o_en": [
+      "Segment",
+      "Packet",
+      "Frame",
+      "Message"
+     ],
+     "a": 2,
+     "e": "Link layer PDU is a frame; Transport is a segment, Network is a packet.",
+     "e_en": "Link layer PDU is a frame; Transport is a segment, Network is a packet.",
+     "e_ar": "طبقة الربط وحدة بياناتها frame، والنقل segment، والشبكة packet."
+    },
+    {
+     "q": "What does the TCP three-way handshake start with?",
+     "q_en": "What does the TCP three-way handshake start with?",
+     "q_ar": "مصافحة TCP الثلاثية بتبدأ بإيه؟",
+     "o": [
+      "ACK",
+      "SYN",
+      "FIN",
+      "RST"
+     ],
+     "o_en": [
+      "ACK",
+      "SYN",
+      "FIN",
+      "RST"
+     ],
+     "a": 1,
+     "e": "SYN, then SYN-ACK, then ACK. Only after that does data flow.",
+     "e_en": "SYN, then SYN-ACK, then ACK. Only after that does data flow.",
+     "e_ar": "SYN، وبعده SYN-ACK، وبعده ACK — وبعد كده بس تبدأ البيانات."
+    },
+    {
+     "q": "Which port does HTTPS use by default?",
+     "q_en": "Which port does HTTPS use by default?",
+     "q_ar": "HTTPS بيستخدم أنهي بورت افتراضيًا؟",
+     "o": [
+      "22",
+      "53",
+      "80",
+      "443"
+     ],
+     "o_en": [
+      "22",
+      "53",
+      "80",
+      "443"
+     ],
+     "a": 3,
+     "e": "443 is HTTPS, 80 is HTTP, 53 is DNS, 22 is SSH.",
+     "e_en": "443 is HTTPS, 80 is HTTP, 53 is DNS, 22 is SSH.",
+     "e_ar": "443 = HTTPS، و80 = HTTP، و53 = DNS، و22 = SSH."
+    },
+    {
+     "q": "ARP spoofing happens at which layer?",
+     "q_en": "ARP spoofing happens at which layer?",
+     "q_ar": "انتحال ARP بيحصل في أنهي طبقة؟",
+     "o": [
+      "Link",
+      "Network",
+      "Transport",
+      "Application"
+     ],
+     "o_en": [
+      "Link",
+      "Network",
+      "Transport",
+      "Application"
+     ],
+     "a": 0,
+     "e": "ARP works inside the local network, so it is a Link layer attack.",
+     "e_en": "ARP works inside the local network, so it is a Link layer attack.",
+     "e_ar": "ARP بيشتغل جوه الشبكة المحلية، فهو هجوم طبقة Link."
     }
    ],
    "v": "media/cy2/l1.mp4",
