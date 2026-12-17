@@ -1576,6 +1576,395 @@
      "e_ar": "المدخل العادي مابيوضّحش المسار."
     }
    ]
+  },
+  {
+   "n": 5,
+   "t": "التشفير العملي",
+   "d": "hash · hmac · secrets · tls · verify",
+   "dur": "2:42",
+   "ready": true,
+   "v": "media/cy5/l5.mp4",
+   "poster": "media/cy5/l5-poster.jpg",
+   "cc": "media/cy5/l5.vtt",
+   "thumb": "media/cy5/l5-thumb.jpg",
+   "read": [
+    {
+     "h": "تلات أدوات وتلات أسئلة",
+     "p": [
+      "الهاش (hash) بيقول: البيانات دي اتغيرت ولا لأ — integrity.",
+      "الـHMAC بيقول: مين اللي عملها — authenticity، لأنه محتاج مفتاح.",
+      "الـTLS بيقول: انا بتكلم مع مين بالظبط — identity على الشبكة.",
+      "ولا واحد فيهم بيخفي البيانات؛ كل واحد بيجاوب سؤال مختلف، واستخدام الغلط بيخليك من غير حماية."
+     ],
+     "src": "NIST SP 800-57 + OWASP Cryptographic Storage Cheat Sheet"
+    },
+    {
+     "h": "الهاش بيوضّح التغيير",
+     "p": [
+      "نفس النص = نفس الهاش. بايت واحد يتغير = هاش مختلف خالص.",
+      "ده integrity: تعرف إن البيانات اتغيرت، بس مش تعرف مين غيّرها.",
+      "وأي حد يقدر يحسب هاش، فالهاش لوحده مش دليل على المصدر."
+     ],
+     "src": "NIST FIPS 180-4 (SHA-2) + CWE-345"
+    },
+    {
+     "h": "HMAC بيقول مين",
+     "p": [
+      "HMAC = هاش بمفتاح: نفس المفتاح ونفس الرسالة = نفس الكود، ومفتاح تاني = كود مختلف.",
+      "لو حد عدّل الرسالة وماعندوش المفتاح، الكود مش هيتطابق، والتحقق بيرجع False.",
+      "والمقارنة بـhmac.compare_digest مش بـ==، عشان الوقت مايفضحش مقدار التطابق."
+     ],
+     "src": "RFC 2104 (HMAC) + Python docs — hmac.compare_digest"
+    },
+    {
+     "h": "secrets مش random",
+     "p": [
+      "random بيتبني على وقت، واللي بيعرف الوقت يقدر يتوقعه — مناسب للعب، مش للتوكنات.",
+      "secrets اتعمل مخصوص للأسرار: token_urlsafe, token_bytes, token_hex.",
+      "روابط إعادة تعيين كلمة السر، ومعرّفات الجلسات، والـsalt كلها من secrets.",
+      "توكن متوقع = كلمة سر أي حد يقدر يحسبها."
+     ],
+     "src": "Python docs — secrets + CWE-330 (Use of Insufficiently Random Values)"
+    },
+    {
+     "h": "TLS: القفل مش الحماية، الفحص هو",
+     "p": [
+      "الـTLS بيتحقق من تلات حاجات كل مرة: سلسلة الثقة، إن الشهادة مش منتهية، وإن الاسم مطابق للموقع.",
+      "في بايثون، ssl.create_default_context() بيعمل التلاتة، وهو الافتراضي.",
+      "والمكتبات (requests, urllib) بتستخدمه افتراضيًا — والخطر كله في تغييره."
+     ],
+     "src": "OWASP TLS Cheat Sheet + Python docs — ssl"
+    },
+    {
+     "h": "verify=False باب خلفي",
+     "p": [
+      "الشكلين بيرجعوا 200. الفرق إن اللي بيتحقق عارف إنه بيتكلم مع الموقع الصح، والتاني بيتكلم مع أي حد عنده العنوان.",
+      "يعني الكود شغال، والنتيجة 200، ومفيش تحقق — وده أخطر نوع من الغلط لأنه مابيبانش.",
+      "verify=False أو _create_unverified_context في الكود معناها باب خلفي، مش اختصار."
+     ],
+     "src": "CWE-295 (Improper Certificate Validation) + OWASP TLS Cheat Sheet"
+    }
+   ],
+   "code": [
+    {
+     "lang": "python",
+     "title": "c5l5_crypto.py — سلامة، مصدر، وهوية",
+     "src": "# c5l5_crypto.py - integrity, authenticity, and the lock\nimport hashlib, hmac, secrets, ssl, urllib.request\n\nmsg = b\"amount=100\"\nkey = secrets.token_bytes(32)\n\nmac = hmac.new(key, msg, hashlib.sha256).hexdigest()\nsame = hmac.new(key, b\"amount=999\", hashlib.sha256).hexdigest()\nprint(\"hmac     :\", mac[:32])\nprint(\"verify   :\", hmac.compare_digest(mac, hmac.new(key, msg, hashlib.sha256).hexdigest()))\nprint(\"tampered :\", hmac.compare_digest(mac, same))\nprint(\"token    :\", secrets.token_urlsafe(12))\n\nctx = ssl.create_default_context()\nwith urllib.request.urlopen(\"https://example.com\", timeout=10, context=ctx) as r:\n    print(\"tls verified  :\", r.status, r.url)\nloose = ssl._create_unverified_context()\nwith urllib.request.urlopen(\"https://example.com\", timeout=10, context=loose) as r:\n    print(\"tls unverified:\", r.status, \"no identity check\")"
+    },
+    {
+     "lang": "terminal",
+     "title": "الناتج — تشغيل حقيقي",
+     "src": "$ python3 c5l5_crypto.py\nhmac     : 3e0ca99b6b60750f682896c6b08aa09f\nverify   : True\ntampered : False\ntoken    : XLYCwUTxo06zHu-k\ntls verified  : 200 https://example.com\ntls unverified: 200 no identity check"
+    }
+   ],
+   "bullets": [
+    "تلات أدوات وتلات أسئلة: {{hash}} · {{hmac}} · {{tls}}",
+    "{{hash}} بيقول اتغير ولا لأ · مش بيقول مين",
+    "{{hmac}} بيقول مين · لأنه محتاج مفتاح",
+    "{{compare_digest}} للمقارنة · مش {{==}}",
+    "{{secrets}} للتوكنات · مش {{random}}",
+    "توكن متوقع = كلمة سر أي حد يحسبها",
+    "{{tls}} تلات شهادات: سلسلة الثقة · الصلاحية · الاسم",
+    "{{create_default_context}} هو الافتراضي · سيبه",
+    "{{verify=False}} بيرجّع 200 برضه · ومفيش تحقق",
+    "الحماية في الفحص · مش في القفل",
+    "كلمة السر تتخزن {{hash}} · مش {{encrypt}}",
+    "التشفير مش بديل عن الهوية"
+   ],
+   "sum": [
+    "تلات أدوات · تلات أسئلة",
+    "{{hash}} للتغيير",
+    "{{hmac}} للمصدر",
+    "{{secrets}} للتوكنات",
+    "{{tls}} بيتحقق",
+    "{{verify=False}} ممنوع"
+   ],
+   "terms": [
+    [
+     "hash",
+     "بصمة أحادية",
+     "هاش",
+     "تحويل اتجاه واحد لمخرَج ثابت الطول"
+    ],
+    [
+     "hmac",
+     "بصمة بمفتاح",
+     "إتش ماك",
+     "هاش بمفتاح يثبت المصدر"
+    ],
+    [
+     "integrity",
+     "سلامة البيانات",
+     "إنتِجريتي",
+     "إن البيانات ماتغيرتش"
+    ],
+    [
+     "authenticity",
+     "صحة المصدر",
+     "أوثِنتيسيتي",
+     "إن اللي عملها هو اللي معاه المفتاح"
+    ],
+    [
+     "secrets",
+     "موديول الأسرار",
+     "سيكرِتس",
+     "موديول بايثون للقيم غير المتوقعة"
+    ],
+    [
+     "token",
+     "رمز",
+     "توكن",
+     "قيمة عشوائية بتمثل جلسة أو رابط"
+    ],
+    [
+     "tls",
+     "طبقة النقل الآمنة",
+     "تي إل إس",
+     "تشفير الشبكة مع فحص هوية الطرف"
+    ],
+    [
+     "certificate",
+     "شهادة",
+     "سيرتِفِكِت",
+     "ملف بيثبت هوية الموقع وتوقيعه"
+    ],
+    [
+     "chain of trust",
+     "سلسلة الثقة",
+     "تشين أوف تراست",
+     "سلسلة توقيعات توصل لجهة موثوقة"
+    ],
+    [
+     "verify",
+     "تحقق",
+     "فيريفاي",
+     "خيار فحص الشهادة في المكتبات"
+    ],
+    [
+     "mitm",
+     "رجل في النص",
+     "مان إن ذا ميدل",
+     "طرف بيتنصت بينك وبين الموقع"
+    ],
+    [
+     "nonce",
+     "قيمة لمرة واحدة",
+     "نونس",
+     "قيمة عشوائية بتتستخدم مرة واحدة"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Which question does a hash answer?",
+     "q_en": "Which question does a hash answer?",
+     "q_ar": "الهاش بيجاوب على أنهي سؤال؟",
+     "o": [
+      "Who sent it",
+      "Did the data change",
+      "Who can read it",
+      "How fast it travels"
+     ],
+     "o_en": [
+      "Who sent it",
+      "Did the data change",
+      "Who can read it",
+      "How fast it travels"
+     ],
+     "a": 1,
+     "e": "Integrity only, not authorship.",
+     "e_en": "Integrity only, not authorship.",
+     "e_ar": "السلامة بس، مش المصدر."
+    },
+    {
+     "q": "What does an HMAC add to a hash?",
+     "q_en": "What does an HMAC add to a hash?",
+     "q_ar": "الـHMAC بيضيف للهاش إيه؟",
+     "o": [
+      "A password",
+      "A key, so it proves who made it",
+      "Compression",
+      "Encryption of the message"
+     ],
+     "o_en": [
+      "A password",
+      "A key, so it proves who made it",
+      "Compression",
+      "Encryption of the message"
+     ],
+     "a": 1,
+     "e": "Only the key holder can produce the code.",
+     "e_en": "Only the key holder can produce the code.",
+     "e_ar": "اللي معاه المفتاح بس يقدر يطلع الكود."
+    },
+    {
+     "q": "Why compare_digest instead of ==?",
+     "q_en": "Why compare_digest instead of ==?",
+     "q_ar": "ليه compare_digest مش ==؟",
+     "o": [
+      "It is shorter",
+      "It compares in constant time",
+      "It works on lists",
+      "It logs the result"
+     ],
+     "o_en": [
+      "It is shorter",
+      "It compares in constant time",
+      "It works on lists",
+      "It logs the result"
+     ],
+     "a": 1,
+     "e": "== can leak how much matched.",
+     "e_en": "== can leak how much matched.",
+     "e_ar": "الـ== ممكن تسرّب قد إيه اتطابق."
+    },
+    {
+     "q": "Why is random wrong for tokens?",
+     "q_en": "Why is random wrong for tokens?",
+     "q_ar": "ليه random غلط للتوكنات؟",
+     "o": [
+      "It is slow",
+      "It is predictable from time",
+      "It is deprecated",
+      "It returns numbers"
+     ],
+     "o_en": [
+      "It is slow",
+      "It is predictable from time",
+      "It is deprecated",
+      "It returns numbers"
+     ],
+     "a": 1,
+     "e": "Predictable tokens can be computed.",
+     "e_en": "Predictable tokens can be computed.",
+     "e_ar": "التوكن المتوقع بيتحسب."
+    },
+    {
+     "q": "Which module is built for secrets?",
+     "q_en": "Which module is built for secrets?",
+     "q_ar": "أنهي موديول معمول للأسرار؟",
+     "o": [
+      "random",
+      "secrets",
+      "math",
+      "hashlib"
+     ],
+     "o_en": [
+      "random",
+      "secrets",
+      "math",
+      "hashlib"
+     ],
+     "a": 1,
+     "e": "secrets.token_urlsafe and friends.",
+     "e_en": "secrets.token_urlsafe and friends.",
+     "e_ar": "secrets.token_urlsafe وأخواتها."
+    },
+    {
+     "q": "What are the three TLS checks?",
+     "q_en": "What are the three TLS checks?",
+     "q_ar": "إيه تلات فحوصات الـTLS؟",
+     "o": [
+      "Speed, size, port",
+      "Chain, expiry, hostname",
+      "User, password, role",
+      "Hash, salt, key"
+     ],
+     "o_en": [
+      "Speed, size, port",
+      "Chain, expiry, hostname",
+      "User, password, role",
+      "Hash, salt, key"
+     ],
+     "a": 1,
+     "e": "All three every connection.",
+     "e_en": "All three every connection.",
+     "e_ar": "التلاتة في كل اتصال."
+    },
+    {
+     "q": "What happens with verify=False?",
+     "q_en": "What happens with verify=False?",
+     "q_ar": "بيحصل إيه مع verify=False؟",
+     "o": [
+      "The request fails",
+      "It returns 200 with no identity check",
+      "It encrypts twice",
+      "It blocks the site"
+     ],
+     "o_en": [
+      "The request fails",
+      "It returns 200 with no identity check",
+      "It encrypts twice",
+      "It blocks the site"
+     ],
+     "a": 1,
+     "e": "Same status code, no verification.",
+     "e_en": "Same status code, no verification.",
+     "e_ar": "نفس كود الحالة، بدون تحقق."
+    },
+    {
+     "q": "What does a 200 status prove?",
+     "q_en": "What does a 200 status prove?",
+     "q_ar": "كود 200 بيثبت إيه؟",
+     "o": [
+      "The site is genuine",
+      "Only that something answered",
+      "The data is safe",
+      "The key is valid"
+     ],
+     "o_en": [
+      "The site is genuine",
+      "Only that something answered",
+      "The data is safe",
+      "The key is valid"
+     ],
+     "a": 1,
+     "e": "Anyone with the address can answer.",
+     "e_en": "Anyone with the address can answer.",
+     "e_ar": "أي حد عنده العنوان يقدر يرد."
+    },
+    {
+     "q": "How should a password be stored?",
+     "q_en": "How should a password be stored?",
+     "q_ar": "كلمة السر تتخزن إزاي؟",
+     "o": [
+      "Encrypted with a key",
+      "As a salted, slow hash",
+      "In plain text",
+      "Base64"
+     ],
+     "o_en": [
+      "Encrypted with a key",
+      "As a salted, slow hash",
+      "In plain text",
+      "Base64"
+     ],
+     "a": 1,
+     "e": "You never need it back.",
+     "e_en": "You never need it back.",
+     "e_ar": "مش محتاج ترجعها."
+    },
+    {
+     "q": "What is encryption without identity?",
+     "q_en": "What is encryption without identity?",
+     "q_ar": "إيه هو التشفير بدون هوية؟",
+     "o": [
+      "Stronger security",
+      "Theatre: encrypted to an unknown party",
+      "Faster",
+      "Required by TLS"
+     ],
+     "o_en": [
+      "Stronger security",
+      "Theatre: encrypted to an unknown party",
+      "Faster",
+      "Required by TLS"
+     ],
+     "a": 1,
+     "e": "You must know who holds the other key.",
+     "e_en": "You must know who holds the other key.",
+     "e_ar": "لازم تعرف مين معاه المفتاح التاني."
+    }
+   ]
   }
  ]
 }
