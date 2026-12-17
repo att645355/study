@@ -1202,7 +1202,7 @@ u5_supernode:()=>wrap(`
  ${T(320,330,'KCL on the whole box as ONE node',C.wh,17)}
  ${T(320,372,'v\u2081 \u2212 v\u2082 = V\u209b',C.cy,20)}
  ${T(320,424,'two equations, not one unsolvable node',C.gr,15)}
- ${T(320,468,'dependent source \u2192 its own relation instead',C.dim,14)}`,640,540),
+ ${T(320,462,'dependent source \u2192 its own relation, e.g. v\u2082 = 3v\u2081',C.ok,15)}`,640,540),
 u5_mesh:()=>wrap(`
  ${T(320,40,'Mesh analysis \u2014 one current per mesh, all clockwise',C.am,18)}
  ${R(90,110,210,180,C.wh,2.6)}${R(340,110,210,180,C.wh,2.6)}
