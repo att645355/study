@@ -64,35 +64,6 @@
       .catch(function(){pending=false});
   }
 
-  /* صفحة قائمة مواد الكلية */
-  function uniHub(){
-    if((location.hash||'')!=='#/uni') return;
-    var app=document.getElementById('app'); if(!app) return;
-    if(app.querySelector('#unihub')) return;
-    var done=0,tot=0;
-    try{ var st=JSON.parse(localStorage.getItem('study_courses_v1')||'{}').semi||{lessons:{}};
-      tot=(COURSES.semi&&COURSES.semi.lessons||[]).length;
-      done=Object.keys(st.lessons||{}).length; }catch(e){}
-    app.innerHTML='<div class="hub" id="unihub">'+
-      '<div style="display:flex;align-items:center;gap:12px;margin:6px 4px 14px">'+
-        '<img src="media/uni/uni-logo.webp" alt="" style="width:74px;height:auto;flex:none">'+
-        '<div><b style="display:block;font-size:17px">كورسات الكلية</b>'+
-        '<span style="display:block;font-size:12px;color:#7b8172">مواد الجامعة من ملفات محاضراتك — اختر المادة</span></div></div>'+
-      '<div class="chub">'+
-        '<a class="cc" href="#/semi"><div class="cimg" style="display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#1d2a0c,#0b0b0b 70%)">'+
-          '<img src="media/uni/semi/logo.webp" alt=""></div>'+
-          '<div class="cbody"><h3>أشباه الموصلات</h3><p>'+ar(tot||11)+' فيديو · ملف المحاضرة + السبورة</p>'+
-          '<div class="cbar"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div>'+
-          '<div style="font-size:11.5px;color:#7b8172">'+ar(done)+' من '+ar(tot)+' دروس مكتملة</div>'+
-          '<div class="cfoot"><span class="btn wide">افتح المادة</span></div></div></a>'+
-      '</div></div>';
-    var hdr=document.querySelector('header.top'); if(hdr) hdr.style.display='none';
-  }
-
-  var t=null;
-  function schedule(){ clearTimeout(t); t=setTimeout(function(){ uniHub(); },120); }
-  document.addEventListener('DOMContentLoaded',function(){load(function(){});schedule();});
+  document.addEventListener('DOMContentLoaded',function(){load(function(){});});
   load(function(){});
-  window.addEventListener('hashchange',schedule);
-  new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
 })();

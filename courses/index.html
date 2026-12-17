@@ -237,6 +237,8 @@ body.es .plist .thumb .dur{display:none}
 .cc .cbar{height:6px;background:#eef0e8;border-radius:99px;overflow:hidden}
 .cc .cbar i{display:block;height:100%;background:linear-gradient(90deg,#5f9f00,#b6e23a)}
 .cc .cfoot{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.clink{display:block;color:inherit;text-decoration:none;height:100%}
+.clink .cc{height:100%}
 .mini-note{font-size:12px;color:var(--mut);text-align:center;margin:18px 14px}
 /* ---------- top bar + playing mode ---------- */
 .topbar{display:none;align-items:center;gap:10px;padding:8px 12px;position:sticky;top:0;z-index:40;
@@ -673,11 +675,32 @@ function render(){
   const m=h.match(/^#\/([a-z0-9_-]+)(?:\/(\d+))?/i);
   document.body.classList.remove('playing');
   document.body.classList.toggle('es', !!(m && m[1]==='es'));
-  if(m && COURSES[m[1]]) course(m[2]?+m[2]:1);
+  if(m && m[1]==='uni') uniHub();
+  else if(m && COURSES[m[1]]) course(m[2]?+m[2]:1);
   else hub();
   window.scrollTo(0,0);
   requestAnimationFrame(()=>window.scrollTo(0,0));
   setTimeout(()=>window.scrollTo(0,0),120);
+}
+
+/* ================= كورسات الكلية ================= */
+function uniHub(){
+  const c=(typeof COURSES!=='undefined'&&COURSES.semi)||null;
+  const ls=(c&&c.lessons)||[];
+  let st={};
+  try{ st=(JSON.parse(localStorage.getItem(KEY)||'{}').semi||{}).lessons||{}; }catch(e){}
+  const done=ls.filter(function(l){return st[l.n]}).length;
+  const pct=ls.length?Math.round(done/ls.length*100):0;
+  const card=c?`<a class="clink" href="#/semi"><div class="cc">
+      <div class="cimg" style="display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#1d2a0c,#0b0b0b 70%)">
+        <img src="${c.logo}" alt=""></div>
+      <div class="cbody"><h3>${c.title}</h3>
+        <p>${ar(ls.length)} فيديو · ملف المحاضرة + السبورة</p>
+        <div class="cbar"><i style="width:${pct}%"></i></div>
+        <div style="font-size:11.5px;color:#7b8172">${ar(done)} من ${ar(ls.length)} دروس مكتملة</div>
+        <div class="cfoot" style="visibility:hidden"><span class="btn wide">·</span></div></div></div></a>`
+    :`<div class="cc"><div class="cbody"><h3>المحتوى بيتجهّز</h3></div></div>`;
+  app.innerHTML=`<div class="hub"><div class="chub">${card}</div></div>`;
 }
 
 /* ================= hub ================= */
