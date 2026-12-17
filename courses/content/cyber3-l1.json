@@ -2303,6 +2303,422 @@
      "e_ar": "اتعامل كنص عادي، فمفيش صفوف اتطابقت."
     }
    ]
+  },
+  {
+   "n": 6,
+   "t": "XSS",
+   "d": "نص بقى كود · reflected/stored/DOM · escaping · CSP · HttpOnly",
+   "dur": "3:11",
+   "ready": true,
+   "v": "media/cy3/l6.mp4",
+   "poster": "media/cy3/l6-poster.jpg",
+   "cc": "media/cy3/l6.vtt",
+   "thumb": "media/cy3/l6-thumb.jpg",
+   "read": [
+    {
+     "h": "الفكرة: نص المستخدم بيتقرا ككود",
+     "p": [
+      "كل صفحة بتعرض نص جاي من مستخدم: تعليق، اسم، نتيجة بحث. لو النص اتعرض كنص، مفيش مشكلة. لو اتحط في مكان HTML واتقرا كعنصر، النص بقى كود بيتنفذ في متصفح كل واحد يفتح الصفحة.",
+      "الاسم: cross-site scripting (XSS). والفرق كله بين text و code — نفس النص، معنيين مختلفين حسب مكانه في الصفحة.",
+      "والسكريبت بيشتغل في أصل الموقع نفسه (نفس origin)، فبيبقى عنده نفس الصلاحيات اللي الصفحة عندها: يشوف الـ DOM، ويبعت طلبات بالجلسة، ويغيّر اللي المستخدم شايفه."
+     ],
+     "src": "OWASP Top 10 (2021) — A03:2021 Injection + OWASP — Cross Site Scripting Prevention Cheat Sheet"
+    },
+    {
+     "h": "التلات أنواع",
+     "p": [
+      "reflected: النص بييجي في الطلب (query string أو فورم) وبيظهر في نفس الرد. محتاج لينك أو فورم يوصلك ليه، وبيستخدم في التصيّد غالبًا.",
+      "stored: النص بيتخزن (تعليق، رسالة، اسم بروفايل) وبيظهر لكل زائر. أخطرهم لأنه بيشتغل لوحده من غير لينك.",
+      "DOM XSS: النص مابيعديش على السيرفر خالص. كود JavaScript في الصفحة بياخد من location أو من حقل ويحطه في الصفحة بطريقة بتخلي المتصفح يقراه كـ HTML.",
+      "والفرق العملي: فحص السيرفر لوحده مش هيكشف DOM XSS — لأنه بيحصل في المتصفح بعد ما الصفحة وصلت."
+     ],
+     "src": "OWASP — Types of XSS (WSTG-INPV-01/02) + MDN — DOM-based XSS"
+    },
+    {
+     "h": "الضرر مش رسالة على الشاشة",
+     "p": [
+      "السكريبت بيقدر يقرا الكوكي لو مش HttpOnly — يعني ياخد الجلسة ويدخل مكان المستخدم.",
+      "بيقدّر يبعت طلبات باسم المستخدم (تحويل، تغيير إيميل، حذف) من غير ما المستخدم يعرف.",
+      "بيغيّر شكل الصفحة: فورم تسجيل دخول مزيّف جوه الموقع الأصلي — وده أخطر شكل تصيّد، لأن العنوان صح والشهادة صح.",
+      "وبيسجّل كل حاجة المستخدم بيكتبها. عشان كده XSS بتتحسب سرقة هوية، مش مشكلة شكلية."
+     ],
+     "src": "OWASP — Cross Site Scripting Prevention Cheat Sheet (Impact)"
+    },
+    {
+     "h": "الدفاع الأساسي: escaping على المخرج",
+     "p": [
+      "القاعدة: النص بيتحوّل لتمثيل آمن حسب المكان اللي بيتحط فيه. في HTML: &lt; و&gt; و&amp; و&quot;. في attribute: علامات التنصيص كمان. في JavaScript: ترميز مختلف. في URL: percent-encoding.",
+      "الترميز بيحصل على المخرج (output encoding) مش على المدخل، لأن نفس النص ممكن يتحط في أماكن مختلفة في الصفحة، وكل مكان ليه ترميزه.",
+      "ولو محتاج تعرض HTML من المستخدم (محرر نصوص مثلاً)، لازم تنقية بمكتبة معروفة (HTML sanitizer) بقايمة مسموحة، مش قايمة ممنوعة.",
+      "والأفضل: لو مش محتاج HTML أصلاً، اقبل نص بس واعرضه كنص — أبسط وأأمن."
+     ],
+     "src": "OWASP — XSS Prevention Cheat Sheet (Output Encoding rules) + OWASP ASVS v4 §5.3"
+    },
+    {
+     "h": "طبقات تقلل الضرر: CSP وHttpOnly",
+     "p": [
+      "Content-Security-Policy هيدر بيقول للمتصفح منين يجيب السكريبتات: 'self' للدومين نفسه، ونطاقات محددة لو محتاج. أي سكريبت مش مسموح مش بيتنفذ — حتى لو الحقنة حصلت.",
+      "HttpOnly على كوكي الجلسة بتمنع السكريبت من قراءتها، فحتى لو XSS اشتغل، الجلسة مش بتتسرق بالقراءة المباشرة.",
+      "الاتنين مش بديل عن الترميز — دول طبقات بتقلل الضرر لو غلطة عدّت.",
+      "وخد بالك: CSP قوية بتحتاج تتظبط صح؛ 'unsafe-inline' بترجّع جزء كبير من الخطر."
+     ],
+     "src": "MDN — Content-Security-Policy + OWASP — Content Security Policy Cheat Sheet"
+    },
+    {
+     "h": "مصايد شائعة",
+     "p": [
+      "قوايم الكلمات الممنوعة (blacklist): المهاجم بيلفّ حولها بترميزات ووسوم تانية. الحل الترميز مش الحجب.",
+      "«ده HTML موثوق»: frameworks بتحمي افتراضيًا، بس لو حطيت نص في مكان بيقول له raw/trusted HTML، الحماية اتكسرت بإيدك.",
+      "الفحص على السيرفر بس: DOM XSS بيحصل في المتصفح، فلازم تفحص الواجهة كمان.",
+      "والتنقية الذاتية بالـ regex: بتبان بسيطة، وفي الحقيقة بتغلط في حالات كتير — استخدم مكتبة معروفة."
+     ],
+     "src": "OWASP — XSS Filter Evasion Cheat Sheet (why blacklists fail) + OWASP ASVS"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "نفس النص: خام ولا escaped",
+     "src": "$ python3 esc.py\nraw      : <b>hello</b>\nescaped  : &lt;b&gt;hello&lt;/b&gt;\nin page  : <p>&lt;b&gt;hello&lt;/b&gt;</p>\n\n# المتصفح شاف النص، مش عنصر\n# html.escape() من مكتبة بايثون القياسية"
+    },
+    {
+     "lang": "terminal",
+     "title": "CSP حقيقي من موقع كبير",
+     "src": "$ curl -sI https://github.com | grep -i content-security\ncontent-security-policy: default-src 'none'; base-uri 'sel\n\n# الهيدر بيحدد منين السكريبتات تتحمّل\n# وأي حاجة مش مسموحة مش بتتنفذ"
+    },
+    {
+     "lang": "terminal",
+     "title": "كوكي الجلسة مع HttpOnly",
+     "src": "$ curl -sI https://github.com | grep -i _gh_sess\nset-cookie: _gh_sess=iov4aybOsSSIfW4W0%2BeXks7\n path=/\n HttpOnly\n secure\n SameSite=Lax\n\n# HttpOnly = السكريبت مش هيقراها\n# حتى لو XSS اشتغل"
+    }
+   ],
+   "bullets": [
+    "{{XSS}} = نص مستخدم اتقرا كـ{{HTML}} أو {{JavaScript}}.",
+    "الفرق كله: {{text}} ولا {{code}} — نفس النص، معنيين.",
+    "{{reflected}} = من الطلب لنفس الرد · محتاج لينك.",
+    "{{stored}} = بيتخزن وبيظهر لكل الزوار · أخطرهم.",
+    "{{DOM XSS}} = بيحصل في المتصفح · مابيعديش على السيرفر.",
+    "السكريبت بيشتغل في أصل الموقع · بنفس صلاحيات الصفحة.",
+    "بيقرا {{cookie}} لو مش {{HttpOnly}} · ويبعت طلبات بالجلسة.",
+    "بيزيّف فورم دخول جوه الموقع الأصلي = أخطر تصيّد.",
+    "الدفاع الأول: {{output encoding}} حسب السياق.",
+    "السياقات: {{HTML}} · {{attribute}} · {{JS}} · {{URL}} · لكل واحد ترميزه.",
+    "{{escaping}} على المخرج · مش على المدخل.",
+    "{{HTML sanitizer}} بقايمة مسموحة لو محتاج HTML من المستخدم.",
+    "{{CSP}} = {{Content-Security-Policy}} بيحدد السكريبتات المسموحة.",
+    "{{HttpOnly}} = السكريبت مش هيقرا الكوكي.",
+    "{{blacklist}} مش حماية · الالتفاف سهل.",
+    "«{{trusted HTML}}» في الـframework بيكسر الحماية.",
+    "الفحص لازم يشمل {{DOM}} مش السيرفر بس."
+   ],
+   "sum": [
+    "{{XSS}} = نص بقى كود",
+    "{{reflected}} · {{stored}} · {{DOM}}",
+    "{{stored}} بيشتغل لوحده",
+    "{{output encoding}} هو الحل",
+    "{{CSP}} و{{HttpOnly}} بيقللوا الضرر",
+    "{{blacklist}} مش حماية",
+    "افحص {{DOM}} كمان",
+    "الدرس الجاي: {{CSRF}} و{{IDOR}}"
+   ],
+   "terms": [
+    [
+     "XSS",
+     "حقن سكريبت",
+     "إكس إس إس",
+     "نص مستخدم بيتنفذ كسكريبت في الصفحة"
+    ],
+    [
+     "reflected XSS",
+     "حقن منعكس",
+     "ريفلكتد",
+     "النص بييجي في الطلب وبيظهر في نفس الرد"
+    ],
+    [
+     "stored XSS",
+     "حقن مخزّن",
+     "ستورد",
+     "النص بيتخزن وبيظهر لكل الزوار"
+    ],
+    [
+     "DOM XSS",
+     "حقن في المتصفح",
+     "دوم",
+     "النص بيتحط في الصفحة بواسطة JavaScript"
+    ],
+    [
+     "escaping",
+     "ترميز",
+     "إسكيپينج",
+     "تحويل الرموز لتمثيل نصي آمن"
+    ],
+    [
+     "output encoding",
+     "ترميز المخرج",
+     "أوتپوت إنكودينج",
+     "تحويل النص لحاجة آمنة حسب مكان العرض"
+    ],
+    [
+     "CSP",
+     "سياسة محتوى",
+     "سي إس بي",
+     "هيدر بيحدد مصادر السكريبتات المسموحة"
+    ],
+    [
+     "HttpOnly",
+     "مقفولة عن السكريبت",
+     "إتش تي تي بي أونلي",
+     "صفة كوكي بتمنع JavaScript يقراها"
+    ],
+    [
+     "sanitizer",
+     "منقّي HTML",
+     "سانيتايزر",
+     "مكتبة بتسمح بوسوم محددة وتشيل الباقي"
+    ],
+    [
+     "blacklist",
+     "قايمة ممنوعة",
+     "بلاك ليست",
+     "منع أنماط معروفة — سهل الالتفاف حولها"
+    ],
+    [
+     "allowlist",
+     "قايمة مسموحة",
+     "ألاو ليست",
+     "السماح بأنماط محددة ورفض الباقي"
+    ],
+    [
+     "origin",
+     "أصل الموقع",
+     "أوريجن",
+     "الدومين + البروتوكول + البورت"
+    ],
+    [
+     "DOM",
+     "شجرة الصفحة",
+     "دوم",
+     "تمثيل الصفحة في المتصفح كعناصر"
+    ],
+    [
+     "payload",
+     "الحمولة",
+     "پيلود",
+     "النص اللي بيتنفذ — في الدرس ده بنعرضه معطّل"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is XSS in one line?",
+     "q_en": "What is XSS in one line?",
+     "q_ar": "الـXSS في سطر واحد إيه؟",
+     "o": [
+      "A user's text is rendered as code in the page",
+      "A database leak",
+      "A weak password",
+      "A DNS attack"
+     ],
+     "o_en": [
+      "A user's text is rendered as code in the page",
+      "A database leak",
+      "A weak password",
+      "A DNS attack"
+     ],
+     "a": 0,
+     "e": "Text must stay text; XSS happens when it is parsed as HTML or JavaScript.",
+     "e_en": "Text must stay text; XSS happens when it is parsed as HTML or JavaScript.",
+     "e_ar": "النص لازم يفضل نص؛ الـXSS بيحصل لما يتقرا كـHTML أو JavaScript."
+    },
+    {
+     "q": "Which type needs no link and hits every visitor?",
+     "q_en": "Which type needs no link and hits every visitor?",
+     "q_ar": "أنهي نوع مش محتاج لينك وبيضرب كل زائر؟",
+     "o": [
+      "Reflected",
+      "Stored",
+      "DOM",
+      "None"
+     ],
+     "o_en": [
+      "Reflected",
+      "Stored",
+      "DOM",
+      "None"
+     ],
+     "a": 1,
+     "e": "Stored payloads live in the database and render for everyone.",
+     "e_en": "Stored payloads live in the database and render for everyone.",
+     "e_ar": "المخزّن بيفضل في الداتابيز وبيتعرض لكل واحد."
+    },
+    {
+     "q": "Where does DOM XSS happen?",
+     "q_en": "Where does DOM XSS happen?",
+     "q_ar": "الـDOM XSS بيحصل فين؟",
+     "o": [
+      "On the database server",
+      "In the browser, after the page loads",
+      "In the DNS resolver",
+      "In the TLS handshake"
+     ],
+     "o_en": [
+      "On the database server",
+      "In the browser, after the page loads",
+      "In the DNS resolver",
+      "In the TLS handshake"
+     ],
+     "a": 1,
+     "e": "The page's own JavaScript puts the text into the DOM; the server never sees it.",
+     "e_en": "The page's own JavaScript puts the text into the DOM; the server never sees it.",
+     "e_ar": "جافاسكريبت الصفحة بتحط النص في الـDOM، والسيرفر مابيشوفهوش."
+    },
+    {
+     "q": "Where should escaping be applied?",
+     "q_en": "Where should escaping be applied?",
+     "q_ar": "الترميز بيتعمل فين؟",
+     "o": [
+      "On input, when saving",
+      "On output, per context",
+      "Only in the database",
+      "Only in the CSS"
+     ],
+     "o_en": [
+      "On input, when saving",
+      "On output, per context",
+      "Only in the database",
+      "Only in the CSS"
+     ],
+     "a": 1,
+     "e": "The same text may land in HTML, an attribute, JS or a URL — each needs its own encoding.",
+     "e_en": "The same text may land in HTML, an attribute, JS or a URL — each needs its own encoding.",
+     "e_ar": "نفس النص ممكن يتحط في HTML أو attribute أو JS أو URL، وكل واحد ليه ترميزه."
+    },
+    {
+     "q": "What does CSP do?",
+     "q_en": "What does CSP do?",
+     "q_ar": "الـCSP بتعمل إيه؟",
+     "o": [
+      "Encrypts the page",
+      "Limits which scripts may run",
+      "Hashes passwords",
+      "Blocks cookies"
+     ],
+     "o_en": [
+      "Encrypts the page",
+      "Limits which scripts may run",
+      "Hashes passwords",
+      "Blocks cookies"
+     ],
+     "a": 1,
+     "e": "CSP restricts script sources; a blocked script does not execute.",
+     "e_en": "CSP restricts script sources; a blocked script does not execute.",
+     "e_ar": "الـCSP بتحدد مصادر السكريبت، وغير المسموح مش بيتنفذ."
+    },
+    {
+     "q": "Why does HttpOnly matter for XSS?",
+     "q_en": "Why does HttpOnly matter for XSS?",
+     "q_ar": "ليه HttpOnly مهمة في الـXSS؟",
+     "o": [
+      "It blocks all scripts",
+      "It stops the script from reading the session cookie",
+      "It encrypts the cookie",
+      "It makes the cookie expire"
+     ],
+     "o_en": [
+      "It blocks all scripts",
+      "It stops the script from reading the session cookie",
+      "It encrypts the cookie",
+      "It makes the cookie expire"
+     ],
+     "a": 1,
+     "e": "The script can still run, but the session cookie is out of reach.",
+     "e_en": "The script can still run, but the session cookie is out of reach.",
+     "e_ar": "السكريبت ممكن يشتغل، بس الكوكي مش في متناوله."
+    },
+    {
+     "q": "Why do blacklist filters fail?",
+     "q_en": "Why do blacklist filters fail?",
+     "q_ar": "ليه فلاتر القوايم الممنوعة بتفشل؟",
+     "o": [
+      "They are too slow",
+      "Attackers bypass them with other encodings and tags",
+      "They need HTTPS",
+      "They break cookies"
+     ],
+     "o_en": [
+      "They are too slow",
+      "Attackers bypass them with other encodings and tags",
+      "They need HTTPS",
+      "They break cookies"
+     ],
+     "a": 1,
+     "e": "Blocking known patterns is endless; encoding the output is the real fix.",
+     "e_en": "Blocking known patterns is endless; encoding the output is the real fix.",
+     "e_ar": "منع أنماط معروفة مالوش نهاية؛ الترميز هو الحل الحقيقي."
+    },
+    {
+     "q": "What is the impact of an XSS that reads the session?",
+     "q_en": "What is the impact of an XSS that reads the session?",
+     "q_ar": "تأثير XSS اللي بيقرا الجلسة إيه؟",
+     "o": [
+      "A cosmetic bug",
+      "Account takeover",
+      "A slow page",
+      "A broken link"
+     ],
+     "o_en": [
+      "A cosmetic bug",
+      "Account takeover",
+      "A slower page",
+      "A broken link"
+     ],
+     "a": 1,
+     "e": "With the session, the attacker acts as the user.",
+     "e_en": "With the session, the attacker acts as the user.",
+     "e_ar": "بالجلسة، المهاجم بيتصرف كأنه المستخدم."
+    },
+    {
+     "q": "A framework protects you unless:",
+     "q_en": "A framework protects you unless:",
+     "q_ar": "الـframework بيحميك إلا لو:",
+     "o": [
+      "You use HTTPS",
+      "You pass text into a raw/trusted HTML slot",
+      "You use cookies",
+      "You deploy on Pages"
+     ],
+     "o_en": [
+      "You use HTTPS",
+      "You pass text into a raw/trusted HTML slot",
+      "You use cookies",
+      "You deploy on Pages"
+     ],
+     "a": 1,
+     "e": "The raw slot switches the protection off — that is the common mistake.",
+     "e_en": "The raw slot switches the protection off — that is the common mistake.",
+     "e_ar": "المكان اللي بيقول «HTML موثوق» بيطفي الحماية، وده أشهر غلط."
+    },
+    {
+     "q": "Is CSP a replacement for output encoding?",
+     "q_en": "Is CSP a replacement for output encoding?",
+     "q_ar": "الـCSP بديل للترميز؟",
+     "o": [
+      "Yes",
+      "No, it is an extra layer",
+      "Yes, if it is strict",
+      "Only for DOM XSS"
+     ],
+     "o_en": [
+      "Yes",
+      "No, it is an extra layer",
+      "Yes, if it is strict",
+      "Only for DOM XSS"
+     ],
+     "a": 1,
+     "e": "Encoding is the fix; CSP and HttpOnly limit the damage when something slips.",
+     "e_en": "Encoding is the fix; CSP and HttpOnly limit the damage when something slips.",
+     "e_ar": "الترميز هو الإصلاح، والـCSP وHttpOnly بيقللوا الضرر لو حاجة عدّت."
+    }
+   ]
   }
  ]
 }
