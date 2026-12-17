@@ -957,6 +957,476 @@
      "e_ar": "Secure قاعدة نقل مش تشفير؛ القيمة لسه نص جوّه الـHTTPS."
     }
    ]
+  },
+  {
+   "n": 3,
+   "t": "HTTPS وTLS",
+   "d": "تشفير وهوية · الشهادة والسلسلة · handshake · القفل بيثبت إيه · openssl",
+   "dur": "3:18",
+   "ready": true,
+   "v": "media/cy3/l3.mp4",
+   "poster": "media/cy3/l3-poster.jpg",
+   "cc": "media/cy3/l3.vtt",
+   "thumb": "media/cy3/l3-thumb.jpg",
+   "read": [
+    {
+     "h": "ليه HTTPS موجود أصلاً",
+     "p": [
+      "في الدرسين اللي فاتوا الطلب والرد كانوا نص عادي. أي حد على الطريق — الراوتر، واي فاي مفتوح، مزوّد الخدمة — يقدر يقرا الهيدرز والكوكي وكلمة السر، ويقدر يعدّل الرد نفسه.",
+      "HTTPS هو نفس HTTP بالظبط، بس جوّه طبقة مشفّرة اسمها TLS. البورت بيبقى 443 بدل 80. مفيش حاجة في الـ HTTP اتغيرت — التشفير حصل قبلها.",
+      "وفيه حاجة مهمة: TLS مش بس تشفير. لو كان تشفير بس، ممكن تتكلم بشكل آمن مع الشخص الغلط. الجزء التاني — التحقق من الهوية — هو اللي بيخليك متأكد إنك بتتكلم مع الموقع الصح."
+     ],
+     "src": "RFC 8446 — TLS 1.3 (IETF, 2018) — §1"
+    },
+    {
+     "h": "TLS بيعمل حاجتين: تشفير وهوية",
+     "p": [
+      "التشفير: كل اللي بيتبعت بيتحوّل لحاجة مفيش حد يفهمها غير الطرفين. حتى لو حد سجّل الحزم، مش هيشوف غير بيانات مشفرة.",
+      "الهوية: السيرفر بيثبت إنه صاحب الدومين اللي إنت طالبه، عن طريق شهادة موقّعة من جهة ثقة (CA).",
+      "والاتنين لازم يكونوا مع بعض. تشفير من غير تحقق = تسليم بياناتك لشخص مجهول بأمان. تحقق من غير تشفير = عارف مين بتكلم بس كل الناس شايفة اللي بتقوله.",
+      "وفي TLS 1.3 التشفير كمان بيغطي جزء أكبر من الـ handshake نفسه، فحتى شكل الاتصال بيبان أقل للمراقب."
+     ],
+     "src": "RFC 8446 — §2 (Protocol Overview)"
+    },
+    {
+     "h": "الشهادة والسلسلة: الثقة بتتبني إزاي",
+     "p": [
+      "الشهادة (certificate) ملف فيه: اسم الدومين (subject)، مين أصدرها (issuer)، تاريخ بداية ونهاية الصلاحية (notBefore / notAfter)، والمفتاح العام بتاع السيرفر، وتوقيع من الـ CA.",
+      "المتصفح مش بيثق في الموقع — بيثق في الـ CA. عنده قايمة شهادات جذر (root certificates) متخزنة في النظام. أي شهادة لازم توصل بسلسلة لحد واحد من الجذور دي.",
+      "السلسلة عادةً تلاتة: شهادة السيرفر، وفوقها شهادة الـ intermediate CA، وفوقها الجذر. لو أي حلقة في السلسلة مش موجودة أو منتهية، المتصفح بيحذّر.",
+      "والتحقق مش بس التوقيع: الاسم لازم يطابق الدومين اللي إنت فيه، والتاريخ لازم يكون ساري، والشهادة مش متلغية (revoked)."
+     ],
+     "src": "RFC 5280 — Internet X.509 PKI Certificate and CRL Profile + MDN — Certificate transparency"
+    },
+    {
+     "h": "الـ handshake: إيه اللي بيحصل في أول ثانية",
+     "p": [
+      "العميل بيبعت ClientHello: إصدارات TLS اللي بيفهمها، والـ cipher suites، واسم الدومين اللي بيطلبه (SNI).",
+      "السيرفر بيرد بـ ServerHello: الإصدار والـ cipher اللي اختاره، وبعده شهادته (وسلسلتها).",
+      "العميل بيتحقق من الشهادة: التوقيع، والاسم، والتاريخ، والسلسلة. لو تمام، الطرفين بيشتغلوا على مفتاح مشترك — في TLS 1.3 ده بيحصل في خطوة واحدة.",
+      "بعد كده كل حاجة مشفرة: الهيدرز، والكوكي، والـ body، وأي حاجة تتبعت. والـ handshake نفسه بيتم في أول رحلة واحدة (round trip) في TLS 1.3 بدل اتنين في 1.2."
+     ],
+     "src": "RFC 8446 — §4 (Handshake Protocol) + Cloudflare Learning — What happens in a TLS handshake"
+    },
+    {
+     "h": "القفل بيثبت إيه — وبينفي إيه",
+     "p": [
+      "القفل بيثبت تلات حاجات: الاتصال مشفّر، والشهادة مطابقة للدومين، والشهادة سارية من جهة ثقة.",
+      "ومش بيثبت: إن الموقع أمين، ولا إنه مش نصّاب، ولا إن الكود اللي بيشتغل فيه سليم. موقع تصيّد بياخد شهادة مجانية لدومينه في دقايق، والقفل هيبان عادي.",
+      "mixed content: لو الصفحة HTTPS وحمّلت صورة أو سكريبت من HTTP، الجزء ده مكشوف والمتصفح بيحذّر أو بيمنعه. الحماية بتتكسر بحلقة ضعيفة واحدة.",
+      "HSTS: هيدر Strict-Transport-Security بيقول للمتصفح «متكلمنيش HTTP تاني لمدة كذا». بعد أول زيارة، المتصفح بيحوّل أي محاولة HTTP لـ HTTPS من عنده. includeSubDomains بيوسّع الحماية للساب-دومينات، وpreload بيحط الدومين في قايمة جوه المتصفح نفسه."
+     ],
+     "src": "MDN — Strict-Transport-Security + OWASP — Transport Layer Security Cheat Sheet"
+    },
+    {
+     "h": "إزاي تفحص شهادة بنفسك",
+     "p": [
+      "من التيرمنال: openssl s_client -connect example.com:443 -servername example.com | openssl x509 -noout -subject -issuer -dates. ده بيعرض اسم الشهادة، ومين أصدرها، وتواريخها.",
+      "وcurl -vI https://example.com بيعرض خطوات الـ handshake: Client hello، وServer hello، وCertificate، وFinished، وبعده SSL connection using TLSv1.3.",
+      "وفي المتصفح: اضغط على القفل → Connection is secure → Certificate. هتشوف نفس المعلومات بشكل مرتب.",
+      "أول حاجتين تشوفهم في أي شهادة: الاسم مطابق للدومين؟ والتاريخ لسه ساري؟ وبعدهم: مين أصدرها، وهل السلسلة كاملة؟"
+     ],
+     "src": "OpenSSL s_client manual + curl manual (--verbose, --head)"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "الشهادة نفسها: openssl x509",
+     "src": "$ openssl s_client -connect example.com:443 | openssl x509\n   -noout -subject -issuer -dates\nsubject=CN = example.com\nissuer=C = US, O = SSL Corporation, CN = Cloudflare TLS Is\nnotBefore=Nov 24 23:48:34 2026 GMT\nnotAfter=Feb 22 23:53:08 2027 GMT\n\n# subject = الدومين · issuer = الـ CA\n# notBefore / notAfter = مدة الصلاحية"
+    },
+    {
+     "lang": "terminal",
+     "title": "إصدار TLS والتحقق",
+     "src": "$ ... | grep Protocol/Cipher\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nVerify return code: 0 (ok)\n\n# 0 (ok) = الشهادة اتحققت بالكامل\n# أي رقم تاني = مشكلة في الشهادة"
+    },
+    {
+     "lang": "terminal",
+     "title": "خطوات الـ handshake من curl",
+     "src": "$ curl -vI https://example.com 2>&1 | grep handshake\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n\n$ ... | grep \"SSL connection\"\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384\n*  SSL certificate verify ok."
+    },
+    {
+     "lang": "terminal",
+     "title": "HSTS: الموقع بيجبر HTTPS",
+     "src": "$ curl -sI https://www.wikipedia.org | grep -i strict\nstrict-transport-security: max-age=106384710; includeSubDo\n\n# max-age بالثواني = مدة الإجبار\n# includeSubDomains = للساب-دومينات كمان"
+    },
+    {
+     "lang": "terminal",
+     "title": "للمقارنة: طلب HTTP عادي",
+     "src": "$ curl -sI http://example.com\nHTTP/1.1 200 OK\nDate: Thu, 17 Dec 2026 04:40:19 GMT\nContent-Type: text/html; charset=utf-8\nConnection: keep-alive\nServer: cloudflare\n\n# نفس الموقع، بس الرد كله نص مكشوف على السلك."
+    }
+   ],
+   "bullets": [
+    "{{HTTPS}} = {{HTTP}} جوّه {{TLS}} · البورت 443 بدل 80.",
+    "{{TLS}} بيعمل حاجتين: {{encryption}} و{{identity}} · والاتنين لازم مع بعض.",
+    "{{encryption}} من غير {{identity}} = كلام آمن مع الشخص الغلط.",
+    "{{certificate}} = {{subject}} + {{issuer}} + {{notBefore/notAfter}} + {{public key}} + توقيع.",
+    "{{CA}} = الجهة اللي أصدرت الشهادة · والمتصفح بيثق في الـ{{CA}} مش في الموقع.",
+    "{{chain of trust}} = {{server cert}} ← {{intermediate CA}} ← {{root CA}} في المتصفح.",
+    "التحقق = توقيع سليم + {{name match}} + {{dates}} سارية + مش متلغية.",
+    "{{handshake}} = {{ClientHello}} ← {{ServerHello + Certificate}} ← {{verify}} ← {{key}}.",
+    "{{TLS 1.3}} = رحلة واحدة ({{1-RTT}}) · {{TLS 1.2}} = اتنين.",
+    "{{SNI}} = اسم الدومين بيتبعت في {{ClientHello}} · وده اللي بيخلي سيرفر واحد يشيل مواقع كتير.",
+    "{{openssl s_client}} = الشهادة والتواريخ وإصدار {{TLS}}.",
+    "{{Verify return code: 0 (ok)}} = الشهادة اتحققت بالكامل.",
+    "{{curl -vI}} = خطوات الـ{{handshake}} بالترتيب.",
+    "القفل بيثبت: {{encrypted}} + {{right domain}} + {{valid cert}}.",
+    "القفل مش بيثبت إن الموقع أمين ولا إن الكود سليم.",
+    "{{phishing}} بياخد {{certificate}} مجانية لدومينه في دقايق — القفل مش دليل ثقة.",
+    "{{mixed content}} = صفحة {{HTTPS}} بتحمّل حاجة {{HTTP}} · وده بيكسر الحماية.",
+    "{{HSTS}} = {{Strict-Transport-Security: max-age=...; includeSubDomains; preload}}.",
+    "{{HSTS}} بيجبر المتصفح على {{HTTPS}} بعد أول زيارة، حتى لو كتبت العنوان من غير {{s}}."
+   ],
+   "sum": [
+    "{{HTTPS}} = {{HTTP}} جوّه {{TLS}}",
+    "{{TLS}} بيشفّر وبيتحقق من الهوية",
+    "الشهادة هي الهوية · والـ{{CA}} هو الثقة",
+    "{{handshake}} بيخلص في أول رحلة",
+    "القفل = اتصال آمن · مش موقع أمين",
+    "{{mixed content}} بيكسر الحماية بحلقة واحدة",
+    "{{HSTS}} بيقفل الباب على {{HTTP}}",
+    "الدرس الجاي: {{login}} وكلمات السر"
+   ],
+   "terms": [
+    [
+     "TLS",
+     "طبقة التشفير",
+     "تي إل إس",
+     "البروتوكول اللي بيشفّر ويوثّق الاتصال"
+    ],
+    [
+     "HTTPS",
+     "HTTP مشفّر",
+     "إتش تي تي بي إس",
+     "HTTP جوّه TLS على البورت 443"
+    ],
+    [
+     "certificate",
+     "شهادة",
+     "سيرتيفيكِت",
+     "ملف فيه هوية الموقع وتوقيع جهة ثقة"
+    ],
+    [
+     "CA",
+     "جهة إصدار الشهادات",
+     "سي إيه",
+     "الشركة اللي بتصدر الشهادات والمتصفح بيثق فيها"
+    ],
+    [
+     "root CA",
+     "شهادة جذر",
+     "روت سي إيه",
+     "أعلى شهادة في السلسلة ومتخزنة في المتصفح"
+    ],
+    [
+     "intermediate CA",
+     "شهادة وسيطة",
+     "إنترميديت سي إيه",
+     "شهادة في النص بتوصل السيرفر بالجذر"
+    ],
+    [
+     "chain of trust",
+     "سلسلة الثقة",
+     "تشين أوف تراست",
+     "سلسلة الشهادات من السيرفر لحد الجذر"
+    ],
+    [
+     "subject",
+     "اسم الشهادة",
+     "سابجكت",
+     "الدومين اللي الشهادة مخصصة له"
+    ],
+    [
+     "issuer",
+     "مصدر الشهادة",
+     "إيشوير",
+     "الجهة اللي أصدرت الشهادة"
+    ],
+    [
+     "notBefore / notAfter",
+     "بداية ونهاية الصلاحية",
+     "نوت بيفور / نوت أفتر",
+     "مدة الشهادة اللي لازم تكون سارية"
+    ],
+    [
+     "public key",
+     "مفتاح عام",
+     "بابليك كي",
+     "المفتاح اللي بيتشارك مع الشهادة"
+    ],
+    [
+     "private key",
+     "مفتاح خاص",
+     "برايفت كي",
+     "المفتاح اللي بيفضل على السيرفر ومحدش يشوفه"
+    ],
+    [
+     "handshake",
+     "مصافحة",
+     "هاندشيك",
+     "أول مرحلة في الاتصال: تحقق وتبادل مفاتيح"
+    ],
+    [
+     "ClientHello",
+     "طلب العميل",
+     "كلاينت هيلو",
+     "أول رسالة من العميل بالنسخ والـciphers"
+    ],
+    [
+     "ServerHello",
+     "رد السيرفر",
+     "سيرفر هيلو",
+     "رد السيرفر بالاختيار وبعده الشهادة"
+    ],
+    [
+     "cipher suite",
+     "حزمة التشفير",
+     "سايفر سويت",
+     "مجموعة الخوارزميات المستخدمة في الاتصال"
+    ],
+    [
+     "TLS 1.3",
+     "إصدار TLS الحديث",
+     "تي إل إس ون بوينت ثري",
+     "أسرع إصدار، مصافحة في رحلة واحدة"
+    ],
+    [
+     "SNI",
+     "اسم الدومين في الطلب",
+     "إس إن آي",
+     "اسم الدومين اللي بيتبعت في ClientHello"
+    ],
+    [
+     "HSTS",
+     "إجبار HTTPS",
+     "إتش إس تي إس",
+     "هيدر بيجبر المتصفح على HTTPS بعد أول زيارة"
+    ],
+    [
+     "mixed content",
+     "محتوى مختلط",
+     "ميكست كونتنت",
+     "صفحة HTTPS بتحمّل حاجة من HTTP"
+    ],
+    [
+     "preload",
+     "قايمة مسبقة",
+     "بري لود",
+     "إضافة الدومين لقايمة HSTS جوه المتصفح نفسه"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What does HTTPS add to HTTP?",
+     "q_en": "What does HTTPS add to HTTP?",
+     "q_ar": "HTTPS بيضيف إيه للـHTTP؟",
+     "o": [
+      "Compression",
+      "TLS encryption and server identity",
+      "Faster DNS",
+      "Cookie support"
+     ],
+     "o_en": [
+      "Compression",
+      "TLS encryption and server identity",
+      "Faster DNS",
+      "Cookie support"
+     ],
+     "a": 1,
+     "e": "HTTPS is HTTP inside TLS: encrypted, and the server proves its identity.",
+     "e_en": "HTTPS is HTTP inside TLS: encrypted, and the server proves its identity.",
+     "e_ar": "HTTPS هو HTTP جوّه TLS: مشفّر، والسيرفر بيثبت هويته."
+    },
+    {
+     "q": "Which port does HTTPS use by default?",
+     "q_en": "Which port does HTTPS use by default?",
+     "q_ar": "HTTPS بيستخدم أنهي بورت افتراضيًا؟",
+     "o": [
+      "80",
+      "443",
+      "22",
+      "53"
+     ],
+     "o_en": [
+      "80",
+      "443",
+      "22",
+      "53"
+     ],
+     "a": 1,
+     "e": "443 is HTTPS; 80 is plain HTTP.",
+     "e_en": "443 is HTTPS; 80 is plain HTTP.",
+     "e_ar": "443 هو HTTPS، و80 هو HTTP العادي."
+    },
+    {
+     "q": "Who issues the certificate the browser checks?",
+     "q_en": "Who issues the certificate the browser checks?",
+     "q_ar": "مين بيصدر الشهادة اللي المتصفح بيتحقق منها؟",
+     "o": [
+      "The website owner alone",
+      "A certificate authority (CA)",
+      "The ISP",
+      "The browser vendor"
+     ],
+     "o_en": [
+      "The website owner alone",
+      "A certificate authority (CA)",
+      "The ISP",
+      "The browser vendor"
+     ],
+     "a": 1,
+     "e": "A CA signs the certificate; the browser trusts the CA, not the site.",
+     "e_en": "A CA signs the certificate; the browser trusts the CA, not the site.",
+     "e_ar": "الـCA هي اللي بتوقّع الشهادة، والمتصفح بيثق في الـCA مش في الموقع."
+    },
+    {
+     "q": "What does the chain of trust end with?",
+     "q_en": "What does the chain of trust end with?",
+     "q_ar": "سلسلة الثقة بتنتهي بإيه؟",
+     "o": [
+      "A root CA stored in the browser",
+      "The server's private key",
+      "The DNS record",
+      "The HSTS header"
+     ],
+     "o_en": [
+      "A root CA stored in the browser",
+      "The server's private key",
+      "The DNS record",
+      "The HSTS header"
+     ],
+     "a": 0,
+     "e": "The chain goes server cert → intermediate → root CA in the browser or OS store.",
+     "e_en": "The chain goes server cert → intermediate → root CA in the browser or OS store.",
+     "e_ar": "السلسلة: شهادة السيرفر ← intermediate ← root متخزن في المتصفح."
+    },
+    {
+     "q": "What is sent in the ClientHello?",
+     "q_en": "What is sent in the ClientHello?",
+     "q_ar": "الـClientHello بيتبعت فيه إيه؟",
+     "o": [
+      "The password",
+      "TLS versions, cipher suites, and SNI",
+      "The whole HTML page",
+      "The server certificate"
+     ],
+     "o_en": [
+      "The password",
+      "TLS versions, cipher suites, and SNI",
+      "The whole HTML page",
+      "The server certificate"
+     ],
+     "a": 1,
+     "e": "ClientHello offers versions and ciphers and names the domain (SNI); the certificate comes back from the server.",
+     "e_en": "ClientHello offers versions and ciphers and names the domain (SNI); the certificate comes back from the server.",
+     "e_ar": "ClientHello بيعرض النسخ والـciphers واسم الدومين، والشهادة بتيجي من السيرفر."
+    },
+    {
+     "q": "A padlock in the browser proves:",
+     "q_en": "A padlock in the browser proves:",
+     "q_ar": "القفل في المتصفح بيثبت إيه؟",
+     "o": [
+      "The site is honest",
+      "The connection is encrypted and the certificate is valid",
+      "The code is safe",
+      "The site has no malware"
+     ],
+     "o_en": [
+      "The site is honest",
+      "The connection is encrypted and the certificate is valid",
+      "The code is safe",
+      "The site has no malware"
+     ],
+     "a": 1,
+     "e": "The padlock is about transport and identity, not about the site's intentions.",
+     "e_en": "The padlock is about transport and identity, not about the site's intentions.",
+     "e_ar": "القفل عن النقل والهوية، مش عن نية الموقع."
+    },
+    {
+     "q": "What is mixed content?",
+     "q_en": "What is mixed content?",
+     "q_ar": "الـmixed content إيه؟",
+     "o": [
+      "An HTTPS page loading an HTTP resource",
+      "Two certificates on one server",
+      "A page in two languages",
+      "A cookie without flags"
+     ],
+     "o_en": [
+      "An HTTPS page loading an HTTP resource",
+      "Two certificates on one server",
+      "A page in two languages",
+      "A cookie without flags"
+     ],
+     "a": 0,
+     "e": "One HTTP asset on an HTTPS page breaks the protection of the whole page.",
+     "e_en": "One HTTP asset on an HTTPS page breaks the protection of the whole page.",
+     "e_ar": "حاجة واحدة على HTTP في صفحة HTTPS بتكسر حماية الصفحة كلها."
+    },
+    {
+     "q": "What does the HSTS header do?",
+     "q_en": "What does the HSTS header do?",
+     "q_ar": "هيدر HSTS بيعمل إيه؟",
+     "o": [
+      "Encrypts the certificate",
+      "Tells the browser to use HTTPS for a period",
+      "Blocks cookies",
+      "Renews the certificate"
+     ],
+     "o_en": [
+      "Encrypts the certificate",
+      "Tells the browser to use HTTPS for a period",
+      "Blocks cookies",
+      "Renews the certificate"
+     ],
+     "a": 1,
+     "e": "max-age sets the period; includeSubDomains extends it; preload ships it inside the browser.",
+     "e_en": "max-age sets the period; includeSubDomains extends it; preload ships it inside the browser.",
+     "e_ar": "max-age بيحدد المدة، وincludeSubDomains بيوسّعها، وpreload بيحطها جوه المتصفح."
+    },
+    {
+     "q": "What does Verify return code: 0 mean?",
+     "q_en": "What does Verify return code: 0 mean?",
+     "q_ar": "Verify return code: 0 معناه إيه؟",
+     "o": [
+      "The certificate failed",
+      "The certificate verified successfully",
+      "No certificate was sent",
+      "The server is down"
+     ],
+     "o_en": [
+      "The certificate failed",
+      "The certificate verified successfully",
+      "No certificate was sent",
+      "The server is down"
+     ],
+     "a": 1,
+     "e": "0 (ok) means the chain and the name checked out.",
+     "e_en": "0 (ok) means the chain and the name checked out.",
+     "e_ar": "0 (ok) معناها إن السلسلة والاسم تمام."
+    },
+    {
+     "q": "Which command shows a certificate's subject, issuer and dates?",
+     "q_en": "Which command shows a certificate's subject, issuer and dates?",
+     "q_ar": "أنهي أمر بيعرض اسم الشهادة ومصدرها وتواريخها؟",
+     "o": [
+      "curl -I",
+      "openssl s_client ... | openssl x509 -noout -subject -issuer -dates",
+      "dig +short",
+      "ss -tan"
+     ],
+     "o_en": [
+      "curl -I",
+      "openssl s_client ... | openssl x509 -noout -subject -issuer -dates",
+      "dig +short",
+      "ss -tan"
+     ],
+     "a": 1,
+     "e": "openssl s_client connects, and openssl x509 prints the fields you asked for.",
+     "e_en": "openssl s_client connects, and openssl x509 prints the fields you asked for.",
+     "e_ar": "openssl s_client بيوصل، وopenssl x509 بيطبع الحقول المطلوبة."
+    }
+   ]
   }
  ]
 }
