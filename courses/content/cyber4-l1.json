@@ -2468,6 +2468,407 @@
      "e_ar": "التغيير غير المتوقع هو الإشارة الأساسية."
     }
    ]
+  },
+  {
+   "n": 7,
+   "t": "الاكتشاف: من السجل لإشارة",
+   "d": "سجلات · أنماط · baseline · correlation · NTP",
+   "dur": "2:35",
+   "ready": true,
+   "v": "media/cy4/l7.mp4",
+   "poster": "media/cy4/l7-poster.jpg",
+   "cc": "media/cy4/l7.vtt",
+   "thumb": "media/cy4/l7-thumb.jpg",
+   "read": [
+    {
+     "h": "السجلات موجودة، القارئ ناقص",
+     "p": [
+      "كل نظام بيكتب سجلات افتراضيًا: تسجيل الدخول، الخدمات، العمليات، الاتصالات، تغييرات الملفات، وتثبيت الحزم.",
+      "المشكلة إن السجل اللي محدش بيقراه مش حماية. الاكتشاف معناه تحويل السجل لإشارة قبل ما الهجوم يخلص.",
+      "وأغلب الاختراقات الكبيرة اتكشفت متأخر مش لغياب السجلات — لغياب المراجعة."
+     ],
+     "src": "NIST SP 800-92 (Log Management) + NIST SP 800-61"
+    },
+    {
+     "h": "إيه اللي بيتسجل",
+     "p": [
+      "المصادقة: نجاح وفشل، ومن أي مصدر.",
+      "الخدمات: امتى قامت، امتى وقعت، وامتى اتغيرت.",
+      "العمليات والاتصالات: مين شغال، ومين بيكلم مين.",
+      "تغييرات الملفات الحساسة (/etc، مفاتيح SSH، وحدات systemd).",
+      "وتثبيت الحزم والتحديثات — سجل تغيير حقيقي على الجهاز."
+     ],
+     "src": "NIST SP 800-92 + CIS Benchmarks (Logging)"
+    },
+    {
+     "h": "أنماط بتدل على هجوم",
+     "p": [
+      "فشل دخول متكرر وبعده نجاح = تخمين نجح.",
+      "دخول في وقت غريب بالنسبة لسلوك المستخدم.",
+      "حساب جديد اتعمل وبعده دخول فوري.",
+      "خدمة جديدة بقت بتسمع على بورت.",
+      "اتصال خارج كبير في وقت مفيش فيه شغل، أو DNS لوجهة غريبة."
+     ],
+     "src": "MITRE ATT&CK — Detection + CISA — Indicators of Compromise"
+    },
+    {
+     "h": "baseline: لازم تعرف الطبيعي",
+     "p": [
+      "من غير خط أساس، كل حاجة بتبان عادية أو كل حاجة بتبان غريبة.",
+      "خط الأساس = شكل الأسبوع العادي: أنهي أجهزة بتكلم أنهي سيرفرات، وامتى، وقد إيه.",
+      "وبيتحدث مع الوقت — الموسم الدراسي مش زي الإجازة."
+     ],
+     "src": "NIST SP 800-137 (Continuous Monitoring)"
+    },
+    {
+     "h": "الإشارة مقابل الضجيج",
+     "p": [
+      "التنبيهات الكتير اللي بتكذب بتخلي الناس تسيب التنبيهات كلها — وده أخطر من مفيش تنبيهات.",
+      "قليل مضبوط أحسن من كتير مهمل.",
+      "والربط (correlation) بيرفع الدقة: حدث مصادقة + حدث شبكة من نفس المصدر في نفس الوقت = إشارة أقوى بكتير."
+     ],
+     "src": "NIST SP 800-61 + OWASP — Logging Cheat Sheet"
+    },
+    {
+     "h": "العملية اللي بتخلي ده يشتغل",
+     "p": [
+      "NTP على كل الأجهزة: من غير توقيت موحد مفيش ربط أصلاً.",
+      "مدة احتفاظ كفاية بالسجلات (شهور مش أيام).",
+      "تنبيهات على الأنماط المهمة بس، ومراجعة بشرية أسبوعية.",
+      "ولما المصادر تكتر، SIEM بيجمع ويربط أوتوماتيك."
+     ],
+     "src": "NIST SP 800-92 + RFC 5905 (NTP)"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "سجل تغيير حقيقي: تثبيت الحزم",
+     "src": "$ grep -c \" install \" /var/log/dpkg.log\n1414\n\n$ grep \" install \" /var/log/dpkg.log | tail -3\n2026-12-16 12:36:49 install iptables:amd64 <none> 1.8.7-\n2026-12-16 12:36:49 install libnftables1:amd64 <none> 1.\n2026-12-16 12:36:49 install nftables:amd64 <none> 1.0.2-\n\n# كل سطر = تغيير على الجهاز · بالتاريخ والوقت"
+    },
+    {
+     "lang": "terminal",
+     "title": "سجل الدخول والإقلاع",
+     "src": "$ last | head -4\nreboot   system boot  6.1.190+   Wed Dec 16 14:37\nreboot   system boot  6.1.190+   Wed Dec 16 14:36\n\nwtmp begins Wed Dec 16 14:36:53 2026\n\n# مين دخل · وامتى · ومن فين"
+    },
+    {
+     "lang": "terminal",
+     "title": "إيه اللي موجود في /var/log",
+     "src": "$ ls -la /var/log | head -7\ntotal 1440\ndrwxr-xr-x.  9 root root 4096 Dec 16 14:36 .\n-rw-r--r--.  1 root root 61676 Dec 16 14:36 alternatives.log\ndrwxr-xr-x.  2 root root 4096 Dec 16 14:36 apt\n\n# كل ملف = مصدر إشارة محتمل"
+    }
+   ],
+   "bullets": [
+    "السجلات بتتكتب افتراضيًا · والمشكلة إن محدش بيقراها.",
+    "المصادر: {{auth}} · {{services}} · {{processes}} · {{connections}} · {{file changes}}.",
+    "الأنماط: فشل متكرر ثم نجاح · دخول في وقت غريب.",
+    "حساب جديد + دخول فوري · خدمة جديدة بتسمع · اتصال خارج كبير.",
+    "{{baseline}} = شكل الأسبوع الطبيعي · من غيره مفيش مقارنة.",
+    "{{false positives}} بتخلي الناس تسيب التنبيهات.",
+    "قليل مضبوط أحسن من كتير مهمل.",
+    "{{correlation}} بين مصدرين بيرفع الدقة.",
+    "{{NTP}} على كل الأجهزة · من غير توقيت موحد مفيش ربط.",
+    "مدة احتفاظ كفاية بالسجلات.",
+    "مراجعة بشرية أسبوعية · مش تنبيهات بس.",
+    "{{SIEM}} لما المصادر تكتر.",
+    "السجل اللي محدش بيقراه مش حماية.",
+    "الاكتشاف = إشارة قبل ما الهجوم يخلص."
+   ],
+   "sum": [
+    "السجلات موجودة · اللي ناقص القارئ",
+    "خمسة مصادر أساسية",
+    "الأنماط بتتكلم",
+    "{{baseline}} قبل أي مقارنة",
+    "قليل مضبوط أحسن من كتير",
+    "{{correlation}} بيرفع الثقة",
+    "{{NTP}} شرط للربط",
+    "الدرس الجاي: الاستجابة"
+   ],
+   "terms": [
+    [
+     "log",
+     "سجل",
+     "لوج",
+     "ملف بيسجل الأحداث"
+    ],
+    [
+     "baseline",
+     "خط أساس",
+     "بيزلاين",
+     "السلوك الطبيعي اللي بتقارن بيه"
+    ],
+    [
+     "correlation",
+     "ربط الأحداث",
+     "كوريليشِن",
+     "ربط مصدرين لتكوين إشارة أقوى"
+    ],
+    [
+     "false positive",
+     "إنذار كاذب",
+     "فولس بوزيتيف",
+     "تنبيه بيطلع مش حقيقي"
+    ],
+    [
+     "NTP",
+     "توقيت الشبكة",
+     "إن تي بي",
+     "بروتوكول توحيد الوقت"
+    ],
+    [
+     "SIEM",
+     "إدارة معلومات وأحداث",
+     "سيم",
+     "نظام بيجمع السجلات ويربطها"
+    ],
+    [
+     "IOC",
+     "مؤشر اختراق",
+     "آي أو سي",
+     "أثر بيدل على هجوم"
+    ],
+    [
+     "retention",
+     "مدة الاحتفاظ",
+     "ريتنشِن",
+     "قد إيه السجلات بتتحفظ"
+    ],
+    [
+     "alert tuning",
+     "ضبط التنبيهات",
+     "أليرت تيونينج",
+     "تقليل الإنذارات الكاذبة"
+    ],
+    [
+     "audit trail",
+     "مسار التدقيق",
+     "أوديت تريل",
+     "سلسلة الأحداث المسجلة"
+    ],
+    [
+     "auth log",
+     "سجل المصادقة",
+     "أوث لوج",
+     "سجل الدخول والنجاح والفشل"
+    ],
+    [
+     "triage",
+     "فرز الأولويات",
+     "ترياج",
+     "ترتيب الإشارات حسب الأهمية"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is detection really about?",
+     "q_en": "What is detection really about?",
+     "q_ar": "الاكتشاف حقيقته إيه؟",
+     "o": [
+      "Buying a SIEM",
+      "Turning logs into a signal before the attack finishes",
+      "Blocking all ports",
+      "Stronger passwords"
+     ],
+     "o_en": [
+      "Buying a SIEM",
+      "Turning logs into a signal before the attack finishes",
+      "Blocking all ports",
+      "Stronger passwords"
+     ],
+     "a": 1,
+     "e": "The logs exist; someone has to read them.",
+     "e_en": "The logs exist; someone has to read them.",
+     "e_ar": "السجلات موجودة، ومحتاج حد يقراها."
+    },
+    {
+     "q": "Which is a suspicious pattern?",
+     "q_en": "Which is a suspicious pattern?",
+     "q_ar": "أنهي نمط مشبوه؟",
+     "o": [
+      "Many failed logins then a success",
+      "A daily backup",
+      "A scheduled update",
+      "A DNS query"
+     ],
+     "o_en": [
+      "Many failed logins then a success",
+      "A daily backup",
+      "A scheduled update",
+      "A DNS query"
+     ],
+     "a": 0,
+     "e": "Repeated failure then success means guessing worked.",
+     "e_en": "Repeated failure then success means guessing worked.",
+     "e_ar": "فشل متكرر ثم نجاح معناه تخمين نجح."
+    },
+    {
+     "q": "What is a baseline?",
+     "q_en": "What is a baseline?",
+     "q_ar": "الـbaseline إيه؟",
+     "o": [
+      "A firewall rule",
+      "The normal week you compare against",
+      "A backup copy",
+      "A password list"
+     ],
+     "o_en": [
+      "A firewall rule",
+      "The normal week you compare against",
+      "A backup copy",
+      "A password list"
+     ],
+     "a": 1,
+     "e": "Without it, nothing looks odd.",
+     "e_en": "Without it, nothing looks odd.",
+     "e_ar": "من غيره مفيش حاجة بتبان غريبة."
+    },
+    {
+     "q": "Why are too many alerts dangerous?",
+     "q_en": "Why are too many alerts dangerous?",
+     "q_ar": "ليه التنبيهات الكتير خطر؟",
+     "o": [
+      "They slow the disk",
+      "People stop reading them",
+      "They block HTTPS",
+      "They need licences"
+     ],
+     "o_en": [
+      "They slow the disk",
+      "People stop reading them",
+      "They block HTTPS",
+      "They need licences"
+     ],
+     "a": 1,
+     "e": "Alert fatigue loses the real one.",
+     "e_en": "Alert fatigue loses the real one.",
+     "e_ar": "إجهاد التنبيهات بيضيّع التنبيه الحقيقي."
+    },
+    {
+     "q": "What does correlation do?",
+     "q_en": "What does correlation do?",
+     "q_ar": "الـcorrelation بيعمل إيه؟",
+     "o": [
+      "Deletes logs",
+      "Combines sources to raise confidence",
+      "Encrypts traffic",
+      "Speeds the network"
+     ],
+     "o_en": [
+      "Deletes logs",
+      "Combines sources to raise confidence",
+      "Encrypts traffic",
+      "Speeds the network"
+     ],
+     "a": 1,
+     "e": "Two sources beat one hint.",
+     "e_en": "Two sources beat one hint.",
+     "e_ar": "مصدرين أقوى من إشارة واحدة."
+    },
+    {
+     "q": "Why is NTP required for detection?",
+     "q_en": "Why is NTP required for detection?",
+     "q_ar": "ليه NTP مطلوب للكشف؟",
+     "o": [
+      "To sync files",
+      "Without one clock you cannot correlate events",
+      "To speed DNS",
+      "To renew certificates"
+     ],
+     "o_en": [
+      "To sync files",
+      "Without one clock you cannot correlate events",
+      "To speed DNS",
+      "To renew certificates"
+     ],
+     "a": 1,
+     "e": "Timestamps must line up across hosts.",
+     "e_en": "Timestamps must line up across hosts.",
+     "e_ar": "التوقيتات لازم تتطابق بين الأجهزة."
+    },
+    {
+     "q": "What does retention mean here?",
+     "q_en": "What does retention mean here?",
+     "q_ar": "الـretention معناها إيه هنا؟",
+     "o": [
+      "How long logs are kept",
+      "How fast logs are written",
+      "Who reads logs",
+      "Which logs are encrypted"
+     ],
+     "o_en": [
+      "How long logs are kept",
+      "How fast logs are written",
+      "Who reads logs",
+      "Which logs are encrypted"
+     ],
+     "a": 0,
+     "e": "Short retention means no history to investigate.",
+     "e_en": "Short retention means no history to investigate.",
+     "e_ar": "احتفاظ قصير = مفيش تاريخ للتحقيق."
+    },
+    {
+     "q": "Which event suggests persistence?",
+     "q_en": "Which event suggests persistence?",
+     "q_ar": "أنهي حدث بيرجّح الثبات؟",
+     "o": [
+      "A new listening service",
+      "A normal reboot",
+      "A DNS query",
+      "An HTTPS request"
+     ],
+     "o_en": [
+      "A new listening service",
+      "A normal reboot",
+      "A DNS query",
+      "An HTTPS request"
+     ],
+     "a": 0,
+     "e": "A service you did not install is a classic sign.",
+     "e_en": "A service you did not install is a classic sign.",
+     "e_ar": "خدمة مش إنت اللي عملتها علامة كلاسيكية."
+    },
+    {
+     "q": "What should weekly review cover?",
+     "q_en": "What should weekly review cover?",
+     "q_ar": "المراجعة الأسبوعية تغطي إيه؟",
+     "o": [
+      "Only alerts that fired",
+      "Alerts plus unusual patterns without alerts",
+      "Passwords",
+      "Backups"
+     ],
+     "o_en": [
+      "Only alerts that fired",
+      "Alerts plus unusual patterns without alerts",
+      "Passwords",
+      "Backups"
+     ],
+     "a": 1,
+     "e": "Quiet anomalies matter as much as alerts.",
+     "e_en": "Quiet anomalies matter as much as alerts.",
+     "e_ar": "الشواذ الصامتة زي التنبيهات."
+    },
+    {
+     "q": "When is a SIEM worth it?",
+     "q_en": "When is a SIEM worth it?",
+     "q_ar": "امتى الـSIEM يستحق؟",
+     "o": [
+      "Always, from day one",
+      "When sources and volume grow",
+      "Never",
+      "Only for banks"
+     ],
+     "o_en": [
+      "Always, from day one",
+      "When sources and volume grow",
+      "Never",
+      "Only for banks"
+     ],
+     "a": 1,
+     "e": "Small setups do better with tuned alerts and review.",
+     "e_en": "Small setups do better with tuned alerts and review.",
+     "e_ar": "البيئات الصغيرة أفضل بتنبيهات مضبوطة ومراجعة."
+    }
+   ]
   }
  ]
 }
