@@ -491,6 +491,472 @@
      "e_ar": "curl -v بيوري الاتنين: الطلب بـ > والرد بـ <. أما curl -I فبالرد بس."
     }
    ]
+  },
+  {
+   "n": 2,
+   "t": "الجلسة والكوكيز",
+   "d": "stateless · Set-Cookie · الصفات · session مقابل token · سرقة الجلسة · logout",
+   "dur": "3:29",
+   "ready": true,
+   "v": "media/cy3/l2.mp4",
+   "poster": "media/cy3/l2-poster.jpg",
+   "cc": "media/cy3/l2.vtt",
+   "thumb": "media/cy3/l2-thumb.jpg",
+   "read": [
+    {
+     "h": "HTTP بلا ذاكرة — عشان كده الكوكي موجودة",
+     "p": [
+      "في الدرس الأول شفنا إن الطلب والرد نص مستقل كل مرة. السيرفر مبيفتكرش الطلب اللي قبله: كل طلب بيوصله كأنه أول مرة يشوفك.",
+      "لو ده صحيح، مكانش ممكن تسجّل دخول مرة وتفضل داخل. الحل اللي الويب اختاره اسمه cookie: قطعة بيانات صغيرة السيرفر بيطلب من المتصفح يحفظها، والمتصفح بيبعتها مع كل طلب للموقع ده.",
+      "يعني الكوكي مش سر مخبّي في الجهاز — هي نص بيتبعت مع كل طلب. وده اللي بيخلي حمايتها أهم من أي حاجة تانية، لأن اللي ياخدها يبقى إنت."
+     ],
+     "src": "RFC 6265 — HTTP State Management Mechanism — §1 (Introduction)"
+    },
+    {
+     "h": "الرحلة كاملة: Set-Cookie ثم jar ثم Cookie",
+     "p": [
+      "السيرفر بيبعت الكوكي في هيدر الرد: Set-Cookie: name=value; Path=/; HttpOnly; Secure; SameSite=Lax.",
+      "المتصفح بيحفظها في مخزن اسمه cookie jar. في curl، الأمر -c jar بيحفظ الكوكي في ملف، و-b jar بيقراها ويبعتها.",
+      "بعد كده، مع كل طلب لنفس الموقع، المتصفح بيبعت هيدر Cookie فيه كل الكوكيز الخاصة بالموقع ده مفصولة بـ semicolon.",
+      "ملاحظة مهمة: الكوكي بتتبعت للموقع تلقائيًا، من غير أي تدخل منك. يعني أي حاجة بتقدر تخلي المتصفح يبعت طلب للموقع — صورة، iframe، فورم — هتاخد الكوكي معاها."
+     ],
+     "src": "MDN Web Docs — Using HTTP cookies"
+    },
+    {
+     "h": "صفات الكوكي: كل صفة بتحمي من إيه",
+     "p": [
+      "HttpOnly: الكوكي مش متاحة لجافاسكريبت. لو فيه XSS في الصفحة، السكريبت مش هيقدر يقراها. دي أهم صفة لكوكي الجلسة.",
+      "Secure: الكوكي متتبعتش إلا على HTTPS. على شبكة مفتوحة، الكوكي من غير Secure بتمشي نص والناس تشوفها.",
+      "SameSite: هل الكوكي تتبعت مع طلبات جاية من موقع تاني؟ Strict = لأ خالص، Lax = مع التنقل العادي بس (زي الضغط على لينك)، None = أي طلب. SameSite=Lax هي الافتراضي في المتصفحات الحديثة، وNone لازم معاها Secure.",
+      "Path وDomain: نطاق الكوكي. Domain=.example.com معناها تروح لكل الساب-دومينات، وده بيوسّع سطح الهجوم.",
+      "Expires وMax-Age: عمر الكوكي. كوكي جلسة من غير تاريخ = بتموت لما المتصفح يتقفل؛ كوكي بتاريخ طويل = تفضل شغالة أسابيع."
+     ],
+     "src": "MDN — Set-Cookie (HttpOnly, Secure, SameSite, Domain, Path, Expires) + OWASP — Session Management Cheat Sheet"
+    },
+    {
+     "h": "session ولا token: الفرق العملي",
+     "p": [
+      "session: السيرفر بيحفظ بيانات الجلسة عنده (مين المستخدم، إمتى دخل، إيه صلاحياته)، والمتصفح بيشيل رقم عشوائي بس. لو حد أخد الرقم، السيرفر مش هيعرف إنه مش إنت — عشان كده الإلغاء هو الحل: تحذف الجلسة من السيرفر، والرقم اللي مع أي حد يبقى بلا قيمة.",
+      "token زي JWT: البيانات نفسها جوّه التوكن وموقّعة بمفتاح السيرفر. السيرفر بيتحقق من التوقيع ومش محتاج يحتفظ بحاجة. أسرع وأخف على السيرفرات الكبيرة.",
+      "العيب في التوكن: الإلغاء. التوكن شغال لحد ما ينتهي وقته، إلا لو السيرفر محتفظ بقايمة إلغاء (denylist) — وساعتها هو رجع يحتفظ بحالة، وضاع جزء من ميزته.",
+      "القاعدة العملية: لو محتاج تلغي جلسة فورًا (بنك، لوحة تحكم)، session أو توكن قصير العمر + refresh token. ولو توكن، خليه قصير ومتجدد."
+     ],
+     "src": "OWASP — Session Management Cheat Sheet + RFC 7519 (JWT)"
+    },
+    {
+     "h": "الجلسة بتتسرق إزاي — والدفاع",
+     "p": [
+      "الطريق الأول: XSS. لو فيه سكريبت بيشتغل في صفحتك والكوكي مش HttpOnly، السكريبت يقدر يقراها ويبعتها لغيره. الحل: HttpOnly، وتنقية أي إدخال بيتعرض في الصفحة (الدرس السادس).",
+      "الطريق التاني: شبكة مش مشفرة. على واي فاي مفتوح، أي حد بيشوف الحزم بيشوف هيدر Cookie. الحل: HTTPS على كل حاجة + Secure.",
+      "الطريق التالت: session fixation. المهاجم بيديك رقم جلسة هو يعرفه (لينك فيه ?sessionid=)، فتسجّل دخول عليه ويبقى هو داخل معاك. الحل: السيرفر يغيّر رقم الجلسة بعد تسجيل الدخول.",
+      "وفيه طريق رابع شائع: الكوكي بتتسجل في الـ logs وبيتم مشاركتها بالغلط، أو بتتخزن في مكان مش آمن على الجهاز. القاعدة: كوكي الجلسة زي كلمة السر — متتكتبش في أي مكان."
+     ],
+     "src": "OWASP WSTG — WSTG-SESS-01..05 (Session Management Testing)"
+    },
+    {
+     "h": "تسجيل الخروج: إلغاء الجلسة مش مسح كوكي",
+     "p": [
+      "أشهر غلطة: تسجيل الخروج بيمسح الكوكي من المتصفح بس. لو حد تاني عنده نسخة من نفس الكوكي، جلسة السيرفر لسه شغالة وهو لسه داخل.",
+      "الصح: السيرفر يلغي الجلسة نفسها (session store أو denylist للتوكن)، وبعدين المتصفح يمسح الكوكي. الاتنين مع بعض.",
+      "وكمان: وقت انتهاء للجلسة (idle timeout وabsolute timeout)، تغيير رقم الجلسة بعد أي دخول أو تغيير صلاحيات، وقايمة بالأجهزة الداخلة يقدر المستخدم يشوفها ويطرد منها.",
+      "والفرق بين موقع معمول بسرعة وموقع معمول صح مش في الشكل — في الحاجات دي."
+     ],
+     "src": "OWASP — Session Management Cheat Sheet (Logout, Timeout, Renewal)"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "Set-Cookie: السيرفر بيحط الكوكي",
+     "src": "$ curl -c jar -sI https://en.wikipedia.org/wiki/Main_Page\nset-cookie: WMF-Last-Access=17-Dec-2026;Path=/;HttpOnly;se\nset-cookie: WMF-Last-Access-Global=17-Dec-2026;Path=/;Doma\nset-cookie: WMF-DP=972;Path=/;HttpOnly;secure;Expires=Thu,\nset-cookie: GeoIP=US:OR:Boardman:45.84:-119.70:v4; Path=/;\n\n# أربع كوكيز في رد واحد، وكل واحدة ليها صفاتها."
+    },
+    {
+     "lang": "terminal",
+     "title": "cookie jar: المتصفح بيحفظ إيه",
+     "src": "$ cat jar\nen.wikipedia.org  TRUE  NetworkProbeLimit=0.001\n.wikipedia.org    TRUE  GeoIP=US:OR:Boardman:45.84:-119.70:v\n\n# العمود التاني = الكوكي تروح للساب-دومينات ولا لأ\n# (TRUE هنا معناه Domain=.wikipedia.org)."
+    },
+    {
+     "lang": "terminal",
+     "title": "هيدر Cookie: الكوكي راجعة مع الطلب",
+     "src": "$ curl -b jar -v -o /dev/null ...\n> cookie: NetworkProbeLimit=0.001; WMF-Last-Access=17-Dec-\n\n# المتصفح بيبعت كل كوكيز الموقع في هيدر واحد،\n# مفصولة بـ semicolon."
+    },
+    {
+     "lang": "terminal",
+     "title": "صفات كوكي جلسة حقيقية (GitHub)",
+     "src": "$ curl -sI https://github.com | grep -i _gh_sess\nset-cookie: _gh_sess=RxuRZ%2FJS9Pgwvx8tim5dzZuHkQK6%\n   | tr \";\" \"\\n\"\nset-cookie: _gh_sess=0mqg8PMpYYSFOBX6wZ7nAUxPh\n path=/\n HttpOnly\n secure\n SameSite=Lax\n\n# كوكي الجلسة نفسها: HttpOnly + secure + SameSite=Lax."
+    }
+   ],
+   "bullets": [
+    "{{HTTP}} stateless · كل طلب بيوصل للسيرفر من غير ذكر للي قبله.",
+    "{{cookie}} هي الذاكرة الوحيدة في الويب.",
+    "{{Set-Cookie}} في هيدر الرد · {{Cookie}} في هيدر الطلب.",
+    "{{cookie}} = {{name=value}} + صفات، والصفات هي اللي بتحمي.",
+    "{{HttpOnly}} = مفيش قراية من {{JavaScript}} · بتمنع سرقة الجلسة بـ{{XSS}}.",
+    "{{Secure}} = تتبعت على {{HTTPS}} بس · مش تشفير للقيمة.",
+    "{{SameSite}} = {{Strict / Lax / None}} · {{None}} لازم معاها {{Secure}}.",
+    "{{SameSite=Lax}} هي الافتراضي في المتصفحات الحديثة.",
+    "{{Path}} و{{Domain}} = نطاق الكوكي · {{Domain=.example.com}} بتوسّع الخطر.",
+    "{{Expires}} و{{Max-Age}} = عمر الكوكي · من غيرهم = جلسة بس.",
+    "{{session}} = الحالة على السيرفر و{{session id}} في الكوكي.",
+    "{{token}} زي {{JWT}} = الحالة جوّه التوكن وموقّعة من السيرفر.",
+    "{{session}} سهلة الإلغاء · {{token}} صعب الإلغاء إلا بـ{{denylist}}.",
+    "{{session fixation}} = المهاجم يختار {{session id}} قبل ما تسجّل دخول.",
+    "الدفاع: {{HttpOnly + Secure + SameSite}} + {{HTTPS}} على كل حاجة.",
+    "غيّر {{session id}} بعد تسجيل الدخول وبعد تغيير الصلاحيات.",
+    "{{logout}} = إلغاء الجلسة على السيرفر + مسح الكوكي · مش واحد منهم.",
+    "{{idle timeout}} و{{absolute timeout}} = الجلسة مبتفضلش مفتوحة للأبد.",
+    "الكوكي بتتسجل في الـ{{logs}} · متتكتبش في أي مكان."
+   ],
+   "sum": [
+    "{{HTTP}} مش بيفتكر · {{cookie}} هي الذاكرة.",
+    "{{cookie}} = الهوية · اللي ياخدها يبقى إنت من غير كلمة سر.",
+    "{{HttpOnly + Secure + SameSite}} = الحد الأدنى لأي كوكي جلسة.",
+    "{{session}} تتلغي في لحظة · {{token}} بتفضل شغالة لحد ما تنتهي.",
+    "سرقة الجلسة بتدخل من غير كلمة سر — {{XSS}} أو شبكة مفتوحة أو {{fixation}}.",
+    "{{logout}} لازم يمسح الاتنين: الجلسة والكوكي.",
+    "غيّر {{session id}} بعد أي دخول.",
+    "الدرس الجاي: {{HTTPS}} والقفل في المتصفح."
+   ],
+   "terms": [
+    [
+     "cookie",
+     "كوكي",
+     "كوكي",
+     "قطعة بيانات المتصفح بيحفظها ويبعتها مع كل طلب"
+    ],
+    [
+     "Set-Cookie",
+     "أمر تخزين كوكي",
+     "سِت كوكي",
+     "هيدر في الرد بيخلي المتصفح يحفظ كوكي"
+    ],
+    [
+     "cookie jar",
+     "مخزن الكوكيز",
+     "كوكي جار",
+     "المكان اللي المتصفح بيحفظ فيه الكوكيز"
+    ],
+    [
+     "session",
+     "جلسة",
+     "سيشِن",
+     "فترة السيرفر بيعرف فيها إنك إنت"
+    ],
+    [
+     "session id",
+     "رقم الجلسة",
+     "سيشِن آي دي",
+     "رقم عشوائي بيربط الكوكي بجلسة على السيرفر"
+    ],
+    [
+     "token",
+     "توكن",
+     "توكن",
+     "بيانات موقّعة بتتبعت بدل الجلسة"
+    ],
+    [
+     "JWT",
+     "توكن JSON موقّع",
+     "جيه دبليو تي",
+     "توكن جوّه البيانات نفسها وتوقيع"
+    ],
+    [
+     "HttpOnly",
+     "مقفولة عن السكريبت",
+     "إتش تي تي بي أونلي",
+     "صفة بتمنع JavaScript يقرا الكوكي"
+    ],
+    [
+     "Secure",
+     "HTTPS بس",
+     "سيكيور",
+     "صفة بتخلي الكوكي تتبعت على HTTPS بس"
+    ],
+    [
+     "SameSite",
+     "نطاق الإرسال",
+     "سيم سايت",
+     "صفة بتحدد الكوكي تتبعت مع طلبات موقع تاني ولا لأ"
+    ],
+    [
+     "Strict",
+     "صارم",
+     "ستريكت",
+     "قيمة SameSite: الكوكي متتبعتش مع أي طلب من موقع تاني"
+    ],
+    [
+     "Lax",
+     "مرن",
+     "لاكس",
+     "قيمة SameSite: تتبعت مع التنقل العادي بس"
+    ],
+    [
+     "None",
+     "بدون قيد",
+     "نون",
+     "قيمة SameSite: تتبعت مع أي طلب، ولازم معاها Secure"
+    ],
+    [
+     "Path",
+     "مسار الكوكي",
+     "باث",
+     "الصفحات اللي الكوكي بتتبعت ليها"
+    ],
+    [
+     "Domain",
+     "نطاق الكوكي",
+     "دومين",
+     "الدومين والساب-دومينات اللي الكوكي بتتبعت ليهم"
+    ],
+    [
+     "Expires",
+     "تاريخ الانتهاء",
+     "إكسبايرز",
+     "آخر لحظة الكوكي شغالة فيها"
+    ],
+    [
+     "session fixation",
+     "تثبيت الجلسة",
+     "سيشِن فيكسيشِن",
+     "المهاجم يختار رقم الجلسة قبل ما تدخل"
+    ],
+    [
+     "XSS",
+     "حقن سكريبت",
+     "إكس إس إس",
+     "سكريبت بيتنفذ في صفحتك ويقدر يقرا الكوكي لو مش HttpOnly"
+    ],
+    [
+     "logout",
+     "تسجيل خروج",
+     "لوج آوت",
+     "إلغاء الجلسة على السيرفر ومسح الكوكي"
+    ],
+    [
+     "idle timeout",
+     "انتهاء بالخمول",
+     "آيدل تايم آوت",
+     "الجلسة تتقفل لو المستخدم ماعملش حاجة فترة"
+    ],
+    [
+     "denylist",
+     "قايمة إلغاء",
+     "ديناي ليست",
+     "قايمة توكنات اتلغت قبل انتهاء وقتها"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why does a website need cookies at all?",
+     "q_en": "Why does a website need cookies at all?",
+     "q_ar": "ليه الموقع محتاج كوكيز أصلاً؟",
+     "o": [
+      "Because HTTP has no memory between requests",
+      "To make the page load faster",
+      "To encrypt the response",
+      "To store the HTML"
+     ],
+     "o_en": [
+      "Because HTTP has no memory between requests",
+      "To make the page load faster",
+      "To encrypt the response",
+      "To store the HTML"
+     ],
+     "a": 0,
+     "e": "HTTP is stateless; the cookie is what lets the server recognise the session.",
+     "e_en": "HTTP is stateless; the cookie is what lets the server recognise the session.",
+     "e_ar": "الـHTTP بلا ذاكرة، والكوكي هي اللي بتخلي السيرفر يعرف الجلسة."
+    },
+    {
+     "q": "Which header sends a cookie to the browser?",
+     "q_en": "Which header sends a cookie to the browser?",
+     "q_ar": "أنهي هيدر بيبعت الكوكي للمتصفح؟",
+     "o": [
+      "Cookie",
+      "Set-Cookie",
+      "Authorization",
+      "Host"
+     ],
+     "o_en": [
+      "Cookie",
+      "Set-Cookie",
+      "Authorization",
+      "Host"
+     ],
+     "a": 1,
+     "e": "Set-Cookie is in the response; Cookie is in the next request.",
+     "e_en": "Set-Cookie is in the response; Cookie is in the next request.",
+     "e_ar": "Set-Cookie في الرد، وCookie في الطلب اللي بعده."
+    },
+    {
+     "q": "Which flag prevents JavaScript from reading the cookie?",
+     "q_en": "Which flag prevents JavaScript from reading the cookie?",
+     "q_ar": "أنهي صفة بتمنع JavaScript يقرا الكوكي؟",
+     "o": [
+      "Secure",
+      "SameSite",
+      "HttpOnly",
+      "Domain"
+     ],
+     "o_en": [
+      "Secure",
+      "SameSite",
+      "HttpOnly",
+      "Domain"
+     ],
+     "a": 2,
+     "e": "HttpOnly hides it from scripts; Secure only restricts it to HTTPS.",
+     "e_en": "HttpOnly hides it from scripts; Secure only restricts it to HTTPS.",
+     "e_ar": "HttpOnly بتمنع السكريبت، وSecure بتحدها على HTTPS بس."
+    },
+    {
+     "q": "What does SameSite=Lax allow?",
+     "q_en": "What does SameSite=Lax allow?",
+     "q_ar": "SameSite=Lax بتسمح بإيه؟",
+     "o": [
+      "Every cross-site request",
+      "Normal top-level navigation only",
+      "Nothing at all",
+      "Only POST requests"
+     ],
+     "o_en": [
+      "Every cross-site request",
+      "Normal top-level navigation only",
+      "Nothing at all",
+      "Only POST requests"
+     ],
+     "a": 1,
+     "e": "Lax sends the cookie on normal navigation (like clicking a link) but not on most cross-site POSTs.",
+     "e_en": "Lax sends the cookie on normal navigation (like clicking a link) but not on most cross-site POSTs.",
+     "e_ar": "Lax بتبعت الكوكي مع التنقل العادي زي الضغط على لينك، ومش مع معظم طلبات POST من موقع تاني."
+    },
+    {
+     "q": "Where is the session state stored with a server-side session?",
+     "q_en": "Where is the session state stored with a server-side session?",
+     "q_ar": "في الـsession العادية الحالة بتتخزن فين؟",
+     "o": [
+      "In the cookie value",
+      "On the server, keyed by the session id",
+      "In the URL",
+      "In the browser cache"
+     ],
+     "o_en": [
+      "In the cookie value",
+      "On the server, keyed by the session id",
+      "In the URL",
+      "In the browser cache"
+     ],
+     "a": 1,
+     "e": "The cookie carries only an id; the data lives on the server, which is why revocation is instant.",
+     "e_en": "The cookie carries only an id; the data lives on the server, which is why revocation is instant.",
+     "e_ar": "الكوكي فيها رقم بس، والبيانات على السيرفر — عشان كده الإلغاء فوري."
+    },
+    {
+     "q": "What is the main weakness of a JWT session?",
+     "q_en": "What is the main weakness of a JWT session?",
+     "q_ar": "أكبر عيب في جلسة JWT إيه؟",
+     "o": [
+      "It cannot be signed",
+      "It is hard to revoke before it expires",
+      "It cannot carry a user id",
+      "It needs a database"
+     ],
+     "o_en": [
+      "It cannot be signed",
+      "It is hard to revoke before it expires",
+      "It cannot carry a user id",
+      "It needs a database"
+     ],
+     "a": 1,
+     "e": "A signed token stays valid until expiry unless the server keeps a denylist.",
+     "e_en": "A signed token stays valid until expiry unless the server keeps a denylist.",
+     "e_ar": "التوكن الموقّع بيفضل شغال لحد انتهاء وقته، إلا لو فيه قايمة إلغاء."
+    },
+    {
+     "q": "What is session fixation?",
+     "q_en": "What is session fixation?",
+     "q_ar": "الـsession fixation معناها إيه؟",
+     "o": [
+      "The attacker forces a session id he already knows",
+      "The session expires too fast",
+      "The cookie is encrypted twice",
+      "The server stores too many sessions"
+     ],
+     "o_en": [
+      "The attacker forces a session id he already knows",
+      "The session expires too fast",
+      "The cookie is encrypted twice",
+      "The server stores too many sessions"
+     ],
+     "a": 0,
+     "e": "The fix is to issue a new session id after login.",
+     "e_en": "The fix is to issue a new session id after login.",
+     "e_ar": "الحل إن السيرفر يدّي رقم جلسة جديد بعد تسجيل الدخول."
+    },
+    {
+     "q": "A correct logout must:",
+     "q_en": "A correct logout must:",
+     "q_ar": "تسجيل الخروج الصح لازم يعمل إيه؟",
+     "o": [
+      "Delete the cookie only",
+      "Destroy the server session and delete the cookie",
+      "Change the password",
+      "Close the tab"
+     ],
+     "o_en": [
+      "Delete the cookie only",
+      "Destroy the server session and delete the cookie",
+      "Change the password",
+      "Close the tab"
+     ],
+     "a": 1,
+     "e": "Deleting only the cookie leaves a stolen copy working on the server.",
+     "e_en": "Deleting only the cookie leaves a stolen copy working on the server.",
+     "e_ar": "مسح الكوكي بس بيسيب نسخة مسروقة شغالة على السيرفر."
+    },
+    {
+     "q": "Which combination is the minimum for a session cookie?",
+     "q_en": "Which combination is the minimum for a session cookie?",
+     "q_ar": "أقل حماية مقبولة لكوكي جلسة إيه؟",
+     "o": [
+      "HttpOnly + Secure + SameSite",
+      "Path + Domain",
+      "Expires + Max-Age",
+      "Referer + Host"
+     ],
+     "o_en": [
+      "HttpOnly + Secure + SameSite",
+      "Path + Domain",
+      "Expires + Max-Age",
+      "Referer + Host"
+     ],
+     "a": 0,
+     "e": "HttpOnly blocks scripts, Secure keeps it on HTTPS, SameSite limits cross-site sends.",
+     "e_en": "HttpOnly blocks scripts, Secure keeps it on HTTPS, SameSite limits cross-site sends.",
+     "e_ar": "HttpOnly بيمنع السكريبت، وSecure بيخليها HTTPS، وSameSite بيحد الطلبات من مواقع تانية."
+    },
+    {
+     "q": "Does the Secure flag encrypt the cookie value?",
+     "q_en": "Does the Secure flag encrypt the cookie value?",
+     "q_ar": "صفة Secure بتشفّر قيمة الكوكي؟",
+     "o": [
+      "Yes, with AES",
+      "No, it only limits sending to HTTPS",
+      "Yes, but only in Chrome",
+      "No, it deletes the cookie"
+     ],
+     "o_en": [
+      "Yes, with AES",
+      "No, it only limits sending to HTTPS",
+      "Yes, but only in Chrome",
+      "No, it deletes the cookie"
+     ],
+     "a": 1,
+     "e": "Secure is a transport rule, not encryption. The value is still plain inside HTTPS.",
+     "e_en": "Secure is a transport rule, not encryption. The value is still plain inside HTTPS.",
+     "e_ar": "Secure قاعدة نقل مش تشفير؛ القيمة لسه نص جوّه الـHTTPS."
+    }
+   ]
   }
  ]
 }
