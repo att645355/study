@@ -640,7 +640,7 @@ const COURSES = {
        cover:"media/tr/cover.jpg", logo:"media/tr/logo.png", views:"—",
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
   tr2: {id:"tr2", title:"التداول من الصفر · مستوى ٢", desc:"المستوى التاني: الأوامر والتنفيذ، بنية السوق، المناطق، المؤشرات، الجلسات والأخبار، خطة التداول، ورياضيات الحجم. تعليم بس — مفيش نصايح مالية ولا وعود ربح.",
-       cover:"media/tr2/cover.jpg", logo:"media/tr2/logo.png", views:"—",
+       cover:"media/tr2/cover.jpg", logo:"media/tr2/logo.png", views:"—", prewatched:[1,2,3,4,5,6,7],
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
   trp: {id:"trp", title:"إزاي بيشتغل تطبيق التداول من جوه", desc:"وحدة من كورس التداول: مين مين في المنظومة، رحلة الأوردر، المنصة بتكسب منين، بروكر حقيقي ولا CFD، شغل المالك، ومخاطر ومصايد. تعليم بس — مش نصيحة استثمارية.",
        cover:"media/trp/cover.jpg", logo:"media/trp/logo.png", views:"—",
@@ -654,20 +654,21 @@ let S=JSON.parse(localStorage.getItem(KEY)||'{}');
 const cstate=(id)=>{ id=id||CUR.id; if(!S[id]||!S[id].lessons) S[id]={lessons:{},...(S[id]||{})}; return S[id]; };
 cstate('db');
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+function preDone(c,n){ return !!c && (c.prewatched||[]).indexOf(+n)>=0; }  /* دروس الكورس بتتحسب متفرجة افتراضيًا */
 function lstate(n){
   const ls=cstate().lessons;
   const L=ls[n]||{};
-  return L.passed ? 'done' : 'open';   /* كل الدروس مفتوحة، الاختبار تقييم شخصي بس */
+  return (L.passed||preDone(CUR,n)) ? 'done' : 'open';   /* كل الدروس مفتوحة، الاختبار تقييم شخصي بس */
 }
 function prog(){
   const ls=cstate().lessons, LS=CUR.lessons;
   const tot=LS.length||1;
-  const done=LS.filter(l=>l.ready&&(ls[l.n]||{}).passed).length;
+  const done=LS.filter(l=>l.ready&&((ls[l.n]||{}).passed||preDone(CUR,l.n))).length;
   return {done,tot,pct:Math.round(done/tot*100)};
 }
 function nextLesson(){
   const ls=cstate().lessons, LS=CUR.lessons;
-  return LS.find(l=>l.ready && !(ls[l.n]||{}).passed) || LS.find(l=>l.ready) || LS[0];
+  return LS.find(l=>l.ready && !((ls[l.n]||{}).passed||preDone(CUR,l.n))) || LS.find(l=>l.ready) || LS[0];
 }
 function toast(msg){
   let t=document.getElementById('toast');
@@ -724,14 +725,14 @@ function uniHub(){
 function hub(){
   const cards = Object.values(COURSES).map(c=>{
     const ls=c.lessons||[], rd=ls.filter(l=>l.ready);
-    const st=cstate(c.id), done=ls.filter(l=>(st.lessons[l.n]||{}).passed).length;
+    const st=cstate(c.id), done=ls.filter(l=>((st.lessons[l.n]||{}).passed||preDone(c,l.n))).length;
     const pct=c.done_no_quiz?100:(ls.length?Math.round(done/ls.length*100):0);
-    const first=rd.find(l=>!(st.lessons[l.n]||{}).passed)||rd[0];
+    const first=rd.find(l=>!((st.lessons[l.n]||{}).passed||preDone(c,l.n)))||rd[0];
     const img=c.cover?`<img src="${c.cover}" alt="" onerror="this.style.display='none'">`
       :`<div style="text-align:center;color:#fff"><div style="font-size:44px">${c.emoji||"📘"}</div>
          <div style="color:#b6e23a;font-weight:800">${c.short||""}</div></div>`;
     const hasVid=ls.some(l=>l.v);
-    const allDone=ls.length>0 && ls.every(l=>(st.lessons[l.n]||{}).passed);
+    const allDone=ls.length>0 && ls.every(l=>((st.lessons[l.n]||{}).passed||preDone(c,l.n)));
     const tag=c.done_no_quiz||allDone?`<span class="badge-done">خلصت ✓</span>`:(rd.length?`<span class="soon">${ar(rd.length)} ${hasVid?'فيديو':'درس جاهز'}</span>`:`<span class="soon">قريباً</span>`);
     const cta=rd.length
       ? `<a class="btn wide" href="#/${c.id}/${first.n}">${done?'كمّل الكورس':'ابدأ الدرس الأول'}</a>`
