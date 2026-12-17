@@ -1,5 +1,6 @@
 /* كورسات الكلية: تسجيل المادة + صفحة قائمة المواد + محتوى الشرح (ملف المحاضرة + السبورة) */
 (function(){
+  var BUILD='20261217b'; /* نفس رقم نسخة index.html */
   var DATA=null, pending=false;
 
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
@@ -39,9 +40,11 @@
   function populate(j){
     if(!register()) return;
     var c=COURSES.semi;
-    c.title=j.course.title; c.desc=j.course.desc; c.cover=j.course.cover; c.logo=j.course.logo;
+    var q='?v='+BUILD;
+    c.title=j.course.title; c.desc=j.course.desc;
+    c.cover=j.course.cover?(j.course.cover+q):''; c.logo=j.course.logo?(j.course.logo+q):'';
     c.lessons=(j.lessons||[]).map(function(l){return {n:l.n,t:l.t,d:l.d||'',dur:l.dur||'—',ready:true,
-      v:l.v||'',poster:l.poster||'',cc:l.cc||'',thumb:l.thumb||''}});
+      v:l.v?(l.v+q):'',poster:l.poster?(l.poster+q):'',cc:l.cc?(l.cc+q):'',thumb:l.thumb?(l.thumb+q):''}});
     c.text={};c.quiz={};c.chapters={};c.read={};c.termsByLesson={};
     (j.lessons||[]).forEach(function(l){
       c.text[l.n]={bullets:l.bullets||[],sum:l.sum||[]};
@@ -59,7 +62,7 @@
     if(DATA) return cb(DATA);
     if(pending) return;
     pending=true;
-    fetch('content/semi-l1.json',{cache:'no-store'}).then(function(r){return r.json()})
+    fetch('content/semi-l1.json?v='+BUILD,{cache:'no-store'}).then(function(r){return r.json()})
       .then(function(j){DATA=j;pending=false;populate(j);cb(j)})
       .catch(function(){pending=false});
   }

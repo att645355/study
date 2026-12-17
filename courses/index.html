@@ -317,13 +317,16 @@ body.playing .cols{padding-top:10px}
 .bclip small{font-size:10.5px;color:#9fb0c7;margin-inline-start:6px}
 .bclip iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:8px}
 </style>
-<link rel="stylesheet" href="../assets/unified.css?v=2">
+<link rel="stylesheet" href="../assets/unified.css?v=20261217b">
 </head>
 <body>
 <a class="fback" href="../" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
 <div class="wrap" id="app"></div>
 
 <script>
+/* نسخة البناء — بتتغير مع كل نشر عشان الكاش */
+var BUILD='20261217b';
+function asset(x){ if(!x) return ''; return x.indexOf('?')<0 ? x+'?v='+BUILD : x; }
 /* ================= data ================= */
 const COURSE = {
   id:"db", title:"قواعد البيانات من الصفر",
@@ -758,7 +761,7 @@ function applyCourseData(id, j){
 }
 const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',cap:'captain',tr:'tr',tr2:'tr2',trp:'trp',es:'spanish',dh:'domain'};
 ['en','cy','cy2','cap','tr','tr2','trp','es','dh'].forEach(id=>{
-  fetch('content/'+CONTENT_FILE[id]+'-l1.json',{cache:'no-store'})
+  fetch('content/'+CONTENT_FILE[id]+'-l1.json?v='+BUILD,{cache:'no-store'})
     .then(r=>r.ok?r.json():null).then(j=>{ if(j) applyCourseData(id,j); }).catch(()=>{});
 });
 
@@ -915,7 +918,7 @@ function renderUnified(sel){
     </div>
     <div class="m0cols">
       <div>
-        ${L.v?`<div class="vid"><video controls playsinline preload="metadata" poster="${L.poster||''}" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="${L.v||''}"></video></div>`:`<div class="soonbox">فيديو الدرس هيتسجل قريب — الشرح الكامل تحت</div>`}
+        ${L.v?`<div class="vid"><video controls playsinline preload="metadata" poster="${asset(L.poster)}" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000" src="${asset(L.v)}"></video></div>`:`<div class="soonbox">فيديو الدرس هيتسجل قريب — الشرح الكامل تحت</div>`}
         ${wordsHtml}
         ${readHtml}
         ${codeHtml}
@@ -1058,7 +1061,7 @@ function course(sel){
     <div class="cols">
       <div class="playcol">
         <div class="player">
-          ${L.v?`<div class="vidbox"><video id="v" controls playsinline preload="metadata" poster="${L.poster||''}" src="${L.v||''}"></video></div>`
+          ${L.v?`<div class="vidbox"><video id="v" controls playsinline preload="metadata" poster="${asset(L.poster)}" src="${asset(L.v)}"></video></div>`
                 :(hasRead
                   ?`<div class="soonbox" style="min-height:auto;padding:14px;text-align:center;line-height:1.9">الدرس ده مكتوب على شكل كتاب — الشرح تحت، وبعده أمثلة وتمارين وأسئلة.</div>`
                   :`<div class="soonbox">فيديو الدرس هيتسجل قريب — الشرح الكامل تحت</div>`)}
@@ -1229,8 +1232,8 @@ function buildQuiz(n){
 }
 render();
 </script>
-<script src="../resume.js?v=2"></script>
-<script src="../assets/media-src.js?v=2"></script>
-<script src="semi-split.js?v=1"></script>
+<script src="../resume.js?v=20261217b"></script>
+<script src="../assets/media-src.js?v=20261217b"></script>
+<script src="semi-split.js?v=20261217b"></script>
 </body>
 </html>
