@@ -1,6 +1,6 @@
 /* كورسات الكلية: تسجيل المادة + صفحة قائمة المواد + محتوى الشرح (ملف المحاضرة + السبورة) */
 (function(){
-  var BUILD='20261217L'; /* نفس رقم نسخة index.html */
+  var BUILD='20261217M'; /* نفس رقم نسخة index.html */
   var DATA=null, pending=false;
 
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
@@ -11,7 +11,7 @@
     if(typeof COURSES==='undefined') return false;
     if(!COURSES.semi){
       COURSES.semi={id:'semi',title:'أشباه الموصلات',desc:'',cover:'media/uni/semi/cover.jpg',
-        logo:'media/uni/semi/logo.webp',views:'—',hidden:true,terms:[],summary:[],lessons:[],quiz:{},
+        logo:'media/uni/semi/logo.webp',views:'—',hidden:true,uni:true,terms:[],summary:[],lessons:[],quiz:{},
         chapters:{},text:{},read:{},board:{},file:{},termsByLesson:{},ready:false};
     }
     return true;
