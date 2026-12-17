@@ -269,6 +269,7 @@ table.tb td.l{direction:ltr;text-align:left}
 .bigbtn .chev{margin-inline-start:auto;color:currentColor;opacity:.55}
 /* كارت الزرار المشترك — أي زرار جديد ياخد class="navcard" يبقى بنفس الشكل */
 .navg{display:grid;grid-template-columns:1fr;gap:12px;margin:0 auto 16px;max-width:520px}
+.navg.two{grid-template-columns:1fr 1fr;max-width:560px;gap:10px}
 .navcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 10px 12px;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,#191a14 0%,#0b0b08 58%,#000 100%);border:2px solid #d8ad33;box-shadow:0 6px 20px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.06);text-decoration:none;color:#f4e3ad;transition:transform .12s ease,box-shadow .12s ease}
 .navcard:active{transform:translateY(1px) scale(.995);box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .navcard .nimg{width:100%;aspect-ratio:1/1;max-height:190px;object-fit:contain;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
@@ -926,8 +927,9 @@ function home(){
   var h='<div class="bigbtns">'
    +'<a class="bigbtn study" href="#/study"><span class="bic">'+IC.book+'</span><span class="btx"><b>دراسة</b><small>المواد والمحاضرات</small></span>'+IC.chev+'</a>'
    +'</div>'
-   +'<div class="navg">'
+   +'<div class="navg two">'
    +'<a class="navcard" href="courses/"><img class="nimg" src="images/courses-btn.png" alt="كورسات"><b>كورسات</b><small>شرح فيديو + اختبارات</small></a>'
+   +'<a class="navcard" href="courses/#/semi"><img class="nimg" src="courses/media/uni/uni-logo.webp" alt="كورسات الكلية"><b>كورسات الكلية</b><small>مواد الجامعة — أشباه الموصلات</small></a>'
    +'</div>';
   h+='<div class="card"><h2>'+IC.check+'الصلوات <span class="h2sub"><span dir="ltr">'+ar(done)+' / '+ar(PRAYERS.length)+'</span></span></h2><div class="prays">';
   PRAYERS.forEach(function(x){
