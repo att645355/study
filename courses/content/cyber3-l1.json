@@ -2719,6 +2719,408 @@
      "e_ar": "الترميز هو الإصلاح، والـCSP وHttpOnly بيقللوا الضرر لو حاجة عدّت."
     }
    ]
+  },
+  {
+   "n": 7,
+   "t": "CSRF وIDOR",
+   "d": "طلب مش إنت اللي بعتّه · كائن مش بتاعك · token · SameSite · authorization",
+   "dur": "2:58",
+   "ready": true,
+   "v": "media/cy3/l7.mp4",
+   "poster": "media/cy3/l7-poster.jpg",
+   "cc": "media/cy3/l7.vtt",
+   "thumb": "media/cy3/l7-thumb.jpg",
+   "read": [
+    {
+     "h": "ثغرتين، نفس العمى",
+     "p": [
+      "CSRF: طلب بيوصل للموقع ومعاه كوكي الجلسة بتاعتك، بس إنت مش اللي بعتّه. الموقع شاف جلسة صحيحة ونفّذ.",
+      "IDOR: طلب عادي منك إنت، بس بيشاور على كائن مش من حقك. الموقع شاف جلسة صحيحة ورجّع البيانات.",
+      "الاتنين بيتحلوا بسؤال زيادة على السيرفر: الطلب ده جاي منين، والكائن ده بتاع مين. الهوية مش إذن."
+     ],
+     "src": "OWASP Top 10 (2021) — A01 Broken Access Control + OWASP — CSRF Prevention Cheat Sheet"
+    },
+    {
+     "h": "ليه CSRF ممكن: الكوكي بتمشي لوحدها",
+     "p": [
+      "المتصفح بيبعت كوكي الموقع مع أي طلب للموقع ده، مهما كان مصدر الطلب: صورة، iframe، فورم مخفي، أو حتى fetch من صفحة تانية (حسب SameSite وCORS).",
+      "يعني موقع تاني يقدر يخلي متصفحك يبعت POST للموقع اللي إنت داخل فيه، والكوكي بتمشي معاه تلقائيًا.",
+      "الشرطين: العملية بتغيّر حاجة، والموقع بيعتمد على الكوكي لوحدها. لو فيه عملية بتغيّر حاجة بطلب GET، دي CSRF في أبسط شكل."
+     ],
+     "src": "OWASP — CSRF Prevention Cheat Sheet (How it works)"
+    },
+    {
+     "h": "دفاع CSRF: token ثم SameSite",
+     "p": [
+      "CSRF token: قيمة عشوائية بتتحط في الفورم (hidden field) أو في هيدر، ومربوطة بالجلسة، والسيرفر بيرفض أي طلب مش معاه التوكن الصح. موقع تاني مش قادر يعرفها لأنها مش في كوكي تتبعت تلقائيًا.",
+      "SameSite=Lax: بتمنع الكوكي مع معظم طلبات POST الجاية من مواقع تانية، وبتحمي من معظم حالات CSRF من غير أي كود. SameSite=Strict أقوى بس بيقطع بعض التنقلات العادية.",
+      "التحقق من Origin/Referer كطبقة زيادة، والعمليات الحساسة (تحويل، تغيير كلمة سر) بتطلب تأكيد تاني بكلمة السر أو كود.",
+      "ومهم: التوكن لازم يكون مربوط بالجلسة، وميتقبلش من URL، وميتسجلش في الـ logs."
+     ],
+     "src": "OWASP — CSRF Prevention Cheat Sheet (Synchronizer Token Pattern) + MDN — SameSite"
+    },
+    {
+     "h": "IDOR: لما المعرّف بيتغيّر",
+     "p": [
+      "IDOR (Insecure Direct Object Reference): التطبيق بيستخدم معرّف من المستخدم للوصول لكائن، ومبيتحققش إن الكائن ده بتاعه.",
+      "مثال محلي: /invoice/1042 بيرجّع فاتورة عميل تاني، لأن السيرفر سأل «إنت داخل؟» ومش سأل «الفاتورة دي بتاعتك؟».",
+      "الخطر مش على الفواتير بس: رسائل، ملفات، بروفايلات، أوردرات، أي كائن ليه معرّف.",
+      "وده من أكبر مصادر تسريب البيانات في الويب — لأنه مش محتاج أداة، محتاج تغيير رقم في الرابط."
+     ],
+     "src": "OWASP WSTG — WSTG-ATHZ-04 (Insecure Direct Object References) + OWASP Top 10 A01:2021"
+    },
+    {
+     "h": "دفاع IDOR: authorization على كل كائن",
+     "p": [
+      "كل طلب بيوصل لكائن لازم يتأكد من الملكية على السيرفر: الكائن ده تابع للمستخدم ده؟ — في كل طلب، مش في الواجهة.",
+      "معرّفات غير قابلة للتخمين (UUID) طبقة إضافية بتصعّب الاكتشاف، بس مش حل: الرابط ممكن يتسرب، والـ API ممكن يتفحص.",
+      "التحقق المركزي (middleware أو policy) أفضل من تكرار الشرط في كل مكان، لأن النسيان في مكان واحد بيفتح الثغرة.",
+      "وتسجيل ومتابعة: محاولات الوصول لكائنات مش بتاعتك مؤشر قوي على هجوم جاري."
+     ],
+     "src": "OWASP — Authorization Cheat Sheet + OWASP ASVS v4 §4 (Access Control)"
+    },
+    {
+     "h": "إزاي تختبر",
+     "p": [
+      "CSRF: جرّب تبعت نفس الطلب من غير التوكن — لازم يترفض. وشوف الكوكي: SameSite ايه؟ والعمليات اللي بتغيّر حاجة بتيجي بـPOST؟",
+      "IDOR: خد حسابين تجريبيين، وجرّب تفتح كائن التاني بالمعرّف. لو رجع، الثغرة موجودة.",
+      "وبالنسبة للـ API: نفس الاختبار على المسارات (endpoints) مش على الصفحات بس.",
+      "وسجّل النتيجة في checklist المشروع — الدرس التاسع بيجمعها."
+     ],
+     "src": "OWASP WSTG — WSTG-SESS-05 (CSRF) + WSTG-ATHZ-04 (IDOR)"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "CSRF: الطلب بيحمل Origin",
+     "src": "$ curl -v -H \"Origin: https://other.example\" -o /dev/null https://example.com\n> GET / HTTP/2\n> Host: example.com\n> origin: https://other.example\n\n# Origin بيقول الطلب جاي من فين\n# والسيرفر يقدر يرفض الأصل الغريب"
+    },
+    {
+     "lang": "terminal",
+     "title": "كوكي الجلسة وSameSite",
+     "src": "$ curl -sI https://github.com | grep -i _gh_sess\nset-cookie: _gh_sess=iov4aybOsSSIfW4W0%2BeXks7\n path=/\n HttpOnly\n secure\n SameSite=Lax\n\n# SameSite=Lax بتمنع الكوكي\n# مع معظم POST من مواقع تانية"
+    },
+    {
+     "lang": "terminal",
+     "title": "IDOR: نفس الطلب، مع ملكية وبدونها",
+     "src": "$ sqlite3 demo7.db \"select id,owner,total from invoices where id=1042;\"\n1042|sara|9000\n\n# السيرفر سأل: داخل؟ — ومش سأل: الفاتورة دي بتاعتك؟\n$ sqlite3 demo7.db \"select ... where id=1042 and owner='ahmed';\"\n\n# مع شرط الملكية: مفيش صفوف"
+    }
+   ],
+   "bullets": [
+    "{{CSRF}} = طلب بيوصل ومعاه {{cookie}} بتاعتك · وإنت مش اللي بعتّه.",
+    "المتصفح بيبعت {{cookie}} مع أي طلب للموقع · مهما كان مصدره.",
+    "شرط {{CSRF}}: العملية بتغيّر حاجة + الاعتماد على {{cookie}} لوحدها.",
+    "{{GET}} اللي بيغيّر حالة = {{CSRF}} في أبسط شكل.",
+    "الدفاع الأول: {{CSRF token}} · عشوائي ومربوط بالجلسة.",
+    "{{SameSite=Lax}} بتمنع {{cookie}} مع معظم {{POST}} من مواقع تانية.",
+    "التحقق من {{Origin}} / {{Referer}} طبقة زيادة · مش الأساس.",
+    "العمليات الحساسة: تأكيد تاني بكلمة سر أو كود.",
+    "{{IDOR}} = كائن مش من حقك · والطلب نفسه سليم.",
+    "السيرفر بيسأل: داخل؟ · ومش بيسأل: الكائن ده بتاعك؟",
+    "المعرّف بيتغيّر في الرابط · وده الهجوم كله.",
+    "الدفاع: {{authorization}} على كل كائن · على السيرفر · في كل طلب.",
+    "{{UUID}} طبقة زيادة · مش حل لوحده.",
+    "{{authentication}} = مين إنت · {{authorization}} = مسموح لك إيه.",
+    "تسجيل محاولات الوصول الغريبة = كشف هجوم جاري.",
+    "الاتنين بيتقفلوا بسؤال زيادة على السيرفر."
+   ],
+   "sum": [
+    "{{CSRF}} = الكوكي مشيت لوحدها",
+    "{{IDOR}} = الملكية مش اتسألت",
+    "{{CSRF token}} + {{SameSite}} = دفاع CSRF",
+    "{{authorization}} لكل كائن = دفاع IDOR",
+    "{{UUID}} طبقة زيادة مش حل",
+    "التحقق على السيرفر دائمًا",
+    "{{authentication}} مش {{authorization}}",
+    "الدرس الجاي: {{phishing}} والروابط الخبيثة"
+   ],
+   "terms": [
+    [
+     "CSRF",
+     "تزوير طلب",
+     "سي إس آر إف",
+     "طلب بيوصل بكوكي الجلسة وإنت مش اللي بعتّه"
+    ],
+    [
+     "IDOR",
+     "مرجع كائن غير آمن",
+     "آي دي أو آر",
+     "الوصول لكائن بمعرّفه من غير تحقق ملكية"
+    ],
+    [
+     "CSRF token",
+     "توكن الطلب",
+     "سي إس آر إف توكن",
+     "قيمة عشوائية مربوطة بالجلسة بتمنع التزوير"
+    ],
+    [
+     "SameSite",
+     "نطاق إرسال الكوكي",
+     "سيم سايت",
+     "صفة كوكي بتحدد الطلبات من مواقع تانية"
+    ],
+    [
+     "Origin",
+     "أصل الطلب",
+     "أوريجن",
+     "هيدر بيقول الطلب جاي من أنهي موقع"
+    ],
+    [
+     "Referer",
+     "مصدر الطلب",
+     "ريفيرَر",
+     "هيدر بمصدر الطلب — بيتكتب من العميل"
+    ],
+    [
+     "authorization",
+     "تصريح",
+     "أوثورايزيشِن",
+     "هل مسموح لك توصل للكائن ده"
+    ],
+    [
+     "authentication",
+     "تحقق الهوية",
+     "أوثنتيكيشِن",
+     "مين إنت"
+    ],
+    [
+     "UUID",
+     "معرّف فريد",
+     "يو يو آي دي",
+     "معرّف طويل صعب التخمين"
+    ],
+    [
+     "access control",
+     "تحكم الوصول",
+     "أكسس كونترول",
+     "قواعد مين يوصل لإيه"
+    ],
+    [
+     "hidden field",
+     "حقل مخفي",
+     "هيدِن فيلد",
+     "حقل في الفورم مش ظاهر للمستخدم"
+    ],
+    [
+     "endpoint",
+     "مسار API",
+     "إندبوينت",
+     "عنوان بيستقبل طلبات ويرد ببيانات"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What makes CSRF possible?",
+     "q_en": "What makes CSRF possible?",
+     "q_ar": "إيه اللي بيخلي CSRF ممكن؟",
+     "o": [
+      "The browser sends the site's cookie with any request to that site",
+      "Weak passwords",
+      "No HTTPS",
+      "Long URLs"
+     ],
+     "o_en": [
+      "The browser sends the site's cookie with any request to that site",
+      "Weak passwords",
+      "No HTTPS",
+      "Long URLs"
+     ],
+     "a": 0,
+     "e": "The cookie travels automatically, so another site can trigger a request that arrives authenticated.",
+     "e_en": "The cookie travels automatically, so another site can trigger a request that arrives authenticated.",
+     "e_ar": "الكوكي بتمشي تلقائي، فموقع تاني يقدر يخلي الطلب يوصل وهو موثّق."
+    },
+    {
+     "q": "Which two conditions make a CSRF attack work?",
+     "q_en": "Which two conditions make a CSRF attack work?",
+     "q_ar": "أنهي شرطين بيخلوا هجوم CSRF ينجح؟",
+     "o": [
+      "The action changes state and the site trusts the cookie alone",
+      "The site uses HTTPS and cookies",
+      "The user is an admin and uses a phone",
+      "The password is short"
+     ],
+     "o_en": [
+      "The action changes state and the site trusts the cookie alone",
+      "The site uses HTTPS and cookies",
+      "The user is an admin and uses a phone",
+      "The password is short"
+     ],
+     "a": 0,
+     "e": "No state change means no damage; a token or SameSite breaks the second condition.",
+     "e_en": "No state change means no damage; a token or SameSite breaks the second condition.",
+     "e_ar": "لو مفيش تغيير حالة مفيش ضرر، والتوكن أو SameSite بيكسر الشرط التاني."
+    },
+    {
+     "q": "What is the main CSRF defence?",
+     "q_en": "What is the main CSRF defence?",
+     "q_ar": "الدفاع الأساسي ضد CSRF إيه؟",
+     "o": [
+      "A longer session timeout",
+      "A CSRF token tied to the session",
+      "Hiding the form",
+      "Using GET for everything"
+     ],
+     "o_en": [
+      "A longer session timeout",
+      "A CSRF token tied to the session",
+      "Hiding the form",
+      "Using GET for everything"
+     ],
+     "a": 1,
+     "e": "The attacker's page cannot know the token, so the forged request is rejected.",
+     "e_en": "The attacker's page cannot know the token, so the forged request is rejected.",
+     "e_ar": "صفحة المهاجم مش عارفة التوكن، فالطلب المزوّر بيترفض."
+    },
+    {
+     "q": "What does SameSite=Lax block?",
+     "q_en": "What does SameSite=Lax block?",
+     "q_ar": "SameSite=Lax بتمنع إيه؟",
+     "o": [
+      "All cookies",
+      "The cookie on most cross-site POST requests",
+      "Only HTTP cookies",
+      "Cookies in JavaScript"
+     ],
+     "o_en": [
+      "All cookies",
+      "The cookie on most cross-site POST requests",
+      "Only HTTP cookies",
+      "Cookies in JavaScript"
+     ],
+     "a": 1,
+     "e": "Lax still allows normal top-level navigation but not most cross-site POSTs.",
+     "e_en": "Lax still allows normal top-level navigation but not most cross-site POSTs.",
+     "e_ar": "Lax بتسمح بالتنقل العادي بس مش بمعظم POST من مواقع تانية."
+    },
+    {
+     "q": "What is IDOR?",
+     "q_en": "What is IDOR?",
+     "q_ar": "الـIDOR إيه؟",
+     "o": [
+      "Reaching an object that is not yours by changing its id",
+      "A stolen password",
+      "A broken TLS certificate",
+      "A DNS cache attack"
+     ],
+     "o_en": [
+      "Reaching an object that is not yours by changing its id",
+      "A stolen password",
+      "A broken TLS certificate",
+      "A DNS cache attack"
+     ],
+     "a": 0,
+     "e": "The request is legitimate; only the ownership check is missing.",
+     "e_en": "The request is legitimate; only the ownership check is missing.",
+     "e_ar": "الطلب سليم، الناقص هو التحقق من الملكية."
+    },
+    {
+     "q": "Where must the ownership check happen?",
+     "q_en": "Where must the ownership check happen?",
+     "q_ar": "التحقق من الملكية لازم يحصل فين؟",
+     "o": [
+      "In the browser UI",
+      "On the server, on every request",
+      "In the CSS",
+      "In the cookie"
+     ],
+     "o_en": [
+      "In the browser UI",
+      "On the server, on every request",
+      "In the CSS",
+      "In the cookie"
+     ],
+     "a": 1,
+     "e": "Anything client-side can be bypassed; the server must decide.",
+     "e_en": "Anything client-side can be bypassed; the server must decide.",
+     "e_ar": "أي حاجة في العميل ممكن تتجاوز، والسيرفر هو اللي يقرر."
+    },
+    {
+     "q": "Do UUIDs fix IDOR?",
+     "q_en": "Do UUIDs fix IDOR?",
+     "q_ar": "الـUUID بتحل الـIDOR؟",
+     "o": [
+      "Yes, completely",
+      "No, they only make ids harder to guess",
+      "Yes, if they are long",
+      "Only for APIs"
+     ],
+     "o_en": [
+      "Yes, completely",
+      "No, they only make ids harder to guess",
+      "Yes, if they are long",
+      "Only for APIs"
+     ],
+     "a": 1,
+     "e": "Ids leak through links, logs and APIs; the ownership check is still required.",
+     "e_en": "Ids leak through links, logs and APIs; the ownership check is still required.",
+     "e_ar": "المعرّفات بتتسرب من الروابط والسجلات، فالتحقق من الملكية لسه لازم."
+    },
+    {
+     "q": "Which change turns a GET into a CSRF risk?",
+     "q_en": "Which change turns a GET into a CSRF risk?",
+     "q_ar": "أنهي حالة بتخلي GET خطر CSRF؟",
+     "o": [
+      "A GET that changes state",
+      "A GET with a query string",
+      "A GET over HTTPS",
+      "A GET with cookies"
+     ],
+     "o_en": [
+      "A GET that changes state",
+      "A GET with a query string",
+      "A GET over HTTPS",
+      "A GET with cookies"
+     ],
+     "a": 0,
+     "e": "A state-changing GET can be triggered by an image or a link.",
+     "e_en": "A state-changing GET can be triggered by an image or a link.",
+     "e_ar": "GET اللي بيغيّر حالة ممكن يتفعّل بصورة أو لينك."
+    },
+    {
+     "q": "Why log repeated foreign-object access?",
+     "q_en": "Why log repeated foreign-object access?",
+     "q_ar": "ليه نسجّل محاولات الوصول لكائنات مش بتاعتك؟",
+     "o": [
+      "To save storage",
+      "Because it signals an active attack",
+      "To speed the page",
+      "To renew cookies"
+     ],
+     "o_en": [
+      "To save storage",
+      "Because it signals an active attack",
+      "To speed the page",
+      "To renew cookies"
+     ],
+     "a": 1,
+     "e": "A pattern of probing ids is a strong attack signal.",
+     "e_en": "A pattern of probing ids is a strong attack signal.",
+     "e_ar": "نمط من تجريب المعرّفات إشارة قوية على هجوم."
+    },
+    {
+     "q": "Authentication answers which question?",
+     "q_en": "Authentication answers which question?",
+     "q_ar": "الـauthentication بتجاوب على أنهي سؤال؟",
+     "o": [
+      "Who are you?",
+      "What are you allowed to do?",
+      "How fast is the server?",
+      "Where is the server?"
+     ],
+     "o_en": [
+      "Who are you?",
+      "What are you allowed to do?",
+      "How fast is the server?",
+      "Where is the server?"
+     ],
+     "a": 0,
+     "e": "Authentication is identity; authorization is permission.",
+     "e_en": "Authentication is identity; authorization is permission.",
+     "e_ar": "الـauthentication هوية، والـauthorization إذن."
+    }
+   ]
   }
  ]
 }
