@@ -600,197 +600,334 @@
    "ready": true,
    "read": [
     {
-     "h": "DNS إيه: دفتر تليفونات الإنترنت",
+     "h": "DNS: الاسم يتحول لعنوان",
      "p": [
-      "المتصفح محتاج عنوان IP عشان يتكلم مع السيرفر، وإنت بتحفظ أسماء مش أرقام. DNS هو اللي بيترجم الاسم لعنوان.",
-      "كل استعلام بيروح لسيرفر DNS، بيرد بعنوان. العملية بتحصل في أقل من جزء من الثانية، وبتتكرر مع كل موقع.",
-      "من غير DNS، هتكتب 93.184.216.34 بدل example.com — وده مش عملي."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.2 §2.4 (DNS: The Internet's Directory Service)"
+      "إنت بتحفظ أسماء، والجهاز بيتكلم بأرقام. الـ DNS هو اللي بيترجم الـ domain name لعنوان IP address، وكل حاجة على الإنترنت بتبدأ منه.",
+      "الاسم ممكن يكون ليه أكتر من عنوان، والمتصفح بيختار واحد فيهم. عشان كده نفس الموقع ممكن يظهرلك بعنوان مختلف في كل مرة.",
+      "الـ DNS بيشتغل على port 53: الاستعلام بـ UDP لأنه سريع، والردود الكبيرة أو نقل النطاق بـ TCP."
+     ]
     },
     {
-     "h": "الهيكل: مين اللي بيرد",
+     "h": "الهرمية: root → TLD → authoritative",
      "p": [
-      "فيه ثلاث طبقات: سيرفرات الجذر (root)، سيرفرات النطاقات العليا (TLD زي .com و.eg)، والسيرفر المسؤول عن النطاق نفسه (authoritative).",
-      "لما تسأل عن example.com، سيرفرك بيسأل الجذر، الجذر يدلّه على .com، و.com يدلّه على سيرفر النطاق، والنطاق يرد بالعنوان.",
-      "الرد بيتخزن مؤقتًا (cache) عند سيرفرك عشان الاستعلامات الجاية تبقى أسرع."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.2 §2.4 (hierarchy of name servers)"
+      "الـ DNS مش سيرفر واحد، ده نظام هرمي: سيرفرات root، وبعدها سيرفرات TLD زي .com و.eg، وبعدها السيرفر المسؤول عن النطاق نفسه واسمه authoritative.",
+      "الـ resolver بيسأل نيابة عنك: بيروح للـ root، والـ root يدلّه على الـ TLD، والـ TLD يدلّه على سيرفرات النطاق، والنطاق يرد بالعنوان.",
+      "سيرفرات النطاق المسؤولة بتظهر بأمر NS، والـ resolver بيكاش الرد عشان ميسألش كل مرة."
+     ]
     },
     {
-     "h": "أنواع السجلات اللي بتقابلها",
+     "h": "أنواع السجلات",
      "p": [
-      "A: اسم → عنوان IPv4. ده أشهر واحد.",
-      "AAAA: اسم → عنوان IPv6. CNAME: اسم بيشاور على اسم تاني (alias).",
-      "MX: سيرفر الميل للنطاق. TXT: نص حر، وبيتستخدم في التحقق من ملكية النطاق وحماية الميل (SPF وDKIM). NS: سيرفرات النطاق المسؤولة."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.2 §2.4 (DNS records)"
+      "A بيرجّع IPv4 address، وAAAA بيرجّع IPv6 address.",
+      "CNAME اسم بيشاور على اسم تاني، مش على عنوان IP. MX بيحدد سيرفر الميل للنطاق، وNS بيحدد سيرفرات النطاق.",
+      "TXT نص حر، وبيتستخدم في التحقق من ملكية النطاق وفي حماية الميل زي SPF وDKIM."
+     ]
     },
     {
-     "h": "الكاش وTTL",
+     "h": "cache وTTL",
      "p": [
-      "كل سجل ليه مدة صلاحية TTL. خلال المدة دي السيرفرات بترد من الكاش من غير ما تسأل تاني.",
-      "TTL طويل = أسرع وأقل حمل، بس تغييراتك بتاخد وقت توصل. TTL قصير = تغييرات سريعة، بس استعلامات أكتر.",
-      "من ناحية الأمن: كاش مسموم معناه إن الرد الغلط بيفضل يتكرر لحد ما الـTTL يخلص."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.2 §2.4 (DNS caching)"
+      "كل سجل ليه مدة صلاحية اسمها TTL بالثواني. خلال المدة دي السيرفرات بترد من الـ cache من غير ما تسأل السيرفر الأصلي.",
+      "الرد من الكاش بييجي والـ TTL أقل من الأول، وده دليل إن الإجابة مش من السيرفر الأصلي. ولمّا تشوف Non-authoritative answer، معناها الإجابة من الكاش.",
+      "TTL طويل = أسرع وحمل أقل، بس التغييرات بتاخد وقت. TTL قصير = تغيير سريع، بس استعلامات أكتر."
+     ]
     },
     {
-     "h": "ليه DNS هدف للمهاجمين",
+     "h": "ليه DNS هدف أمني",
      "p": [
-      "لأن كل حاجة بتبدأ بـDNS. لو قدرت تغيّر الرد، المستخدم يروح لموقع مزيّف بنفس الاسم بالظبط.",
-      "الهجمات المعروفة: انتحال رد DNS (spoofing)، وتسميم الكاش (cache poisoning)، والاستيلاء على النطاق نفسه.",
-      "الدفاع الأساسي اللي بيحميك كمستخدم: HTTPS مع شهادة صحيحة. حتى لو الاسم ودّاك لمكان غلط، الشهادة مش هتطابق."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.2 §2.4 + Stallings & Brown, Computer Security: Principles and Practice (4th ed.) — Part IV (network attacks)"
+      "لو المهاجم غيّر الرد، المستخدم بيروح لجهاز تاني بنفس الاسم. ده اسمه DNS spoofing أو cache poisoning.",
+      "الـ cache poisoning أخطر، لأن الرد الغلط بيفضل يخدم كل المستخدمين لحد ما الـ TTL يخلص.",
+      "الدفاع: DNSSEC بيوقّع الإجابات، وDoH وDoT بيشفّروا الاستعلام، وأهم حاجة: HTTPS certificate بتفضح الاسم المسموم."
+     ]
     },
     {
-     "h": "تشوف بنفسك: dig وnslookup",
+     "h": "إزاي تفحص الرد بنفسك",
      "p": [
-      "أمر dig example.com A بيرجعلك العنوان ومعلومات السيرفر اللي رد.",
-      "لو شفت إجابة من الكاش هتلاقي TTL أقل من الأصل — ده طبيعي.",
-      "قارن الرد من سيرفرين مختلفين (8.8.8.8 و1.1.1.1). لو الردود مختلفة بشكل غريب، ده مؤشر يستحق الفحص."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.2 §2.4 (DNS tooling in practice)"
+      "أمر dig بيرجّع خمس خانات: الاسم، والـ TTL، والـ class، والنوع، والقيمة. و+short للقراءة السريعة.",
+      "لو عايز تسأل سيرفر معيّن، حط @ وقبله السيرفر، زي @8.8.8.8 أو @1.1.1.1. وnslookup بديل أسهل لو dig مش موجود.",
+      "ردود مختلفة بين سيرفرين = مؤشر يستحق الفحص، مش دليل اختراق."
+     ]
     }
    ],
    "code": [
     {
      "lang": "terminal",
-     "title": "قراءة استعلام DNS",
-     "src": "$ dig example.com A +noall +answer\n\nexample.com.   3600   IN   A   93.184.216.34\n\n# 3600 = مدة الكاش بالثواني (TTL)\n# A = سجل IPv4\n# نفس الاستعلام من سيرفر تاني:\n$ dig @1.1.1.1 example.com A +short\n"
+     "title": "استعلام حقيقي: A وTTL",
+     "src": "$ dig example.com A +noall +answer\nexample.com.\t\t300\tIN\tA\t172.66.147.243\nexample.com.\t\t300\tIN\tA\t104.20.23.154\n\n$ dig example.com A +noall +answer +stats | tail -4\n;; SERVER: 8.8.8.8#53(8.8.8.8) (UDP)\n;; WHEN: Thu Dec 17 05:56:06 EET 2026\n;; MSG SIZE  rcvd: 72"
+    },
+    {
+     "lang": "terminal",
+     "title": "أنواع السجلات على نفس النطاق",
+     "src": "$ dig example.com AAAA +short\n2606:4700:10::6814:179a\n2606:4700:10::ac42:93f3\n\n$ dig www.github.com CNAME +short\ngithub.com.\n\n$ dig example.com MX +short\n0 .\n\n$ dig example.com TXT +short | head -3\n\"_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9\"\n\"v=spf1 -all\"\n\n$ dig example.com NS +short\nhera.ns.cloudflare.com.\nelliott.ns.cloudflare.com."
+    },
+    {
+     "lang": "terminal",
+     "title": "TTL بيقل مع الكاش",
+     "src": "$ dig @8.8.8.8 example.com A +noall +answer\nexample.com.\t\t300\tIN\tA\t104.20.23.154\nexample.com.\t\t300\tIN\tA\t172.66.147.243\n$ sleep 3; dig @8.8.8.8 example.com A +noall +answer\nexample.com.\t\t264\tIN\tA\t104.20.23.154\nexample.com.\t\t264\tIN\tA\t172.66.147.243"
     }
    ],
    "bullets": [
-    "DNS بيترجم الاسم لعنوان IP — كل حاجة على الإنترنت بتبدأ منه.",
-    "الطبقات: جذر ← نطاق عليا ← سيرفر النطاق المسؤول.",
-    "السجلات: A وAAAA وCNAME وMX وTXT وNS.",
-    "TTL هي مدة الكاش، وطولها بيأثر على سرعة التغيير.",
-    "لو DNS اتسمم، الاسم الصح بيوديك مكان غلط — وHTTPS هو شبكة الأمان."
+    "DNS بيترجم الـ domain name لعنوان IP address",
+    "DNS على port 53 · UDP للاستعلام · TCP للرد الكبير",
+    "resolver بيسأل نيابة عنك · authoritative هو صاحب الإجابة",
+    "الترتيب: root → TLD → authoritative",
+    "A = IPv4 address · AAAA = IPv6 address",
+    "CNAME = اسم بيشاور على اسم تاني · مش على IP",
+    "MX = سيرفر الميل · NS = سيرفرات النطاق",
+    "TXT = نص حر · فيه SPF وDKIM",
+    "TTL = مدة الـ cache بالثواني",
+    "الرد من الكاش بييجي والـ TTL أقل",
+    "Non-authoritative answer = الإجابة من الكاش",
+    "cache poisoning = رد غلط بيفضل يخدم لحد ما الـ TTL يخلص",
+    "HTTPS certificate هي شبكة الأمان لو الاسم اتوجّه غلط",
+    "DNSSEC بيوقّع الإجابات · DoH وDoT بيشفّروا الاستعلام",
+    "dig +short للقراءة السريعة · @8.8.8.8 تسأل سيرفر معيّن",
+    "ردود مختلفة من سيرفرين = مؤشر يستحق الفحص"
    ],
    "sum": [
-    "DNS مش موقع، ده نظام استعلامات هرمي.",
-    "الكاش بيخلي الدنيا سريعة، وبيخلي السم بطيء في الزوال.",
-    "TXT سجل مهم للأمان (SPF وDKIM).",
-    "أي شك في التوجيه: قارن رد سيرفرين وافحص الشهادة.",
-    "HTTPS بيحميك حتى لو الاسم اتوجه غلط."
+    "DNS دفتر تليفونات · اسم → IP address",
+    "root → TLD → authoritative",
+    "TTL هو اللي بيحدد قد إيه الرد الغلط بيفضل",
+    "HTTPS certificate بتمسك الاسم المسموم",
+    "Non-authoritative = الإجابة من الكاش",
+    "dig +short أسرع طريقة تقرا الرد",
+    "شك في التوجيه؟ قارن سيرفرين وافحص الشهادة"
    ],
    "terms": [
     [
      "DNS",
      "نظام أسماء النطاقات",
      "دي إن إس",
-     "بيترجم الأسماء لعناوين"
+     "بيترجم الاسم لعنوان IP"
+    ],
+    [
+     "domain name",
+     "اسم النطاق",
+     "دومين نيم",
+     "الاسم اللي بتكتبه في المتصفح"
     ],
     [
      "resolver",
-     "مُحلّل الأسماء",
-     "ريزولفر",
-     "السيرفر اللي بيسأل نيابة عنك"
+     "المحلّل",
+     "ريزولڤَر",
+     "بيسأل نيابة عنك ويجمّع الإجابة"
     ],
     [
      "authoritative",
      "السيرفر المسؤول",
-     "أوثورِتَتِڤ",
-     "صاحب الإجابة الرسمية للنطاق"
+     "أوثوريتِتِڤ",
+     "صاحب الإجابة الأصلية للنطاق"
     ],
     [
-     "TTL",
-     "مدة الصلاحية",
-     "تي تي إل",
-     "قد إيه الرد يفضل في الكاش"
+     "root server",
+     "سيرفر الجذر",
+     "روت سيرڤر",
+     "أول طبقة في الهرمية"
+    ],
+    [
+     "TLD",
+     "النطاق الأعلى",
+     "تي إل دي",
+     ".com و.eg و.net"
     ],
     [
      "A record",
      "سجل A",
      "إيه ريكورد",
-     "اسم ← عنوان IPv4"
+     "بيرجّع IPv4 address"
+    ],
+    [
+     "AAAA record",
+     "سجل AAAA",
+     "فور إيه ريكورد",
+     "بيرجّع IPv6 address"
     ],
     [
      "CNAME",
-     "اسم مستعار",
+     "اسم بيشاور على اسم",
      "سي نيم",
-     "اسم بيشاور على اسم تاني"
+     "مش بيرجّع IP · بيرجّع اسم تاني"
     ],
     [
      "MX",
-     "سجل البريد",
+     "سجل الميل",
      "إم إكس",
-     "سيرفر الميل للنطاق"
+     "بيحدد سيرفر الميل للنطاق"
     ],
     [
-     "cache poisoning",
-     "تسميم الكاش",
-     "كاش بوازِنِنج",
-     "حقن رد غلط في الكاش"
+     "NS",
+     "سجل النطاق",
+     "إن إس",
+     "سيرفرات النطاق المسؤولة"
+    ],
+    [
+     "TXT",
+     "سجل النص",
+     "تي إكس تي",
+     "نص حر · SPF وDKIM"
+    ],
+    [
+     "TTL",
+     "مدة الصلاحية",
+     "تي تي إل",
+     "ثواني الـ cache"
+    ],
+    [
+     "cache",
+     "الكاش",
+     "كاش",
+     "إجابة محفوظة بتتخدم من غير سؤال"
+    ],
+    [
+     "Non-authoritative",
+     "مش من الأصل",
+     "نون أوثوريتِتِڤ",
+     "الإجابة جاية من الكاش"
+    ],
+    [
+     "DNS spoofing",
+     "انتحال الرد",
+     "دي إن إس سفوفينج",
+     "رد غلط بيوّديك لجهاز تاني"
+    ],
+    [
+     "DNSSEC",
+     "توقيع الإجابات",
+     "دي إن إس سيك",
+     "بيوقّع الإجابة عشان تتحقق"
+    ],
+    [
+     "DoH",
+     "DNS عبر HTTPS",
+     "دي أو إتش",
+     "بيشفّر استعلام الـ DNS"
     ]
    ],
    "quiz": [
     {
-     "q": "أنهي ريكورد بيربط الاسم بعنوان IPv4؟",
+     "q": "Which port does DNS use?",
+     "q_en": "Which port does DNS use?",
+     "q_ar": "الـ DNS بيشتغل على أنهي port؟",
      "o": [
+      "53",
+      "80",
+      "443",
+      "22"
+     ],
+     "o_en": [
+      "53",
+      "80",
+      "443",
+      "22"
+     ],
+     "a": 0,
+     "e": "DNS uses port 53: UDP for queries, TCP for large answers.",
+     "e_en": "DNS uses port 53: UDP for queries, TCP for large answers.",
+     "e_ar": "الـ DNS على port 53 · UDP للاستعلام وTCP للرد الكبير."
+    },
+    {
+     "q": "Which server holds the real answer for a domain?",
+     "q_en": "Which server holds the real answer for a domain?",
+     "q_ar": "مين اللي عنده الإجابة الأصلية للنطاق؟",
+     "o": [
+      "The resolver",
+      "The root server",
+      "The authoritative server",
+      "The TLD server"
+     ],
+     "o_en": [
+      "The resolver",
+      "The root server",
+      "The authoritative server",
+      "The TLD server"
+     ],
+     "a": 2,
+     "e": "The authoritative server is the one that owns the zone and gives the real answer.",
+     "e_en": "The authoritative server is the one that owns the zone and gives the real answer.",
+     "e_ar": "السيرفر المسؤول عن النطاق (authoritative) هو اللي بيدي الإجابة الأصلية."
+    },
+    {
+     "q": "What does a CNAME record point to?",
+     "q_en": "What does a CNAME record point to?",
+     "q_ar": "الـ CNAME بيشاور على إيه؟",
+     "o": [
+      "An IPv4 address",
+      "Another name",
+      "A mail server",
+      "A public key"
+     ],
+     "o_en": [
+      "An IPv4 address",
+      "Another name",
+      "A mail server",
+      "A public key"
+     ],
+     "a": 1,
+     "e": "CNAME points to another name, not to an IP address.",
+     "e_en": "CNAME points to another name, not to an IP address.",
+     "e_ar": "الـ CNAME بيشاور على اسم تاني · مش على عنوان IP."
+    },
+    {
+     "q": "A dig answer shows Non-authoritative answer. What does it mean?",
+     "q_en": "A dig answer shows Non-authoritative answer. What does it mean?",
+     "q_ar": "Non-authoritative answer معناها إيه؟",
+     "o": [
+      "The answer came from cache",
+      "The domain does not exist",
+      "The server refused the query",
+      "The record is signed"
+     ],
+     "o_en": [
+      "The answer came from cache",
+      "The domain does not exist",
+      "The server refused the query",
+      "The record is signed"
+     ],
+     "a": 0,
+     "e": "Non-authoritative means the answer came from a cache, not from the authoritative server.",
+     "e_en": "Non-authoritative means the answer came from a cache, not from the authoritative server.",
+     "e_ar": "معناها الإجابة جاية من الكاش مش من السيرفر الأصلي."
+    },
+    {
+     "q": "Which record carries SPF and DKIM text?",
+     "q_en": "Which record carries SPF and DKIM text?",
+     "q_ar": "أنهي سجل فيه SPF وDKIM؟",
+     "o": [
+      "A",
       "MX",
       "TXT",
+      "NS"
+     ],
+     "o_en": [
       "A",
+      "MX",
+      "TXT",
       "NS"
      ],
      "a": 2,
-     "e": "A هو سجل IPv4. AAAA للـIPv6."
+     "e": "TXT holds free text, including SPF and DKIM.",
+     "e_en": "TXT holds free text, including SPF and DKIM.",
+     "e_ar": "الـ TXT فيه نص حر · ومنه SPF وDKIM."
     },
     {
-     "q": "أدق وصف لـ DNS:",
+     "q": "You ask two different resolvers and get different answers. What now?",
+     "q_en": "You ask two different resolvers and get different answers. What now?",
+     "q_ar": "سألت سيرفرين وطلعوا إجابتين مختلفتين · تعمل إيه؟",
      "o": [
-      "خدمة استضافة مواقع",
-      "نظام أسماء هرمي وموزّع",
-      "بروتوكول تشفير",
-      "فايروول"
+      "Nothing, that is normal",
+      "Investigate: it is a signal, not proof",
+      "Change your DNS to the fastest one",
+      "Ignore DNS and use the IP you remember"
+     ],
+     "o_en": [
+      "Nothing, that is normal",
+      "Investigate: it is a signal, not proof",
+      "Change your DNS to the fastest one",
+      "Ignore DNS and use the IP you remember"
      ],
      "a": 1,
-     "e": "DNS نظام تسمية هرمي وموزّع، مش خدمة استضافة."
-    },
-    {
-     "q": "TTL أقل معناه:",
-     "o": [
-      "تصفح أسرع وتغييرات أبطأ",
-      "تصفح أبطأ وانتشار أسرع للتغييرات",
-      "مفيش كاش خالص",
-      "تشفير أحسن"
-     ],
-     "a": 1,
-     "e": "TTL قصير = الاستعلامات أكتر، بس التغييرات توصل أسرع."
-    },
-    {
-     "q": "أنهي ريكورد بيستخدم لتوجيه الإيميل؟",
-     "o": [
-      "A",
-      "MX",
-      "CNAME",
-      "AAAA"
-     ],
-     "a": 1,
-     "e": "MX بيحدد سيرفرات الميل للنطاق."
-    },
-    {
-     "q": "تسميم كاش DNS بيسمح للمهاجم إنه:",
-     "o": [
-      "يشفّر ترافيك DNS",
-      "يرجع IP غلط لدومين",
-      "يغيّر مالك الدومين",
-      "يسرّع التحويل"
-     ],
-     "a": 1,
-     "e": "بيخلي السيرفر يرد بعنوان غلط لفترة."
-    },
-    {
-     "q": "أقوى حماية من إجابة DNS مزيفة من ناحية المستخدم:",
-     "o": [
-      "استخدام متصفح تاني",
-      "HTTPS بشهادة صحيحة",
-      "مسح الكوكيز",
-      "إيقاف JavaScript"
-     ],
-     "a": 1,
-     "e": "الشهادة الصحيحة بتكشف إنك على سيرفر مش بتاع الموقع."
+     "e": "Different answers are a signal worth checking, together with the certificate. It is not proof by itself.",
+     "e_en": "Different answers are a signal worth checking, together with the certificate. It is not proof by itself.",
+     "e_ar": "اختلاف الإجابات مؤشر يستحق الفحص مع الشهادة · ومش دليل لوحده."
     }
    ],
    "v": "media/cy2/l3.mp4",
@@ -806,188 +943,313 @@
    "ready": true,
    "read": [
     {
-     "h": "ليه محتاجين طبقة نقل أصلًا",
+     "h": "ports: connection = 4-tuple",
      "p": [
-      "جهازك فيه برامج كتير شغالة في نفس الوقت: المتصفح، واتساب، الميل. كلهم بيستخدموا نفس الشبكة.",
-      "طبقة النقل هي اللي بتفصل بينهم بأرقام البورتات. كل اتصال بيتعرف بأربعة حاجات: عنوانك، بورتك، عنوان الطرف التاني، وبورته.",
-      "البورت رقم من ٠ لـ٦٥٥٣٥. بعض الأرقام معروفة: ٨٠ و٤٤٣ للويب، ٥٣ لـDNS، ٢٢ لـSSH."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.3 §3.1–3.2 (Transport-Layer Services, Multiplexing)"
+      "جهازك فيه برامج كتير شغالة في نفس الوقت، وكلهم على نفس الشبكة. اللي بيفرّق بينهم هو الـ port.",
+      "كل اتصال بيتعرف بأربعة حاجات اسمها 4-tuple: source IP address، وsource port، وdestination IP address، وdestination port.",
+      "البورت رقم من 0 لـ 65535، ومقسم لمدى well-known وregistered وephemeral."
+     ]
     },
     {
-     "h": "UDP: سريع من غير ضمانات",
+     "h": "مدى البورتات",
      "p": [
-      "UDP مش بيفتح اتصال، ومش بيضمن وصول ولا ترتيب. بيبعت وخلاص.",
-      "عشان كده سريع ومنخفض الحمل: مناسب للفيديو والصوت والألعاب وDNS.",
-      "العيب: لو حزمة ضاعت، محدش بيعيد إرسالها. التطبيق نفسه هو اللي لازم يتعامل مع الفقد لو مهم."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.3 §3.3 (Connectionless Transport: UDP)"
+      "well-known = 0 – 1023، ومنه 80 http و443 https و53 dns و22 ssh و25 smtp.",
+      "registered = 1024 – 49151، ومنه 3306 mysql و5432 postgres.",
+      "ephemeral = 49152 – 65535، وده اللي جهازك بيختاره لنفسه وقت الاتصال."
+     ]
     },
     {
-     "h": "TCP: اتصال وضمانات",
+     "h": "UDP: بلا ضمانات",
      "p": [
-      "TCP بيبدأ بـthree-way handshake: SYN، ثم SYN-ACK، ثم ACK. بعدها الطرفين عارفين بعض.",
-      "بيضمن الترتيب: كل بايت ليه رقم، والمستقبل بيرتب. وبيعيد إرسال اللي ضاع.",
-      "وبيتحكم في السرعة (flow control وcongestion control) عشان مايغرقش الشبكة ولا المستقبل."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.3 §3.5 (Connection-Oriented Transport: TCP)"
+      "الـ UDP مش بيفتح اتصال، ومش بيضمن وصول، ومش بيضمن ترتيب. بيبعت وخلاص.",
+      "عشان كده هو سريع وحمله خفيف، ومناسب للفيديو والصوت والألعاب ولـ DNS.",
+      "لو حزمة ضاعت، محدش بيعيد إرسالها. التطبيق نفسه هو اللي يتعامل مع الفقد."
+     ]
+    },
+    {
+     "h": "TCP: handshake وترتيب وإعادة إرسال",
+     "p": [
+      "الـ TCP بيبدأ بـthree-way handshake: SYN، وبعدها SYN-ACK، وبعدها ACK. بعد التلاتة دول بس تبدأ البيانات.",
+      "كل بايت ليه رقم، والمستقبل بيرتبه، واللي ضاع بيتبعت تاني. وفيه flow control وcongestion control.",
+      "TCP للضمان والترتيب، UDP للسرعة. اختيار البروتوكول قرار أمني وأدائي."
+     ]
+    },
+    {
+     "h": "ss: اللي سامع واللي متصل",
+     "p": [
+      "ss -tulpn بيوريك البورتات اللي بتسمع، يعني الخدمات اللي مستنية حد يجيلها.",
+      "ss -tan state established بيوريك الاتصالات المفتوحة دلوقتي، يعني مين متصل بمين.",
+      "قايمة السامع ثابتة، وقايمة المتصل بتتغير. اتصال خارجي غريب مؤشر يستحق الفحص."
+     ]
     },
     {
      "h": "البورت المفتوح = باب",
      "p": [
-      "أي خدمة شغالة على بورت بتبقى سامعة عليه. البورت المفتوح على الإنترنت بيتمسح (scan) في دقايق.",
-      "خدمة قديمة أو مش محدّثة على بورت مفتوح = ثغرة جاهزة. أقل خدمات شغالة = أقل سطح هجوم.",
-      "على لينكس، أمر ss -tulpn بيوريك البورتات اللي بتسمع والبرنامج المسؤول عنها."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.3 + Stallings & Brown, Computer Security: Principles and Practice (4th ed.) — Part IV (network attack surface)"
-    },
-    {
-     "h": "إزاي تشوف اتصالاتك بنفسك",
-     "p": [
-      "ss -tulpn: البورتات السامعة (TCP وUDP) مع اسم البرنامج.",
-      "ss -tan state established: الاتصالات المفتوحة دلوقتي — لو شفت اتصال خارجي غريب، ده مؤشر.",
+      "أي خدمة شغالة على بورت بتبقى سامعة عليه، والبورت المفتوح على الإنترنت بيتمسح في دقايق.",
+      "خدمة قديمة أو مش محدّثة على بورت مفتوح = ثغرة جاهزة.",
       "القاعدة: عرّف كل بورت شغال عندك، ولو مش عارف ليه شغال، اقفله."
-     ],
-     "src": "Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.) — Ch.3 §3.5 (connection state in practice)"
+     ]
     }
    ],
    "code": [
     {
-     "lang": "bash",
-     "title": "البورتات المفتوحة على جهازك",
-     "src": "# كل البورتات اللي بتسمع، ومعاها اسم البرنامج\nsudo ss -tulpn\n\n# الاتصالات المفتوحة دلوقتي\nss -tan state established\n\n# مثال ناتج:\n# Netid State  Local Address:Port   Process\n# tcp   LISTEN 0.0.0.0:22          sshd\n# tcp   LISTEN 127.0.0.1:5432      postgres\n\n# 22 مفتوح للعالم، و5432 على localhost بس — ده الفرق المهم\n"
+     "lang": "terminal",
+     "title": "ss: البورتات السامعة على الجهاز",
+     "src": "$ ss -tulpn | awk \"NR>1{print \\$1, \\$2, \\$5}\" | head -10\nudp UNCONN 127.0.0.53:53\nudp UNCONN 0.0.0.0:111\nudp UNCONN 0.0.0.0:5353\nudp UNCONN 127.0.0.1:323\nudp UNCONN 0.0.0.0:60176\nudp UNCONN *:111\nudp UNCONN *:5353\nudp UNCONN [::1]:323\nudp UNCONN *:37266\ntcp LISTEN 127.0.0.53%lo:53"
+    },
+    {
+     "lang": "terminal",
+     "title": "فحص بورتات حقيقي بـnc",
+     "src": "$ for p in 22 80 443 8080; do nc -zvw1 127.0.0.1 $p; done\nConnection to 127.0.0.1 22 port [tcp/ssh] succeeded!\nnc: connect to 127.0.0.1 port 80 (tcp) failed: Connection refused\nnc: connect to 127.0.0.1 port 443 (tcp) failed: Connection refused\nConnection to 127.0.0.1 8080 port [tcp/http-alt] succeeded!"
+    },
+    {
+     "lang": "terminal",
+     "title": "TCP قبل TLS: الاتصال الأول",
+     "src": "$ sh tls.sh\n* Connected to example.com (172.66.147.243) port 443 (#0)\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384\n* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):\n* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):"
     }
    ],
    "bullets": [
-    "البورتات هي اللي بتفصل بين البرامج على نفس الجهاز.",
-    "UDP سريع من غير ضمانات، TCP مضمون ومرتب.",
-    "TCP بيبدأ بـhandshake من تلات رسايل.",
-    "كل بورت مفتوح هو باب — عرف كل واحد ليه شغال.",
-    "ss -tulpn هو أول أمر تشوف بيه جهازك من جوه."
+    "port = رقم من 0 لـ 65535",
+    "well-known = 0 – 1023 · 80 http · 443 https · 53 dns · 22 ssh · 25 smtp",
+    "registered = 1024 – 49151 · 3306 mysql · 5432 postgres",
+    "ephemeral = 49152 – 65535 · البورت اللي جهازك بيختاره",
+    "connection = 4-tuple: source IP · source port · destination IP · destination port",
+    "UDP = بلا اتصال · بلا ترتيب · بلا إعادة إرسال",
+    "UDP للفيديو والصوت والألعاب وDNS",
+    "TCP = handshake من تلات رسايل قبل أي بيانات",
+    "SYN → SYN-ACK → ACK",
+    "TCP بيرقّم البايتات وبيعيد إرسال اللي ضاع",
+    "TCP فيه flow control وcongestion control",
+    "LISTEN = خدمة شغالة · وكل بورت مفتوح = attack surface",
+    "ss -tulpn = البورتات السامعة · ss -tan state established = المتصلة",
+    "خدمة مش محتاجة = بورت مفتوح بلا داعي"
    ],
    "sum": [
-    "الاتصال = عنوانين + بورتين.",
-    "UDP للسرعة، TCP للضمان.",
-    "ضاع بايت في TCP؟ بيتبعت تاني. في UDP؟ التطبيق يتصرف.",
-    "خدمة مش محتاجة = بورت مفتوح بلا داعي.",
-    "افحص جهازك بالبورتات قبل ما تفكر في أي حاجة تانية."
+    "الاتصال = عنوانين + بورتين",
+    "UDP للسرعة · TCP للضمان والترتيب",
+    "TCP بيبدأ handshake من تلات رسايل",
+    "بايت ضاع في TCP؟ بيتبعت تاني · في UDP؟ التطبيق يتصرف",
+    "خدمة مش محتاجة = بورت مفتوح بلا داعي",
+    "افحص بورتاتك بـss قبل أي حاجة تانية"
    ],
    "terms": [
     [
      "port",
+     "البورت",
      "بورت",
-     "بورت",
-     "رقم بيفصل بين البرامج على نفس الجهاز"
+     "رقم بيفرّق بين الخدمات على نفس الجهاز"
     ],
     [
-     "handshake",
-     "مصافحة",
-     "هاند شيك",
-     "تلات رسايل بيفتحوا اتصال TCP"
+     "4-tuple",
+     "الأربعة",
+     "فور توبِل",
+     "source IP وsource port وdest IP وdest port"
+    ],
+    [
+     "well-known port",
+     "بورت معروف",
+     "ويل نون",
+     "0 – 1023"
+    ],
+    [
+     "registered port",
+     "بورت مسجّل",
+     "ريجِستِرد",
+     "1024 – 49151"
+    ],
+    [
+     "ephemeral port",
+     "بورت مؤقت",
+     "إفيمِرَل",
+     "49152 – 65535 · جهازك بيختاره"
     ],
     [
      "UDP",
-     "بروتوكول بدون اتصال",
+     "بروتوكول بلا اتصال",
      "يو دي بي",
-     "سريع من غير ضمان وصول"
+     "سريع · بلا ضمان"
     ],
     [
      "TCP",
      "بروتوكول موثوق",
      "تي سي بي",
-     "بيضمن الترتيب وإعادة الإرسال"
+     "اتصال وترتيب وإعادة إرسال"
     ],
     [
-     "socket",
-     "سوكيت",
-     "سوكِت",
-     "نقطة اتصال برنامج على بورت"
+     "three-way handshake",
+     "المصافحة الثلاثية",
+     "ثري وي هاندشيك",
+     "SYN · SYN-ACK · ACK"
     ],
     [
-     "listening",
+     "SYN",
+     "طلب بدء",
+     "سِن",
+     "أول رسالة في الـ handshake"
+    ],
+    [
+     "ACK",
+     "تأكيد",
+     "أك",
+     "رسالة تأكيد"
+    ],
+    [
+     "flow control",
+     "التحكم في التدفق",
+     "فلو كنترول",
+     "بيمنع إغراق المستقبل"
+    ],
+    [
+     "congestion control",
+     "التحكم في الازدحام",
+     "كونجِستشن كنترول",
+     "بيمنع إغراق الشبكة"
+    ],
+    [
+     "LISTEN",
      "سامع",
-     "ليسنِنج",
-     "البورت مستعد يستقبل اتصالات"
+     "ليسن",
+     "البورت مستني اتصال"
     ],
     [
-     "port scan",
-     "مسح البورتات",
-     "بورت سكان",
-     "فحص بورتات جهاز لمعرفة الشغال منها"
+     "ESTABLISHED",
+     "اتصال قائم",
+     "إستابليشد",
+     "اتصال شغال دلوقتي"
     ],
     [
-     "stateful",
-     "بيتابع الحالة",
-     "ستيتفُل",
-     "الجدار الناري بيفتكر حالة الاتصال"
+     "attack surface",
+     "سطح الهجوم",
+     "أتاك سيرفِس",
+     "كل باب مفتوح للمهاجم"
     ]
    ],
    "quiz": [
     {
-     "q": "أنهي بروتوكول بيضمن الترتيب في التسليم؟",
+     "q": "What is a connection identified by?",
+     "q_en": "What is a connection identified by?",
+     "q_ar": "الاتصال بيتعرف بإيه؟",
+     "o": [
+      "The 4-tuple: source IP, source port, dest IP, dest port",
+      "The MAC address only",
+      "The hostname",
+      "The DNS record"
+     ],
+     "o_en": [
+      "The 4-tuple: source IP, source port, dest IP, dest port",
+      "The MAC address only",
+      "The hostname",
+      "The DNS record"
+     ],
+     "a": 0,
+     "e": "A connection is identified by the 4-tuple of addresses and ports.",
+     "e_en": "A connection is identified by the 4-tuple of addresses and ports.",
+     "e_ar": "الاتصال بيتعرف بالـ4-tuple: عنوانين وبورتين."
+    },
+    {
+     "q": "Which range is well-known?",
+     "q_en": "Which range is well-known?",
+     "q_ar": "أنهي مدى well-known؟",
+     "o": [
+      "0 – 1023",
+      "1024 – 49151",
+      "49152 – 65535",
+      "1024 – 65535"
+     ],
+     "o_en": [
+      "0 – 1023",
+      "1024 – 49151",
+      "49152 – 65535",
+      "1024 – 65535"
+     ],
+     "a": 0,
+     "e": "Well-known ports are 0 – 1023, e.g. 80, 443, 53, 22.",
+     "e_en": "Well-known ports are 0 – 1023, e.g. 80, 443, 53, 22.",
+     "e_ar": "well-known = 0 – 1023 · زي 80 و443 و53 و22."
+    },
+    {
+     "q": "Which protocol guarantees order and retransmission?",
+     "q_en": "Which protocol guarantees order and retransmission?",
+     "q_ar": "أنهي بروتوكول بيضمن الترتيب وإعادة الإرسال؟",
      "o": [
       "UDP",
-      "IP",
       "TCP",
-      "ICMP"
+      "ICMP",
+      "ARP"
      ],
-     "a": 2,
-     "e": "TCP بيرتب ويعيد إرسال اللي ضاع."
-    },
-    {
-     "q": "DNS بيستخدم غالبًا:",
-     "o": [
-      "TCP على بورت ٢٢",
-      "UDP على بورت ٥٣",
-      "TCP على بورت ٤٤٣",
-      "UDP على بورت ٨٠"
+     "o_en": [
+      "UDP",
+      "TCP",
+      "ICMP",
+      "ARP"
      ],
      "a": 1,
-     "e": "استعلامات DNS بتستخدم UDP على ٥٣."
+     "e": "TCP numbers bytes, reorders them and resends what was lost.",
+     "e_en": "TCP numbers bytes, reorders them and resends what was lost.",
+     "e_ar": "TCP بيرقّم البايتات وبيعيد إرسال اللي ضاع."
     },
     {
-     "q": "مصافحة TCP الثلاثية هي:",
+     "q": "What are the three handshake messages?",
+     "q_en": "What are the three handshake messages?",
+     "q_ar": "التلات رسايل في الـ handshake؟",
      "o": [
       "SYN, SYN-ACK, ACK",
       "HELLO, ACK, BYE",
-      "SYN, ACK, FIN",
-      "GET, POST, PUT"
+      "SYN, FIN, RST",
+      "GET, POST, ACK"
+     ],
+     "o_en": [
+      "SYN, SYN-ACK, ACK",
+      "HELLO, ACK, BYE",
+      "SYN, FIN, RST",
+      "GET, POST, ACK"
      ],
      "a": 0,
-     "e": "تلات رسايل: SYN ثم SYN-ACK ثم ACK."
+     "e": "TCP starts with SYN, then SYN-ACK, then ACK.",
+     "e_en": "TCP starts with SYN, then SYN-ACK, then ACK.",
+     "e_ar": "SYN ثم SYN-ACK ثم ACK."
     },
     {
-     "q": "بورت مفتوح بيستقبل على سيرفر عام معناه:",
+     "q": "ss -tulpn shows you what?",
+     "q_en": "ss -tulpn shows you what?",
+     "q_ar": "ss -tulpn بيوريك إيه؟",
      "o": [
-      "البورت مشفّر",
-      "فيه خدمة مستنية اتصالات",
-      "السيرفر واقع",
-      "الترافيك متقفل"
+      "The ports that are listening",
+      "The files opened by users",
+      "The DNS cache",
+      "The firewall rules"
+     ],
+     "o_en": [
+      "The ports that are listening",
+      "The files opened by users",
+      "The DNS cache",
+      "The firewall rules"
+     ],
+     "a": 0,
+     "e": "ss -tulpn lists listening sockets: the services waiting for connections.",
+     "e_en": "ss -tulpn lists listening sockets: the services waiting for connections.",
+     "e_ar": "البورتات السامعة · يعني الخدمات اللي مستنية اتصال."
+    },
+    {
+     "q": "A port is open but you do not know why. What do you do?",
+     "q_en": "A port is open but you do not know why. What do you do?",
+     "q_ar": "بورت مفتوح ومش عارف ليه · تعمل إيه؟",
+     "o": [
+      "Leave it, it is probably fine",
+      "Find out which service owns it and close it if unneeded",
+      "Open more ports to balance it",
+      "Change the IP address"
+     ],
+     "o_en": [
+      "Leave it, it is probably fine",
+      "Find out which service owns it and close it if unneeded",
+      "Open more ports to balance it",
+      "Change the IP address"
      ],
      "a": 1,
-     "e": "البورت السامع معناها خدمة مستعدة تستقبل."
-    },
-    {
-     "q": "ليه بنستخدم UDP في الفيديو المباشر؟",
-     "o": [
-      "بيشفّر البث",
-      "بيعيد إرسال الحزم الضايعة",
-      "أقل تكلفة ومش بيستنى إعادة الإرسال",
-      "بيضغط الفيديو"
-     ],
-     "a": 2,
-     "e": "الفيديو المباشر بيفضّل يتخطى الفقد بدل ما يستنى إعادة الإرسال."
-    },
-    {
-     "q": "أنهي أمر بيعرض البورتات اللي بتستقبل على لينكس؟",
-     "o": [
-      "ls -l",
-      "ss -tulpn",
-      "df -h",
-      "chmod -R 777"
-     ],
-     "a": 1,
-     "e": "ss -tulpn بيعرض البورتات السامعة والبرنامج المسؤول."
+     "e": "Every open port is attack surface: identify the service, and close what is not needed.",
+     "e_en": "Every open port is attack surface: identify the service, and close what is not needed.",
+     "e_ar": "كل بورت مفتوح = attack surface · اعرف الخدمة واقفله لو مش محتاجه."
     }
    ],
    "v": "media/cy2/l4.mp4",
