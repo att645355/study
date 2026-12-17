@@ -427,6 +427,417 @@
      "e_ar": "الإشارات كانت موجودة، والمراقبة مش موجودة."
     }
    ]
+  },
+  {
+   "n": 2,
+   "t": "الاستطلاع من بره",
+   "d": "DNS · subdomains · الهيدرز · التسريبات · تقليل الـfootprint",
+   "dur": "2:36",
+   "ready": true,
+   "v": "media/cy4/l2.mp4",
+   "poster": "media/cy4/l2-poster.jpg",
+   "cc": "media/cy4/l2.vtt",
+   "thumb": "media/cy4/l2-thumb.jpg",
+   "read": [
+    {
+     "h": "الاستطلاع: معلومات قبل أي لمس",
+     "p": [
+      "قبل أي محاولة دخول، المهاجم بيجمع عنك معلومات من مصادر عامة: DNS، وسجلات الشهادات، والهيدرز، والملفات المنشورة، والتسريبات القديمة.",
+      "كل معلومة بتضيّق اختياراته: خدمة معينة، إصدار معين، موظف معين، بورت معين.",
+      "والدفاع بيبدأ من نفس الزاوية: إنت مكشوف إيه من بره؟ الحاجة اللي مش عارفها هي اللي هتفاجئك."
+     ],
+     "src": "MITRE ATT&CK — Reconnaissance (TA0043) + OWASP WSTG-INFO"
+    },
+    {
+     "h": "الـ DNS بيقول كتير",
+     "p": [
+      "A وAAAA: العناوين. NS: مين مسؤول عن الـ zone. MX: مين بيستضيف البريد. TXT: SPF وإثباتات ملكية الدومين.",
+      "كل ده عام ومتاح لأي حد بأمر واحد: dig أو host.",
+      "والـ zone transfer لو مسموح بالغلط، بيسلّم كل السجلات دفعة واحدة — من أخطاء إعداد شائعة."
+     ],
+     "src": "RFC 1035 + OWASP WSTG-INFO-02 (Fingerprint Web Server)"
+    },
+    {
+     "h": "الساب-دومينات أبواب زيادة",
+     "p": [
+      "أي subdomain شغال هو خدمة زيادة: dev، staging، admin، old، api. وغالبًا واحد منهم أقل حراسة من الموقع الأساسي.",
+      "مصادر الكشف: تخمين الأسماء الشائعة بـDNS، وسجلات الشهادات العامة (Certificate Transparency) لأن كل شهادة بتتسجل علنًا.",
+      "وأي شهادة جديدة على دومينك إنت مش طالبها = حد بيحضّر حاجة، أو إعداد قديم لسه شغال."
+     ],
+     "src": "ICANN — Certificate Transparency + OWASP WSTG-INFO-04"
+    },
+    {
+     "h": "الهيدرز وصفحات الخطأ",
+     "p": [
+      "هيدر Server ممكن يقول الاسم والإصدار، وX-Powered-By يقول التقنية.",
+      "صفحة خطأ مفصلة بتكشف مسارات الملفات وإصدارات المكتبات — وده بيدّي المهاجم قايمة بالثغرات المعروفة اللي تنطبق.",
+      "والملفات القديمة: .git، نسخة احتياطية، مجلد uploads مفتوح، ملفات إعدادات منشورة بالغلط."
+     ],
+     "src": "OWASP WSTG-INFO-02/05 + OWASP Top 10 A05:2021 (Security Misconfiguration)"
+    },
+    {
+     "h": "التسريبات: الطريق الهادي",
+     "p": [
+      "إيميلات موظفين ظهرت في تسريبات قديمة، مفاتيح API على GitHub، مخزن تخزين مفتوح للقراية، مستندات فيها بيانات داخلية.",
+      "الحاجات دي مش ثغرة في السيرفر — دي ثغرة في العادة، وأصعب في الإصلاح لأنها منتشرة في أماكن كتير.",
+      "واللي بيتسرب مرة بيفضل موجود: نسخ، وأرشيفات، ومحركات بحث، ومخازن عامة."
+     ],
+     "src": "OWASP — OSINT + CISA — Reducing Exposure"
+    },
+    {
+     "h": "الدفاع: قلّل الـ footprint",
+     "p": [
+      "أسماء ساب-دومينات غير واضحة، وخدمات داخلية مش معلنة، وهيدرز من غير إصدارات.",
+      "مراجعة دورية لأي حاجة منشورة باسمك: ملفات، مستودعات، مخازن، مستندات.",
+      "راقب سجلات الشهادات: شهادة جديدة على دومينك مش إنت اللي طلبتها = تحقيق فوري.",
+      "وامسح نفسك بنفس أدوات المهاجم — على أصولك إنت بس."
+     ],
+     "src": "NIST SP 800-53 (Attack Surface Reduction) + CISA — Attack Surface"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "ريكوردات الدومين: معلومة عامة",
+     "src": "$ dig NS example.com +short\nelliott.ns.cloudflare.com.\nhera.ns.cloudflare.com.\n\n$ dig TXT example.com +short\n\"v=spf1 -all\"\n\"_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9\"\n\n# NS = مين مسؤول · TXT = SPF وإثباتات"
+    },
+    {
+     "lang": "terminal",
+     "title": "ساب-دومينات: واحد بيرد واتنين لأ",
+     "src": "$ for h in www dev admin; do dig +short $h.example.com; done\nwww.example.com -> 104.20.23.154\ndev.example.com -> NXDOMAIN\nadmin.example.com -> NXDOMAIN\n\n# الاسم اللي بيرد = خدمة شغالة"
+    },
+    {
+     "lang": "terminal",
+     "title": "هيدر السيرفر",
+     "src": "$ curl -sI https://example.com | grep -i server\nserver: cloudflare\n\n# اسم التقنية بيبان · والإصدار لو مش مخفي"
+    }
+   ],
+   "bullets": [
+    "{{recon}} = جمع معلومات من غير لمس · كلها {{public}}.",
+    "{{DNS}}: {{A/AAAA}} · {{NS}} · {{MX}} · {{TXT}}.",
+    "{{TXT}} فيه {{SPF}} وإثباتات ملكية الدومين.",
+    "{{zone transfer}} مسموح بالغلط = كل السجلات دفعة واحدة.",
+    "{{subdomain}} شغال = باب زيادة · {{dev}} · {{admin}} · {{staging}} · {{old}}.",
+    "{{Certificate Transparency}} = سجل عام لكل شهادة.",
+    "شهادة جديدة على دومينك مش إنت طلبتها = إشارة.",
+    "هيدر {{Server}} بيقول الاسم والإصدار.",
+    "صفحة خطأ مفصلة بتسرّب مسارات وإصدارات.",
+    "ملفات قديمة منشورة: {{.git}} · {{backup}} · {{uploads}}.",
+    "تسريبات: إيميلات · مفاتيح على {{GitHub}} · {{bucket}} مفتوح.",
+    "المعلومات المسربة مش ثغرة سيرفر · دي ثغرة عادة.",
+    "الدفاع: {{shrink the footprint}}.",
+    "أسماء غير واضحة للساب-دومينات · هيدرز من غير إصدار.",
+    "امسح الملفات القديمة · وراجع اللي منشور باسمك.",
+    "راقب {{CT logs}} · والقاعدة: كل حاجة منشورة باب."
+   ],
+   "sum": [
+    "{{recon}} من غير لمس",
+    "{{DNS}} و{{subdomains}} أبواب",
+    "الهيدرز بتسرّب الإصدار",
+    "الملفات القديمة بتسرّب",
+    "{{CT logs}} مرآة لدومينك",
+    "{{shrink the footprint}} هو الدفاع",
+    "راقب أي شهادة جديدة",
+    "الدرس الجاي: {{scanning}}"
+   ],
+   "terms": [
+    [
+     "recon",
+     "استطلاع",
+     "ريكون",
+     "جمع معلومات عامة قبل أي محاولة دخول"
+    ],
+    [
+     "NS record",
+     "ريكورد الخادم المسؤول",
+     "إن إس",
+     "بيقول مين مسؤول عن الـ zone"
+    ],
+    [
+     "MX record",
+     "ريكورد البريد",
+     "إم إكس",
+     "بيقول مين بيستضيف البريد"
+    ],
+    [
+     "TXT record",
+     "ريكورد نصي",
+     "تي إكس تي",
+     "بيحمل SPF وإثباتات الملكية"
+    ],
+    [
+     "zone transfer",
+     "نقل المنطقة",
+     "زون ترانسفير",
+     "نسخ كل سجلات الدومين — لازم يكون مقفول"
+    ],
+    [
+     "subdomain",
+     "نطاق فرعي",
+     "ساب دومين",
+     "اسم قبل الدومين الرئيسي = خدمة زيادة"
+    ],
+    [
+     "Certificate Transparency",
+     "شفافية الشهادات",
+     "سيرتيفيكِت ترانسبارِنسي",
+     "سجل عام لكل شهادة صادرة"
+    ],
+    [
+     "footprint",
+     "بصمة التعرض",
+     "فوت پرِنت",
+     "كل حاجة ظاهرة عنك على الإنترنت"
+    ],
+    [
+     "fingerprint",
+     "بصمة الخدمة",
+     "فينجر پرِنت",
+     "تحديد نوع وإصدار الخدمة"
+    ],
+    [
+     "OSINT",
+     "معلومات مفتوحة",
+     "أو إس آي إن تي",
+     "معلومات من مصادر عامة"
+    ],
+    [
+     "bucket",
+     "مخزن سحابي",
+     "باكِت",
+     "مخزن ملفات سحابي — ممكن يكون مفتوح بالغلط"
+    ],
+    [
+     "leak",
+     "تسريب",
+     "ليك",
+     "بيانات ظهرت في مكان مش المفروض"
+    ],
+    [
+     "baseline exposure",
+     "التعرض المعتاد",
+     "بيزلاين إكسبوجَر",
+     "مستوى التعرض الطبيعي اللي تقارن بيه"
+    ],
+    [
+     "attack surface",
+     "سطح الهجوم",
+     "أتاك سيرفِس",
+     "كل نقطة ممكن يدخل منها المهاجم"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "What is recon in one line?",
+     "q_en": "What is recon in one line?",
+     "q_ar": "الـrecon في سطر إيه؟",
+     "o": [
+      "Breaking in",
+      "Collecting public information before touching anything",
+      "Scanning ports",
+      "Sending phishing mail"
+     ],
+     "o_en": [
+      "Breaking in",
+      "Collecting public information before touching anything",
+      "Scanning ports",
+      "Sending phishing mail"
+     ],
+     "a": 1,
+     "e": "It is passive collection from public sources.",
+     "e_en": "It is passive collection from public sources.",
+     "e_ar": "جمع سلبي من مصادر عامة."
+    },
+    {
+     "q": "Which record says who handles a domain's mail?",
+     "q_en": "Which record says who handles a domain's mail?",
+     "q_ar": "أنهي ريكورد بيقول مين بيستضيف البريد؟",
+     "o": [
+      "A",
+      "MX",
+      "NS",
+      "CNAME"
+     ],
+     "o_en": [
+      "A",
+      "MX",
+      "NS",
+      "CNAME"
+     ],
+     "a": 1,
+     "e": "MX points to the mail servers.",
+     "e_en": "MX points to the mail servers.",
+     "e_ar": "MX بيشاور على سيرفرات البريد."
+    },
+    {
+     "q": "Why do subdomains matter in recon?",
+     "q_en": "Why do subdomains matter in recon?",
+     "q_ar": "ليه الساب-دومينات مهمة في الاستطلاع؟",
+     "o": [
+      "They are faster",
+      "They are extra services, often less guarded",
+      "They improve SEO",
+      "They hide the IP"
+     ],
+     "o_en": [
+      "They are faster",
+      "They are extra services, often less guarded",
+      "They improve SEO",
+      "They hide the IP"
+     ],
+     "a": 1,
+     "e": "dev, staging and admin are common weak points.",
+     "e_en": "dev, staging and admin are common weak points.",
+     "e_ar": "dev وstaging وadmin نقاط ضعف شائعة."
+    },
+    {
+     "q": "What do certificate logs reveal?",
+     "q_en": "What do certificate logs reveal?",
+     "q_ar": "سجلات الشهادات بتكشف إيه؟",
+     "o": [
+      "Passwords",
+      "Subdomains that got certificates",
+      "Open ports",
+      "Source code"
+     ],
+     "o_en": [
+      "Passwords",
+      "Subdomains that got certificates",
+      "Open ports",
+      "Source code"
+     ],
+     "a": 1,
+     "e": "Every issued certificate is logged publicly.",
+     "e_en": "Every issued certificate is logged publicly.",
+     "e_ar": "كل شهادة صادرة بتتسجل علنًا."
+    },
+    {
+     "q": "What does a detailed error page leak?",
+     "q_en": "What does a detailed error page leak?",
+     "q_ar": "صفحة الخطأ المفصلة بتسرّب إيه؟",
+     "o": [
+      "The database password",
+      "Paths and library versions",
+      "The user's cookies",
+      "The firewall rules"
+     ],
+     "o_en": [
+      "The database password",
+      "Paths and library versions",
+      "The user's cookies",
+      "The firewall rules"
+     ],
+     "a": 1,
+     "e": "Paths and versions map to known CVEs.",
+     "e_en": "Paths and versions map to known CVEs.",
+     "e_ar": "المسارات والإصدارات بترتبط بثغرات معروفة."
+    },
+    {
+     "q": "Which is a leaked-data example?",
+     "q_en": "Which is a leaked-data example?",
+     "q_ar": "أنهي مثال على بيانات مسربة؟",
+     "o": [
+      "An API key in a public repo",
+      "A TLS handshake",
+      "A DNS query",
+      "A 404 page"
+     ],
+     "o_en": [
+      "An API key in a public repo",
+      "A TLS handshake",
+      "A DNS query",
+      "A 404 page"
+     ],
+     "a": 0,
+     "e": "Keys in repos are a classic leak.",
+     "e_en": "Keys in repos are a classic leak.",
+     "e_ar": "المفاتيح في المستودعات العامة تسريب كلاسيكي."
+    },
+    {
+     "q": "What is the main defence after recon?",
+     "q_en": "What is the main defence after recon?",
+     "q_ar": "الدفاع الأساسي بعد الاستطلاع إيه؟",
+     "o": [
+      "Buy a firewall",
+      "Shrink the footprint",
+      "Change the logo",
+      "Use a CDN"
+     ],
+     "o_en": [
+      "Buy a firewall",
+      "Shrink the footprint",
+      "Change the logo",
+      "Use a CDN"
+     ],
+     "a": 1,
+     "e": "Less visible means less to try.",
+     "e_en": "Less visible means less to try.",
+     "e_ar": "أقل ظهورًا = أقل تجربة."
+    },
+    {
+     "q": "What should a new certificate on your domain trigger?",
+     "q_en": "What should a new certificate on your domain trigger?",
+     "q_ar": "شهادة جديدة على دومينك لازم تعمل إيه؟",
+     "o": [
+      "Nothing",
+      "An investigation",
+      "A renewal",
+      "A redirect"
+     ],
+     "o_en": [
+      "Nothing",
+      "An investigation",
+      "A renewal",
+      "A redirect"
+     ],
+     "a": 1,
+     "e": "You did not order it, so someone is preparing something.",
+     "e_en": "You did not order it, so someone is preparing something.",
+     "e_ar": "إنت مش طالبها، فحد بيحضّر حاجة."
+    },
+    {
+     "q": "Is a zone transfer supposed to be public?",
+     "q_en": "Is a zone transfer supposed to be public?",
+     "q_ar": "الـzone transfer المفروض يكون عام؟",
+     "o": [
+      "Yes, always",
+      "No, it should be restricted",
+      "Only over HTTPS",
+      "Only for MX"
+     ],
+     "o_en": [
+      "Yes, always",
+      "No, it should be restricted",
+      "Only over HTTPS",
+      "Only for MX"
+     ],
+     "a": 1,
+     "e": "An open transfer hands over every record at once.",
+     "e_en": "An open transfer hands over every record at once.",
+     "e_ar": "الـtransfer المفتوح بيسلّم كل السجلات مرة واحدة."
+    },
+    {
+     "q": "Who should you scan during recon testing?",
+     "q_en": "Who should you scan during recon testing?",
+     "q_ar": "مين المفروض تمسحه في اختبار الاستطلاع؟",
+     "o": [
+      "Any site with a weak spot",
+      "Only your own assets",
+      "A competitor",
+      "A public site you like"
+     ],
+     "o_en": [
+      "Any site with a weak spot",
+      "Only your own assets",
+      "A competitor",
+      "A public site you like"
+     ],
+     "a": 1,
+     "e": "Testing others without permission is an attack.",
+     "e_en": "Testing others without permission is an attack.",
+     "e_ar": "اختبار غيرك من غير تصريح = هجوم."
+    }
+   ]
   }
  ]
 }
