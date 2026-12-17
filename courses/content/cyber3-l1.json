@@ -1427,6 +1427,463 @@
      "e_ar": "openssl s_client بيوصل، وopenssl x509 بيطبع الحقول المطلوبة."
     }
    ]
+  },
+  {
+   "n": 4,
+   "t": "تسجيل الدخول وكلمات السر",
+   "d": "hash مقابل encryption · salt · bcrypt · التسريبات · MFA",
+   "dur": "2:59",
+   "ready": true,
+   "v": "media/cy3/l4.mp4",
+   "poster": "media/cy3/l4-poster.jpg",
+   "cc": "media/cy3/l4.vtt",
+   "thumb": "media/cy3/l4-thumb.jpg",
+   "read": [
+    {
+     "h": "الغلطة الأولى في أي موقع: تخزين كلمة السر",
+     "p": [
+      "أي نظام تسجيل دخول بيعمل حاجتين: بيعرّفك (مين إنت)، وبيتحقق منك (إنت فعلًا صاحب الحساب ده؟). الحاجة اللي بتتحقق بيها هي كلمة السر.",
+      "لو الموقع خزّن كلمة السر زي ما هي (plain text)، فأول تسريب للداتابيز بيسلّم كل الحسابات. والغلطة دي مش نادرة — اتكررت في مواقع كبيرة.",
+      "القاعدة اللي بنى عليها الدرس: الموقع مش محتاج يعرف كلمة سرك، محتاج بس يتأكد إنك عارفها. والحاجة اللي بتتحقق بيها لازم تكون حاجة مينفعش ترجع منها لكلمة السر."
+     ],
+     "src": "OWASP — Password Storage Cheat Sheet"
+    },
+    {
+     "h": "hash مش encryption: الفرق اللي بيغيّر كل حاجة",
+     "p": [
+      "hash: دالة بتاخد أي مدخل وترجّعلك نص ثابت الطول (fingerprint)، ومفيش مفتاح، ومينفعش ترجع للمدخل. نفس المدخل بيدي نفس الناتج دايمًا، وأي تغيير بسيط بيدي ناتج مختلف تمامًا.",
+      "encryption: اتجاهين. بتشفّر بمفتاح، وبترجع الأصل بنفس المفتاح. لو المفتاح اتسرب، كل حاجة بقت مقروءة.",
+      "عشان كده كلمات السر بتتخزن hash. وقت الدخول، السيرفر بيعمل hash لللي كتبته ويقارنه بالمخزّن — مش بيفك حاجة.",
+      "الـ hash مش سر يعني: طوله ثابت، ومش بيتعمله تشفير. أي حد يشوفه يقدر يجرّب عليه كلمات مرشحة."
+     ],
+     "src": "OWASP — Password Storage Cheat Sheet + NIST SP 800-63B §5.1.1.2"
+    },
+    {
+     "h": "salt: عشان نفس الكلمة تطلع مختلفة",
+     "p": [
+      "من غير salt، أي حد عنده قايمة كلمات شائعة يقدر يحسب الـ hash بتاع كل واحدة مرة واحدة، ويقارن. ولو اتنين عندهم نفس كلمة السر، هيطلع لهم نفس الـ hash — يعني كسر واحد بيكسر اتنين.",
+      "الـ salt: قيمة عشوائية بتتولد لكل مستخدم، بتتحط مع كلمة السر قبل الـ hash، وبتتخزن جنبه في نفس الصف. مش سر، ومش محتاجة تتخبى — وظيفتها إنها تمنع الجداول الجاهزة وتخلي كل hash فريد.",
+      "مع salt، كلمة سر واحدة عند عشر مستخدمين بتطلع عشر hashes مختلفة. والمهاجم لازم يشتغل على كل صف لوحده.",
+      "وفيه كمان pepper: مفتاح سري على مستوى التطبيق بيتحط مع الـ salt. طبقة زيادة لو الداتابيز اتسربت لوحدها."
+     ],
+     "src": "OWASP — Password Storage Cheat Sheet (Salting) + NIST SP 800-63B"
+    },
+    {
+     "h": "الخوارزمية: بطيئة عمدًا",
+     "p": [
+      "MD5 وSHA-1 اتصمموا للسرعة، والسرعة في كلمات السر عيب. كارت شاشة واحد بيحسب ملايين SHA-256 في الثانية.",
+      "البدائل: bcrypt، scrypt، Argon2id. كلهم بطيئين عمدًا، وفيهم عامل تكلفة (cost / work factor) بيتظبط حسب الهاردوير، وبيتزوّد مع الوقت. Argon2 كمان بيستهلك ذاكرة، وده بيصعّب الهجوم بكروت الشاشة.",
+      "أرقام عملية: bcrypt cost 12 تقريبًا 250 مللي في التحقق — حاجة مش محسوسة للمستخدم، وكارثة للمهاجم اللي بيجرّب مليارات.",
+      "الـ hash البطيء كمان بيحمي لو الداتابيز اتسربت: بدل ما الكلمات تتكسر في ساعات، بتاخد سنين — والكلمات القوية مش بتتكسر خالص."
+     ],
+     "src": "OWASP — Password Storage Cheat Sheet (Adaptive one-way functions) + RFC 9106 (Argon2)"
+    },
+    {
+     "h": "لما موقع يتسرب: إيه اللي بيحميك إنت",
+     "p": [
+      "التسريب مش في إيدك. اللي في إيدك: إن كلمة السر تكون طويلة، وفريدة لكل موقع، ومتخزنة في مدير كلمات سر.",
+      "لو استخدمت نفس الكلمة في عشرة مواقع، تسريب واحد في أضعفهم بيفتح العشرة — وده اللي بيسمّوه credential stuffing: قايمة إيميل وكلمة سر من تسريب، بتتجرب على مواقع تانية أوتوماتيك.",
+      "الطول أهم من التعقيد: عبارة طويلة سهلة التذكر (passphrase) أقوى من كلمة قصيرة فيها رموز. والقواعد اللي بتفرض رموز غريبة بتخلي الناس تختار أنماط سهلة التخمين.",
+      "وفيه خدمة بتوريك لو كلمة السر ظهرت في تسريبات معروفة، من غير ما تبعت الكلمة نفسها — بتبعت أول خمس حروف من الـ hash بس (k-anonymity)."
+     ],
+     "src": "NIST SP 800-63B §5.1.1 + Have I Been Pwned — Pwned Passwords (k-anonymity)"
+    },
+    {
+     "h": "فوق كلمة السر: MFA وقواعد الفورم",
+     "p": [
+      "MFA = حاجتين من أنواع مختلفة: حاجة تعرفها (كلمة السر)، وحاجة تملكها (تطبيق TOTP أو passkey)، أو حاجة إنت عليها (بصمة). لو الكلمة اتسربت، المهاجم لسه مش قادر يدخل.",
+      "الترتيب من الأقوى للأضعف: passkey / مفتاح أمان، وبعده تطبيق TOTP، وبعده رسالة SMS. الـ SMS أضعف لأن الرقم ممكن يتحوّل لجهاز تاني (SIM swap).",
+      "وقواعد على الفورم نفسه: rate limiting على المحاولات، وقفل مؤقت بعد محاولات فاشلة، ورسالة خطأ عامة («البيانات غلط») مش بتقول إن الإيميل موجود ولا لأ — عشان مفيش user enumeration.",
+      "وكمان: كلمة السر بتتبعت في الـ body على HTTPS، والفورم بيمنع الـ autocomplete لو ده سياسة، والجلسة بتتغير بعد الدخول (زي الدرس التاني)."
+     ],
+     "src": "NIST SP 800-63B §5.2 (Authenticator types) + OWASP ASVS v4 §2 (Authentication)"
+    }
+   ],
+   "code": [
+    {
+     "lang": "terminal",
+     "title": "نفس الـ hash لنفس الكلمة",
+     "src": "$ printf 'password123' | sha256sum\nef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f\n\n$ printf 'password124' | sha256sum\n33631376724e5d5480fa397dfcf03b66ad47b934ab495174d705\n\n# حرف واحد فرق = hash مختلف تمامًا"
+    },
+    {
+     "lang": "terminal",
+     "title": "salt مختلف = hash مختلف",
+     "src": "$ python3 pbkdf2.py password123\nsalt=aaaa1111   59224a2c366b546b46c0ca6828c9d0af4ee5a1c4\nsalt=bbbb2222   445ca6296e89389752efaac0eade89577a251b35\niters=200000   59224a2c366b546b46c0ca6828c9d0af4ee5a1c4\niters=1000000  f183b277b4cbe833dc589a0c2fdaec274d5aa584\n\n# نفس الكلمة · salt مختلف = hash مختلف"
+    },
+    {
+     "lang": "terminal",
+     "title": "openssl passwd: نفس الكلمة وsaltين",
+     "src": "$ openssl passwd -6 -salt x7Kd2 password123\n$6$x7Kd2$biM4CR.QWqsZGoHrjVgJjiWyOmMup/slHfDVOW7MS.QayTXCD\n\n$ openssl passwd -6 -salt p9Qm4 password123\n$6$p9Qm4$ys8mQ4WAg.dqMz2B0bFErXtryY0jaleuKlFdIm.zflHFgjMnJ\n\n# الجزء الأول = الخوارزمية · التاني = الـ salt"
+    },
+    {
+     "lang": "terminal",
+     "title": "البطء مقصود: تكرارات أكتر = وقت أكتر",
+     "src": "$ python3 t.py\n1000     0.0002 s\n200000   0.0401 s\n600000   0.1197 s\n\n# نفس كلمة السر · نفس الـ salt\n# الزيادة في التكرارات = بطء للمهاجم"
+    },
+    {
+     "lang": "terminal",
+     "title": "هل الكلمة ظهرت في تسريب؟ (من غير ما تتبعت)",
+     "src": "$ curl -s https://api.pwnedpasswords.com/range/EF92B | head -3\n000D9FFECE12959434F7AEE0AC41B0B0B6D:12\n001BDA52CE40C9B6B6A3838A0E0602F49C5:1\n003FBB2C8AC0AB9B3A8FFF32BA4762EA233:4\n\n# بنبعت أول 5 حروف من الـ hash بس (k-anonymity)\n# والرقم بعد النقطتين = كام مرة ظهرت"
+    },
+    {
+     "lang": "terminal",
+     "title": "rate limit على محاولات الدخول",
+     "src": "$ curl -s -D - -o /dev/null https://api.github.com/rate_limit\nx-ratelimit-limit: 60\nx-ratelimit-remaining: 58\nx-ratelimit-used: 2\nx-ratelimit-reset: 1797486158\n\n# نفس الفكرة على فورم الدخول:\n# عدد محاولات محدود في وقت محدد"
+    }
+   ],
+   "bullets": [
+    "كلمة السر بتتخزن {{hash}} · عمرها ما تتخزن {{plain text}}.",
+    "{{hash}} = اتجاه واحد بلا مفتاح · {{encryption}} = اتجاهين بمفتاح.",
+    "{{hash}} ثابت الطول · نفس المدخل = نفس الناتج · أي تغيير = ناتج مختلف تمامًا.",
+    "وقت الدخول السيرفر بيعمل {{hash}} لللي كتبته ويقارن · مش بيفك حاجة.",
+    "{{salt}} = قيمة عشوائية لكل مستخدم · بتتحط قبل الـ{{hash}} وبتتخزن جنبه.",
+    "{{salt}} بتمنع {{rainbow tables}} · وبتخلي نفس الكلمة تطلع {{hash}} مختلف.",
+    "{{pepper}} = مفتاح سر على مستوى التطبيق · طبقة زيادة.",
+    "{{MD5}} و{{SHA-1}} سريعين ومكسورين لكلمات السر.",
+    "{{bcrypt}} و{{scrypt}} و{{Argon2id}} بطيئين عمدًا وفيهم {{cost factor}}.",
+    "{{bcrypt cost 12}} ≈ 250 مللي ثانية للتحقق.",
+    "تسريب الداتابيز = {{hashes}} · القصير والمشهور بيتكسر في دقايق.",
+    "{{credential stuffing}} = كلمة سر من تسريب بتتجرب على مواقع تانية.",
+    "كلمة سر مكررة = تسريب واحد بيفتح كل حساباتك.",
+    "الطول أهم من التعقيد · {{passphrase}} أسهل وأقوى.",
+    "{{password manager}} = كلمة فريدة لكل موقع وإنت مش حافظها.",
+    "{{MFA}} = حاجة تعرفها + حاجة تملكها.",
+    "الترتيب: {{passkey}} > {{TOTP}} > {{SMS}} · و{{SIM swap}} بيضعّف {{SMS}}.",
+    "{{rate limiting}} + رسالة خطأ عامة = مفيش {{user enumeration}}.",
+    "الجلسة بتتغير بعد الدخول · والكلمة بتتبعت على {{HTTPS}} بس."
+   ],
+   "sum": [
+    "{{hash}} مش {{encryption}} · اتجاه واحد",
+    "{{salt}} لكل مستخدم = {{hash}} مختلف لنفس الكلمة",
+    "{{bcrypt / Argon2}} بطيئين عمدًا · {{MD5 / SHA-1}} ممنوعين",
+    "تسريب واحد + كلمة مكررة = كل حساباتك",
+    "كلمة طويلة فريدة لكل موقع + مدير كلمات سر",
+    "{{MFA}} بتمنع الدخول حتى لو الكلمة اتسربت",
+    "{{rate limit}} ورسالة خطأ عامة على الفورم",
+    "الدرس الجاي: {{XSS}} — لما الصفحة تشغّل كلام حد تاني"
+   ],
+   "terms": [
+    [
+     "hash",
+     "بصمة رقمية",
+     "هاش",
+     "دالة اتجاه واحد بترجّع نص ثابت الطول"
+    ],
+    [
+     "encryption",
+     "تشفير",
+     "إنكريپشِن",
+     "تحويل باتجاهين بمفتاح"
+    ],
+    [
+     "salt",
+     "ملح",
+     "سولت",
+     "قيمة عشوائية لكل مستخدم بتتحط قبل الـhash"
+    ],
+    [
+     "pepper",
+     "مفتاح إضافي",
+     "پيپَر",
+     "مفتاح سري على مستوى التطبيق"
+    ],
+    [
+     "plain text",
+     "نص عادي",
+     "پلين تيكست",
+     "الكلمة زي ما هي من غير أي معالجة"
+    ],
+    [
+     "bcrypt",
+     "خوارزمية hash بطيئة",
+     "بي كريپت",
+     "خوارزمية مصممة لكلمات السر"
+    ],
+    [
+     "Argon2",
+     "خوارزمية hash حديثة",
+     "أرجون تو",
+     "بطيئة وبتستهلك ذاكرة"
+    ],
+    [
+     "scrypt",
+     "خوارزمية hash",
+     "إس كريپت",
+     "بطيئة وبتستهلك ذاكرة"
+    ],
+    [
+     "cost factor",
+     "عامل التكلفة",
+     "كوست فاكتور",
+     "عدد التكرارات اللي بتحدد البطء"
+    ],
+    [
+     "rainbow table",
+     "جدول جاهز",
+     "رينبو تيبل",
+     "جداول hashes محسوبة لكلمات شائعة"
+    ],
+    [
+     "credential stuffing",
+     "تجريب بيانات مسروقة",
+     "كريدنشيال ستافينج",
+     "تجربة إيميل وكلمة سر من تسريب على مواقع تانية"
+    ],
+    [
+     "MFA",
+     "تحقق متعدد",
+     "إم إف إيه",
+     "أكتر من عامل تحقق واحد"
+    ],
+    [
+     "TOTP",
+     "كود متغير",
+     "تي أو تي بي",
+     "كود من تطبيق بيتغير كل 30 ثانية"
+    ],
+    [
+     "passkey",
+     "مفتاح دخول",
+     "پاسكي",
+     "بديل أقوى من كلمة السر مربوط بالجهاز"
+    ],
+    [
+     "SIM swap",
+     "تبديل الشريحة",
+     "سيم سواپ",
+     "المهاجم ياخد رقمك على شريحة تانية"
+    ],
+    [
+     "rate limiting",
+     "حد المحاولات",
+     "ريت ليميتينج",
+     "عدد محاولات محدود في وقت محدد"
+    ],
+    [
+     "user enumeration",
+     "كشف المستخدمين",
+     "يوزر إنوميريشِن",
+     "معرفة الإيميلات المسجلة من رسائل الخطأ"
+    ],
+    [
+     "plain text password",
+     "كلمة سر غير مشفرة",
+     "—",
+     "كلمة السر مخزنة زي ما هي — أخطر غلط"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Why must a site never store the password itself?",
+     "q_en": "Why must a site never store the password itself?",
+     "q_ar": "ليه الموقع مينفعش يخزن كلمة السر زي ما هي؟",
+     "o": [
+      "It takes too much space",
+      "One database leak would expose every account",
+      "It slows the login",
+      "Browsers refuse it"
+     ],
+     "o_en": [
+      "It takes too much space",
+      "One database leak would expose every account",
+      "It slows the login",
+      "Browsers refuse it"
+     ],
+     "a": 1,
+     "e": "Storing the password in plain text means one leak hands over every account.",
+     "e_en": "Storing the password in plain text means one leak hands over every account.",
+     "e_ar": "تخزينها كنص معناه إن تسريب واحد بيسلّم كل الحسابات."
+    },
+    {
+     "q": "What is the difference between a hash and encryption?",
+     "q_en": "What is the difference between a hash and encryption?",
+     "q_ar": "الفرق بين الـhash والتشفير إيه؟",
+     "o": [
+      "A hash is one-way with no key; encryption is reversible with a key",
+      "A hash is longer",
+      "Encryption is always faster",
+      "There is no difference"
+     ],
+     "o_en": [
+      "A hash is one-way with no key; encryption is reversible with a key",
+      "A hash is longer",
+      "Encryption is always faster",
+      "There is no difference"
+     ],
+     "a": 0,
+     "e": "Hashing cannot be reversed; encryption can, with the key.",
+     "e_en": "Hashing cannot be reversed; encryption can, with the key.",
+     "e_ar": "الـhash مينفعش يرجع، والتشفير بيرجع بالمفتاح."
+    },
+    {
+     "q": "What does a salt do?",
+     "q_en": "What does a salt do?",
+     "q_ar": "الـsalt بيعمل إيه؟",
+     "o": [
+      "Encrypts the hash",
+      "Makes the same password produce a different hash per user",
+      "Shortens the hash",
+      "Stores the password in plain text"
+     ],
+     "o_en": [
+      "Encrypts the hash",
+      "Makes the same password produce a different hash per user",
+      "Shortens the hash",
+      "Stores the password in plain text"
+     ],
+     "a": 1,
+     "e": "A random per-user salt makes every hash unique and kills rainbow tables.",
+     "e_en": "A random per-user salt makes every hash unique and kills rainbow tables.",
+     "e_ar": "salt عشوائي لكل مستخدم بيخلي كل hash فريد وبيقتل الجداول الجاهزة."
+    },
+    {
+     "q": "Is the salt a secret?",
+     "q_en": "Is the salt a secret?",
+     "q_ar": "الـsalt سر؟",
+     "o": [
+      "Yes, it must be hidden",
+      "No, it is stored next to the hash",
+      "Yes, it is sent to the browser",
+      "No, it is the password"
+     ],
+     "o_en": [
+      "Yes, it must be hidden",
+      "No, it is stored next to the hash",
+      "Yes, it is sent to the browser",
+      "No, it is the password"
+     ],
+     "a": 1,
+     "e": "The salt only has to be unique, not secret; it lives beside the hash.",
+     "e_en": "The salt only has to be unique, not secret; it lives beside the hash.",
+     "e_ar": "الـsalt لازم يكون فريد مش سري، وبيتخزن جنب الـhash."
+    },
+    {
+     "q": "Which algorithm is the right choice for passwords?",
+     "q_en": "Which algorithm is the right choice for passwords?",
+     "q_ar": "أنهي خوارزمية صح لكلمات السر؟",
+     "o": [
+      "MD5",
+      "SHA-1",
+      "Argon2id",
+      "Base64"
+     ],
+     "o_en": [
+      "MD5",
+      "SHA-1",
+      "Argon2id",
+      "Base64"
+     ],
+     "a": 2,
+     "e": "Argon2id is slow by design with a tunable cost; MD5 and SHA-1 are fast and broken here.",
+     "e_en": "Argon2id is slow by design with a tunable cost; MD5 and SHA-1 are fast and broken here.",
+     "e_ar": "Argon2id بطيئة عمدًا وبتكلفة قابلة للضبط، أما MD5 وSHA-1 فسريعين ومكسورين هنا."
+    },
+    {
+     "q": "Why is a fast hash bad for passwords?",
+     "q_en": "Why is a fast hash bad for passwords?",
+     "q_ar": "ليه الـhash السريع وحش لكلمات السر؟",
+     "o": [
+      "It produces longer output",
+      "It lets an attacker try millions of guesses per second",
+      "It cannot be salted",
+      "It breaks HTTPS"
+     ],
+     "o_en": [
+      "It produces longer output",
+      "It lets an attacker try millions of guesses per second",
+      "It cannot be salted",
+      "It breaks HTTPS"
+     ],
+     "a": 1,
+     "e": "Speed is the attacker's friend: more guesses per second.",
+     "e_en": "Speed is the attacker's friend: more guesses per second.",
+     "e_ar": "السرعة في صالح المهاجم: تخمينات أكتر في الثانية."
+    },
+    {
+     "q": "What is credential stuffing?",
+     "q_en": "What is credential stuffing?",
+     "q_ar": "الـcredential stuffing إيه؟",
+     "o": [
+      "Filling a long password field",
+      "Trying leaked email/password pairs on other sites",
+      "Stuffing cookies into a request",
+      "Sending many emails"
+     ],
+     "o_en": [
+      "Filling a long password field",
+      "Trying leaked email/password pairs on other sites",
+      "Stuffing cookies into a request",
+      "Sending many emails"
+     ],
+     "a": 1,
+     "e": "Reuse turns one breach into many accounts; unique passwords stop it.",
+     "e_en": "Reuse turns one breach into many accounts; unique passwords stop it.",
+     "e_ar": "تكرار الكلمة بيحوّل تسريب واحد لحسابات كتير، والكلمات الفريدة بتمنع ده."
+    },
+    {
+     "q": "Which second factor is the weakest?",
+     "q_en": "Which second factor is the weakest?",
+     "q_ar": "أضعف عامل تاني أنهي واحد؟",
+     "o": [
+      "Passkey",
+      "TOTP app",
+      "SMS code",
+      "Hardware key"
+     ],
+     "o_en": [
+      "Passkey",
+      "TOTP app",
+      "SMS code",
+      "Hardware key"
+     ],
+     "a": 2,
+     "e": "SMS can be defeated by SIM swap; TOTP and passkeys are stronger.",
+     "e_en": "SMS can be defeated by SIM swap; TOTP and passkeys are stronger.",
+     "e_ar": "الـSMS بيتعرض لـSIM swap، أما TOTP وpasskey فأقوى."
+    },
+    {
+     "q": "Why should the login error be generic?",
+     "q_en": "Why should the login error be generic?",
+     "q_ar": "ليه رسالة خطأ الدخول لازم تكون عامة؟",
+     "o": [
+      "To look friendly",
+      "To prevent user enumeration",
+      "To save bandwidth",
+      "To avoid cookies"
+     ],
+     "o_en": [
+      "To look friendly",
+      "To prevent user enumeration",
+      "To save bandwidth",
+      "To avoid cookies"
+     ],
+     "a": 1,
+     "e": "A specific error tells an attacker which emails exist.",
+     "e_en": "A specific error tells an attacker which emails exist.",
+     "e_ar": "رسالة محددة بتقول للمهاجم أنهي إيميلات موجودة."
+    },
+    {
+     "q": "Does rate limiting replace MFA?",
+     "q_en": "Does rate limiting replace MFA?",
+     "q_ar": "الـrate limiting بتغني عن MFA؟",
+     "o": [
+      "Yes, it is enough",
+      "No, they cover different attacks",
+      "Yes, if the password is long",
+      "Only on mobile"
+     ],
+     "o_en": [
+      "Yes, it is enough",
+      "No, they cover different attacks",
+      "Yes, if the password is long",
+      "Only on mobile"
+     ],
+     "a": 1,
+     "e": "Rate limiting slows guessing; MFA stops a login even with the right password.",
+     "e_en": "Rate limiting slows guessing; MFA stops a login even with the right password.",
+     "e_ar": "الـrate limiting بتبطّئ التخمين، وMFA بتمنع الدخول حتى لو الكلمة صح."
+    }
+   ]
   }
  ]
 }
