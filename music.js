@@ -70,7 +70,7 @@ function thumb(c,size){
 function coursesPage(){
   document.body.classList.add("ma-mode");
   document.title="الكورسات";
-  var h='<div class="ma"><div class="matop">'
+  var h='<div class="ma malight"><div class="matop">'
     +'<button class="macircle" onclick="location.hash=\'#/\'">'+I.back+'</button>'
     +'<div class="matitle"><b>الكورسات</b><small>مكتبتك</small></div></div>'
     +'<div class="mawrap"><div class="masec">كورسات الكلية <span>'+ar(DATA.courses.length)+'</span></div><div class="malist">';

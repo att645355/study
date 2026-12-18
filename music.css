@@ -208,3 +208,25 @@ body.ma-mode{--lime:#b6e23a;--mut:#9aa29a;--card:#14161a;--card2:#1b1e23;--line:
 .mahow b{display:block;font-size:12px;color:var(--lime);margin-bottom:5px;font-weight:800}
 .mahow span{font-size:12.5px;color:#b9c2b0;line-height:1.7;display:block}
 @media(max-width:760px){.mahow{grid-template-columns:1fr;gap:8px}}
+
+
+/* ===== light theme for the courses hub (matches the site) ===== */
+.malight{background:#f3f5ef;color:#16210a}
+.malight .matop{background:rgba(255,255,255,.94);border-bottom:1px solid #e5e8df}
+.malight .matitle b{color:#16210a}
+.malight .matitle small{color:#6c7566}
+.malight .macircle{background:#fff;border:1px solid #e2e6da;color:#16210a}
+.malight .macircle:hover{background:#f2f4ec}
+.malight .mawrap{max-width:1080px}
+.malight .masec{color:#5b6455;margin:22px 2px 12px}
+.malight .masec span{color:#16210a;background:#e8efd8;border-radius:999px;padding:2px 10px;font-weight:800}
+.malight .malist{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.malight .marow{background:#fff;border:1px solid #e6e9e0;border-radius:20px;padding:14px 16px;box-shadow:0 2px 8px rgba(24,38,12,.05);transition:box-shadow .15s,transform .12s}
+.malight .marow:hover{background:#fff;box-shadow:0 10px 26px rgba(24,38,12,.10);transform:translateY(-1px)}
+.malight .marowtxt b{color:#16210a;font-size:16px}
+.malight .marowtxt small{color:#6c7566}
+.malight .mathumb{background:linear-gradient(150deg,#eef4e0,#dbe7c4);box-shadow:inset 0 0 0 1px #0000000f}
+.malight .maico{color:#7b8474}
+.malight .maico:hover{background:#eef1e8;color:#16210a}
+.malight .maico.fav.on{color:#7aa716}
+@media(max-width:760px){.malight .malist{grid-template-columns:1fr}}
