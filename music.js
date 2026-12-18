@@ -269,8 +269,8 @@ function paneHTML(c,l,i){
     if(!w.length)return emptyBlock(c,"أهم الكلمات");
     return '<div class="mawords">'+w.map(function(x,k){
       return '<div class="maword">'
-        +'<div class="mwtop"><b class="mwen">'+esc(x.w)+'</b>'
-        +'<button class="mwsay" data-say="'+esc(x.w)+'" aria-label="اسمع النطق">'+I.play+'</button></div>'
+        +'<div class="mwtop"><button class="mwsay" data-say="'+esc(x.w)+'"'+(x.a?' data-a="'+esc(x.a)+'"':'')+' aria-label="اسمع النطق">'+I.play+'</button>'
+        +'<b class="mwen">'+esc(x.w)+'</b></div>'
         +'<div class="mwar">'+esc(x.ar||"")+'</div>'
         +(x.pr?'<div class="mwpr">'+esc(x.pr)+'</div>':'')
         +'</div>';
@@ -313,8 +313,16 @@ function paneHTML(c,l,i){
 }
 
 /* ---------- exam + favorites wiring ---------- */
-function speakWord(t){
+var mwAudio=null;
+function speakWord(t,src){
   try{
+    if(src){
+      if(!mwAudio){mwAudio=new Audio();}
+      mwAudio.pause();
+      mwAudio.src=src.replace(/^/,'media/semi/');
+      mwAudio.play();
+      return;
+    }
     if(!window.speechSynthesis)return;
     window.speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(String(t).replace(/\s*\(.*?\)/g,""));
@@ -327,7 +335,7 @@ function speakWord(t){
 
 function wire(){
   document.querySelectorAll("[data-say]").forEach(function(b){
-    b.onclick=function(e){e.stopPropagation();speakWord(b.getAttribute("data-say"));};
+    b.onclick=function(e){e.stopPropagation();speakWord(b.getAttribute("data-say"),b.getAttribute("data-a"));};
   });
   document.querySelectorAll("[data-fav]").forEach(function(b){
     b.onclick=function(e){e.stopPropagation();
