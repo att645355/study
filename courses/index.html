@@ -741,6 +741,7 @@ function courseCard(c){
 /* ================= كورسات الكلية ================= */
 function uniHub(){
   const c=(typeof COURSES!=='undefined'&&COURSES.semi)||null;
+  if(!c){ hub(); return; }
   app.innerHTML=`<div class="hub">
   <div class="sec-t" style="font-size:12.5px;color:#7b8172;margin:6px 4px 10px;font-weight:700">المواد الدراسية</div>
   <div class="chub">${c?courseCard(c):`<div class="cc"><div class="cbody"><h3>المحتوى بيتجهّز</h3></div></div>`}</div>
@@ -1310,6 +1311,5 @@ render();
 </script>
 <script src="../resume.js?v=20261217b"></script>
 <script src="../assets/media-src.js?v=20261217b"></script>
-<script src="semi-split.js?v=20261218E"></script>
 </body>
 </html>

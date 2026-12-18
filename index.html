@@ -506,8 +506,7 @@ body.nohead main{padding-top:14px}
   <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
-<script src="data.js?v=346"></script>
-<script src="physics-q.js?v=345"></script>
+<script src="data.js?v=347"></script>
 <script src="java-q.js?v=345"></script>
 
 <script src="discrete.js?v=4"></script>
@@ -529,7 +528,6 @@ function save(){try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
 function notesUrl(sid,l){
   if(!l||l.id==null||l.id==='')return '';
   if(l.notes)return l.notes;
-  if(sid==='physics')return 'assets/physics/l'+l.id+'_notes.pdf';
   if(window.NOTES&&window.NOTES[sid]&&window.NOTES[sid].indexOf(+l.id)>=0)return 'assets/'+sid+'/l'+l.id+'_notes.pdf';
   return '';
 }
@@ -771,7 +769,7 @@ function loadMatches(){
 var WEEK={
   0:[{s:"discrete",t:"09:00",k:"محاضرة"},{s:"report",t:"11:00",k:"محاضرة"},{s:"creative",t:"13:00",k:"محاضرة"}],
   1:[{s:"discrete",t:"09:00",k:"سكشن"},{s:"discrete",t:"11:00",k:"سكشن"},{s:"discrete",t:"13:00",k:"سكشن"}],
-  2:[{s:"intro",t:"09:00",k:"سكشن"},{s:"math1",t:"11:00",k:"محاضرة"},{s:"physics",t:"13:00",k:"محاضرة"}],
+  2:[{s:"intro",t:"09:00",k:"سكشن"},{s:"math1",t:"11:00",k:"محاضرة"}],
   3:[{s:"intro",t:"09:00",k:"محاضرة"},{s:"intro",t:"11:00",k:"سكشن"}],
   4:[],5:[],6:[]
 };
@@ -929,7 +927,6 @@ function home(){
    +'</div>'
    +'<div class="navg two">'
    +'<a class="navcard" href="courses/"><img class="nimg" src="images/courses-btn.png" alt="كورسات"><b>كورسات</b><small>شرح فيديو + اختبارات</small></a>'
-   +'<a class="navcard" href="courses/#/uni"><img class="nimg" src="courses/media/uni/uni-logo.webp" alt="كورسات الكلية"><b>كورسات الكلية</b><small>مواد الجامعة — أشباه الموصلات</small></a>'
    +'</div>';
   h+='<div class="card"><h2>'+IC.check+'الصلوات <span class="h2sub"><span dir="ltr">'+ar(done)+' / '+ar(PRAYERS.length)+'</span></span></h2><div class="prays">';
   PRAYERS.forEach(function(x){
