@@ -499,6 +499,7 @@ body.nohead main{padding-top:14px}
 .mcqo{direction:ltr;unicode-bidi:isolate;text-align:right}
 .mcqqt{font-size:13.5px;font-weight:600;display:flex;gap:6px;align-items:flex-start;line-height:1.5}
 </style>
+<link rel="stylesheet" href="music.css?v=1">
 </head>
 <body>
 <header>
@@ -518,6 +519,7 @@ body.nohead main{padding-top:14px}
 <script src="bank.js?v=1"></script>
 <script src="exams-q.js?v=1"></script>
 <script src="hatem.js?v=1"></script>
+<script src="music.js?v=1"></script>
 <script>window.addEventListener("load",function(){try{route()}catch(e){}});</script>
 <script>
 (function(){
@@ -927,6 +929,7 @@ function home(){
    +'</div>'
    +'<div class="navg two">'
    +'<a class="navcard" href="courses/"><img class="nimg" src="images/courses-btn.png" alt="كورسات"><b>كورسات</b><small>شرح فيديو + اختبارات</small></a>'
+   +'<a class="navcard" href="#/courses"><img class="nimg" src="media/semi/logo.png" alt="كورسات الكلية" style="padding:16%;box-sizing:border-box"><b>كورسات الكلية</b><small>محاضرات موادك بالشرح والاختبار</small></a>'
    +'</div>';
   h+='<div class="card"><h2>'+IC.check+'الصلوات <span class="h2sub"><span dir="ltr">'+ar(done)+' / '+ar(PRAYERS.length)+'</span></span></h2><div class="prays">';
   PRAYERS.forEach(function(x){
@@ -2024,6 +2027,8 @@ function sbQuiz(sid,l,count,kind){
 
 function route(){
   document.body.classList.remove("nohead");
+  document.body.classList.remove("ma-mode");
+  var _mp=document.querySelector(".maplayer");if(_mp)_mp.remove();
   var p=(location.hash||"#/").replace(/^#\/?/,"").split("/");
   document.body.classList.toggle("bare",p[0]==="s");
   window.scrollTo(0,0);
@@ -2035,6 +2040,8 @@ function route(){
   else if(p[0]==="bank"&&typeof bankPage==="function")bankPage();
   else if(p[0]==="series")seriesPage();
   else if(p[0]==="hatem"){if(window.hatemPage)window.hatemPage();else home()}
+  else if(p[0]==="courses"&&window.MA)window.MA.coursesPage();
+  else if(p[0]==="c"&&p[1]&&window.MA){if(p[2])window.MA.lecturePage(p[1],p[2]);else window.MA.coursePage(p[1])}
   else home();
 }
 window.addEventListener("hashchange",route);route();
