@@ -230,3 +230,9 @@ body.ma-mode{--lime:#b6e23a;--mut:#9aa29a;--card:#14161a;--card2:#1b1e23;--line:
 .malight .maico:hover{background:#eef1e8;color:#16210a}
 .malight .maico.fav.on{color:#7aa716}
 @media(max-width:760px){.malight .malist{grid-template-columns:1fr}}
+
+
+/* home nav button: the college image IS the button */
+.navcard.collegebtn{padding:0;border:0;background:none;box-shadow:none;border-radius:22px;overflow:hidden;gap:0}
+.navcard.collegebtn img{display:block;width:100%;height:auto;border-radius:22px;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.navcard.collegebtn:active{transform:translateY(1px) scale(.995)}
