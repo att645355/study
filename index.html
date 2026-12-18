@@ -769,7 +769,7 @@ function loadMatches(){
   }).catch(function(){});
 }
 var WEEK={
-  0:[{s:"discrete",t:"09:00",k:"محاضرة"},{s:"report",t:"11:00",k:"محاضرة"},{s:"creative",t:"13:00",k:"محاضرة"}],
+  0:[{s:"discrete",t:"09:00",k:"محاضرة"},{s:"creative",t:"13:00",k:"محاضرة"}],
   1:[{s:"discrete",t:"09:00",k:"سكشن"},{s:"discrete",t:"11:00",k:"سكشن"},{s:"discrete",t:"13:00",k:"سكشن"}],
   2:[{s:"intro",t:"09:00",k:"سكشن"},{s:"math1",t:"11:00",k:"محاضرة"}],
   3:[{s:"intro",t:"09:00",k:"محاضرة"},{s:"intro",t:"11:00",k:"سكشن"}],
@@ -975,7 +975,7 @@ function subject(sid){
   var h='<h2 class="pt">'+esc(s.ar)+' <span dir="ltr" style="color:var(--mut);font-size:14px;font-weight:400">'+esc(s.title)+'</span></h2>';
   if(freeNow())h+='<div class="nt" style="margin:0 0 12px;font-size:13px">كل المحاضرات مفتوحة مؤقتًا لحد الأربع ٩ ديسمبر ١١:٥٩ بالليل.</div>';
   var sTot=subsTotal(s.id);
-  if(s.id==='math0'||s.id==='report'){
+  if(s.id==='math0'){
     var lTot=s.lectures.length, lDn=s.lectures.filter(function(l){return passed(s.id,l.id)}).length;
     h+='<div class="subprog"><div class="subbar"><i style="width:'+Math.round(lDn/lTot*100)+'%"></i></div><div class="subcount">خلصت '+ar(lDn)+' من '+ar(lTot)+' محاضرة</div></div>';
     sTot=0;
@@ -1633,7 +1633,7 @@ function quiz(s,i){
   var next=s.lectures[i+1];
   function nextBtn(){return next?'<button class="btn" onclick="location.hash=\'#/s/'+s.id+'/'+next.id+'\'">المحاضرة الجاية</button>':'<button class="btn" onclick="location.hash=\'#/s/'+s.id+'\'">رجوع للمحاضرات</button>'}
   if(!lectureReady(l)){el.innerHTML=box('<div class="ph">الامتحان هيتضاف مع محتوى المحاضرة. المحاضرة الجاية بتفتح بعد ما تنجح فيه.</div>');return}
-  var Q=l.quiz.questions,pass=l.quiz.pass||70,free=(s.id==='math0'||s.id==='report');
+  var Q=l.quiz.questions,pass=l.quiz.pass||70,free=(s.id==='math0');
   var isD=(s.id==='discrete');
   if(isD){Q=Q.slice(0,2);pass=0}
   if(passed(s.id,l.id)){el.innerHTML=box('<div class="res p"><b>نجحت</b>خلصت امتحان المحاضرة دي</div>'+nextBtn()+'<button class="btn sec2" id="rt">اعمل الامتحان تاني</button>');document.getElementById("rt").onclick=function(){start()};return}

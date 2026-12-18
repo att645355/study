@@ -651,9 +651,6 @@ const COURSES = {
   tr: {id:"tr", title:"التداول من الصفر · مستوى ١", desc:"من أول فكرة في السوق لحد إدارة المخاطر، بأمثلة من حياتك اليومية (سوق الخضار، الميكروباص، سعر الموبايل). تعليم بس، مفيش نصايح مالية ولا وعود ربح.",
        cover:"media/tr/cover.jpg", logo:"media/tr/logo.png", views:"—",
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
-  tr2: {id:"tr2", title:"التداول من الصفر · مستوى ٢", desc:"المستوى التاني: الأوامر والتنفيذ، بنية السوق، المناطق، المؤشرات، الجلسات والأخبار، خطة التداول، ورياضيات الحجم. تعليم بس — مفيش نصايح مالية ولا وعود ربح.",
-       cover:"media/tr2/cover.jpg", logo:"media/tr2/logo.png", views:"—", prewatched:[7], completed:true,
-       terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
   trp: {id:"trp", title:"إزاي بيشتغل تطبيق التداول من جوه", desc:"وحدة من كورس التداول: مين مين في المنظومة، رحلة الأوردر، المنصة بتكسب منين، بروكر حقيقي ولا CFD، شغل المالك، ومخاطر ومصايد. تعليم بس — مش نصيحة استثمارية.",
        cover:"media/trp/cover.jpg", logo:"media/trp/logo.png", views:"—",
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
@@ -781,8 +778,8 @@ function applyCourseData(id, j){
   const h=location.hash||'#/';
   if(h.startsWith('#/'+id) || h==='#/' || h==='') render();
 }
-const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',cy3:'cyber3',cy4:'cyber4',cy5:'cyber5',cap:'captain',tr:'tr',tr2:'tr2',trp:'trp',es:'spanish',dh:'domain'};
-['en','cy','cy2','cy3','cy4','cy5','cap','tr','tr2','trp','es','dh'].forEach(id=>{
+const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',cy3:'cyber3',cy4:'cyber4',cy5:'cyber5',cap:'captain',tr:'tr',trp:'trp',es:'spanish',dh:'domain'};
+['en','cy','cy2','cy3','cy4','cy5','cap','tr','trp','es','dh'].forEach(id=>{
   fetch('content/'+CONTENT_FILE[id]+'-l1.json?v='+BUILD,{cache:'no-store'})
     .then(r=>r.ok?r.json():null).then(j=>{ if(j) applyCourseData(id,j); }).catch(()=>{});
 });
@@ -1043,7 +1040,7 @@ function course(sel){
   sel=Math.min(Math.max(sel||1,1),LS.length);
   if(CUR.id==="db" && CUR.ready){ renderUnified(sel); return; }
   /* كورسات التداول الداخلية والمستوى ٢ بنفس شكل تبويبات السايبر */
-  const TABROW = /^cy/.test(CUR.id) || !!CUR.uni || CUR.id==="trp" || CUR.id==="tr2";
+  const TABROW = /^cy/.test(CUR.id) || !!CUR.uni || CUR.id==="trp";
   const L=LS.find(x=>x.n===sel), st=lstate(L.n), p=prog(), nx=nextLesson();
   const fav=!!cstate().fav;
   const wl=(CUR.termsByLesson&&CUR.termsByLesson[L.n])||[];
