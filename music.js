@@ -19,7 +19,7 @@ var DATA={
           n:1,
           t:"Chapter 1 · Basic Concepts",
           d:"المفاهيم الأساسية · ملف المحاضرة",
-          dur:"",
+          dur:"88:51",
           pages:19,
           video:"",
           poster:"",
