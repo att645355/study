@@ -123,13 +123,13 @@ function coursePage(id){
             +'<button class="mabtn ghost'+(isFollow(c)?' on':'')+'" id="maFollow">'+I.heart+'<span>متابع</span></button>'
           +'</div>'
           +'<div class="maprog"><div class="maprogbar"><i style="width:'+pct+'%"></i></div><span>خلصت '+ar(dn)+' من '+ar(n)+'</span></div>'
-          +'<div class="machips">'+["الشرح","ملخص المحاضرة","أهم النقاط","ملفات المحاضرة","الاختبار"].map(function(x){return '<span class="machip">'+x+'</span>'}).join("")+'</div>'
+          +'<div class="machips">'+["الشرح","أهم الكلمات","ملخص المحاضرة","أهم النقاط","ملفات المحاضرة","الاختبار"].map(function(x){return '<span class="machip">'+x+'</span>'}).join("")+'</div>'
         +'</div>'
         +'<div class="cover"><img src="'+esc(c.logo)+'" alt="'+esc(c.name)+'"></div>'
       +'</div>'
       +'<div class="masec">المحاضرات <span>'+(n?ar(n):'')+'</span></div>';
   if(!n){
-    h+='<div class="maempty"><img src="'+esc(c.logo)+'" alt=""><b>المحتوى بيتجهز</b><p>أول ما تخلص المحاضرة الأولى هتلاقيها هنا: الشرح، الملخص، أهم النقاط، ملفات المحاضرة، والاختبار.</p></div>';
+    h+='<div class="maempty"><img src="'+esc(c.logo)+'" alt=""><b>المحتوى بيتجهز</b><p>أول ما تخلص المحاضرة الأولى هتلاقيها هنا: الشرح، أهم الكلمات، الملخص، أهم النقاط، ملفات المحاضرة، والاختبار.</p></div>';
   }else{
     h+='<div class="malist">';
     c.lectures.forEach(function(l){
