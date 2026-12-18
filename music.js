@@ -25,6 +25,17 @@ var DATA={
           poster:"",
           ready:false,
           content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]}}
+        },
+        {
+          n:2,
+          t:"Chapter 2 · Basic Laws",
+          d:"قانون أوم وكيرشوف والتوالي والتوازي · ملف المحاضرة",
+          dur:"",
+          pages:38,
+          video:"",
+          poster:"",
+          ready:false,
+          content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]}}
         }
       ]
     }
