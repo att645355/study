@@ -30,7 +30,7 @@ var DATA={
           n:2,
           t:"Chapter 2 · Basic Laws",
           d:"قانون أوم وكيرشوف والتوالي والتوازي · ملف المحاضرة",
-          dur:"46:28",
+          dur:"99:44",
           pages:37,
           video:"",
           poster:"",
