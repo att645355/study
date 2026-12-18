@@ -2026,6 +2026,13 @@ function sbQuiz(sid,l,count,kind){
 }
 
 function route(){
+  try{return _route()}catch(e){
+    try{console.error(e)}catch(_){}
+    var a=document.getElementById("app");
+    if(a)a.innerHTML='<div style="padding:28px 18px;text-align:center;color:#e8e8e8"><h2 style="margin:0 0 8px">حصلت مشكلة في الصفحة</h2><p style="color:#9aa093;margin:0 0 16px">اضغط إعادة تحميل، ولو كررت تاني قوللي.</p><button onclick="location.reload()" style="padding:12px 20px;border-radius:12px;border:0;background:#c6ff4a;color:#0b1005;font-weight:800">إعادة تحميل</button></div>';
+  }
+}
+function _route(){
   document.body.classList.remove("nohead");
   document.body.classList.remove("ma-mode");
   var _mp=document.querySelector(".maplayer");if(_mp)_mp.remove();

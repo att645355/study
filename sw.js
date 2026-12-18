@@ -1,4 +1,4 @@
-var V='v347';
+var V='v348';
 self.addEventListener('notificationclick',function(e){
   e.notification.close();
   var u=(e.notification.data&&e.notification.data.url)||'./';
@@ -29,6 +29,9 @@ self.addEventListener('fetch',function(e){
       var c2=await caches.open(V);
       var hit=await c2.match(req);
       if(hit)return hit;
+      var idx=await c2.match('./index.html')||await c2.match('./');
+      if(idx&&isDoc)return idx;
+      if(isDoc)return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="background:#0b0b0b;color:#e8e8e8;font-family:system-ui;padding:24px;text-align:center"><h2>النت فصل شوية</h2><p>افتح الصفحة تاني لما النت يرجع.</p><button onclick="location.reload()" style="padding:12px 20px;border-radius:12px;border:0;background:#c6ff4a;color:#0b1005;font-weight:800">إعادة تحميل</button>',{headers:{'Content-Type':'text/html; charset=utf-8'}});
       throw err;
     }
   })());
