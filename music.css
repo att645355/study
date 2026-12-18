@@ -237,3 +237,15 @@ body.ma-mode{--lime:#b6e23a;--mut:#9aa29a;--card:#14161a;--card2:#1b1e23;--line:
 .navcard.collegebtn{padding:0;border:0;background:none;box-shadow:none;border-radius:22px;overflow:hidden;gap:0}
 .navcard.collegebtn img{display:block;width:100%;height:auto;border-radius:22px;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .navcard.collegebtn:active{transform:translateY(1px) scale(.995)}
+
+/* ---------- أهم الكلمات ---------- */
+.mawords{display:grid;grid-template-columns:1fr;gap:8px;padding:2px}
+.maword{background:#ffffff0d;border:1px solid #ffffff14;border-radius:14px;padding:10px 12px}
+.mwtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mwen{font-size:15px;font-weight:800;color:#fff;direction:ltr;text-align:left;unicode-bidi:embed}
+.mwar{font-size:13.5px;color:#e6e8e2;margin-top:2px}
+.mwpr{font-size:12px;color:#9aa093;margin-top:3px}
+.mwsay{flex:none;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;background:var(--lime);color:#0b1005;display:flex;align-items:center;justify-content:center}
+.mwsay svg{width:16px;height:16px;fill:currentColor}
+.mwsay:active{transform:scale(.94)}
+@media(min-width:620px){.mawords{grid-template-columns:1fr 1fr}}

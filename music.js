@@ -71,7 +71,7 @@ function isFav(c){return !!FAV[c.id]}
 function isFollow(c){return !!FOL[c.id]}
 function isDone(c,l){return !!DONE[key(c,l)]}
 function doneCount(c){var n=0;c.lectures.forEach(function(l){if(isDone(c,l))n++});return n}
-function contentReady(l){return !!(l.content&&((l.content.sharh&&l.content.sharh.length)||l.content.summary||(l.content.points&&l.content.points.length)||(l.content.exam&&l.content.exam.qs&&l.content.exam.qs.length)))}
+function contentReady(l){return !!(l.content&&((l.content.sharh&&l.content.sharh.length)||l.content.summary||(l.content.points&&l.content.points.length)||(l.content.exam&&l.content.exam.qs&&l.content.exam.qs.length)||(l.content.words&&l.content.words.length)))}
 
 function thumb(c,size){
   return '<div class="mathumb"><img src="'+esc(c.logo)+'" alt=""></div>';
@@ -164,13 +164,13 @@ function coursePage(id){
 
 /* ---------- lecture page ---------- */
 var TAB=0;
-var TABS=["الشرح","ملخص المحاضرة","أهم النقاط","ملفات المحاضرة","الاختبار"];
+var TABS=["الشرح","أهم الكلمات","ملخص المحاضرة","أهم النقاط","ملفات المحاضرة","الاختبار"];
 
 function lecturePage(cid,n){
   var c=courseById(cid);
   if(!c){location.hash="#/courses";return}
   var q=String(n).split("?")[1]||"", tn=String(n).split("?")[0], startTab=0;
-  q.split("&").forEach(function(kv){var a=kv.split("=");if(a[0]==="tab")startTab=Math.max(0,Math.min(4,+a[1]||0))});
+  q.split("&").forEach(function(kv){var a=kv.split("=");if(a[0]==="tab")startTab=Math.max(0,Math.min(TABS.length-1,+a[1]||0))});
   n=tn;
   var l=null;
   c.lectures.forEach(function(x){if(String(x.n)===String(n))l=x});
@@ -234,7 +234,7 @@ function lecturePage(cid,n){
   }
 
   /* المحتوى: بيتحمّل من ملف المحاضرة لو موجود */
-  var hasContent=!!(l.content&&((l.content.sharh&&l.content.sharh.length)||l.content.summary||(l.content.points&&l.content.points.length)||(l.content.files&&l.content.files.length)||(l.content.exam&&l.content.exam.qs&&l.content.exam.qs.length)));
+  var hasContent=!!(l.content&&((l.content.sharh&&l.content.sharh.length)||l.content.summary||(l.content.points&&l.content.points.length)||(l.content.files&&l.content.files.length)||(l.content.exam&&l.content.exam.qs&&l.content.exam.qs.length)||(l.content.words&&l.content.words.length)));
   if(!hasContent){
     fetch('media/semi/l'+l.n+'.json',{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
       if(!d)return;
@@ -265,17 +265,29 @@ function paneHTML(c,l,i){
     }).join("");
   }
   if(i===1){
+    var w=ct.words||[];
+    if(!w.length)return emptyBlock(c,"أهم الكلمات");
+    return '<div class="mawords">'+w.map(function(x,k){
+      return '<div class="maword">'
+        +'<div class="mwtop"><b class="mwen">'+esc(x.w)+'</b>'
+        +'<button class="mwsay" data-say="'+esc(x.w)+'" aria-label="اسمع النطق">'+I.play+'</button></div>'
+        +'<div class="mwar">'+esc(x.ar||"")+'</div>'
+        +(x.pr?'<div class="mwpr">'+esc(x.pr)+'</div>':'')
+        +'</div>';
+    }).join('')+'</div>';
+  }
+  if(i===2){
     if(!ct.summary)return emptyBlock(c,"ملخص المحاضرة");
     return '<div class="macard">'+ct.summary+'</div>';
   }
-  if(i===2){
+  if(i===3){
     var p=ct.points||[];
     if(!p.length)return emptyBlock(c,"أهم النقاط");
     return '<ul class="mapoints">'+p.map(function(x,k){
       return '<li><span class="mk">'+ar(k+1)+'</span><span>'+x+'</span></li>';
     }).join("")+'</ul>';
   }
-  if(i===3){
+  if(i===4){
     var f=ct.files||[];
     if(!f.length)return emptyBlock(c,"ملفات المحاضرة");
     return '<div class="mafiles">'+f.map(function(x){
@@ -301,7 +313,22 @@ function paneHTML(c,l,i){
 }
 
 /* ---------- exam + favorites wiring ---------- */
+function speakWord(t){
+  try{
+    if(!window.speechSynthesis)return;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(String(t).replace(/\s*\(.*?\)/g,""));
+    u.lang="en-US";u.rate=0.9;
+    var vs=window.speechSynthesis.getVoices()||[];
+    for(var i=0;i<vs.length;i++){if(/en[-_]US/i.test(vs[i].lang)&&/Google|Samantha|Microsoft|Natural/i.test(vs[i].name)){u.voice=vs[i];break}}
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
 function wire(){
+  document.querySelectorAll("[data-say]").forEach(function(b){
+    b.onclick=function(e){e.stopPropagation();speakWord(b.getAttribute("data-say"));};
+  });
   document.querySelectorAll("[data-fav]").forEach(function(b){
     b.onclick=function(e){e.stopPropagation();
       var id=b.getAttribute("data-fav");
