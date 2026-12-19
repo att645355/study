@@ -36,6 +36,17 @@ var DATA={
           poster:"",
           ready:false,
           content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]}}
+        },
+        {
+          n:3,
+          t:"Chapter 3 · Methods of Analysis",
+          d:"التحليل بالعُقد ومصادر الجهد ودوائر الترانزستور · ملف المحاضرة",
+          dur:"45:15",
+          pages:18,
+          video:"",
+          poster:"",
+          ready:false,
+          content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]}}
         }
       ]
     }
