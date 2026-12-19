@@ -21,8 +21,8 @@ var DATA={
           d:"المفاهيم الأساسية · ملف المحاضرة",
           dur:"88:51",
           pages:19,
-          video:"",
-          poster:"",
+          video:"https://github.com/att645355/study/releases/download/media-v2/assets__semi__l1.mp4",
+          poster:"media/semi/l1-poster.jpg",
           ready:false,
           content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]}}
         },
@@ -32,8 +32,8 @@ var DATA={
           d:"قانون أوم وكيرشوف والتوالي والتوازي · ملف المحاضرة",
           dur:"99:44",
           pages:37,
-          video:"",
-          poster:"",
+          video:"https://github.com/att645355/study/releases/download/media-v2/assets__semi__l2.mp4",
+          poster:"media/semi/l2-poster.jpg",
           ready:false,
           content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]}}
         },
@@ -43,8 +43,8 @@ var DATA={
           d:"التحليل بالعُقد ومصادر الجهد ودوائر الترانزستور · ملف المحاضرة",
           dur:"45:15",
           pages:18,
-          video:"",
-          poster:"",
+          video:"https://github.com/att645355/study/releases/download/media-v2/assets__semi__l3.mp4",
+          poster:"media/semi/l3-poster.jpg",
           ready:false,
           content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]}}
         }
