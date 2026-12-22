@@ -17,6 +17,16 @@ var DATA={
       desc:"مادة أشباه الموصلات — الشرح من ملف المحاضرة نفسه: بنمشي على كل جزء، نقراه ونترجمه ونشرحه، وفي الآخر ملخص وأهم نقاط واختبار على شكل الامتحان.",
       lectures:[
         {
+          n:0,
+          t:"الأساسيات · قبل ما نبدأ",
+          d:"الوحدات والرموز والتفاضل — اللي المفروض تعرفه قبل المحاضرات",
+          dur:"21:45",
+          video:"https://github.com/att645355/study/releases/download/media-v3/assets__semi__l0_basics_1080.mp4",
+          poster:"media/semi/l0-poster.jpg",
+          ready:false,
+          content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]}}
+        },
+        {
           n:1,
           t:"Chapter 1 · Basic Concepts",
           d:"المفاهيم الأساسية · ملف المحاضرة",
