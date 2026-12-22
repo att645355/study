@@ -251,7 +251,7 @@ body.ma-mode{--lime:#b6e23a;--mut:#9aa29a;--card:#14161a;--card2:#1b1e23;--line:
 @media(min-width:620px){.mawords{grid-template-columns:1fr 1fr}}
 
 /* ===== 2026-12-22: light theme for the whole college area (matches the site) ===== */
-body.ma-mode{background:#f4f4f7;color:#14170f;--lime:#5f9f00;--mut:#7b8172;--card:#fff;--card2:#f6f8f1;--line:#e4e8dc}
+body.ma-mode{background:#f4f4f7;color:#14170f;--lime:#477400;--mut:#5f6659;--card:#fff;--card2:#f6f8f1;--line:#e4e8dc}
 .ma{background:#f4f4f7}
 .matop{background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;padding:10px 14px 0}
 .macircle{background:#fff;border:1px solid #e2e6da;color:#14170f}
@@ -262,7 +262,7 @@ body.ma-mode{background:#f4f4f7;color:#14170f;--lime:#5f9f00;--mut:#7b8172;--car
 .mabtn.primary:hover{background:#8ed400}
 .mabtn.ghost{background:#fff;color:#14170f;border:1px solid #e2e6da}
 .mabtn.ghost:hover{background:#f2f4ec}
-.mabtn.ghost.on{color:#5f9f00;border-color:#b6d97a;background:#f2f8e6}
+.mabtn.ghost.on{color:#477400;border-color:#b6d97a;background:#f2f8e6}
 .mabtn.ghost.on svg{fill:currentColor}
 .maprogbar{background:#e4e8dc}
 .maprogbar i{background:#7fc400}
@@ -275,7 +275,7 @@ body.ma-mode{background:#f4f4f7;color:#14170f;--lime:#5f9f00;--mut:#7b8172;--car
 .marowtxt small{color:#6c7566}
 .maico{color:#7b8474}
 .maico:hover{background:#eef1e8;color:#14170f}
-.maico.fav.on{color:#5f9f00}
+.maico.fav.on{color:#477400}
 .marow.done .marowtxt b{color:#5b6455}
 .marow.done .mathumb .num{background:#dfe8cf;color:#4a5a20}
 .maempty{background:#fff;border:1px solid #e6e9e0}
@@ -291,12 +291,12 @@ body.ma-mode{background:#f4f4f7;color:#14170f;--lime:#5f9f00;--mut:#7b8172;--car
 .blk .men{color:#14170f}
 .blk .mtr{color:#4a5240;border-inline-start-color:#dfe4d6}
 .blk .mwhy{color:#26301c}
-.blk .mwhy b{color:#5f9f00}
-.macard h3{color:#5f9f00}
+.blk .mwhy b{color:#477400}
+.macard h3{color:#477400}
 .mapoints li .mk{background:#eaf3d8;color:#4a7a00}
 .mafile:hover{background:#f7f9f2}
-.mafile .fic{background:#f0f4e8;color:#5f9f00}
-.maq .qn{color:#5f9f00}
+.mafile .fic{background:#f0f4e8;color:#477400}
+.maq .qn{color:#477400}
 .maq .qt{color:#14170f}
 .maq .qta{color:#6c7566}
 .maopt{background:#fafbf7;border:1px solid #e2e6da;color:#26301c}
@@ -314,10 +314,41 @@ body.ma-mode{background:#f4f4f7;color:#14170f;--lime:#5f9f00;--mut:#7b8172;--car
 .masheet button:hover{background:#f2f4ec}
 .masheet button svg{color:#7b8174}
 .masheet .cancel{color:#7b8174;border-top-color:#e4e8dc}
-.mahow b{color:#5f9f00}
+.mahow b{color:#477400}
 .mahow span{color:#4a5240}
 .mahero .cover img,.mathumb img,.maplayer .pthumb img,.maempty img{filter:invert(1) contrast(.9)}
 /* specificity fix: .malight rules were beating the light overrides */
 body.ma-mode .matop,.malight .matop{background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
 body.ma-mode .mathumb,.malight .mathumb{background:linear-gradient(150deg,#eef3e4,#e2e8d6);box-shadow:inset 0 0 0 1px #00000012}
 body.ma-mode .marow,.malight .marow{background:#fff;border:1px solid #e6e9e0}
+/* words tab + remaining dark leftovers on light */
+.mawords{gap:8px}
+.maword{background:#fff;border:1px solid #e6e9e0;border-radius:14px;padding:12px 14px}
+.mwtop{gap:10px}
+.mwen{color:#14170f;font-size:15.5px}
+.mwar{color:#4a5240;font-size:13.5px}
+.mwpr{color:#7b8172;font-size:12px}
+.mwsay{background:#7fc400;color:#0b1005}
+.mwsay:active{transform:scale(.94)}
+.maopt .ota{color:#6c7566}
+.malecmeta .dotsep{background:#c9d0bf}
+.maplayer .ptxt b{color:#14170f}
+.maplayer .ptxt small{color:#6c7566}
+.ma{background:#f4f4f7;padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
+.mapane{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+
+/* contrast pass: no low-contrast text on light pages */
+.matab.on{background:#7fc400;border-color:#7fc400;color:#14170f}
+.malecmeta span{color:#5f6659}
+.malecSub{color:#5b6255}
+.mwpr{color:#636a5b}
+.maq .qn{color:#477400}
+.maq b{color:#477400}
+.maopt .ol{color:#5f6659}
+.maopt .ota{color:#5f6659}
+.mapoints li .mk{color:#427000}
+
+/* dark-theme leftovers on light pages */
+.mabtn.primary{background:#7fc400;border-color:#7fc400;color:#0b1005}
+.mafile small{color:#5f6659}
+.matab.on{box-shadow:none}
