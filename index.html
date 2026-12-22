@@ -588,15 +588,15 @@ body.home main{padding-top:0}
 .sky-bg.day .stars{opacity:0}
 .sky-bg .clouds{background:radial-gradient(58% 38% at 18% 26%,rgba(120,140,225,.30),transparent 70%),radial-gradient(52% 34% at 82% 50%,rgba(146,124,224,.22),transparent 72%),radial-gradient(72% 46% at 46% 86%,rgba(84,104,196,.32),transparent 76%);filter:blur(18px);animation:drift 28s ease-in-out infinite alternate}
 .sky-bg.day .clouds{background:radial-gradient(58% 38% at 18% 26%,rgba(255,255,255,.55),transparent 70%),radial-gradient(52% 34% at 82% 50%,rgba(255,255,255,.42),transparent 72%),radial-gradient(72% 46% at 46% 86%,rgba(255,255,255,.5),transparent 76%)}
-.sky-bg .sun{inset:auto;right:-10px;top:20px;width:122px;height:122px;border-radius:50%;background:radial-gradient(circle at 50% 46%,#fffef9 0%,#fff7d6 20%,#ffe6a3 44%,#ffcb6d 68%,#ffa63f 86%,rgba(255,166,63,0) 100%);box-shadow:0 0 64px 14px rgba(255,196,105,.26);opacity:0;transition:opacity .9s ease}
+.sky-bg .sun{inset:auto;right:24px;top:76px;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 50% 46%,#fffef9 0%,#fff7d6 20%,#ffe6a3 44%,#ffcb6d 68%,#ffa63f 86%,rgba(255,166,63,0) 100%);box-shadow:0 0 64px 14px rgba(255,196,105,.26);opacity:0;transition:opacity .9s ease}
 .sky-bg.day .sun{opacity:.85;animation:sunbreathe 9s ease-in-out infinite}
-.sky-bg .moon{position:absolute;inset:auto;left:24px;top:50px;width:84px;height:84px;display:block;opacity:0;transition:opacity .9s ease;filter:drop-shadow(0 0 14px rgba(198,212,255,.22))}
+.sky-bg .moon{position:absolute;inset:auto;left:34px;top:96px;width:84px;height:84px;display:block;opacity:0;transition:opacity .9s ease;filter:drop-shadow(0 0 14px rgba(198,212,255,.22))}
 .sky-bg.night .moon{opacity:.75;animation:moonbreathe 11s ease-in-out infinite}
 @keyframes sunbreathe{0%,100%{transform:scale(1);opacity:.86}50%{transform:scale(1.04);opacity:1}}
 @keyframes moonbreathe{0%,100%{opacity:.82}50%{opacity:1}}
 .homewrap{position:relative;z-index:1;padding:0}
 .hero-in{position:relative;z-index:2;min-height:calc(100vh - 100px);min-height:calc(100dvh - 100px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 20px 40px;text-align:center;color:#fff;text-shadow:0 2px 22px rgba(3,6,20,.5)}
-.hero-in .hclock{font-size:clamp(66px,30vw,148px);line-height:.88;font-weight:100;letter-spacing:-2px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;color:#fff;display:flex;align-items:flex-start;justify-content:center;gap:4px;max-width:100%;text-shadow:0 6px 44px rgba(3,6,20,.42)}
+.hero-in .hclock{font-size:clamp(62px,26vw,126px);line-height:.88;font-weight:100;letter-spacing:-2px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;color:#fff;display:flex;align-items:flex-start;justify-content:center;gap:4px;max-width:100%;text-shadow:0 6px 44px rgba(3,6,20,.42)}
 .hero-in .hclock small{font-size:.22em;font-weight:300;letter-spacing:0;opacity:.62;margin-top:.34em;direction:rtl;unicode-bidi:isolate}
 .hero-in .hdate{font-size:14px;opacity:.92;margin-top:22px}
 .hero-in .hhij{font-size:12px;opacity:.62;margin-top:4px}
@@ -609,9 +609,9 @@ body.home main{padding-top:0}
 .homewrap .nrow{background:rgba(255,255,255,.94);border-color:rgba(255,255,255,.55)}
 @media(prefers-reduced-motion:reduce){.sky-bg .stars,.sky-bg .clouds,.sky-bg .sun,.sky-bg .moon{animation:none}}
 
-.skyhit{position:absolute;border:0;background:transparent;padding:0;z-index:4;-webkit-tap-highlight-color:transparent;cursor:pointer}
-#hitmoon{left:16px;top:42px;width:100px;height:100px;border-radius:50%}
-#hitsun{right:-8px;top:12px;width:140px;height:140px;border-radius:50%}
+.skyhit{position:fixed;border:0;background:transparent;padding:0;z-index:4;-webkit-tap-highlight-color:transparent;cursor:pointer}
+#hitmoon{left:26px;top:88px;width:100px;height:100px;border-radius:50%}
+#hitsun{right:16px;top:68px;width:134px;height:134px;border-radius:50%}
 .sksheet-wrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
 .sksheet-back{position:absolute;inset:0;background:rgba(3,5,12,.58);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;transition:opacity .25s}
 .sksheet{position:relative;width:100%;max-width:470px;background:linear-gradient(180deg,#151926,#0a0d16);color:#fff;border-radius:26px 26px 0 0;padding:26px 16px 26px;box-shadow:0 -14px 46px rgba(0,0,0,.55);transform:translateY(34px);opacity:0;transition:transform .3s cubic-bezier(.2,.85,.2,1),opacity .3s;max-height:92vh;overflow-y:auto}
@@ -2509,7 +2509,6 @@ function funPage(){
   var h='<div class="sec" style="margin-top:6px">المباريات</div>'
    +'<div id="matchwrap"><div id="mt"></div></div>'
    +'<div id="mEmpty" style="margin:2px 4px 12px;font-size:13.5px;color:var(--mut)">مفيش مباريات النهارده.</div>';
-  h+=seriesCard();
   app.innerHTML=h;loadMatches();
 }
 function notifItems(){
@@ -2569,7 +2568,7 @@ function _route(){
   else if(p[0]==="m0")m0Page(p[1]);
   else if(p[0]==="exam")examPage(p[1]);
   else if(p[0]==="bank"&&typeof bankPage==="function")bankPage();
-  else if(p[0]==="series")seriesPage(p[1]);
+  else if(p[0]==="series"){location.hash="#/fun";return}
   else if(p[0]==="fun")funPage();
   else if(p[0]==="notifs")notifsPage();
   else if(p[0]==="deen")deenPage();
@@ -2756,11 +2755,7 @@ window.addEventListener("hashchange",route);route();
 Promise.all([planLoad(),progLoad(),epiLoad()]).then(function(){
   migrateIntro();
   var hs=location.hash||"";
-  if(hs.indexOf("#/series")===0)seriesPage((hs.split("/")[2]||""));
-  else{
-    var _dc=document.getElementById("daycards");if(_dc)_dc.outerHTML=dayCards();
-    var _sc=document.getElementById("seriescard");if(_sc)_sc.outerHTML=seriesCard();
-  }
+  var _dc=document.getElementById("daycards");if(_dc)_dc.outerHTML=dayCards();
 });
 })();
 </script>
