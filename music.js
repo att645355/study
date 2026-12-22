@@ -31,10 +31,10 @@ var DATA={
           n:2,
           t:"Chapter 2 · Basic Laws",
           d:"قانون أوم وكيرشوف والتوالي والتوازي · ملف المحاضرة",
-          dur:"99:44",
+          dur:"90:37",
           pages:37,
-          video:"https://github.com/att645355/study/releases/download/media-v2/assets__semi__l2.mp4",
-          poster:"media/semi/l2-poster.jpg",
+          video:"https://github.com/att645355/study/releases/download/media-v3/assets__semi__l2_1080.mp4",
+          poster:"media/semi/l2-poster.jpg?v=2",
           ready:false,
           content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]}}
         },
