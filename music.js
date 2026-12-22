@@ -94,7 +94,7 @@ function coursesPage(){
   document.title="الكورسات";
   var h='<div class="ma malight"><div class="matop">'
     +'<button class="macircle" onclick="location.hash=\'#/\'">'+I.back+'</button>'
-    +'<div class="matitle"><b>الكورسات</b><small>مكتبتك</small></div></div>'
+    +'</div>'
     +'<div class="mawrap"><div class="masec">كورسات الكلية <span>'+ar(DATA.courses.length)+'</span></div><div class="malist">';
   DATA.courses.forEach(function(c){
     var n=c.lectures.length, dn=doneCount(c);
@@ -122,7 +122,7 @@ function coursePage(id){
   c.lectures.forEach(function(l){if(!resume&&!isDone(c,l))resume=l});
   var h='<div class="ma"><div class="matop">'
     +'<button class="macircle" onclick="location.hash=\'#/courses\'">'+I.back+'</button>'
-    +'<div class="matitle"><b>'+esc(c.name)+'</b><small>'+esc(c.tag)+' · '+(n?ar(n)+' محاضرة':'المحتوى بيتجهز')+'</small></div></div>'
+    +'</div>'
     +'<div class="mawrap">'
       +'<div class="mahero">'
         +'<div class="txt">'
@@ -197,7 +197,6 @@ function lecturePage(cid,n){
 
   var h='<div class="ma"><div class="matop">'
     +'<button class="macircle" onclick="location.hash=\'#/c/'+c.id+'\'">'+I.back+'</button>'
-    +'<div class="matitle"><b>'+esc(l.t)+'</b><small>'+esc(c.name)+' · محاضرة '+ar(l.n)+'</small></div>'
     +'<button class="macircle" data-favlec="'+key(c,l)+'" id="maTopFav" aria-label="مفضلة">'+I.heart+'</button>'
     +'</div><div class="mawrap narrow">'
     +'<div class="mavideo">';

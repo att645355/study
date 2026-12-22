@@ -19,8 +19,8 @@
 :root{--m:#5f9f00;--d:#14170f;--g:#f4f4f7;--ok:#16a34a;--bad:#dc2626;--mut:#7b8172}
 *{box-sizing:border-box;font-family:system-ui,Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--g);color:var(--d);line-height:1.7}
-header{background:#0b0b0b;color:#fff;border-bottom:2px solid #7fc400;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
-header h1{margin:0;font-size:21px;flex:1;cursor:pointer;display:flex;align-items:center;gap:8px;color:#b6e23a}
+header{background:#fff;color:var(--d);border-bottom:1px solid #e4e8dc;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:21px;flex:1;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--m)}
 header h1 svg{width:30px;height:30px}
 header h1 svg.hic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
 .hb{background:#ffffff1f;color:#fff;border:0;border-radius:50%;width:38px;height:38px;display:none;align-items:center;justify-content:center;cursor:pointer}
@@ -295,11 +295,11 @@ table.tb td.l{direction:ltr;text-align:left}
 .pray .pk svg{width:12px;height:12px;fill:currentColor}
 .h2sub{font-size:12px;color:#888;font-weight:400;margin-inline-start:8px}
 body.nohead header{display:none}
-body.bare header{background:transparent;border:0;box-shadow:none;padding:10px 10px 0;position:static}
-body.bare header h1{display:none}
+body.inner header{background:transparent;border:0;box-shadow:none;padding:10px 10px 0;position:static}
+body.inner header h1{display:none}
 body.ma-mode header{display:none}
-body.bare .hb{background:#eef3e4;color:#2f5200;border:1px solid #dfe5d2}
-body.bare main{padding-top:4px}
+body.inner .hb{background:#eef3e4;color:#2f5200;border:1px solid #dfe5d2}
+body.inner main{padding-top:4px}
 .q2{padding:12px 0;border-top:1px solid #eef0ea}
 .q2:first-of-type{border-top:0;padding-top:2px}
 .q2q{margin:0 0 8px;font-size:15px;font-weight:600;line-height:1.8}
@@ -523,12 +523,12 @@ body.bare .tabbar{display:none}
 @media(min-width:760px){.tabbar .tb{max-width:520px}}
 @media(prefers-reduced-motion:reduce){.tb a{transition:none}}
 </style>
-<link rel="stylesheet" href="music.css?v=4">
+<link rel="stylesheet" href="music.css?v=7">
 </head>
 <body>
 <header>
   <button class="hb" id="back" aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-  <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#b6e23a" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
+  <h1 onclick="location.hash='#/'"><svg viewBox="0 0 64 64"><path d="M10 14c7-3 15-1 22 4v32c-7-5-15-7-22-4zM54 14c-7-3-15-1-22 4v32c7-5 15-7 22-4z" fill="none" stroke="#7fc400" stroke-width="4" stroke-linejoin="round"/></svg>دراسة</h1>
 </header>
 <main id="app"></main>
 <script src="data.js?v=347"></script>
@@ -947,7 +947,7 @@ function seriesPage(){
   app.innerHTML=h;
 }
 function home(){
-  setBack(null);document.title="دراسة";document.body.classList.add("nohead");
+  setBack(null);document.title="دراسة";
   var pr=prayState(), done=PRAYERS.filter(function(x){return pr[x]}).length;
   var h='<div class="card"><h2>'+IC.check+'الصلوات <span class="h2sub"><span dir="ltr">'+ar(done)+' / '+ar(PRAYERS.length)+'</span></span></h2><div class="prays">';
   PRAYERS.forEach(function(x){
@@ -2043,7 +2043,7 @@ function sbQuiz(sid,l,count,kind){
 }
 
 function route(){
-  try{var _r=_route();tabbarSync();return _r}catch(e){
+  try{var _r=_route();document.body.classList.toggle("inner",!isHomeRoute());tabbarSync();return _r}catch(e){
     try{console.error(e)}catch(_){}
     var a=document.getElementById("app");
     if(a)a.innerHTML='<div style="padding:28px 18px;text-align:center;color:#e8e8e8"><h2 style="margin:0 0 8px">حصلت مشكلة في الصفحة</h2><p style="color:#9aa093;margin:0 0 16px">اضغط إعادة تحميل، ولو كررت تاني قوللي.</p><button onclick="location.reload()" style="padding:12px 20px;border-radius:12px;border:0;background:#c6ff4a;color:#0b1005;font-weight:800">إعادة تحميل</button></div>';
@@ -2090,6 +2090,7 @@ function headSync(){
   else if(hs.indexOf("#/notifs")===0)h.innerHTML=TBI.notif.replace("<svg","<svg class=\"hic\"")+"إشعارات";
   else h.innerHTML=_hdef;
 }
+function isHomeRoute(){var h=(location.hash||"#/").replace(/^#\/?/,"").replace(/\/$/,"");return h===""}
 function tabbarSync(){
   headSync();
   if(!document.getElementById("tb")){document.body.insertAdjacentHTML("beforeend",tabbarHTML())}
@@ -2130,8 +2131,6 @@ function notifsPage(){
     h+='</div>';
   }
   h+='</div>';
-  h+='<div class="card"><h2>'+TBI.fun+'مباريات النهارده</h2><div id="matchwrap"><div id="mt"></div></div>'
-   +'<div id="mEmpty" style="margin:2px 4px 12px;font-size:13.5px;color:var(--mut)">مفيش مباريات النهارده.</div></div>';
   h+='<div class="card"><h2>'+IC.play+'المسلسل</h2><div class="nt" style="margin:0;font-size:13.5px" id="epNote">…</div></div>';
   app.innerHTML=h;
   loadMatches();
