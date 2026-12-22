@@ -440,9 +440,9 @@ body.ma-mode .mlaw .mlf,.malight .mlaw .mlf{background:#f4f8ea;border-color:#dfe
 .mvbigheart svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8}
 /* ===== tablet / desktop ===== */
 @media(min-width:760px){
-  body.ma-mode main{max-width:1020px}
-  .ma{max-width:1020px}
-  .mawrap{max-width:1000px;padding:0 22px}
+  body.ma-mode main{max-width:none;margin-inline:0}
+  .ma{max-width:none;margin-inline:auto}
+  .mawrap{max-width:1000px;margin-inline:auto;padding:0 22px}
   .malist,.malight .malist{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
   .mahero{grid-template-columns:1fr 300px;gap:30px}
   .matabs{justify-content:center}
