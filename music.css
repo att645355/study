@@ -287,7 +287,7 @@ body.ma-mode{background:#fff;color:#14170f;--lime:#477400;--mut:#5f6659;--card:#
 .matab{background:#fff;border:1px solid #e6e9e0;color:#4a5240}
 .matab:hover{background:#f2f4ec;color:#14170f}
 .matab.on{background:#7fc400;border-color:#7fc400;color:#fff}
-.blk,.macard,.mapoints li,.mafile,.maq,.mahow div{background:#fff;border:1px solid #e6e9e0;color:#26301c}
+.blk,.macard,.mapoints li,.mafile,.maq,.mahow div,.malaw{background:#fff;border:1px solid #e6e9e0;color:#26301c}
 .blk .men{color:#14170f}
 .blk .mtr{color:#4a5240;border-inline-start-color:#dfe4d6}
 .blk .mwhy{color:#26301c}
@@ -391,3 +391,17 @@ body.ma-mode .mathumb.plogo,.malight .mathumb.plogo,.malight .maplayer .pthumb.p
 /* KaTeX must stay LTR inside the RTL page (otherwise "n!" renders as "!n") */
 .katex,.katex-display{direction:ltr;unicode-bidi:isolate}
 .mf .katex-display{margin:0}
+
+/* laws (القوانين) */
+.malaws{display:flex;flex-direction:column;gap:12px}
+.malaw{background:#101208;border:1px solid #ffffff0d;border-radius:14px;padding:14px 15px}
+.mlawtop{display:flex;gap:10px;align-items:flex-start}
+.mlawtop .mlk{width:22px;height:22px;border-radius:50%;background:rgba(182,226,58,.14);color:var(--lime);font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:3px}
+.mlawtop b{font-size:14px;font-weight:800;color:#eef2e8;line-height:1.75}
+.mlaw .mlf{margin:9px 0 7px;padding:9px 10px;border-radius:11px;background:rgba(127,196,0,.07);border:1px solid rgba(127,196,0,.16);text-align:center;overflow-x:auto}
+.mlaw .mlf .katex-display{margin:0}
+.mlaw .mlar{font-size:13px;line-height:1.95;color:#a9b0a4}
+body.ma-mode .malaw,.malight .malaw{background:#fff;border:1px solid #e6e9e0}
+body.ma-mode .mlawtop b,.malight .mlawtop b{color:#16210a}
+body.ma-mode .mlaw .mlar,.malight .mlaw .mlar{color:#4a5240}
+body.ma-mode .mlaw .mlf,.malight .mlaw .mlf{background:#f4f8ea;border-color:#dfe8cc}

@@ -1,1 +1,211 @@
-{"sharh":[{"h":"المتجه إيه؟"},{"ar":"المتجه كمية ليها مقدار واتجاه، زي الإزاحة والسرعة والقوة. بنكتبه كزوج مرتّب $\\vec v=\\langle a,b\\rangle$ في المستوى، أو $\\langle a,b,c\\rangle$ في الفراغ. أول مركبة أفقية والتانية رأسية."},{"h":"الجمع والضرب في عدد"},{"ar":"الجمع مركبة بمركبة: $\\langle a,b\\rangle+\\langle c,d\\rangle=\\langle a+c,\\,b+d\\rangle$."},{"f":"k\\langle a,b\\rangle=\\langle ka,kb\\rangle"},{"ar":"الضرب في عدد موجب بيطوّل المتجه أو بيقصّره بنفس الاتجاه، والعدد السالب بيعكس الاتجاه."},{"h":"طول المتجه"},{"f":"\\lVert\\vec v\\rVert=\\sqrt{a^{2}+b^{2}}"},{"ar":"الطول دايمًا موجب أو صفر، والطول بصفر للمتجه الصفري بس."},{"h":"متجه الوحدة"},{"ar":"متجه الوحدة في اتجاه $\\vec v$ بنجيبه بقسمة المتجه على طوله، وطوله ١."},{"f":"\\hat u=\\dfrac{\\vec v}{\\lVert\\vec v\\rVert}"},{"h":"الضرب القياسي (Dot Product)"},{"f":"\\vec u\\cdot\\vec v=a_{1}a_{2}+b_{1}b_{2}"},{"ar":"الناتج عدد مش متجه. ولو الناتج صفر يبقى المتجهين متعامدين."},{"f":"\\cos\\theta=\\dfrac{\\vec u\\cdot\\vec v}{\\lVert\\vec u\\rVert\\,\\lVert\\vec v\\rVert}"},{"h":"فين بنستخدمه؟"},{"list":["الشغل: $W=\\vec F\\cdot\\vec d$.","الزاوية بين متجهين.","مركبة $\\vec u$ في اتجاه $\\vec v$: $\\dfrac{\\vec u\\cdot\\vec v}{\\lVert\\vec v\\rVert}$."]},{"note":"خد بالك: الضرب القياسي ناتجه عدد، والضرب في عدد ناتجه متجه. متلخبطهمش."}],"summary":"<p>المتجه كمية ليها مقدار واتجاه، زي الإزاحة والسرعة والقوة. بنكتبه كزوج مرتّب $\\vec v=\\langle a,b\\rangle$ في المستوى، أو $\\langle a,b,c\\rangle$ في الفراغ. أول مركبة أفقية والتانية رأسية.</p><p>الجمع مركبة بمركبة: $\\langle a,b\\rangle+\\langle c,d\\rangle=\\langle a+c,\\,b+d\\rangle$.</p><p>الضرب في عدد موجب بيطوّل المتجه أو بيقصّره بنفس الاتجاه، والعدد السالب بيعكس الاتجاه.</p><p>الطول دايمًا موجب أو صفر، والطول بصفر للمتجه الصفري بس.</p><p>متجه الوحدة في اتجاه $\\vec v$ بنجيبه بقسمة المتجه على طوله، وطوله ١.</p><p>الناتج عدد مش متجه. ولو الناتج صفر يبقى المتجهين متعامدين.</p><div class=\"mnotes\"><p class=\"mn\">خد بالك: الضرب القياسي ناتجه عدد، والضرب في عدد ناتجه متجه. متلخبطهمش.</p></div>","points":["الشغل: $W=\\vec F\\cdot\\vec d$.","الزاوية بين متجهين.","مركبة $\\vec u$ في اتجاه $\\vec v$: $\\dfrac{\\vec u\\cdot\\vec v}{\\lVert\\vec v\\rVert}$."],"files":[{"name":"فيديو السكشن على يوتيوب — م. مصطفى العطار","url":"https://www.youtube.com/watch?v=KD2-imfg9Pk","note":"Math 0 · Section 11 · قناة Mustafa Elatar"}],"exam":{"title":"اختبار السكشن 11 — المتجهات وعملياتها (Vectors and Vector Operations)","qs":[{"q":"If $\\vec u=\\langle 3,4\\rangle$, what is $\\lVert\\vec u\\rVert$?","qAr":"","opts":[{"t":"7"},{"t":"5"},{"t":"25"},{"t":"12"}],"a":1,"why":"$\\sqrt{9+16}=\\sqrt{25}=5$."},{"q":"$\\vec u=\\langle 1,2\\rangle$ and $\\vec v=\\langle 3,-1\\rangle$. Find $\\vec u+\\vec v$.","qAr":"","opts":[{"t":"$\\langle 4,1\\rangle$"},{"t":"$\\langle 3,-2\\rangle$"},{"t":"$\\langle 2,3\\rangle$"},{"t":"$\\langle -2,3\\rangle$"}],"a":0,"why":"Add components: $\\langle 1+3,\\,2-1\\rangle$."},{"q":"$\\vec u=\\langle 2,3\\rangle$ and $\\vec v=\\langle 4,-1\\rangle$. Find $\\vec u\\cdot\\vec v$.","qAr":"","opts":[{"t":"5"},{"t":"11"},{"t":"8"},{"t":"-5"}],"a":0,"why":"$2\\times4+3\\times(-1)=8-3=5$."},{"q":"A unit vector in the direction of $\\langle 0,5\\rangle$ is:","qAr":"","opts":[{"t":"$\\langle 0,1\\rangle$"},{"t":"$\\langle 0,5\\rangle$"},{"t":"$\\langle 1,0\\rangle$"},{"t":"$\\langle 0,-1\\rangle$"}],"a":0,"why":"Length is 5, so divide by 5."},{"q":"$\\vec u=\\langle 2,1\\rangle$ and $\\vec v=\\langle -1,2\\rangle$. Why are they perpendicular?","qAr":"","opts":[{"t":"Their dot product is 0"},{"t":"They have the same length"},{"t":"Their sum is zero"},{"t":"One is a multiple of the other"}],"a":0,"why":"$2\\times(-1)+1\\times2=0$."}]},"words":[]}
+{
+ "sharh": [
+  {
+   "h": "المتجه إيه؟"
+  },
+  {
+   "ar": "المتجه كمية ليها مقدار واتجاه، زي الإزاحة والسرعة والقوة. بنكتبه كزوج مرتّب $\\vec v=\\langle a,b\\rangle$ في المستوى، أو $\\langle a,b,c\\rangle$ في الفراغ. أول مركبة أفقية والتانية رأسية."
+  },
+  {
+   "h": "الجمع والضرب في عدد"
+  },
+  {
+   "ar": "الجمع مركبة بمركبة: $\\langle a,b\\rangle+\\langle c,d\\rangle=\\langle a+c,\\,b+d\\rangle$."
+  },
+  {
+   "f": "k\\langle a,b\\rangle=\\langle ka,kb\\rangle"
+  },
+  {
+   "ar": "الضرب في عدد موجب بيطوّل المتجه أو بيقصّره بنفس الاتجاه، والعدد السالب بيعكس الاتجاه."
+  },
+  {
+   "h": "طول المتجه"
+  },
+  {
+   "f": "\\lVert\\vec v\\rVert=\\sqrt{a^{2}+b^{2}}"
+  },
+  {
+   "ar": "الطول دايمًا موجب أو صفر، والطول بصفر للمتجه الصفري بس."
+  },
+  {
+   "h": "متجه الوحدة"
+  },
+  {
+   "ar": "متجه الوحدة في اتجاه $\\vec v$ بنجيبه بقسمة المتجه على طوله، وطوله ١."
+  },
+  {
+   "f": "\\hat u=\\dfrac{\\vec v}{\\lVert\\vec v\\rVert}"
+  },
+  {
+   "h": "الضرب القياسي (Dot Product)"
+  },
+  {
+   "f": "\\vec u\\cdot\\vec v=a_{1}a_{2}+b_{1}b_{2}"
+  },
+  {
+   "ar": "الناتج عدد مش متجه. ولو الناتج صفر يبقى المتجهين متعامدين."
+  },
+  {
+   "f": "\\cos\\theta=\\dfrac{\\vec u\\cdot\\vec v}{\\lVert\\vec u\\rVert\\,\\lVert\\vec v\\rVert}"
+  },
+  {
+   "h": "فين بنستخدمه؟"
+  },
+  {
+   "list": [
+    "الشغل: $W=\\vec F\\cdot\\vec d$.",
+    "الزاوية بين متجهين.",
+    "مركبة $\\vec u$ في اتجاه $\\vec v$: $\\dfrac{\\vec u\\cdot\\vec v}{\\lVert\\vec v\\rVert}$."
+   ]
+  },
+  {
+   "note": "خد بالك: الضرب القياسي ناتجه عدد، والضرب في عدد ناتجه متجه. متلخبطهمش."
+  }
+ ],
+ "summary": "<p>المتجه كمية ليها مقدار واتجاه، زي الإزاحة والسرعة والقوة. بنكتبه كزوج مرتّب $\\vec v=\\langle a,b\\rangle$ في المستوى، أو $\\langle a,b,c\\rangle$ في الفراغ. أول مركبة أفقية والتانية رأسية.</p><p>الجمع مركبة بمركبة: $\\langle a,b\\rangle+\\langle c,d\\rangle=\\langle a+c,\\,b+d\\rangle$.</p><p>الضرب في عدد موجب بيطوّل المتجه أو بيقصّره بنفس الاتجاه، والعدد السالب بيعكس الاتجاه.</p><p>الطول دايمًا موجب أو صفر، والطول بصفر للمتجه الصفري بس.</p><p>متجه الوحدة في اتجاه $\\vec v$ بنجيبه بقسمة المتجه على طوله، وطوله ١.</p><p>الناتج عدد مش متجه. ولو الناتج صفر يبقى المتجهين متعامدين.</p><div class=\"mnotes\"><p class=\"mn\">خد بالك: الضرب القياسي ناتجه عدد، والضرب في عدد ناتجه متجه. متلخبطهمش.</p></div>",
+ "points": [
+  "الشغل: $W=\\vec F\\cdot\\vec d$.",
+  "الزاوية بين متجهين.",
+  "مركبة $\\vec u$ في اتجاه $\\vec v$: $\\dfrac{\\vec u\\cdot\\vec v}{\\lVert\\vec v\\rVert}$."
+ ],
+ "files": [
+  {
+   "name": "فيديو السكشن على يوتيوب — م. مصطفى العطار",
+   "url": "https://www.youtube.com/watch?v=KD2-imfg9Pk",
+   "note": "Math 0 · Section 11 · قناة Mustafa Elatar"
+  }
+ ],
+ "exam": {
+  "title": "اختبار السكشن 11 — المتجهات وعملياتها (Vectors and Vector Operations)",
+  "qs": [
+   {
+    "q": "If $\\vec u=\\langle 3,4\\rangle$, what is $\\lVert\\vec u\\rVert$?",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "7"
+     },
+     {
+      "t": "5"
+     },
+     {
+      "t": "25"
+     },
+     {
+      "t": "12"
+     }
+    ],
+    "a": 1,
+    "why": "$\\sqrt{9+16}=\\sqrt{25}=5$."
+   },
+   {
+    "q": "$\\vec u=\\langle 1,2\\rangle$ and $\\vec v=\\langle 3,-1\\rangle$. Find $\\vec u+\\vec v$.",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "$\\langle 4,1\\rangle$"
+     },
+     {
+      "t": "$\\langle 3,-2\\rangle$"
+     },
+     {
+      "t": "$\\langle 2,3\\rangle$"
+     },
+     {
+      "t": "$\\langle -2,3\\rangle$"
+     }
+    ],
+    "a": 0,
+    "why": "Add components: $\\langle 1+3,\\,2-1\\rangle$."
+   },
+   {
+    "q": "$\\vec u=\\langle 2,3\\rangle$ and $\\vec v=\\langle 4,-1\\rangle$. Find $\\vec u\\cdot\\vec v$.",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "5"
+     },
+     {
+      "t": "11"
+     },
+     {
+      "t": "8"
+     },
+     {
+      "t": "-5"
+     }
+    ],
+    "a": 0,
+    "why": "$2\\times4+3\\times(-1)=8-3=5$."
+   },
+   {
+    "q": "A unit vector in the direction of $\\langle 0,5\\rangle$ is:",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "$\\langle 0,1\\rangle$"
+     },
+     {
+      "t": "$\\langle 0,5\\rangle$"
+     },
+     {
+      "t": "$\\langle 1,0\\rangle$"
+     },
+     {
+      "t": "$\\langle 0,-1\\rangle$"
+     }
+    ],
+    "a": 0,
+    "why": "Length is 5, so divide by 5."
+   },
+   {
+    "q": "$\\vec u=\\langle 2,1\\rangle$ and $\\vec v=\\langle -1,2\\rangle$. Why are they perpendicular?",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "Their dot product is 0"
+     },
+     {
+      "t": "They have the same length"
+     },
+     {
+      "t": "Their sum is zero"
+     },
+     {
+      "t": "One is a multiple of the other"
+     }
+    ],
+    "a": 0,
+    "why": "$2\\times(-1)+1\\times2=0$."
+   }
+  ]
+ },
+ "words": [],
+ "laws": [
+  {
+   "n": "ضرب متجه في عدد",
+   "f": "k\\langle a,b\\rangle=\\langle ka,kb\\rangle",
+   "ar": "بيغيّر طول المتجه، وبيقلب اتجاهه لو k سالبة."
+  },
+  {
+   "n": "طول المتجه",
+   "f": "\\lVert\\vec v\\rVert=\\sqrt{a^{2}+b^{2}}",
+   "ar": "فيثاغورس على المركبتين."
+  },
+  {
+   "n": "متجه الوحدة",
+   "f": "\\hat u=\\dfrac{\\vec v}{\\lVert\\vec v\\rVert}",
+   "ar": "متجه طوله ١ في نفس الاتجاه: اقسم على طول المتجه."
+  },
+  {
+   "n": "الضرب القياسي (Dot Product)",
+   "f": "\\vec u\\cdot\\vec v=a_{1}a_{2}+b_{1}b_{2}",
+   "ar": "الناتج عدد مش متجه: اضرب المركبات وجمع."
+  },
+  {
+   "n": "الزاوية بين متجهين",
+   "f": "\\cos\\theta=\\dfrac{\\vec u\\cdot\\vec v}{\\lVert\\vec u\\rVert\\,\\lVert\\vec v\\rVert}",
+   "ar": "منها تطلع الزاوية. ولو الضرب القياسي = 0 يبقى المتجهين متعامدين."
+  }
+ ]
+}

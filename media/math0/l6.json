@@ -1,1 +1,189 @@
-{"sharh":[{"h":"المصفوفة (Matrix)"},{"ar":"جدول أرقام بحجم $m\\times n$ (m صفوف و n أعمدة). أنواع مهمة: Square (مربعة)، Row، Column، Zero، Diagonal، Identity ($I$)، Symmetric (لما $A^T=A$)."},{"h":"العمليات"},{"list":["الجمع والطرح: بس لو المصفوفتين نفس الحجم، وبنجمع عنصر بعنصر","الضرب في عدد (Scalar): اضرب كل عنصر في العدد","Transpose ($A^T$): بدّل الصفوف بالأعمدة"]},{"h":"ضرب المصفوفات (Matrix Multiplication)"},{"list":["ممكن بس لو عدد أعمدة الأولى = عدد صفوف التانية: $(m\\times n)(n\\times p)=m\\times p$","العنصر في الصف i والعمود j = ضرب الصف i من الأولى في العمود j من التانية وجمع النواتج","مش تبادلي: غالبا $AB\\neq BA$","$(AB)^T=B^TA^T$"]},{"f":"\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}=\\begin{pmatrix}2&1\\\\4&3\\end{pmatrix}"},{"h":"المرافق (Adjoint)"},{"ar":"خطوات: احسب الـ cofactor لكل عنصر $C_{ij}=(-1)^{i+j}M_{ij}$ وكوّن مصفوفة منهم، وبعدين اعمل لها Transpose."},{"f":"\\operatorname{adj}(A)=C^T"},{"ar":"لمصفوفة 2×2 فيه اختصار: بدّل عنصري القطر الرئيسي، وغيّر إشارة عنصري القطر التاني:"},{"f":"\\operatorname{adj}\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}"}],"summary":"<p>جدول أرقام بحجم $m\\times n$ (m صفوف و n أعمدة). أنواع مهمة: Square (مربعة)، Row، Column، Zero، Diagonal، Identity ($I$)، Symmetric (لما $A^T=A$).</p><p>خطوات: احسب الـ cofactor لكل عنصر $C_{ij}=(-1)^{i+j}M_{ij}$ وكوّن مصفوفة منهم، وبعدين اعمل لها Transpose.</p><p>لمصفوفة 2×2 فيه اختصار: بدّل عنصري القطر الرئيسي، وغيّر إشارة عنصري القطر التاني:</p>","points":["الجمع والطرح: بس لو المصفوفتين نفس الحجم، وبنجمع عنصر بعنصر","الضرب في عدد (Scalar): اضرب كل عنصر في العدد","Transpose ($A^T$): بدّل الصفوف بالأعمدة","ممكن بس لو عدد أعمدة الأولى = عدد صفوف التانية: $(m\\times n)(n\\times p)=m\\times p$","العنصر في الصف i والعمود j = ضرب الصف i من الأولى في العمود j من التانية وجمع النواتج","مش تبادلي: غالبا $AB\\neq BA$","$(AB)^T=B^TA^T$"],"files":[{"name":"فيديو السكشن على يوتيوب — م. مصطفى العطار","url":"https://www.youtube.com/watch?v=MhxLmQ36EZ4","note":"Math 0 · Section 6 · قناة Mustafa Elatar"}],"exam":{"title":"اختبار السكشن 6 — المصفوفات (Matrices) وعملياتها","qs":[{"q":"$A$ is $2\\times 3$ and $B$ is $3\\times 4$. What is the size of $AB$?","qAr":"","opts":[{"t":"$3\\times 3$"},{"t":"$2\\times 4$"},{"t":"$3\\times 4$"},{"t":"$AB$ is not defined."}],"a":1,"why":"$(2\\times 3)(3\\times 4)$ gives $2\\times 4$."},{"q":"Can we add a $2\\times 3$ matrix and a $3\\times 2$ matrix?","qAr":"","opts":[{"t":"Yes."},{"t":"No. They must have the same size."},{"t":"Yes, if both are square."},{"t":"Only after a transpose."}],"a":1,"why":"We can add matrices only when they have the same size."},{"q":"What is $(AB)^T$?","qAr":"","opts":[{"t":"$A^TB^T$"},{"t":"$B^TA^T$"},{"t":"$AB$"},{"t":"$-AB$"}],"a":1,"why":"The transpose reverses the order."},{"q":"Find $\\operatorname{adj}\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$.","qAr":"","opts":[{"t":"$\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$"},{"t":"$\\begin{pmatrix}3&1\\\\5&2\\end{pmatrix}$"},{"t":"$\\begin{pmatrix}2&-1\\\\-5&3\\end{pmatrix}$"},{"t":"$\\begin{pmatrix}-3&1\\\\5&-2\\end{pmatrix}$"}],"a":0,"why":"Swap the diagonal entries 2 and 3. Change the signs of 1 and 5."},{"q":"Find $\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$.","qAr":"","opts":[{"t":"$\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$"},{"t":"$\\begin{pmatrix}2&1\\\\4&3\\end{pmatrix}$"},{"t":"$\\begin{pmatrix}0&2\\\\3&0\\end{pmatrix}$"},{"t":"$\\begin{pmatrix}3&4\\\\1&2\\end{pmatrix}$"}],"a":1,"why":"Row 1: 1·0+2·1=2 and 1·1+2·0=1. Row 2: 3·0+4·1=4 and 3·1+4·0=3."}]},"words":[]}
+{
+ "sharh": [
+  {
+   "h": "المصفوفة (Matrix)"
+  },
+  {
+   "ar": "جدول أرقام بحجم $m\\times n$ (m صفوف و n أعمدة). أنواع مهمة: Square (مربعة)، Row، Column، Zero، Diagonal، Identity ($I$)، Symmetric (لما $A^T=A$)."
+  },
+  {
+   "h": "العمليات"
+  },
+  {
+   "list": [
+    "الجمع والطرح: بس لو المصفوفتين نفس الحجم، وبنجمع عنصر بعنصر",
+    "الضرب في عدد (Scalar): اضرب كل عنصر في العدد",
+    "Transpose ($A^T$): بدّل الصفوف بالأعمدة"
+   ]
+  },
+  {
+   "h": "ضرب المصفوفات (Matrix Multiplication)"
+  },
+  {
+   "list": [
+    "ممكن بس لو عدد أعمدة الأولى = عدد صفوف التانية: $(m\\times n)(n\\times p)=m\\times p$",
+    "العنصر في الصف i والعمود j = ضرب الصف i من الأولى في العمود j من التانية وجمع النواتج",
+    "مش تبادلي: غالبا $AB\\neq BA$",
+    "$(AB)^T=B^TA^T$"
+   ]
+  },
+  {
+   "f": "\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}=\\begin{pmatrix}2&1\\\\4&3\\end{pmatrix}"
+  },
+  {
+   "h": "المرافق (Adjoint)"
+  },
+  {
+   "ar": "خطوات: احسب الـ cofactor لكل عنصر $C_{ij}=(-1)^{i+j}M_{ij}$ وكوّن مصفوفة منهم، وبعدين اعمل لها Transpose."
+  },
+  {
+   "f": "\\operatorname{adj}(A)=C^T"
+  },
+  {
+   "ar": "لمصفوفة 2×2 فيه اختصار: بدّل عنصري القطر الرئيسي، وغيّر إشارة عنصري القطر التاني:"
+  },
+  {
+   "f": "\\operatorname{adj}\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}"
+  }
+ ],
+ "summary": "<p>جدول أرقام بحجم $m\\times n$ (m صفوف و n أعمدة). أنواع مهمة: Square (مربعة)، Row، Column، Zero، Diagonal، Identity ($I$)، Symmetric (لما $A^T=A$).</p><p>خطوات: احسب الـ cofactor لكل عنصر $C_{ij}=(-1)^{i+j}M_{ij}$ وكوّن مصفوفة منهم، وبعدين اعمل لها Transpose.</p><p>لمصفوفة 2×2 فيه اختصار: بدّل عنصري القطر الرئيسي، وغيّر إشارة عنصري القطر التاني:</p>",
+ "points": [
+  "الجمع والطرح: بس لو المصفوفتين نفس الحجم، وبنجمع عنصر بعنصر",
+  "الضرب في عدد (Scalar): اضرب كل عنصر في العدد",
+  "Transpose ($A^T$): بدّل الصفوف بالأعمدة",
+  "ممكن بس لو عدد أعمدة الأولى = عدد صفوف التانية: $(m\\times n)(n\\times p)=m\\times p$",
+  "العنصر في الصف i والعمود j = ضرب الصف i من الأولى في العمود j من التانية وجمع النواتج",
+  "مش تبادلي: غالبا $AB\\neq BA$",
+  "$(AB)^T=B^TA^T$"
+ ],
+ "files": [
+  {
+   "name": "فيديو السكشن على يوتيوب — م. مصطفى العطار",
+   "url": "https://www.youtube.com/watch?v=MhxLmQ36EZ4",
+   "note": "Math 0 · Section 6 · قناة Mustafa Elatar"
+  }
+ ],
+ "exam": {
+  "title": "اختبار السكشن 6 — المصفوفات (Matrices) وعملياتها",
+  "qs": [
+   {
+    "q": "$A$ is $2\\times 3$ and $B$ is $3\\times 4$. What is the size of $AB$?",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "$3\\times 3$"
+     },
+     {
+      "t": "$2\\times 4$"
+     },
+     {
+      "t": "$3\\times 4$"
+     },
+     {
+      "t": "$AB$ is not defined."
+     }
+    ],
+    "a": 1,
+    "why": "$(2\\times 3)(3\\times 4)$ gives $2\\times 4$."
+   },
+   {
+    "q": "Can we add a $2\\times 3$ matrix and a $3\\times 2$ matrix?",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "Yes."
+     },
+     {
+      "t": "No. They must have the same size."
+     },
+     {
+      "t": "Yes, if both are square."
+     },
+     {
+      "t": "Only after a transpose."
+     }
+    ],
+    "a": 1,
+    "why": "We can add matrices only when they have the same size."
+   },
+   {
+    "q": "What is $(AB)^T$?",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "$A^TB^T$"
+     },
+     {
+      "t": "$B^TA^T$"
+     },
+     {
+      "t": "$AB$"
+     },
+     {
+      "t": "$-AB$"
+     }
+    ],
+    "a": 1,
+    "why": "The transpose reverses the order."
+   },
+   {
+    "q": "Find $\\operatorname{adj}\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$.",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "$\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$"
+     },
+     {
+      "t": "$\\begin{pmatrix}3&1\\\\5&2\\end{pmatrix}$"
+     },
+     {
+      "t": "$\\begin{pmatrix}2&-1\\\\-5&3\\end{pmatrix}$"
+     },
+     {
+      "t": "$\\begin{pmatrix}-3&1\\\\5&-2\\end{pmatrix}$"
+     }
+    ],
+    "a": 0,
+    "why": "Swap the diagonal entries 2 and 3. Change the signs of 1 and 5."
+   },
+   {
+    "q": "Find $\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$.",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "$\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$"
+     },
+     {
+      "t": "$\\begin{pmatrix}2&1\\\\4&3\\end{pmatrix}$"
+     },
+     {
+      "t": "$\\begin{pmatrix}0&2\\\\3&0\\end{pmatrix}$"
+     },
+     {
+      "t": "$\\begin{pmatrix}3&4\\\\1&2\\end{pmatrix}$"
+     }
+    ],
+    "a": 1,
+    "why": "Row 1: 1·0+2·1=2 and 1·1+2·0=1. Row 2: 3·0+4·1=4 and 3·1+4·0=3."
+   }
+  ]
+ },
+ "words": [],
+ "laws": [
+  {
+   "n": "العامل المشترك (Cofactor)",
+   "f": "C_{ij}=(-1)^{i+j}M_{ij}",
+   "ar": "المحدد الفرعي M مضروب في إشارة بتتناوب زي الشطرنج."
+  },
+  {
+   "n": "المرافق (Adjoint)",
+   "f": "\\operatorname{adj}(A)=C^{T}",
+   "ar": "المرافق = منقولة مصفوفة العوامل المشتركة: كوّن C وبعدين اعمل Transpose."
+  },
+  {
+   "n": "مرافق 2×2",
+   "f": "\\operatorname{adj}\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}",
+   "ar": "في 2×2: بدّل عنصري القطر الرئيسي، وغيّر إشارة الضلعين التانيين."
+  }
+ ]
+}

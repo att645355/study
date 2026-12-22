@@ -20,9 +20,9 @@ var DATA={
           n:1,
           t:"Chapter 1 · Basic Concepts",
           d:"المفاهيم الأساسية · ملف المحاضرة",
-          dur:"88:51",
+          dur:"86:19",
           pages:19,
-          video:"https://github.com/att645355/study/releases/download/media-v2/assets__semi__l1.mp4",
+          video:"https://github.com/att645355/study/releases/download/media-v3/assets__semi__l1_1080.mp4",
           poster:"media/semi/l1-poster.jpg",
           ready:false,
           content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]}}
@@ -199,7 +199,7 @@ function coursePage(id){
 
 /* ---------- lecture page ---------- */
 var TAB=0;
-var TABS=["الشرح","أهم الكلمات","ملخص المحاضرة","أهم النقاط","ملفات المحاضرة","الاختبار"];
+var TABS=["الشرح","أهم الكلمات","ملخص المحاضرة","أهم النقاط","القوانين","ملفات المحاضرة","الاختبار"];
 
 function lecturePage(cid,n){
   var c=courseById(cid);
@@ -356,6 +356,17 @@ function paneHTML(c,l,i){
     }).join("")+'</ul>';
   }
   if(i===4){
+    var lw=ct.laws||[];
+    if(!lw.length)return emptyBlock(c,"القوانين","القوانين والمعادلات بتتكتب هنا لكل محاضرة — المحاضرة دي لسه من غير قوانين.");
+    return '<div class="malaws">'+lw.map(function(x,k){
+      return '<div class="malaw">'
+        +'<div class="mlawtop"><span class="mlk">'+ar(k+1)+'</span><b>'+esc(x.n||"قانون")+'</b></div>'
+        +'<div class="mlf">$$'+esc(x.f)+'$$</div>'
+        +(x.ar?'<div class="mlar">'+esc(x.ar)+'</div>':'')
+        +'</div>';
+    }).join('')+'</div>';
+  }
+  if(i===5){
     var f=ct.files||[];
     if(!f.length)return emptyBlock(c,"ملفات المحاضرة");
     return '<div class="mafiles">'+f.map(function(x){

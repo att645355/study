@@ -1,1 +1,171 @@
-{"sharh":[{"h":"مستوى أرجاند (Argand Plane)"},{"ar":"العدد $z=a+bi$ بيتمثل بالنقطة $(a,b)$: المحور الأفقي للحقيقي والرأسي للتخيلي."},{"h":"Modulus و Argument"},{"f":"|z|=r=\\sqrt{a^2+b^2},\\qquad \\tan\\theta=\\frac{b}{a}"},{"ar":"$\\theta$ هي الزاوية اللي بين الخط الواصل من نقطة الأصل للنقطة والمحور الحقيقي الموجب. انتبه للربع اللي فيه النقطة، لأن $\\tan^{-1}$ لوحدها ممكن تدي زاوية غلط."},{"h":"الصيغة القطبية (Polar Form)"},{"f":"z=r(\\cos\\theta+i\\sin\\theta)=r\\,e^{i\\theta}"},{"h":"أمثلة"},{"list":["$z=1+i$: $r=\\sqrt2$ و $\\theta=\\dfrac{\\pi}{4}$","$z=-1$: $r=1$ و $\\theta=\\pi$","$z=i$: $r=1$ و $\\theta=\\dfrac{\\pi}{2}$","$z=-1-i$: $r=\\sqrt2$ و $\\theta=\\dfrac{5\\pi}{4}$ (الربع التالت)"]},{"note":"$|z|=|\\bar z|$ و $|z_1z_2|=|z_1||z_2|$."}],"summary":"<p>العدد $z=a+bi$ بيتمثل بالنقطة $(a,b)$: المحور الأفقي للحقيقي والرأسي للتخيلي.</p><p>$\\theta$ هي الزاوية اللي بين الخط الواصل من نقطة الأصل للنقطة والمحور الحقيقي الموجب. انتبه للربع اللي فيه النقطة، لأن $\\tan^{-1}$ لوحدها ممكن تدي زاوية غلط.</p><div class=\"mnotes\"><p class=\"mn\">$|z|=|\\bar z|$ و $|z_1z_2|=|z_1||z_2|$.</p></div>","points":["$z=1+i$: $r=\\sqrt2$ و $\\theta=\\dfrac{\\pi}{4}$","$z=-1$: $r=1$ و $\\theta=\\pi$","$z=i$: $r=1$ و $\\theta=\\dfrac{\\pi}{2}$","$z=-1-i$: $r=\\sqrt2$ و $\\theta=\\dfrac{5\\pi}{4}$ (الربع التالت)"],"files":[{"name":"فيديو السكشن على يوتيوب — م. مصطفى العطار","url":"https://www.youtube.com/watch?v=WwRoNxtGh5k","note":"Math 0 · Section 9 · قناة Mustafa Elatar"}],"exam":{"title":"اختبار السكشن 9 — Argand Plane والصيغة القطبية","qs":[{"q":"Find $|3+4i|$.","qAr":"","opts":[{"t":"7"},{"t":"5"},{"t":"25"},{"t":"1"}],"a":1,"why":"$\\sqrt{3^2+4^2}=5$."},{"q":"Find the argument of $i$.","qAr":"","opts":[{"t":"0"},{"t":"$\\pi/2$"},{"t":"$\\pi$"},{"t":"$3\\pi/2$"}],"a":1,"why":"The point (0, 1) is on the positive imaginary axis."},{"q":"Write $1+i$ in polar form.","qAr":"","opts":[{"t":"$\\sqrt2(\\cos\\frac{\\pi}{4}+i\\sin\\frac{\\pi}{4})$"},{"t":"$2(\\cos\\frac{\\pi}{4}+i\\sin\\frac{\\pi}{4})$"},{"t":"$\\sqrt2(\\cos\\frac{\\pi}{2}+i\\sin\\frac{\\pi}{2})$"},{"t":"$\\cos\\frac{\\pi}{4}+i\\sin\\frac{\\pi}{4}$"}],"a":0,"why":"The modulus is $\\sqrt2$. The argument is $\\pi/4$."},{"q":"Find the argument of $-1$.","qAr":"","opts":[{"t":"0"},{"t":"$\\pi/2$"},{"t":"$\\pi$"},{"t":"$3\\pi/2$"}],"a":2,"why":"The point (−1, 0) is on the negative real axis."},{"q":"In which quadrant is the point for $-2+3i$?","qAr":"","opts":[{"t":"First"},{"t":"Second"},{"t":"Third"},{"t":"Fourth"}],"a":1,"why":"The real part is negative. The imaginary part is positive."}]},"words":[]}
+{
+ "sharh": [
+  {
+   "h": "مستوى أرجاند (Argand Plane)"
+  },
+  {
+   "ar": "العدد $z=a+bi$ بيتمثل بالنقطة $(a,b)$: المحور الأفقي للحقيقي والرأسي للتخيلي."
+  },
+  {
+   "h": "Modulus و Argument"
+  },
+  {
+   "f": "|z|=r=\\sqrt{a^2+b^2},\\qquad \\tan\\theta=\\frac{b}{a}"
+  },
+  {
+   "ar": "$\\theta$ هي الزاوية اللي بين الخط الواصل من نقطة الأصل للنقطة والمحور الحقيقي الموجب. انتبه للربع اللي فيه النقطة، لأن $\\tan^{-1}$ لوحدها ممكن تدي زاوية غلط."
+  },
+  {
+   "h": "الصيغة القطبية (Polar Form)"
+  },
+  {
+   "f": "z=r(\\cos\\theta+i\\sin\\theta)=r\\,e^{i\\theta}"
+  },
+  {
+   "h": "أمثلة"
+  },
+  {
+   "list": [
+    "$z=1+i$: $r=\\sqrt2$ و $\\theta=\\dfrac{\\pi}{4}$",
+    "$z=-1$: $r=1$ و $\\theta=\\pi$",
+    "$z=i$: $r=1$ و $\\theta=\\dfrac{\\pi}{2}$",
+    "$z=-1-i$: $r=\\sqrt2$ و $\\theta=\\dfrac{5\\pi}{4}$ (الربع التالت)"
+   ]
+  },
+  {
+   "note": "$|z|=|\\bar z|$ و $|z_1z_2|=|z_1||z_2|$."
+  }
+ ],
+ "summary": "<p>العدد $z=a+bi$ بيتمثل بالنقطة $(a,b)$: المحور الأفقي للحقيقي والرأسي للتخيلي.</p><p>$\\theta$ هي الزاوية اللي بين الخط الواصل من نقطة الأصل للنقطة والمحور الحقيقي الموجب. انتبه للربع اللي فيه النقطة، لأن $\\tan^{-1}$ لوحدها ممكن تدي زاوية غلط.</p><div class=\"mnotes\"><p class=\"mn\">$|z|=|\\bar z|$ و $|z_1z_2|=|z_1||z_2|$.</p></div>",
+ "points": [
+  "$z=1+i$: $r=\\sqrt2$ و $\\theta=\\dfrac{\\pi}{4}$",
+  "$z=-1$: $r=1$ و $\\theta=\\pi$",
+  "$z=i$: $r=1$ و $\\theta=\\dfrac{\\pi}{2}$",
+  "$z=-1-i$: $r=\\sqrt2$ و $\\theta=\\dfrac{5\\pi}{4}$ (الربع التالت)"
+ ],
+ "files": [
+  {
+   "name": "فيديو السكشن على يوتيوب — م. مصطفى العطار",
+   "url": "https://www.youtube.com/watch?v=WwRoNxtGh5k",
+   "note": "Math 0 · Section 9 · قناة Mustafa Elatar"
+  }
+ ],
+ "exam": {
+  "title": "اختبار السكشن 9 — Argand Plane والصيغة القطبية",
+  "qs": [
+   {
+    "q": "Find $|3+4i|$.",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "7"
+     },
+     {
+      "t": "5"
+     },
+     {
+      "t": "25"
+     },
+     {
+      "t": "1"
+     }
+    ],
+    "a": 1,
+    "why": "$\\sqrt{3^2+4^2}=5$."
+   },
+   {
+    "q": "Find the argument of $i$.",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "0"
+     },
+     {
+      "t": "$\\pi/2$"
+     },
+     {
+      "t": "$\\pi$"
+     },
+     {
+      "t": "$3\\pi/2$"
+     }
+    ],
+    "a": 1,
+    "why": "The point (0, 1) is on the positive imaginary axis."
+   },
+   {
+    "q": "Write $1+i$ in polar form.",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "$\\sqrt2(\\cos\\frac{\\pi}{4}+i\\sin\\frac{\\pi}{4})$"
+     },
+     {
+      "t": "$2(\\cos\\frac{\\pi}{4}+i\\sin\\frac{\\pi}{4})$"
+     },
+     {
+      "t": "$\\sqrt2(\\cos\\frac{\\pi}{2}+i\\sin\\frac{\\pi}{2})$"
+     },
+     {
+      "t": "$\\cos\\frac{\\pi}{4}+i\\sin\\frac{\\pi}{4}$"
+     }
+    ],
+    "a": 0,
+    "why": "The modulus is $\\sqrt2$. The argument is $\\pi/4$."
+   },
+   {
+    "q": "Find the argument of $-1$.",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "0"
+     },
+     {
+      "t": "$\\pi/2$"
+     },
+     {
+      "t": "$\\pi$"
+     },
+     {
+      "t": "$3\\pi/2$"
+     }
+    ],
+    "a": 2,
+    "why": "The point (−1, 0) is on the negative real axis."
+   },
+   {
+    "q": "In which quadrant is the point for $-2+3i$?",
+    "qAr": "",
+    "opts": [
+     {
+      "t": "First"
+     },
+     {
+      "t": "Second"
+     },
+     {
+      "t": "Third"
+     },
+     {
+      "t": "Fourth"
+     }
+    ],
+    "a": 1,
+    "why": "The real part is negative. The imaginary part is positive."
+   }
+  ]
+ },
+ "words": [],
+ "laws": [
+  {
+   "n": "المقياس والسعة",
+   "f": "|z|=r=\\sqrt{a^{2}+b^{2}},\\qquad \\tan\\theta=\\frac{b}{a}",
+   "ar": "r المسافة من نقطة الأصل، وθ الزاوية. خد بالك من الربع اللي فيه النقطة عشان تحدد θ صح."
+  },
+  {
+   "n": "الصيغة القطبية",
+   "f": "z=r(\\cos\\theta+i\\sin\\theta)=r\\,e^{i\\theta}",
+   "ar": "نفس العدد مكتوب بالطول والزاوية — أسهل بكتير في الضرب والقسمة والرفع لأس."
+  }
+ ]
+}
