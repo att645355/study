@@ -230,11 +230,11 @@ function lecturePage(cid,n){
     h+='<video id="maVid" controls playsinline preload="metadata"'+(l.poster?' poster="'+esc(l.poster)+'"':'')+' src="'+esc(l.video)+'">'
       +(l.vtt?'<track kind="subtitles" src="'+esc(l.vtt)+'" srclang="ar" label="عربي" default>':'')+'</video>';
   }else if(l.yt){
-    h+='<a class="mavyt" href="https://www.youtube.com/watch?v='+esc(l.yt)+'" target="_blank" rel="noopener">'
+    h+='<button class="mavyt" id="maYt" type="button" data-yt="'+esc(l.yt)+'">'
       +'<span class="mavimg"><img src="https://i.ytimg.com/vi/'+esc(l.yt)+'/hqdefault.jpg" alt="" loading="lazy">'
       +'<span class="mavpl">'+I.play+'</span></span>'
-      +'<span class="mavtx"><span class="mavt"><b>شرح م. مصطفى العطار</b><small>اتفرج على يوتيوب</small></span>'
-      +'<span class="mavar">'+I.next+'</span></span></a>';
+      +'<span class="mavtx"><span class="mavt"><b>شرح م. مصطفى العطار</b><small>اضغط تتفرج هنا في الصفحة</small></span>'
+      +'<span class="mavar">'+I.next+'</span></span></button>';
   }else{
     h+=' <div class="mvph" id="maVph"><img class="'+(c.photo?'plogo':'')+'" src="'+esc(c.logo)+'" alt=""><div class="mvpp">'+I.play+'</div><span>الفيديو بيتجهز</span></div>';
   }
@@ -265,6 +265,10 @@ function lecturePage(cid,n){
   showTab(startTab);
   wire();
 
+  /* يوتيوب: بيشتغل جوه الصفحة بنفس المشغل */
+  var ytBtn=document.getElementById("maYt");
+  if(ytBtn)ytBtn.onclick=function(){startYt(ytBtn.getAttribute("data-yt"))};
+
   /* الفيديو: لو الملف اتحط في مكانه بيظهر لوحده */
   if(!l.video){
     fetch(vurl,{method:"HEAD",cache:"no-store"}).then(function(r){
@@ -288,6 +292,55 @@ function lecturePage(cid,n){
       wire();
     }).catch(function(){});
   }
+}
+
+/* ---------- inline youtube (IFrame API, nocookie) ---------- */
+var YTAPI=null,ytP=null;
+function loadYT(cb){
+  if(window.YT&&window.YT.Player)return cb(window.YT);
+  if(YTAPI){YTAPI.push(cb);return}
+  YTAPI=[cb];
+  var t=document.createElement("script");
+  t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t);
+  var prev=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=function(){
+    if(prev)try{prev()}catch(e){}
+    var q=YTAPI||[];YTAPI=null;
+    q.forEach(function(f){try{f(window.YT)}catch(e){}});
+  };
+}
+function startYt(id){
+  var box=document.querySelector(".mavideo");if(!box)return;
+  box.classList.add("ytplay");
+  box.innerHTML='<div class="mavembed"><div id="maYtFrame"></div></div>'
+    +'<div class="mactl">'
+      +'<button class="mactlbtn" id="maYtToggle" type="button">'+I.pause+'<span>وقّف</span></button>'
+      +'<span class="mactlname">شرح م. مصطفى العطار</span>'
+      +'<a class="mactlopen" href="https://www.youtube.com/watch?v='+esc(id)+'" target="_blank" rel="noopener">افتحه على يوتيوب</a>'
+    +'</div>';
+  loadYT(function(YT){
+    ytP=new YT.Player("maYtFrame",{
+      host:"https://www.youtube-nocookie.com",
+      videoId:id,
+      playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,origin:location.origin},
+      events:{
+        onReady:function(e){try{e.target.playVideo()}catch(x){}},
+        onStateChange:function(e){
+          var b=document.getElementById("maYtToggle");if(!b)return;
+          var playing=(e.data===1);
+          b.innerHTML=(playing?I.pause:I.play)+'<span>'+(playing?"وقّف":"شغّل")+'</span>';
+        }
+      }
+    });
+  });
+  var tg=document.getElementById("maYtToggle");
+  if(tg)tg.onclick=function(){
+    try{
+      if(!ytP)return;
+      var st=ytP.getPlayerState();
+      if(st===1){ytP.pauseVideo();}else{ytP.playVideo();}
+    }catch(e){}
+  };
 }
 
 function emptyBlock(c,what,msg){
