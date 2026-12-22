@@ -12,6 +12,7 @@ var DATA={
       name:"أشباه موصلات",
       en:"Semiconductor Physics",
       tag:"مادة كلية",
+      dir:"media/semi",
       logo:"media/semi/logo.png",
       desc:"مادة أشباه الموصلات — الشرح من ملف المحاضرة نفسه: بنمشي على كل جزء، نقراه ونترجمه ونشرحه، وفي الآخر ملخص وأهم نقاط واختبار على شكل الامتحان.",
       lectures:[
@@ -45,6 +46,27 @@ var DATA={
           pages:18,
           video:"https://github.com/att645355/study/releases/download/media-v2/assets__semi__l3.mp4",
           poster:"media/semi/l3-poster.jpg",
+          ready:false,
+          content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]}}
+        }
+      ]
+    },
+    {
+      id:"math0",
+      name:"ماث ٠",
+      en:"Mathematics 0",
+      tag:"مادة كلية",
+      dir:"assets/lectures/math0",
+      logo:"media/math0/logo.webp",
+      photo:true,
+      desc:"ماث ٠ — محاضرات المعيد بالفيديو، من غير يوتيوب. فيديو كل محاضرة بيتحط في مجلد المادة والمشغل بيشتغل لوحده.",
+      lectures:[
+        {
+          n:1,
+          t:"المحاضرة 1",
+          d:"فيديو المحاضرة لسه ما اترفعش — مكانه: assets/lectures/math0/l1.mp4",
+          dur:"",
+          pages:0,
           ready:false,
           content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]}}
         }
@@ -85,7 +107,7 @@ function doneCount(c){var n=0;c.lectures.forEach(function(l){if(isDone(c,l))n++}
 function contentReady(l){return !!(l.content&&((l.content.sharh&&l.content.sharh.length)||l.content.summary||(l.content.points&&l.content.points.length)||(l.content.exam&&l.content.exam.qs&&l.content.exam.qs.length)||(l.content.words&&l.content.words.length)))}
 
 function thumb(c,size){
-  return '<div class="mathumb"><img src="'+esc(c.logo)+'" alt=""></div>';
+  return '<div class="mathumb'+(c.photo?' plogo':'')+'"><img src="'+esc(c.logo)+'" alt=""></div>';
 }
 
 /* ---------- course list ---------- */
@@ -136,11 +158,11 @@ function coursePage(id){
           +'<div class="maprog"><div class="maprogbar"><i style="width:'+pct+'%"></i></div><span>خلصت '+ar(dn)+' من '+ar(n)+'</span></div>'
           +'<div class="machips">'+["الشرح","أهم الكلمات","ملخص المحاضرة","أهم النقاط","ملفات المحاضرة","الاختبار"].map(function(x){return '<span class="machip">'+x+'</span>'}).join("")+'</div>'
         +'</div>'
-        +'<div class="cover"><img src="'+esc(c.logo)+'" alt="'+esc(c.name)+'"></div>'
+        +'<div class="cover'+(c.photo?' plogo':'')+'"><img src="'+esc(c.logo)+'" alt="'+esc(c.name)+'"></div>'
       +'</div>'
       +'<div class="masec">المحاضرات <span>'+(n?ar(n):'')+'</span></div>';
   if(!n){
-    h+='<div class="maempty"><img src="'+esc(c.logo)+'" alt=""><b>المحتوى بيتجهز</b><p>أول ما تخلص المحاضرة الأولى هتلاقيها هنا: الشرح، أهم الكلمات، الملخص، أهم النقاط، ملفات المحاضرة، والاختبار.</p></div>';
+    h+='<div class="maempty"><img class="'+(c.photo?'plogo':'')+'" src="'+esc(c.logo)+'" alt=""><b>المحتوى بيتجهز</b><p>أول ما تخلص المحاضرة الأولى هتلاقيها هنا: الشرح، أهم الكلمات، الملخص، أهم النقاط، ملفات المحاضرة، والاختبار.</p></div>';
   }else{
     h+='<div class="malist">';
     c.lectures.forEach(function(l){
@@ -200,11 +222,12 @@ function lecturePage(cid,n){
     +'<button class="macircle" data-favlec="'+key(c,l)+'" id="maTopFav" aria-label="مفضلة">'+I.heart+'</button>'
     +'</div><div class="mawrap narrow">'
     +'<div class="mavideo">';
-  var vurl=l.video||('media/semi/l'+l.n+'.mp4');
+  var mdir=c.dir||'media/semi';
+  var vurl=l.video||(mdir+'/l'+l.n+'.mp4');
   if(l.video){
     h+='<video id="maVid" controls playsinline preload="metadata"'+(l.poster?' poster="'+esc(l.poster)+'"':'')+' src="'+esc(l.video)+'"></video>';
   }else{
-    h+=' <div class="mvph" id="maVph"><img src="'+esc(c.logo)+'" alt=""><div class="mvpp">'+I.play+'</div><span>الفيديو بيتجهز</span></div>';
+    h+=' <div class="mvph" id="maVph"><img class="'+(c.photo?'plogo':'')+'" src="'+esc(c.logo)+'" alt=""><div class="mvpp">'+I.play+'</div><span>الفيديو بيتجهز</span></div>';
   }
   h+='</div>'
     +'<h1 class="malecTitle">'+esc(l.t)+'</h1>'
@@ -238,7 +261,7 @@ function lecturePage(cid,n){
       if(!r||!r.ok)return;
       var box=document.querySelector(".mavideo");if(!box)return;
       box.innerHTML='<video id="maVid" controls playsinline preload="metadata" src="'+vurl+'"></video>';
-      var v=box.querySelector("video"),po='media/semi/l'+l.n+'-poster.jpg';
+      var v=box.querySelector("video"),po=mdir+'/l'+l.n+'-poster.jpg';
       fetch(po,{method:"HEAD",cache:"no-store"}).then(function(x){if(x.ok)v.setAttribute("poster",po)}).catch(function(){});
     }).catch(function(){});
   }
@@ -246,7 +269,7 @@ function lecturePage(cid,n){
   /* المحتوى: بيتحمّل من ملف المحاضرة لو موجود */
   var hasContent=!!(l.content&&((l.content.sharh&&l.content.sharh.length)||l.content.summary||(l.content.points&&l.content.points.length)||(l.content.files&&l.content.files.length)||(l.content.exam&&l.content.exam.qs&&l.content.exam.qs.length)||(l.content.words&&l.content.words.length)));
   if(!hasContent){
-    fetch('media/semi/l'+l.n+'.json',{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    fetch(mdir+'/l'+l.n+'.json',{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
       if(!d)return;
       l.content=d;l.ready=true;
       var pb=document.getElementById("maPane");if(pb)pb.innerHTML=paneHTML(c,l,TAB);
@@ -258,7 +281,7 @@ function lecturePage(cid,n){
 }
 
 function emptyBlock(c,what){
-  return '<div class="maempty"><img src="'+esc(c.logo)+'" alt=""><b>'+esc(what)+' بيتجهز</b><p>هنكتبه من ملف المحاضرة نفسه — أول ما الفيديو والمحتوى يخلصوا هتلاقيه هنا.</p></div>';
+  return '<div class="maempty"><img class="'+(c.photo?'plogo':'')+'" src="'+esc(c.logo)+'" alt=""><b>'+esc(what)+' بيتجهز</b><p>هنكتبه من ملف المحاضرة نفسه — أول ما الفيديو والمحتوى يخلصوا هتلاقيه هنا.</p></div>';
 }
 
 function paneHTML(c,l,i){
@@ -428,13 +451,13 @@ function renderPlayer(c,l){
   var h='<div class="maplayer">';
   if(lec){
     h+='<div class="pline"><i style="width:0%"></i></div><div class="pbody">'
-      +'<div class="pthumb"><img src="'+esc(c.logo)+'" alt=""></div>'
+      +'<div class="pthumb'+(c.photo?' plogo':'')+'"><img src="'+esc(c.logo)+'" alt=""></div>'
       +'<div class="ptxt"><b>'+esc(lec.t)+'</b><small>'+esc(c.name)+(lec.d?' · '+esc(lec.d):'')+'</small></div>'
       +'<button class="maico fav'+(isFav({id:key(c,lec)})?' on':'')+'" data-favlec="'+key(c,lec)+'" aria-label="مفضلة">'+I.heart+'</button>'
       +'<button class="pplay" aria-label="تشغيل">'+I.play+'</button>'
       +'</div>';
   }else{
-    h+='<div class="pbody"><div class="pthumb"><img src="'+esc(c.logo)+'" alt=""></div><div class="pempty">مفيش محاضرات لسه</div></div>';
+    h+='<div class="pbody"><div class="pthumb'+(c.photo?' plogo':'')+'"><img src="'+esc(c.logo)+'" alt=""></div><div class="pempty">مفيش محاضرات لسه</div></div>';
   }
   h+='</div>';
   document.body.insertAdjacentHTML("beforeend",h);
