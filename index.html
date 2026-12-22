@@ -692,18 +692,8 @@ main{max-width:560px;margin:0 auto;padding:8px 16px 110px}
 </header>
 <main id="app"></main>
 <script src="astro.js?v=1"></script>
-<script src="data.js?v=347"></script>
-<script src="java-q.js?v=345"></script>
+<script src="data.js?v=348"></script>
 
-<script src="discrete.js?v=4"></script>
-<script src="discrete4.js?v=1"></script>
-<script src="intro.js?v=15"></script>
-<script src="math1x.js?v=1"></script>
-<script src="resume.js?v=2"></script>
-<script src="exams.js?v=5"></script>
-<script src="bank.js?v=1"></script>
-<script src="exams-q.js?v=1"></script>
-<script src="hatem.js?v=1"></script>
 <script src="music.js?v=6"></script>
 <script>window.addEventListener("load",function(){try{route()}catch(e){}});</script>
 <script>
@@ -2456,13 +2446,11 @@ var TBI={
 };
 function tabbarHTML(){
   return '<nav class="tabbar"><div class="tb" id="tb">'
-   +'<a href="#/study" data-k="study">'+TBI.study+'<span class="l">دراسة</span><i class="bdg" data-b="study"></i></a>'
-   +'<a href="courses/" data-k="site">'+TBI.courses+'<span class="l">كورسات</span><i class="bdg" data-b="site"></i></a>'
-   +'<a href="#/courses" data-k="college">'+TBI.college+'<span class="l">الكلية</span><i class="bdg" data-b="college"></i></a>'
-   +'<a href="#/" data-k="home">'+TBI.home+'<span class="l">الرئيسية</span><i class="bdg" data-b="home"></i></a>'
-   +'<a href="#/deen" data-k="deen">'+TBI.deen+'<span class="l">دين</span><i class="bdg" data-b="deen"></i></a>'
-   +'<a href="#/fun" data-k="fun">'+TBI.fun+'<span class="l">ترفيه</span><i class="bdg" data-b="fun"></i></a>'
    +'<a href="#/notifs" data-k="notifs">'+TBI.notif+'<span class="l">إشعارات</span><i class="bdg" data-b="notifs"></i></a>'
+   +'<a href="#/fun" data-k="fun">'+TBI.fun+'<span class="l">ترفيه</span><i class="bdg" data-b="fun"></i></a>'
+   +'<a href="#/" data-k="home">'+TBI.home+'<span class="l">الرئيسية</span><i class="bdg" data-b="home"></i></a>'
+   +'<a href="#/courses" data-k="college">'+TBI.college+'<span class="l">الكلية</span><i class="bdg" data-b="college"></i></a>'
+   +'<a href="#/deen" data-k="deen">'+TBI.deen+'<span class="l">دين</span><i class="bdg" data-b="deen"></i></a>'
    +'</div></nav>';
 }
 function setBdg(k,v){
@@ -2492,7 +2480,7 @@ function isHomeRoute(){var h=(location.hash||"#/").replace(/^#\/?/,"").replace(/
 function tabbarSync(){
   headSync();
   if(!document.getElementById("tb")){document.body.insertAdjacentHTML("beforeend",tabbarHTML())}
-  var hs=(location.hash||"#/"),k="study";
+  var hs=(location.hash||"#/"),k="home";
   if(isHomeRoute())k="home";
   else if(hs.indexOf("#/courses")===0||hs.indexOf("#/c/")===0)k="college";
   else if(hs.indexOf("#/fun")===0||hs.indexOf("#/series")===0)k="fun";
@@ -2562,12 +2550,10 @@ function _route(){
   var p=(location.hash||"#/").replace(/^#\/?/,"").split("/");
   document.body.classList.toggle("bare",p[0]==="s");
   window.scrollTo(0,0);
-  if(p[0]==="s"&&p[1])subjPage(p[1],p[2]);
-  else if(p[0]==="m0")subjPage("math0",p[1]);
-  else if(p[0]==="study")studyHome();
-  else if(p[0]==="m0")m0Page(p[1]);
-  else if(p[0]==="exam")examPage(p[1]);
-  else if(p[0]==="bank"&&typeof bankPage==="function")bankPage();
+  if(p[0]==="s"||p[0]==="m0"||p[0]==="study"||p[0]==="exam"||p[0]==="bank"||p[0]==="hatem"){
+    if(location.hash==="#/"||location.hash==="")home();else location.hash="#/";
+    return;
+  }
   else if(p[0]==="series"){location.hash="#/fun";return}
   else if(p[0]==="fun")funPage();
   else if(p[0]==="notifs")notifsPage();
@@ -2752,9 +2738,7 @@ function qiblaPage(){
 
 /* ===== 2026-12-22: بار جيمناي (نفس الشكل) + توهج أزرق متحرك ===== */
 window.addEventListener("hashchange",route);route();
-Promise.all([planLoad(),progLoad(),epiLoad()]).then(function(){
-  migrateIntro();
-  var hs=location.hash||"";
+Promise.resolve().then(function(){
   var _dc=document.getElementById("daycards");if(_dc)_dc.outerHTML=dayCards();
 });
 })();
