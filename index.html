@@ -3,6 +3,7 @@
 <head>
 
 
+
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -182,7 +183,7 @@ table.tb td.l{direction:ltr;text-align:left}
 .op.ok{border-color:var(--ok);background:#e9f8ee}
 .op.no{border-color:var(--bad);background:#fdecec}
 .why{font-size:13.5px;color:#4a5140;background:#f4f4f7;border-radius:8px;padding:8px 10px;margin-top:6px}
-.btn{display:block;width:100%;background:var(--m);color:#fff;border:0;border-radius:14px;padding:13px;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px}
+.btn{display:block;width:100%;background:#7fc400;color:#0b1005;border:0;border-radius:14px;padding:13px;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px}
 .btn:disabled{background:#c9cfbd}
 .btn.sec2{background:#fff;color:var(--d);border:1.5px solid #d5dac8}
 .res{border-radius:14px;padding:14px;text-align:center;margin-bottom:10px}
@@ -554,6 +555,7 @@ body.inner .hb{background:transparent;border:0;color:#5f6659}
 .qmeta b{color:#14170f}
 .qnote{font-size:11.5px;color:#7b8474;text-align:center;max-width:32ch;line-height:1.6}
 .qnote.on{color:#3f6b00}
+.qbtn{margin-top:4px;padding:9px 18px;border-radius:999px;border:1px solid #cfe39b;background:#f4fbe8;color:#3f6b00;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
 .tb a .l{font-size:10px}
 </style>
 <link rel="stylesheet" href="music.css?v=10">
@@ -2312,7 +2314,8 @@ function qiblaPage(){
   h+='<div class="card qcard"><div class="qwrap"><div class="qdial">'+qDialSVG(brg)+'</div>'
    +'<div class="qnum"><b id="qdeg">'+ar(Math.round(brg))+'°</b><span>من الشمال</span></div>'
    +'<div class="qmeta">المسافة لمكة المكرمة <b>'+ar(dist.toLocaleString('en-US'))+' كم</b></div>'
-   +'<div class="qnote" id="qnote">البوصلة مش مدعومة على الجهاز ده — الاتجاه محسوب من الشمال.</div></div></div>';
+   +'<div class="qnote" id="qnote">البوصلة مش مدعومة على الجهاز ده — الاتجاه محسوب من الشمال.</div>'
+   +'<button class="qbtn" id="qon" style="display:none">شغّل البوصلة</button></div></div>';
   app.innerHTML=h;
   var needle=document.getElementById('qneedle'),rose=document.getElementById('qrose'),note=document.getElementById('qnote');
   function setHeading(hd){
@@ -2338,9 +2341,12 @@ function qiblaPage(){
   }
   if(typeof DeviceOrientationEvent!=='undefined'){
     if(typeof DeviceOrientationEvent.requestPermission==='function'){
-      DeviceOrientationEvent.requestPermission().then(function(r){
-        if(r==='granted'){window.addEventListener('deviceorientation',handler,true);_compass.push(handler)}
-      }).catch(function(){});
+      var qb=document.getElementById('qon');
+      if(qb){qb.style.display='block';qb.onclick=function(){
+        DeviceOrientationEvent.requestPermission().then(function(r){
+          if(r==='granted'){window.addEventListener('deviceorientation',handler,true);_compass.push(handler);qb.style.display='none';setHeading(0)}
+        }).catch(function(){});
+      }}
     }else{
       window.addEventListener('deviceorientationabsolute',handler,true);
       window.addEventListener('deviceorientation',handler,true);
