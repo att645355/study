@@ -251,10 +251,10 @@ body.ma-mode{--lime:#b6e23a;--mut:#9aa29a;--card:#14161a;--card2:#1b1e23;--line:
 @media(min-width:620px){.mawords{grid-template-columns:1fr 1fr}}
 
 /* ===== 2026-12-22: light theme for the whole college area (matches the site) ===== */
-body.ma-mode{background:#f4f4f7;color:#14170f;--lime:#477400;--mut:#5f6659;--card:#fff;--card2:#f6f8f1;--line:#e4e8dc}
-.ma{background:#f4f4f7}
+body.ma-mode{background:#fff;color:#14170f;--lime:#477400;--mut:#5f6659;--card:#fff;--card2:#f6f8f1;--line:#e4e8dc}
+.ma{background:#fff}
 .matop{background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;padding:10px 14px 0}
-.macircle{background:#fff;border:1px solid #e2e6da;color:#14170f}
+.macircle{background:transparent;border:0;color:#5f6659}
 .macircle:hover{background:#f2f4ec}
 .macircle .dot{background:#14170f;box-shadow:-6px 0 0 #14170f,6px 0 0 #14170f}
 .mahero .desc{color:#4a5240}
