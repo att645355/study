@@ -416,6 +416,10 @@ body.ma-mode .mlaw .mlar,.malight .mlaw .mlar{color:#4a5240}
 body.ma-mode .mlaw .mlf,.malight .mlaw .mlf{background:#f4f8ea;border-color:#dfe8cc}
 
 /* ===== own video controls ===== */
+.mvjump{direction:ltr;position:absolute;top:50%;transform:translateY(-50%);min-width:112px;height:56px;padding:0 18px 4px;line-height:1.1;border-radius:999px;background:#000000b3;color:#fff;font:inherit;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .18s;pointer-events:none;z-index:20}
+.mvjump.r{right:9%}
+.mvjump.l{left:9%}
+.mavideo{touch-action:manipulation}
 .mvbar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#0f1113;direction:ltr}
 .mvb{width:34px;height:34px;border:0;background:transparent;color:#e9efe2;display:flex;align-items:center;justify-content:center;border-radius:9px;cursor:pointer;flex:none;padding:0}
 .mvb:hover{background:#ffffff14}
