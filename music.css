@@ -426,7 +426,7 @@ body.ma-mode .mlaw .mlf,.malight .mlaw .mlf{background:#f4f8ea;border-color:#dfe
 .mvbar input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:99px;background:#333a30;outline:0;margin:0}
 .mvbar input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#b6e23a;border:0;cursor:pointer}
 .mvbar input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:#b6e23a;cursor:pointer}
-.mvvol{width:70px;flex:none}
+.mvbar input.mvvol{width:70px;flex:none}
 .mvspeed{position:absolute;right:10px;bottom:54px;background:#181b16;border:1px solid #ffffff1a;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:30}
 .mvspeed[hidden]{display:none}
 .mvspeed button{background:transparent;border:0;color:#e9efe2;font:inherit;font-size:13px;padding:7px 16px;border-radius:8px;text-align:center;cursor:pointer;white-space:nowrap}
