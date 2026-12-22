@@ -1,4 +1,4 @@
-var V='v351';
+var V='v352';
 self.addEventListener('notificationclick',function(e){
   e.notification.close();
   var u=(e.notification.data&&e.notification.data.url)||'./';
@@ -17,7 +17,7 @@ self.addEventListener('fetch',function(e){
   var url=new URL(req.url);
   if(url.origin!==self.location.origin)return;
   var isDoc=req.mode==='navigate';
-  var isCore=/\/(data\.js|index\.html|ver\.txt|plan\.json)$/.test(url.pathname);
+  var isCore=/\/(data\.js|index\.html|ver\.txt|plan\.json|astro\.js)$/.test(url.pathname);
   if(!isDoc&&!isCore)return;
   e.respondWith((async function(){
     try{
