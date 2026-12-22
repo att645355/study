@@ -557,6 +557,27 @@ body.inner .hb{background:transparent;border:0;color:#5f6659}
 .qnote.on{color:#3f6b00}
 .qbtn{margin-top:4px;padding:9px 18px;border-radius:999px;border:1px solid #cfe39b;background:#f4fbe8;color:#3f6b00;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
 .tb a .l{font-size:10px}
+
+/* ===== بار جيمناي + توهج أزرق ===== */
+.gbar{position:relative;direction:ltr;display:flex;align-items:center;gap:0;height:60px;padding:0 10px;border-radius:999px;background:rgba(18,21,26,.93);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);overflow:hidden;margin:2px 0 18px;box-shadow:0 12px 30px rgba(12,24,48,.22);isolation:isolate}
+.gbar .grim{position:absolute;left:0;right:0;bottom:0;height:48px;background:radial-gradient(ellipse 76% 105% at 50% 116%,#a8d4ff 0%,#5aa6ff 30%,rgba(70,130,225,.5) 54%,rgba(70,130,225,0) 78%);opacity:.95;pointer-events:none;z-index:1}
+.gbar .gglow{position:absolute;left:10px;right:10px;bottom:-24px;height:54px;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,#5aa6ff 0%,#2f6fd0 38%,rgba(47,111,208,0) 72%);filter:blur(12px);pointer-events:none;z-index:0;animation:gpulse 3.6s ease-in-out infinite}
+@keyframes gpulse{0%,100%{opacity:.72;transform:translateY(3px) scaleX(.94)}50%{opacity:1;transform:translateY(0) scaleX(1.03)}}
+.gbar.talking .gglow{animation:gtalk .85s ease-in-out infinite}
+@keyframes gtalk{0%,100%{opacity:.85;transform:translateY(1px) scaleX(.97)}50%{opacity:1;transform:translateY(-3px) scaleX(1.09)}}
+.gbar button{position:relative;z-index:2;background:none;border:0;padding:0;color:#c6d0dc;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
+.gbar button:active{opacity:.65}
+.gbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gbar .gx,.gbar .gm,.gbar .gc,.gbar .gp{width:42px;height:42px;flex:none}
+.gbar .gt{flex:1;direction:rtl;font-size:16px;font-weight:600;color:#e9eff7;white-space:nowrap;overflow:hidden}
+.dsheet{position:fixed;inset:0;background:rgba(12,16,22,.45);z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.dsheet-in{width:100%;max-width:440px;background:#fff;border-radius:22px 22px 0 0;padding:10px 12px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(12,16,22,.18)}
+.dsh-t{font-size:12.5px;font-weight:800;color:#5f6659;padding:8px 10px 10px}
+.dsh-row{display:flex;flex-direction:column;gap:2px;padding:14px 12px;border-radius:14px;text-decoration:none;color:#14170f;font-weight:800;font-size:15px}
+.dsh-row span{font-weight:600;font-size:11.5px;color:#5f6659}
+.dsh-cancel{width:100%;margin-top:8px;padding:14px;border:0;border-radius:14px;background:#f4f6ef;color:#3f4a36;font:inherit;font-weight:800;cursor:pointer}
+.glowy{animation:gsoft 4.2s ease-in-out infinite}
+@keyframes gsoft{0%,100%{box-shadow:0 0 0 rgba(90,166,255,0)}50%{box-shadow:0 8px 28px rgba(90,166,255,.45)}}
 </style>
 <link rel="stylesheet" href="music.css?v=10">
 </head>
@@ -2249,7 +2270,7 @@ function prayerCardHTML(g){
   var h='<div class="ptimes">';
   DEEN_PRAYERS.forEach(function(x){
     var nx=(x[0]===nextK);
-    h+='<div class="ptime'+(nx?' next':'')+'"><b>'+x[1]+'</b><span class="t">'+fmtTime(t[x[0]])+'</span></div>';
+    h+='<div class="ptime'+(nx?' next glowy':'')+'"><b>'+x[1]+'</b><span class="t">'+fmtTime(t[x[0]])+'</span></div>';
   });
   h+='</div>';
   if(nextV!==null){
@@ -2263,15 +2284,16 @@ function prayerCardHTML(g){
 function deenPage(){
   setBack("#/");document.title="مواقيت الصلاة";
   var g=lsGet('geo',null);
-  var h='<div class="sec" style="margin-top:2px">مواقيت الصلاة</div>';
+  var h=gbarHTML()+'<div class="sec" style="margin-top:2px">مواقيت الصلاة</div>';
   h+='<div class="card" id="pc">'+(g?prayerCardHTML(g):'<div class="nt" style="margin:0 0 12px">محتاج أعرف موقعك عشان أحسب المواقيت بدقة.</div><button class="btn" id="geo1">فعّل الموقع</button>')+'</div>';
   var pr=prayState(),dn=PRAYERS.filter(function(x){return pr[x]}).length;
   h+='<div class="sec">صلوات النهارده</div><div class="card"><div class="prays">';
   PRAYERS.forEach(function(x){h+='<button class="pray'+(pr[x]?' on':'')+'" data-pray="'+x+'"><span class="pk">'+IC.check+'</span><span>'+x+'</span></button>'});
   h+='</div></div>';
   h+='<div class="sec">القبلة</div>';
-  h+='<a class="deentile q" href="#/qibla"><span class="ico">'+QIB_ICO+'</span><b>اتجاه القبلة</b><small>بوصلة لمكة المكرمة</small></a>';
+  h+='<a class="deentile q glowy" href="#/qibla"><span class="ico">'+QIB_ICO+'</span><b>اتجاه القبلة</b><small>بوصلة لمكة المكرمة</small></a>';
   app.innerHTML=h;
+  bindGbar();
   app.querySelectorAll('.pray').forEach(function(b){b.onclick=function(){var st=prayState(),k=b.getAttribute('data-pray');if(st[k])delete st[k];else st[k]=1;lsSet(prayKey(),st);b.className='pray'+(st[k]?' on':'');if(window.setBdg)setBdg('notifs',notifCount())}});
   var b=document.getElementById('geo1');
   if(b)b.onclick=function(){b.textContent='بجيب موقعك…';geoAsk(function(o){if(o)route();else b.textContent='مقدرتش أجيب الموقع — جرّب تاني'})};
@@ -2353,6 +2375,61 @@ function qiblaPage(){
       _compass.push(handler);
     }
   }
+}
+
+
+/* ===== 2026-12-22: بار جيمناي (نفس الشكل) + توهج أزرق متحرك ===== */
+var GB_ICONS={
+ x:'<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>',
+ mic:'<svg viewBox="0 0 24 24"><rect x="9.2" y="3.4" width="5.6" height="10.2" rx="2.8"/><path d="M6 11.4a6 6 0 0012 0"/><path d="M12 17.4v3.2"/></svg>',
+ cam:'<svg viewBox="0 0 24 24"><rect x="4" y="7.2" width="12.4" height="9.6" rx="3"/><rect x="18" y="9.6" width="2.6" height="4.8" rx="1.3"/></svg>',
+ plus:'<svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></svg>'
+};
+function gbarHTML(){
+  return '<div class="gbar" id="gbar"><i class="gglow"></i><i class="grim"></i>'
+   +'<button class="gx" aria-label="رجوع">'+GB_ICONS.x+'</button>'
+   +'<button class="gm" aria-label="اسمع">'+GB_ICONS.mic+'</button>'
+   +'<button class="gt">اسأل عن الدين</button>'
+   +'<button class="gc" aria-label="القبلة">'+GB_ICONS.cam+'</button>'
+   +'<button class="gp" aria-label="المزيد">'+GB_ICONS.plus+'</button>'
+   +'</div>';
+}
+function deenSheet(){
+  var old=document.getElementById('dsheet');if(old)old.remove();
+  var d=document.createElement('div');d.id='dsheet';d.className='dsheet';
+  d.innerHTML='<div class="dsheet-in"><div class="dsh-t">قسم الدين</div>'
+   +'<a href="#/deen" class="dsh-row">مواقيت الصلاة<span>المواقيت والصلوات</span></a>'
+   +'<a href="#/qibla" class="dsh-row">اتجاه القبلة<span>بوصلة لمكة</span></a>'
+   +'<button class="dsh-cancel">إلغاء</button></div>';
+  document.body.appendChild(d);
+  d.onclick=function(e){if(e.target===d||e.target.className==='dsh-cancel')d.remove()};
+}
+function speakPrayers(){
+  try{
+    var g=lsGet('geo',null);if(!g||!window.speechSynthesis)return false;
+    var now=new Date(),tz=-now.getTimezoneOffset()/60;
+    var t=prayTimes(now,g.lat,g.lng,tz);
+    var nm={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
+    var txt='مواقيت الصلاة النهارده. ';
+    DEEN_PRAYERS.forEach(function(x){
+      var v=t[x[0]],hh=Math.floor(v),mm=Math.round((v-hh)*60);if(mm===60){mm=0;hh=(hh+1)%24}
+      txt+=nm[x[0]]+' '+hh+' و '+mm+' دقيقة. ';
+    });
+    var u=new SpeechSynthesisUtterance(txt);u.lang='ar-EG';u.rate=.95;
+    var bar=document.getElementById('gbar');
+    u.onstart=function(){if(bar)bar.classList.add('talking')};
+    u.onend=function(){if(bar)bar.classList.remove('talking')};
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+    return true;
+  }catch(e){return false}
+}
+function bindGbar(){
+  var bar=document.getElementById('gbar');if(!bar)return;
+  bar.querySelector('.gx').onclick=function(){location.hash='#/'};
+  bar.querySelector('.gt').onclick=deenSheet;
+  bar.querySelector('.gc').onclick=function(){location.hash='#/qibla'};
+  bar.querySelector('.gp').onclick=deenSheet;
+  bar.querySelector('.gm').onclick=function(){if(!speakPrayers())location.hash='#/deen'};
 }
 
 window.addEventListener("hashchange",route);route();
