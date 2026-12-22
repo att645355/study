@@ -517,6 +517,7 @@ body.nohead main{padding-top:14px}
 .tabbar .tb{pointer-events:auto;position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-around;height:64px;padding:0 6px;background:rgba(16,18,26,.60);backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);border:1px solid rgba(255,255,255,.14);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.10);width:100%;max-width:420px}
 .tb a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:52px;margin:0 2px;border-radius:999px;text-decoration:none;color:#fff;position:relative;z-index:2;min-width:0;-webkit-tap-highlight-color:transparent;transition:background .18s ease}
 .tb a:active{background:rgba(255,255,255,.10)}
+.tb a[data-k="site"],.tb a[data-k="college"],.tb a[data-k="home"]{flex:1.5}
 .tb a svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
 .tb a .l{font-size:10.5px;font-weight:600;color:#fff;white-space:nowrap;line-height:1.15}
 .tb a.on{background:#000}
@@ -632,6 +633,41 @@ canvas.skbig{width:238px;height:238px}
 .skrow span{opacity:.62}
 .skrow b{font-weight:600;font-variant-numeric:tabular-nums;text-align:left}
 @media(prefers-reduced-motion:reduce){.sksheet{transition:none}}
+
+
+/* ===== كورة ===== */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}
+.tcard{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;border:1px solid #e6e8e0;border-radius:20px;padding:22px 12px 16px;min-height:150px;text-decoration:none;color:var(--ink);box-shadow:0 4px 14px rgba(20,30,10,.05);cursor:pointer}
+.tcard:active{transform:scale(.985)}
+.tcard .tlogo{width:64px;height:64px;object-fit:contain}
+.tcard b{font-size:14px;font-weight:800;text-align:center;line-height:1.3}
+.tcard .tball{position:absolute;top:10px;left:10px;width:22px;height:22px;opacity:.28}
+.tcard .tball svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tcard.tadd{border-style:dashed;background:#fbfdf6}
+.tcard .tplus{width:56px;height:56px;border-radius:50%;border:3px solid #dfe4d3;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:300;color:#9aa88a;line-height:1}
+.theader{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e6e8e0;border-radius:20px;padding:14px 16px;margin:6px 0 4px}
+.theader img{width:52px;height:52px;object-fit:contain}
+.theader b{display:block;font-size:17px;font-weight:800}
+.theader small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.mrow{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #e6e8e0;border-radius:16px;padding:12px 14px;margin-bottom:9px}
+.mrow .mtop{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--mut)}
+.mrow .mteams{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mrow .mteams .side{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+.mrow .mteams .side.a{justify-content:flex-end;text-align:left}
+.mrow .mteams img{width:26px;height:26px;object-fit:contain;flex:none}
+.mrow .mteams .sc{font-weight:800;font-size:15px;direction:ltr;unicode-bidi:isolate;padding:0 6px;color:var(--ink)}
+.newslist{display:flex;flex-direction:column;gap:9px}
+.nrowx{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #e6e8e0;border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.nrowx b{font-size:13.5px;font-weight:700;line-height:1.55}
+.nrowx small{font-size:11px;color:var(--mut)}
+.empty{background:#fff;border:1px solid #e6e8e0;border-radius:16px;padding:16px;text-align:center;color:var(--mut);font-size:13.5px}
+#hmatch{position:fixed;left:14px;right:14px;bottom:92px;z-index:6;pointer-events:none}
+.hmc{pointer-events:auto;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:10px 14px;color:#fff;text-decoration:none;box-shadow:0 8px 26px rgba(4,8,24,.28)}
+.hmc img{width:26px;height:26px;object-fit:contain;flex:none}
+.hmc .hm-m{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;flex:1;min-width:0}
+.hmc .hm-m i{opacity:.6;font-style:normal;font-size:11px}
+.hmc .hm-t{font-size:12.5px;font-weight:800;direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.18);border-radius:10px;padding:4px 8px}
+.hmc .hm-lg{font-size:10.5px;opacity:.75;display:block;margin-bottom:1px}
 
 /* ===== 2026-12-22: أبيض وفاضي + قسم الدين ===== */
 body{background:#fff}
@@ -1346,9 +1382,9 @@ function home(){
   document.body.classList.add("home");
   var h=homeSkyHTML();
   h+='<div class="homewrap">'+homeHero()+'</div>';
-  app.innerHTML=h;
+  app.innerHTML=h+'<div id="hmatch"></div>';
   paintSky();syncSkyHits();
-  homeWeather();
+  homeWeather();fbHome();
   if(window._clk)clearInterval(window._clk);
   window._clk=setInterval(function(){
     var el=document.getElementById('hclk');if(!el){clearInterval(window._clk);window._clk=null;return}
@@ -2446,11 +2482,12 @@ var TBI={
 };
 function tabbarHTML(){
   return '<nav class="tabbar"><div class="tb" id="tb">'
-   +'<a href="#/notifs" data-k="notifs">'+TBI.notif+'<span class="l">إشعارات</span><i class="bdg" data-b="notifs"></i></a>'
-   +'<a href="#/fun" data-k="fun">'+TBI.fun+'<span class="l">ترفيه</span><i class="bdg" data-b="fun"></i></a>'
-   +'<a href="#/" data-k="home">'+TBI.home+'<span class="l">الرئيسية</span><i class="bdg" data-b="home"></i></a>'
+   +'<a href="courses/" data-k="site">'+TBI.courses+'<span class="l">كورسات</span><i class="bdg" data-b="site"></i></a>'
    +'<a href="#/courses" data-k="college">'+TBI.college+'<span class="l">الكلية</span><i class="bdg" data-b="college"></i></a>'
+   +'<a href="#/" data-k="home">'+TBI.home+'<span class="l">الرئيسية</span><i class="bdg" data-b="home"></i></a>'
    +'<a href="#/deen" data-k="deen">'+TBI.deen+'<span class="l">دين</span><i class="bdg" data-b="deen"></i></a>'
+   +'<a href="#/fun" data-k="fun">'+TBI.fun+'<span class="l">كورة</span><i class="bdg" data-b="fun"></i></a>'
+   +'<a href="#/notifs" data-k="notifs">'+TBI.notif+'<span class="l">إشعارات</span><i class="bdg" data-b="notifs"></i></a>'
    +'</div></nav>';
 }
 function setBdg(k,v){
@@ -2472,7 +2509,7 @@ function headSync(){
   var h=document.querySelector("header h1");if(!h)return;
   if(_hdef===null)_hdef=h.innerHTML;
   var hs=(location.hash||"#/");
-  if(hs.indexOf("#/fun")===0)h.innerHTML=TBI.fun.replace("<svg","<svg class=\"hic\"")+"ترفيه";
+  if(hs.indexOf("#/fun")===0||hs.indexOf("#/team")===0)h.innerHTML=TBI.fun.replace("<svg","<svg class=\"hic\"")+"كورة";
   else if(hs.indexOf("#/notifs")===0)h.innerHTML=TBI.notif.replace("<svg","<svg class=\"hic\"")+"إشعارات";
   else h.innerHTML=_hdef;
 }
@@ -2483,7 +2520,7 @@ function tabbarSync(){
   var hs=(location.hash||"#/"),k="home";
   if(isHomeRoute())k="home";
   else if(hs.indexOf("#/courses")===0||hs.indexOf("#/c/")===0)k="college";
-  else if(hs.indexOf("#/fun")===0||hs.indexOf("#/series")===0)k="fun";
+  else if(hs.indexOf("#/fun")===0||hs.indexOf("#/team")===0||hs.indexOf("#/series")===0)k="fun";
   else if(hs.indexOf("#/notifs")===0)k="notifs";
   else if(hs.indexOf("#/deen")===0||hs.indexOf("#/qibla")===0)k="deen";
   else k="study";
@@ -2492,7 +2529,125 @@ function tabbarSync(){
   setBdg("study",0);setBdg("site",0);setBdg("college",0);setBdg("deen",0);
   setBdg("fun",funCount());setBdg("notifs",notifCount());
 }
+
+/* ===== كورة: فرق + مباريات + أخبار ===== */
+var FB=null;
+function fbLoad(){
+  if(FB)return Promise.resolve(FB);
+  return fetch('football.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})
+    .then(function(j){FB=j;return j}).catch(function(){return null});
+}
+function fbTeams(){return (FB&&FB.teams)||[]}
+function fbTeam(id){var l=fbTeams();for(var i=0;i<l.length;i++)if(String(l[i].id)===String(id))return l[i];return null}
+function fbAr(n){var m=(FB&&FB.arNames)||{};return m[n]||n}
+function fbNewsDate(s){
+  try{
+    var d=new Date((s||'').replace(' ','T'));
+    if(isNaN(d.getTime()))return s||'';
+    return new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',day:'numeric',month:'long'}).format(d);
+  }catch(e){return s||''}
+}
+function fbShort(n){var m=(FB&&FB.arShort)||{};return m[n]||fbAr(n)}
+function fbDate(iso,time){
+  try{
+    var d=new Date(iso+'T'+((time&&time.length>=4)?time+':00':'12:00:00')+'+02:00');
+    if(isNaN(d.getTime()))return {day:iso,t:''};
+    var day=new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',day:'numeric',month:'long'}).format(d);
+    var t=new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'}).format(d);
+    var wd=new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',weekday:'long'}).format(d);
+    return {day:day,t:t,wd:wd,ts:d.getTime()};
+  }catch(e){return {day:iso,t:''}}
+}
+function fbCairoKey(ts){
+  try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ts))}catch(e){return ''}
+}
+function fbMatchRow(e,withScore){
+  var d=fbDate(e.date,e.time);
+  var sc=(withScore&&e.hs!=null)?(ar(e.hs)+' - '+ar(e.as)):d.t;
+  var hb=e.hb?'<img src="'+esc(e.hb)+'" alt="">':'';
+  var ab=e.ab?'<img src="'+esc(e.ab)+'" alt="">':'';
+  return '<div class="mrow"><div class="mtop"><span>'+esc(d.wd+' '+d.day)+'</span><span>'+esc(e.league||'')+'</span></div>'
+   +'<div class="mteams"><span class="side">'+hb+esc(fbShort(e.home))+'</span>'
+   +'<span class="sc">'+sc+'</span>'
+   +'<span class="side a">'+esc(fbShort(e.away))+ab+'</span></div></div>';
+}
+function teamPage(id){
+  var t=fbTeam(id);
+  if(!t){location.hash="#/fun";return}
+  setBack("#/fun");document.title=t.name;
+  var j=FB||{},nx=(j.next&&j.next[id])||[],ls=(j.last&&j.last[id])||[],nw=(j.news&&j.news[id])||[];
+  var h='<div class="theader"><img src="'+t.badge+'" alt=""><div><b>'+esc(t.name)+'</b><small>'+esc(t.league)+'</small></div></div>';
+  h+='<div class="sec">المباريات الجاية</div>';
+  h+=nx.length?nx.map(function(e){return fbMatchRow(e,false)}).join(''):'<div class="empty">مفيش مباريات قريبة.</div>';
+  if(ls.length){h+='<div class="sec">آخر النتايج</div>'+ls.map(function(e){return fbMatchRow(e,true)}).join('')}
+  h+='<div class="sec">الأخبار</div>';
+  h+=nw.length?('<div class="newslist">'+nw.map(function(n){
+      return '<a class="nrowx" href="'+esc(n.l)+'" target="_blank" rel="noopener"><b>'+esc(n.t)+'</b><small>'+esc(fbNewsDate(n.d))+'</small></a>';
+    }).join('')+'</div>'):'<div class="empty">مفيش أخبار دلوقتي.</div>';
+  app.innerHTML=h;
+}
+function drawTeams(){
+  var g=document.getElementById('tgrid');if(!g)return;
+  var h='';
+  fbTeams().forEach(function(t){
+    h+='<a class="tcard" href="#/team/'+t.id+'"><span class="tball">'+TBI.fun+'</span><img class="tlogo" src="'+t.badge+'" alt=""><b>'+esc(t.name)+'</b></a>';
+  });
+  h+='<button class="tcard tadd" onclick="teamPicker()"><span class="tplus">+</span><b>أضف لاختيارك</b></button>';
+  g.innerHTML=h;
+}
 function funPage(){
+  setBack("#/");document.title="كورة";
+  app.innerHTML='<div class="sec" style="margin-top:6px">الفرق</div><div class="tgrid" id="tgrid"></div>';
+  fbLoad().then(drawTeams);
+}
+function teamPicker(){
+  skySheet('<div class="skphase" style="font-size:19px">أضف فريق</div><div class="sksub">اكتب اسم الفريق بالإنجليزي</div>'
+   +'<div style="display:flex;gap:8px;margin:16px 0 6px"><input id="tpq" placeholder="Real Madrid" style="flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;color:#fff;font-family:inherit;font-size:14px;direction:ltr">'
+   +'<button onclick="teamSearch()" style="border:0;border-radius:14px;padding:0 18px;background:#c6ff4a;color:#0b1005;font-weight:800;font-family:inherit">دوّر</button></div>'
+   +'<div id="tpout" style="margin-top:8px"></div>');
+  setTimeout(function(){var i=document.getElementById('tpq');if(i)i.focus()},250);
+}
+function teamSearch(){
+  var q=(document.getElementById('tpq')||{}).value||'';
+  var o=document.getElementById('tpout');if(!o||!q.trim())return;
+  o.innerHTML='<div style="text-align:center;opacity:.6;padding:14px;font-size:13px">بيدور…</div>';
+  fetch('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(q))
+   .then(function(r){return r.json()}).then(function(j){
+     var l=(j&&j.teams)||[];l=l.filter(function(x){return x.strSport==='Soccer'}).slice(0,6);
+     if(!l.length){o.innerHTML='<div style="text-align:center;opacity:.6;padding:14px;font-size:13px">مفيش نتايج، جرّب اسم تاني.</div>';return}
+     o.innerHTML=l.map(function(x){
+       return '<div class="skrow" style="border-radius:14px;background:rgba(255,255,255,.05);margin-bottom:8px"><span style="display:flex;align-items:center;gap:10px;opacity:1"><img src="'+esc(x.strBadge||'')+'" style="width:28px;height:28px;object-fit:contain" alt="">'+esc(x.strTeam)+'</span><button onclick="teamAdd(\''+x.idTeam+'\',\''+esc(x.strTeam).replace(/'/g,"")+'\',\''+esc(x.strBadge||'')+'\')" style="border:0;border-radius:12px;padding:8px 14px;background:#c6ff4a;color:#0b1005;font-weight:800;font-family:inherit">ضيف</button></div>';
+     }).join('');
+   }).catch(function(){o.innerHTML='<div style="text-align:center;opacity:.6;padding:14px;font-size:13px">مش قادر أوصل، جرّب تاني.</div>'});
+}
+function teamAdd(id,name,badge){
+  if(!FB)FB={teams:[],next:{},last:{},news:{},arNames:{}};
+  FB.teams.push({id:String(id),name:name,short:name,league:'',badge:badge,q:name});
+  try{localStorage.setItem('fb.extra',JSON.stringify(FB.teams.filter(function(t){return String(t.id).length>0}).slice(5)))}catch(e){}
+  closeSky();
+  if(document.getElementById('tgrid'))drawTeams();
+}
+window.teamPicker=teamPicker;window.teamSearch=teamSearch;window.teamAdd=teamAdd;
+function fbHome(){
+  var box=document.getElementById('hmatch');if(!box)return;
+  fbLoad().then(function(){
+    if(!FB)return;
+    var now=Date.now(),today=fbCairoKey(now),hit=null;
+    var rm=FB.next&&FB.next['133738']||[];
+    rm.forEach(function(e){
+      var d=fbDate(e.date,e.time);
+      if(fbCairoKey(d.ts)===today)hit=e;
+    });
+    if(!hit)return;
+    var d=fbDate(hit.date,hit.time);
+    box.innerHTML='<a class="hmc" href="#/team/133738">'
+      +'<img src="images/teams/133738.png" alt="">'
+      +'<span class="hm-m"><span><span class="hm-lg">'+esc(hit.league||'')+'</span>ريال مدريد × '+esc(fbAr(hit.away))+'</span></span>'
+      +'<span class="hm-t">'+esc(d.t)+'</span></a>';
+  });
+}
+
+function funPageOld(){
   setBack("#/");document.title="ترفيه";
   var h='<div class="sec" style="margin-top:6px">المباريات</div>'
    +'<div id="matchwrap"><div id="mt"></div></div>'
@@ -2556,6 +2711,7 @@ function _route(){
   }
   else if(p[0]==="series"){location.hash="#/fun";return}
   else if(p[0]==="fun")funPage();
+  else if(p[0]==="team"&&p[1]){if(FB)teamPage(p[1]);else fbLoad().then(function(){teamPage(p[1])})}
   else if(p[0]==="notifs")notifsPage();
   else if(p[0]==="deen")deenPage();
   else if(p[0]==="qibla")qiblaPage();

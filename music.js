@@ -95,9 +95,7 @@ function coursesPage(){
   var h='<div class="ma malight"><div class="matop">'
     +'<button class="macircle" onclick="location.hash=\'#/\'">'+I.back+'</button>'
     +'</div>'
-    +'<div class="mawrap">'
-    +'<a href="courses/" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e6e8e0;border-radius:16px;padding:14px 16px;margin:0 0 14px;color:inherit;text-decoration:none"><b style="font-size:14.5px">كورسات الكلية بالفيديو</b><span style="color:#6f9c00;font-weight:800;font-size:13.5px">افتح</span></a>'
-    +'<div class="masec">كورسات الكلية <span>'+ar(DATA.courses.length)+'</span></div><div class="malist">';
+    +'<div class="mawrap"><div class="masec">كورسات الكلية <span>'+ar(DATA.courses.length)+'</span></div><div class="malist">';
   DATA.courses.forEach(function(c){
     var n=c.lectures.length, dn=doneCount(c);
     h+='<div class="marow" onclick="location.hash=\'#/c/'+c.id+'\'">'

@@ -1,0 +1,359 @@
+{
+ "updated": "2026-12-22T06:27:00Z",
+ "source": "TheSportsDB (free public key) + Google News",
+ "teams": [
+  {
+   "id": "133738",
+   "name": "ريال مدريد",
+   "short": "ريال",
+   "league": "الدوري الإسباني",
+   "badge": "images/teams/133738.png",
+   "q": "ريال مدريد"
+  },
+  {
+   "id": "133612",
+   "name": "مانشستر يونايتد",
+   "short": "مانشستر",
+   "league": "الدوري الإنجليزي",
+   "badge": "images/teams/133612.png",
+   "q": "مانشستر يونايتد"
+  },
+  {
+   "id": "138995",
+   "name": "الأهلي",
+   "short": "الأهلي",
+   "league": "الدوري المصري",
+   "badge": "images/teams/138995.png",
+   "q": "الأهلي المصري"
+  },
+  {
+   "id": "136138",
+   "name": "مصر",
+   "short": "مصر",
+   "league": "منتخب مصر",
+   "badge": "images/teams/136138.png",
+   "q": "منتخب مصر"
+  },
+  {
+   "id": "133913",
+   "name": "فرنسا",
+   "short": "فرنسا",
+   "league": "منتخب فرنسا",
+   "badge": "images/teams/133913.png",
+   "q": "منتخب فرنسا"
+  }
+ ],
+ "next": {
+  "133738": [
+   {
+    "date": "2027-01-03",
+    "time": "15:15",
+    "home": "Real Madrid",
+    "away": "Getafe",
+    "hb": "https://r2.thesportsdb.com/images/media/team/badge/vwvwrw1473502969.png",
+    "ab": "https://r2.thesportsdb.com/images/media/team/badge/eyh2891655594452.png",
+    "hs": null,
+    "as": null,
+    "league": "الدوري الإسباني"
+   }
+  ],
+  "133612": [
+   {
+    "date": "2026-12-27",
+    "time": "16:30",
+    "home": "Manchester United",
+    "away": "Nottingham Forest",
+    "hb": "https://r2.thesportsdb.com/images/media/team/badge/xzqdr11517660252.png",
+    "ab": "https://r2.thesportsdb.com/images/media/team/badge/sar2y41781740886.png",
+    "hs": null,
+    "as": null,
+    "league": "الدوري الإنجليزي"
+   }
+  ],
+  "138995": [
+   {
+    "date": "2026-12-24",
+    "time": "18:00",
+    "home": "Ceramica Cleopatra",
+    "away": "Al Ahly",
+    "hb": "https://r2.thesportsdb.com/images/media/team/badge/xy4shs1751422167.png",
+    "ab": "https://r2.thesportsdb.com/images/media/team/badge/x8753q1751421890.png",
+    "hs": null,
+    "as": null,
+    "league": "الدوري المصري"
+   }
+  ],
+  "136138": [
+   {
+    "date": "2027-03-24",
+    "time": "17:00",
+    "home": "Angola",
+    "away": "Egypt",
+    "hb": "https://r2.thesportsdb.com/images/media/team/badge/bm2gzt1553208021.png",
+    "ab": "https://r2.thesportsdb.com/images/media/team/badge/uheyzo1742102234.png",
+    "hs": null,
+    "as": null,
+    "league": "تصفيات أمم أفريقيا"
+   }
+  ],
+  "133913": [
+   {
+    "date": "2027-03-25",
+    "time": "19:45",
+    "home": "Spain",
+    "away": "France",
+    "hb": "https://r2.thesportsdb.com/images/media/team/badge/ncgqyr1726166942.png",
+    "ab": "https://r2.thesportsdb.com/images/media/team/badge/ejx5za1788198941.png",
+    "hs": null,
+    "as": null,
+    "league": "دوري الأمم الأوروبية"
+   }
+  ]
+ },
+ "last": {
+  "133738": [
+   {
+    "date": "2026-12-13",
+    "time": "20:00",
+    "home": "Real Madrid",
+    "away": "Osasuna",
+    "hb": "https://r2.thesportsdb.com/images/media/team/badge/vwvwrw1473502969.png",
+    "ab": "https://r2.thesportsdb.com/images/media/team/badge/rvspvt1473502960.png",
+    "hs": "5",
+    "as": "0",
+    "league": "الدوري الإسباني"
+   }
+  ],
+  "133612": [
+   {
+    "date": "2026-12-08",
+    "time": "20:00",
+    "home": "Manchester United",
+    "away": "RB Leipzig",
+    "hb": "https://r2.thesportsdb.com/images/media/team/badge/xzqdr11517660252.png",
+    "ab": "https://r2.thesportsdb.com/images/media/team/badge/zjgapo1594244951.png",
+    "hs": "1",
+    "as": "1",
+    "league": "دوري أبطال أوروبا"
+   }
+  ],
+  "138995": [
+   {
+    "date": "2026-12-20",
+    "time": "16:00",
+    "home": "Al Ahly",
+    "away": "Raja Casablanca",
+    "hb": "https://r2.thesportsdb.com/images/media/team/badge/x8753q1751421890.png",
+    "ab": "https://r2.thesportsdb.com/images/media/team/badge/1cg64m1551428003.png",
+    "hs": "3",
+    "as": "1",
+    "league": "كأس الكونفدرالية"
+   }
+  ],
+  "136138": [
+   {
+    "date": "2027-03-24",
+    "time": "17:00",
+    "home": "Angola",
+    "away": "Egypt",
+    "hb": "https://r2.thesportsdb.com/images/media/team/badge/bm2gzt1553208021.png",
+    "ab": "https://r2.thesportsdb.com/images/media/team/badge/uheyzo1742102234.png",
+    "hs": null,
+    "as": null,
+    "league": "تصفيات أمم أفريقيا"
+   }
+  ],
+  "133913": [
+   {
+    "date": "2027-03-25",
+    "time": "19:45",
+    "home": "Spain",
+    "away": "France",
+    "hb": "https://r2.thesportsdb.com/images/media/team/badge/ncgqyr1726166942.png",
+    "ab": "https://r2.thesportsdb.com/images/media/team/badge/ejx5za1788198941.png",
+    "hs": null,
+    "as": null,
+    "league": "دوري الأمم الأوروبية"
+   }
+  ]
+ },
+ "news": {
+  "133738": [
+   {
+    "t": "بالجدار والفأس.. كيف حقق ريال مدريد الفوز على ديبورتيفو لاكورونيا؟ - يلاكورة",
+    "l": "https://news.google.com/rss/articles/CBMingRBVV95cUxNUWo1SzBtX3M2Sml6VzQ5VmZ5cnhiVWNiUzlORkpsUGFxOGRaV1lhaHRVT2ZrN093cG9pbGhIVTF5clVQVGRZNFVzRnByN0RLX1ZNc3dEU09zTFRJNWJvWHFwaGJuWG5WUElBZnNWQjBSa09nU2hKX0lLWC1laGlrN01MdHNoazlQQ19GNzF3WnlUaTgyODFDcDhueXo4QjhxUnBwdXZWYllHVlA2WG13V3ZQdUhPNlN3NGdGdEkzZ1h0TU01V0JHbF9tanQzQnZIbVdHV2ozLTlhV2F5Qks5am9Xb2taQzRlSlpwSjlQU2tVSHFGbzR2ZlBiVnczWjcyWWI3Q1JUY3ZhRWsxU1o5MGRJS1FMeUtPV01FU3VzNzk2bDV5Y0VCR2hxMWdjME5KZUF6QTQ5VzZmeVVWMmhCSXJIZDNnaEtxMFdLUlJEdUZ1V2E1dUcyTkdTaWN5bi1DeTZJVzNiY1pPTEVtQ3U2aHBMczlzWTRoNFlzc3JRbHlsbkkwZF9SaUZWV01NbXBhS1ZBLWZsUmpqTklaZ2RmWXRNbTl5eVMwMHVvYXd6a0FlWHpNLWN2TVJYTTFUMllrZTBKSWpBOEd0ak05UEFnc0drTlBQUmtMbG1jY1h1bF9sT0pYcHgzRVNJZ1pJWkwzZGoyUGFJT0NSSWR4R1JkN1B0c1JfTFRLSnFLYnF5OTVlZWIwS3BFNXJVYlJ4Z9IBowRBVV95cUxPclozNG9neE9teHQyY01LOUZ0MHJKTHVzS254Z1BIM2huZThwTGhPQ2I2emxQM0lweUMxOGtfVXhNNmU3dnNKdFZDTFk5TFlzWVlMQ3l6ZWd2ZnhTN2MyaE9vVGVzOVV5eWdEUTg2dm1kRWZfdHI3dFpHRktiVHZEVThGcTRsX3BiUWw0SzYyZkpiSXlSQzIyVmhVQnZiSUhEdHV4LU5SRlpId3ExRVJMdEhwNFE2dFcwYlRfWEp1NWFpdXJTUk1OMW5wai1PR2lfOEJaMm5PNy1WMTcxLXo5eUNiYUhoaUxIN0tTaHhGTy1KQk5FekVnWUFtR2xSZFBJUG5XZFdfVFpLQm9pTDFtbGpGLVk1R2o5U3JITXJ1UUQ4NHc4dlhqVkRncVg3a2tHS2d2UlpVdmRhV3g5cjBjSWFqdXBjSDlqaVAyWTNWejE4ZklHYVFacDI3X29LSDgyUDdKckJUUVU0VmpEVjdLdzdRYlpadG1GMGotTXFRVm1YSENJMzdTYzRmeE9pcFY2YldYcVk3ajRoa0praUFqRkxyRXh4cnYtSmxMSG5odHV1T3NweEZSOGdEakRrRnlud0trRXZLZTlIVmpibWU3d1daQ25MYmRUbWRpUmdtc1ZETDlkNmxhV3ViWHVIMDJEVmJlQzYtQkw3WnZkTDZUZkFoWnZZVlBGNDhOaExxTUhQenRHUy1EWVpEM21ISmc0aVVR?oc=5",
+    "d": "2026-12-21 16:29"
+   },
+   {
+    "t": "لعنة \"رونالدو 2012\" تطارد ريال مدريد.. موسم قوي يبتلعه طوفان برشلونة! - Kooora",
+    "l": "https://news.google.com/rss/articles/CBMi1gRBVV95cUxQeVFhdG9ZeFhxMC1uQnRWN3VDZkcxb2RaNnItV3hlaWp6U3FGenVyNDhUNTFYclk5WXAzU1pWaHRGUjFaOGdkWm5OX0tGQ3ZhNUVwb20wcTU4eGoxV0ZHR2ZVZUJfNzlBTGZOTEQtMWI1R1M1bllEalExejl0WTlXcjIzQy1ERktMTWRFVWNYTlVtcFlEV3NVTWRrZmRmTzBIUDRnQWZLcDZTOFkyX2YwWWVDR0lma2IzMDBpZ3M4c2FVbVFRdXNyaWhuOHF0MzJGcWlhUFRYVXJ3N2tUMU80a3hwUkhFREtucWUwZV9pZDRicmpxa2RBelVRZDZwVXdHdVJYMXFOeVZSSnByckNHbTZEanJkamFyb1Z1aUxSZEZXOU9JXzh2XzR0UEV6aE9yN0hIcFVweDVZLWlkR0t5OTBMRmhqOV9NX2tFejltWkNHckNhQm52cDFaWHdkRkNEdjdEQzdCVlF6SzhPTmtUNlh6T29ZX2I4dTFaYmNHekd5czNobzRVc2lRYUduc2hHRXduSE5xVkRyU3pWSVRVd3BtTm45VmRxSW1BN0FuZ1ctdGRycEVaYzdsMmtsRDBzQTZ0MGkxNHV2VllXLXJCVVppbkZLV0NHbzdlSGxacVllQW01QWdCbG9ULVgzUzZCWFd2LUJkNTVnNXozTlJVOGprXzdKQVBGY2Q2eWdIY0Jpa05QTTh5Wm9wUmVhSkNybjI1Umg3M0M1em9yVU9XRWQ0TUVUdzNCV0t3WmF2Rm9wTWVpTG8zRnF1UWc1SllBX3VzT29n?oc=5",
+    "d": "2026-12-21 12:13"
+   },
+   {
+    "t": "إحصائية تضع فينيسيوس تحت الضغط في ريال مدريد - يلاكورة",
+    "l": "https://news.google.com/rss/articles/CBMikgNBVV95cUxPa2lCY0ZTVmFaWVZld2V2TWozR1NuSnNpOXhJSWhGNDBHaFY0SGgtZ3BzRVJCZE5ORFdWX3ZvMW5jc1dXMm9rZzlOMGVER3JaTDVFRnk3NjVjTEVIcTFiYXI2ZFZFcUlpcmVxWGx3RDJyN3gyc2NaaThqTnZQNDlYTEFQMXJBTkI0V2VzM2FpSjFreGg2WWx3a3B5cjBicUZRcVBHWm4yUkI1SXlyX2kzb3NPdk5zT0dlRF9sSEtEUDFpbjJpMXVlMHlub0dmTlpRcGt6WHA0NDVlZDIybEFmbEZkbWxqVGJIek1jZVlNYWMyQzgyT19zanpOLXFuQUpnaGMtVGVYQXNWYUgtYlRGVkxkMjF5N0kzb1R4dENMRnoxQ2twbGpRWXZfeFpWR1p0bUlPME41clNROGpDUGFHenMwTnhOYlY0c1pBYXpJRGFSYUoyLTZZUTZsRzctWS15NEQyVjhJVG9qN2x5bWdkRk56alJVWVVhWURFeHFYRFVOUmxoZVU5dzdUd3J5VlptVVHSAZcDQVVfeXFMTkVoS2NMQ0hweEU3SDZjRXNreUQ2Y1V3SnlEOVZrVzladlh6ZlpXbWt1RnhZMHdIUURwY2ZGTElNVzFSQllzZXJuSkl3YkNCOFVXU3RVdENvSGUzWnpKVXZMNC1Ublc4Z3JLWGRLb2k2UUhhLUZhNVdOUVhuQ1RpbUVLZ0RBQmFScEJVbnJzVmd1NWtEQWRBUkZWcWJFSlc5WHZxVmhacE84MEVpUU5CZjZ3azZOV3ZlLTRGa2pJNlNlOHFaVFpYWWZTRkdfekY2TzhCRmRwR25RYk9yaXN6QU9Mc3JPcFItbzI3Z2hoTm84OWNWVzhnd0s2THBJQ3dvaVRycjJaUUFjdXNoRGNBNFF2M1Bwa25HNjhZcG02SlU2clREcUJUS3FYOGZmNWVxZlNMSnVvM0dyWF81TUlxYWVGRUNQQnZUYXJGY1RtZDl1cEhncDZFWG1YVzZoX29JLXRsT0xSRml5UlMwREYxRjYtUDljc0Y3OHJRMktFUGJjVG1FYWtvWUFPbUcxaTBKT1ZabURyWlU?oc=5",
+    "d": "2026-12-21 14:31"
+   },
+   {
+    "t": "بعد أنباء الرحيل.. قرار مفاجئ من ريال مدريد تجاه رودريجو - Kooora",
+    "l": "https://news.google.com/rss/articles/CBMitwRBVV95cUxPOWlSaVF5V2p6U1dvZ3JtMFZwLVBZY1U5ajRLbmpHcDl1QUktNzktSDdMUEw2TUphTmJtcDcyYzBUYTlDTUZtVEZCc240N25XM2M5alRJcFVTLVNmYXpFZjZyZEZOQ1V4eW0wWUhqRW55WENGczJmUjdLU3RGcVR2amJhaEFzeTcxaVJQSmhELXM2WldUMm9nQWl1NFYyZEZwbGJEeU1hRUtsaGZiTEpwWEdnZmNyTlUxM1diREt6dmZueFUwMTQwY0VpbFNQM2t6WkpGS3NJUzVvQmFKd3FJeDQwdElFZ0MzUVZoNTh5cERBRkJUUnF5YUpLQmVDRktYcS1qazJpSXNPeDBaenNWSHhhbHFreFlnVHdOODBBcVFzR1ZDd09DaTVidmdCT1R0TEY5THo3bzNCZU1TTmdkdWxuR0NlYWQzTTZldGpmUXFuMTl1MXZmVGlsRlI1bXJfQ21NTEIyZGxhWDNic0w0RnF2U0RHODAwUW5kdE1qb1JMVWlodzZOWE1oSFh3azdyamNDUVhaMy1adjBWc29sZFlDQmZwcDhIRkdRUmxUWTZ1MHFYclFnamhYZjhzc0FRcUhsUEVHODNwQ1FGOWdFYmF3ZklDRG90am1id2ZYaGlCVFdRbEd4T045UWU2cXVsWkgyLU9rbHc1VUI4WDlXQ3B5LS1NOFNjS0NCSnNOclhfRTJmUkZaekNjZTRCOGdjUEdMblJmRHZMemxCbkZ4R2Rpc3Q3SDA?oc=5",
+    "d": "2026-12-21 18:25"
+   },
+   {
+    "t": "ريال مدريد يسعى لتجديد التعاقد مع رودريجو - المصري اليوم",
+    "l": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB2ZGFSSHdTRFdFRDlPUmZ3MHVlWFQzVnBUQ3o4bzhVeXdYOUZEWENvelNCUjA4bGd2NWcwS2hiZzBINXJkS0Fpa3VqQTZ6NGdNZlROTXZBSnNfNmdhQmpz?oc=5",
+    "d": "2026-12-21 16:32"
+   },
+   {
+    "t": "رغم غيابه 9 أشهر.. ريال مدريد يجهز مفاجأة سارة لرودريغو - اخبارك نت",
+    "l": "https://news.google.com/rss/articles/CBMivgNBVV95cUxPZEFIRG5aUC1YcmpVNERZbThzQU95OTBNRExXLVhJS09lbTVOakhnS1lYdVBCZVRTQ2xoRkZiN2tZbV9fUmUtTDZzbzdZbWM4NjY0VnZsMks4R3B2eXlVUGRYMFlZU0xrcnpBYWh0U09QTnZHSGFteU1EbWVlQ0ZOVkxvTDF2N0NyLU9SQ0trRVhiR0sxNm5iMU1HZG1Cb3o1SWM4b0VaNHBqZ1QyWm1SZWc3Y3JzSVBUSlRSXzNCRjZ5b3pUU25TeHZwX0FsMGU2aVJNX2JoVGVUQW9FcU5UcXo1VkRISlljRmlodUFHU0h4b2VJeDU2dkRrZGhXcS1BdVdrMjNzbjVLY0JCWURzZWVLNzRFNnBKd0d0eVlDbGh1VGZvbmRyUUdLa2dXT1hmbmZDTmx2eWh4N2FfSDZzejNNY0M3QXprZ2NTUTgxMFQ0dEZlOVF5d2NrNDh6enJzVlpkWTlHdE9CR082SV9STVRfaUR1WVVSN2JueDQ1TDcxQTJoWTk2TVRlNWFNM1JQMml4ZTA0ZV9jSGhpbGNEQXlZWEJ3RTl0SHhPZTk1dXlQNWZvNGR3NnBTZGsyZw?oc=5",
+    "d": "2026-12-21 22:50"
+   }
+  ],
+  "133612": [
+   {
+    "t": "مانشستر يونايتد ناعيا محمد منير: بصوته حكى حواديت أجيال - المصري اليوم",
+    "l": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE52Y3p5MHRPNXRndk5tSGNTNFF3cnRRMm55VVMweEkxaDk0bEZzemJwLWlzWnY0SDNIRkJFcnFhWmV4SnlGN2JjSUJiajlnYjFyb3lJeVpqc1dTU3RySlQ0?oc=5",
+    "d": "2026-12-22 00:59"
+   },
+   {
+    "t": "مانشستر يونايتد يتطلع إلى ضم بالدي وريناتو فيجا - المصري اليوم",
+    "l": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBtWjhVdWxIbk1vdVk2UDI5eTdFcGtFVGdvUmtLWkV4NlFMbE5Oa2NPRUQxQmIyRS1DUWx0WHJtWWlVUnFvaXlhWmc2WDVkUS1sdC1jT3UtcW93QmZxaHVZ?oc=5",
+    "d": "2026-12-22 02:13"
+   },
+   {
+    "t": "أسطورة مانشستر يونايتد يهاجم برونو فيرنانديز ويحمله مسئولية اعتزال رونالدو - يلاكورة",
+    "l": "https://news.google.com/rss/articles/CBMi7wRBVV95cUxNSGZVb0FiNW5GLUR6ZzBQTFdqazRaYXBydUFqUGM3dTlwVUZzWTlJZW12SzBOY0otcUVKUVIySkl2ZEtQM0lZOHMzSG96ODhUaVJIcktlYWtFaVVocmhITHBqR1B5T2U5Z0M1Y3VqQTRRNDZxSHFGNVBzU1cwQXMydVhwQXg2a1VTanJ3dVNJbDJlSFRXcGNtVGNuWk1vOUotaWgtVmtNRWlpNGtneFBkb0tNR3k3Q1J6aEZjYUxvckpicFdQbWFNdmZudlBrUmUxUl82UXFWekVYejhIVTF0Mk51VTZoSGRLc2dHeGQ0Q25sSWNOMnQ5c0lGNWViUUVrNmNabmF1Z2RKUjBfTEZ6ZU5pdDVRcGhtZUIzZ0w2YllDQ0ZyMm9FRjBsZjlwZHZUSXlRVXY2aEJoWV93NE9Pdko5eDA3bkZ4OEFfa0tmSTc3WFFjWEg4UTdWYnd6OXNtYzhIRDlDeV90RlJ3dE5YWUVEMW1BTk9veG40Um82TEJ2emFYUlpUMlZOOFdFMjJvaUswdGZqZzdMYl9iZHlQbmxxbnFUVTVVeU9yTjA0aXlObV9BQ0x4WEg1RU4zdUQ5bTB1ZEttOHB0R1AyQnJlMzNFZG9MWUhXN0RBUDVMazNqZW0zNzBBWTM2Ni0wbHI1R2lHeFV2VW9XaDFIS05DbHRZRkxQSnBEdHB1alk5Z25WN0FMU0Q4V3BIUmc1UVcyeVpUV1M3SGVqem9abEZBV0E3YnY1U01LNjBCR3ZJRU03M0RWMElJdnAxczR4N2lvSG1pYVpuM3RWNmsyTzJEdHRZaXRwZWxlUDdXdGdTd9IB9ARBVV95cUxNV3V6M0NXelhBM1huaGRqVi1xRUZmcjlMRlRxWjh6TWE5OHJpNm9fWE51VEZZdFhLZzhmMWFuY2dGeEREYjR5dUMxSS1ncEVJZFdyRFdWZUJ5XzlCWGd2eGhyanRpSUc0aWJWYmdGc2VqVENJY1YxbTVJMk9HLXFGZlpjbmp0ZlNpRUNtRDE1VVZqeGw5c1JFUTdtU1VYbWNhdWZ4VVBsdkk5ak9FNHM1cE9jRzBmejkwRzNJd2xXeUhfbUlYOHY1TkRpcndtSWVHOHB4VFEwWXkxcl9qWlY4QUxTZVp3UXpCSVA3VDBTVHRfTVNMT0s2UjVMY3pTYm9LbFpvVVZHV1haRThTU3pSa251NEtvOUNZLWtuT0Voei1kMXdnUXR3a0djb1pUNmdtSzFieHNTN244Y1dPVWp2WjBvaG4zYUtLQWZJN2VrcFVCcm5XWUVTSGlnOFBRRUJlUlpSNlJLUW9QeFhTNUI4dkYwdmViN0NTd3pPdlJYNFlWQ01EdHoyUTNVTVk2ZkNNV1RyVWhIbEMyOUZHR0E2LWt4dGhqRWtCWmFveDFoTlg5ZW1lNDB5TVpBTjdiZHZlUGRjMDdvajJLM3hia2k1Nl9pMHk4aHl2UDJ2MkhBZzBSSEU4V0JlVlp1M1VpYllNX0tfZ3J1ZVdfcWdfYVRNSXZzbE5iNEI3Yy1vNkJGcEs4U3I1TDhwblJ5ZjltM283cVRMcFJzSVJ1WERwMWNDRDhvRE9nTEJlQlZ5VmZvSklmaDJtT2tPNHM0d0xCYW5XOXRGY2t3M1QxS3BQZmhJeWEwQ3JmckFTeW5yelY3X3hHTHFf?oc=5",
+    "d": "2026-12-21 18:14"
+   },
+   {
+    "t": "ليسوا وحدهم.. 13 فريقًا نجوا من موقف مانشستر يونايتد الحالي في تاريخ الدوري الإنجليزي - يلاكورة",
+    "l": "https://news.google.com/rss/articles/CBMiiAVBVV95cUxPVGhLdWpqNk1WYWpTTktRNUMzSXV3SHJWR1lYRThlU2xCVU15dHloeERfSi1xVjlXNS1XekhjZHFpV0FwYmRWangwNHVpazlIWkNoSWktUnE5Rm9LdjAzN0hsUWtaTXJQZzIyQXlpZFRFNURWN25BRUxwWksyaU1JQkJFT2puYUFWRFRKMGN4VmhKRDlJRXZueGR6Yk91c2ZzdkFxcFh1Q0JqcGVGS2lFOFBsMWFmTVFxNU0ySm1OOGQwYTIxLTkzTGtnVmZ5WC1FT3JiYUREYVZCT2tyS19ZcVZYMWNrRVBPaW5DS0NVQml3SjFiV2daYlpkdTdLSHBmOFg2TEZBNW5UTFdFMl84V09DM2d0RGMyeFd3QmpmRUlxLWNyWnhZMHVKSFlvMkFFVmVkZlY5NEpsTFVRUTRJX1c2S05ZY0lRM2htVi03V1hWQVlwTFlEbi1YcmFkUE9fdUhDUXNoUTR0YVFGRHVKZldBR0I4R0NCZVhLY3hzOXMyTTN2ZXlUMWxFcVRhV3FqejF1eExFRUVsN0JhQXByTUtLVzB2RzhrT1VWVVE4YTRyQnFtTlpRSXRUNjBnTmxUVC1BQjVwdWJwdlg4SFlUVDI5Tksyd1hRUjNlbFo4TVktaDRxN0hwei0zY2pJeWlEeERlTEstSnhacExpWmFDaFVoSHBsVGRhSUJJOUxxSWo5aS1iV25HVUZEc29qVzM5eGhBc2Rnb3ItSnEtdWtzaDRaZGp5VnYzSDRMSzdVMGxmRFh4TGRFZ29sYm1oUG95MTJGUUdRUk9hN2V4VHhsMW5PUS13ZGwzSV9xSktxRnNUVTJndEFDNUZpMVlwWkVrQ2JhY2U2R2nSAY4FQVVfeXFMTXFxS3l1eWtYMi1UMHFaVlpyNTZOcWhncGxka2V4RF8tRHNaQ1BqcVBwZVZ1MGpXZ1d6dHgyYzdVU3RiUWJ1S1Ntby00Q18wZUF4cTRZWkZFeEVnSTJ1alNWT19GZE5DWm5mekZUb2dIMzNpYVl5VExxR0ZFUGx4UkZTaC1HSVVFWUdiQWVpTGV1V1BQMUQxVlNzMGF3czFXcDlVcUl1UnBIdnRFdGtRd2QzNW9oZVNXYkNoNE5OY2hmMmZJWURxbGpoQUtmcVJBbFJqbmtlUjQwNjlrMHcybFdVT1h2VzNaUHJ5a09RcUlaNGUwZ1FFMGVLa2ZJVlNsT0c4UVVuZDJ2Ty1xb3ByamN4cnl2R0QtRFBaXy1CRkNaeGpRTmFqZWViaFVsdV9oNFFUNnlUbEp2aVBSSkJxY3RlUnc4M05TRVk3U0FMQ0tWZG9hSkNXaHJySzBwY2gyMHNkTzZWSXpjMGxJeU1jRmc3TFdWMlZCSGE0Y2tsT1hZNVpZMUZ1RWtDLWFmMUQ0REtCLTJGQ1BRYV9jZEF0TkVYWW5XcFEtdS1rdGwyY0VmZ0xKRUtJaTN6bjkwU1laVUgwR1NBN1ZXa3RrUGd0R2QyU3JOMWhISXRWX29LZzZOaWNWdjdQSU5vem5lcHJZNVhuT2JScGN1MXQtOTNNNVhzeE5pUEpSY3p2bXROOGJETU9JMjRmSFh0bGJYUnF2UHl0d3FtYnI5WU1wZHFBdmFuc3BVaTJnd3ppajNLaFcwRldjcTNGTzRmMGliTVpTcTJMNDZvTUVkMkoweDdmSHl5S0tyQ3BveDQ3NUY3MzlUYXhhaDZiT2ZSaGxPSEk5elBTdEQwLV9FcXhZdktR?oc=5",
+    "d": "2026-12-21 19:33"
+   },
+   {
+    "t": "مانشستر يونايتد يستهدف ضم مهاجم الهلال السعودي فى يناير المقبل - اليوم السابع",
+    "l": "https://news.google.com/rss/articles/CBMijwRBVV95cUxNYWYzdmQ4RHJuYUUyZFhheFgxQXAyVmZtRm9ydE5YWmlIOFdIdUE0TnQxcWRFVzlaMG1jX0dWbE93U05KNG55SWtkZDZTVFdwRG5ydEpKd3Q0d3JJcWRmSDNLSnZ0bjdseGNBQUo3R3hSNThtOXc4b2djWWJnUmJzQ1ZONmpMbnN5ZVB2WXR1cFFaekUxWXJBVHJFZkFOcm1wdTB4Vmh6MU5QNkJTeGlMbmlHRmFUNUJGR1FGYzdyd2t6OFZvVjFNd2hHNS1RQXZGMkpxUjY3ZjFYYXVwbGota25KWEtFZWc3OW1udHl5MWlqRUVJdWJEd1ZMQWtWcGRvY1FyUk4ycTdHUm5vcFJXNVo4N0FUa0M5N0FJT0VkYmxBaDd6NUJnYk5rUkpwY3czMEg3ODR5WS1fV1VSbnhlY0c4bGNOWEVIZXYtWUwyQ3FMbGxLc19VVDVaQy1ETFdVeTVRWTdhUG5oRmFOaDY4WHBBUmtRREZ4OU9lUlEwOUh0d2YwSUx0cmlXV2JjY1lYdC13bU5zQzIwc2JkbVAxNmhUYzhJbldTLVBZQ2J5UXcxelk4eUFTVm40dkZCb21PMXZ4bkg0S1didjU1cjN3MU1pV3pIeWZXSV92S0pBSkk1VGUtMkROcjdEcTV6ck9wLTFNdGpRVWlLVVB6aVFURGZrV3I1U0ZidTZCUGpDY9IBigRBVV95cUxPb3ZHZkV0eWh2eUo3SEtBMWdVSEZRNHZNYzVtSk1kYS00NkhDZW80N0xmQ2dENUVhblJBYnpZWWdzVnFpMV9mZXNEZnRYSTZITmdFeDZrbmtQUkJZc1Q2aEdyQng0aEtNZjU3VFROMUctZUFXWXRna3RLT0VweVJwelRWVVhtUnU3UG9JLUhERlN1aDk2WTNmU1ZCUURpcU9Jb1V3cVEyMW5qUFdKTXFzcFdvTko1MktMQ1BLbWVlaktXQi1PcXdnVzg4RDhzV21JU1lNRUpTUW9vQnV6aXZIVzVYWlVrbVJtNjBURDZqeFJPd19jN2dnckpyaXJIVWd2aG1WNXp3UTVUaVlfV0pjcG9jaGxoQjBfWm90Q3l4X29kV1BoZkpxb251bmVDakFUTUdicmdLWXVNRDhHM3RReTVWWTBOanRYTy1KRTlVNnhvb2pIbjZIVEpLdWpjaVdHOWpFRW01NVNJNjdfcHhadmNxWFhnR1FtdmJFVy1yMnBsU2tZX0hJNzZVc1ZXQjFvbGRPZFFkTUdPbEsxc2lTRWp6X3dYS2pjNGVfUzJrVklyUV9xVF9JX3J3Nkw4bTh3VTlvNTRwcElmYTJlVFFyWElxQk13M3k3bnZ5a2tNdjlwQzV4MXRDUEs5WlNTeHJsTk9VN3I1aVNaRXBXWjNGNEZEYUNfcTllX1E?oc=5",
+    "d": "2026-12-21 11:47"
+   },
+   {
+    "t": "نزيف النقاط يهدد مانشستر يونايتد بالهبوط.. تفاصيل - Masrawy",
+    "l": "https://news.google.com/rss/articles/CBMi3ANBVV95cUxNamJsSkZjbFlhRjRZZVNFeGFWOW5pQmMtdHZuZEVvVWdkN0JqamtLR0M0VENMTElKS3BNUG80QVZSclBST1BlWFItbUJRZTF6R0pZWDBpNVRIWEJOd2gxVjlxaWdkZGdJM0NJUG1CbTQwZTVlZVlnX29PNWpIcUtIalFCUXNjVW5pN1lkdHBKLWpHQWNWUTVCSDdhaUtlbWZ1LWVUVXZTekFRajdBbmI2bzFOR09rTHZ2bTdNYXhaTkh4QVZjVHltZnZyUUFNc1UwQ3g5amFXZk9yTUV4YU5fTVBUbGtad3ZIU1NxZVZ3cElQVTNhVEdfMGZmcHNYUUpwQkUzMmZ4SGtlSm9CYVJ3LTBoNkZaa04yWEhnNGZJX2lvb1FJcXpybk9GVjFjX0NKdG1hZGM5ZHRQY3RhemdqLVdmN1gyUExjVTJ2OTNzekdnR2Fta2lNcGZYM3JaZGZ6TnV3SjZrUm1yeHNLd05PejBJRlM2ekJJcFlEclRPa3VYdWFNRGhlcFJvOUhyc1lJVUFtTWtoNEFJVXlVSGhrMlJPdlFaTmNUUERFd18zV3ZCcU1nbWpxOGpBR0dFMXhIMEJUaXVVNDg1MkVPUUx6aGJFd3NNN3h6dTBLUNIB4gNBVV95cUxOaHF0VDFZaWlLcXFCTHV6cm1HcjMyM3RMSzBfa3VUd0hSdHJwdUpfdmt0eGRoOXZHQ21iRmFkWE1tSW1mRFdWbU9YdS1wSGpvT0FLbDhVcWc1YTNQLU5qYXlKTWJMMXNXRTBsLWRvNjQxQ1lCcVdHLU9VSGRBTWFWZVlPclU1VlRmaXJ4Z2VVRVUxZ1RVYm1BczZValdpZ0drU04zeTlKWThITUtzSnJHWTM4Sy1SRkN6ODR2ZHZldjM2LTQzZ2dOeVpBbHVhSDN4UW9CNzVLS1JtNmFmNV9Fa2JHSDFWQms3bjJLLXRieUYzdkNMN3l2bXNJdmNQcnM1RTdTN3l6MFMzSjZ5X1BTNEJZR3RReDVTbU1BbjZZVWhjLXgyZmtOZXhiRXBXWUlGMVRRVjNLa0xqNEhtWTZ4SXRZZ1Z6N2dQcDFoLTFETE5FUU8ydzg1RWJ4WlMwZlJYeHA1aWdid1V1QVRycml1eThQcHNDV054ZWVYcUs0clNjTnV1ZThCNUNkVkVSWDJET3hXMlhneHRoaGxTX3FaRlQ1YVBfWmdRY3ZveHlVSnloQ3VOX3U0TldjbzlsWXNJbU5uY2hxWjZYMDhFV1Zjd1R2QkI1cmZjZ2toNEljR2FuQQ?oc=5",
+    "d": "2026-12-21 12:08"
+   }
+  ],
+  "138995": [
+   {
+    "t": "شوط أول سلبى بين الأهلى والرجاء المغربى.. صور - اليوم السابع",
+    "l": "https://news.google.com/rss/articles/CBMihANBVV95cUxQa3hEcjhFOGFzU2ZtMzllOXhjUllIcFM5eEpUaHlNNDFyZmtycXdkckxUd19QUmJiSWJYZWhJQWlYSmNKUjVHdDRCSzE2dGhpLTZTUHBTcHhqVTh4VlI5SFpkRzdFT3kyS1oxSmNic3NCUXJRdDZkdGt3WDZ0MGZKekNvSm1GeS1xY1YxRC15UThTU2FJNFFaZkVrNXp2YzlCQlM4MDE1eUNJVGRWRHREZUk4cnNlNWp1U05WNTVHM0ZUMnRhS09NemNYOUU0MUR0Yi1lNXNRcHEzMTNKTE53akZGOEI2RWJhYWlkSXhaLWZKbWk2M1hDY2NzOUxtNWF4U0ZXU3AxQm1KN29HT0Rqbkc2OWQ2Y3cyd0F6cWpSSDcxTG9hb1lQbkVJYUpsS3EyYWI4cDBMQTlfYlQwSXJQYV9BSUVSdTFEV2NpeV9veXRUSlhZNEtxNWhFem16QjZYWGtoaVRVaWZzVmJuWEYteU1QNnlHdUdZelQzT2JxeUFoYzBH0gH_AkFVX3lxTFBlOVhIX1hJMFUzZC1ORzZpM1kyMFFkbFhCVk1sWDdLV1RQNDVONV9NN09zUnJHcWVtUnhFSlFuMjBtUE9mT2RxWDZubmQtZi0zUGY1OVpOcXREZ24zSk5YbFRBNHczckhKUzFPbVIyOFh6RzA3R2dNQ1RlZTY4bGJNTnAzSnFmSWtIUW1VV0xCZnZkazhCeHhhZW1XTTFqZkhWTEFGQ1AzVHZKYTlkLWFWT3dtUThmMHJRcHlZQ0w1NjVPXzdjRHZfMmFDRUQ1Z0F5MmotNG85QkN2OEdmQ2ZZam1mMmx0ZGVUX2p3V2Z1RUtRbDBiSjM4cTRmNmhDUlBJUXljdUltTTVvN3lRRVhXVC00WVkyejZWLU05cXowanBaYk1ydFVDcWZjZEJiRHYwTVM2RFhrdFNkaGFBVVRXRXZmd28zUmxTbmo1MWVVdGZ2UXE1MC1oc1FydFpLenhzRlJGM1NZT0NMMnAtTlZ5UjFQellpN1psYUFFWHFz?oc=5",
+    "d": "2026-12-20 16:54"
+   },
+   {
+    "t": "موعد مباراة الأهلي وسيراميكا فى الدوري المصري والقناة الناقلة - اليوم السابع",
+    "l": "https://news.google.com/rss/articles/CBMijgRBVV95cUxQcWE3Tktab2dFMHc2bDFob2JtZ1ZERzAwamQzVEgwUkFaLXlPNEpZMFh4d1UwVEFFTl9ZQWdGc1lUcTVOUEd0NWVaQWNtVzBlaXJRTWtJdDdkR3FOcTZkSnlYRTVJYVRQMWNOSkZ0RTUtcm9iNmIxV3dOdjNIN2N0dHZQdy1qLUx6VU1kejhzNzJ5ZmplSnRvVnM4aF9oV0ZQWkdyMldiNkRnejYtWmp0eG1hMkdIWXFlZXJ3ajZ2QXBuZTEyMnVNbjRGbWoyWERkaTFBcmljTlhObzQtY3R6UzVsU3FURWdJYXViVEFValMxS0kzU21WMzJVbzFrNFZnOTRScmQxaEV2TzhFWkFaakVobjd2c2NUZ3RtNUpXb0Z0TDRZQm10V1BHTURXeFplRkFKbVRqa183UF9DQ3hDS05XLWxJY3R3VHdPbTVkSl9IWjRKeG0xZW51QktSYWlZeDVVYjhTX2tDTkxGd0RDMGRsMFdnVE51eENDandjN1NfQ2FvcldCdmotdEVQWnJDR2hMem0zY19vSGZDMDVyUTUzQ3pMQnB1WFlMMDdqc0J6MGtBTmhDVUNmLVNVcEp2TjByM1QyTXloMTgzMkVpSUJwbXlFODNFMTVlbUczaW82YTFLY21xTDVQNzNObjVtN054MkJrZzBzNTA4ajhuQm5QaUN3bnRhYXpVLW1B0gGIBEFVX3lxTE1BYXNuTDNmNTBqc3NacnB2OW94NndYbHVSX0dtV0V1ZkJKMkZWeXViSTZNS1FIOFVrbGhtdnVVczRXYUJLYnJXMjBpLTNDdFlHT3FGYWo5eXR6TFJlT2MzSm9vU252VG5GaFhLUWtETGZFdFJXYU42OU02dHMxdm1Xc3dvaFJoU0xSVEZILUxhVGE4ZmlWT0FMUGY4S0FzMzkydzJTTUc5ZGtYMkZLM0JLLXNTemc5OFlnS0dfc2RwYnRXZ1NxVC03azRFaDhtSlUwWEk4V1lQdHlOd3MxdF9veXdlb0w5Qk4tczhzS0owZjQtWXNVSl9kdVRRTi1DYnhEMktfSkFqR01yVUFIMXhlRWs4dm9mTkxNSzEyRUhzUGpsM2FwQ2FKeWR1cFgyMEFmWFl1R0otd3lSd3Zob2RuQXNacGo3cVRkSjFYQzk4amR2UlhIbGFYMjJadnBqNF9GZFROUVJUVG9aQnFrVlVVcThaU0I3djMxWDlpTVQ2N2pDek1NNXozRmh0NTlHdmRkNzNmZTBZcTRJZ0lfYmlhWTRIY01HX1lRY1BuY2o4aDZPTnNhUndVVkdjQkdzUlYtTkRkUE5peHllZGpBalFWOFBSNmh0THdWV2ltLXhIWmJ1Y25oNzJQckwxdnVRSXktMmlKX3ExRGlWTGJVOVdXcTA3N0RoSW4?oc=5",
+    "d": "2026-12-22 01:00"
+   },
+   {
+    "t": "«خطف الأنظار».. صفقة أفريقية على رادار الأهلي (تفاصيل) - المصري اليوم",
+    "l": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5TY1pZTEtyOHVSSzF0MTFGZmNzUDIwNWx6dHdNcXplazBtMDRVVXFieUhkbU5CNktfamxMQmJsVnh0UFFBZUVLQ1RvUkhmajRlcWFUSmptcXVPVFVrS3pN?oc=5",
+    "d": "2026-12-22 01:37"
+   },
+   {
+    "t": "في الجول يكشف ملاعب مباريات الأهلي والزمالك بعد غلق استاد القاهرة - FilGoal",
+    "l": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBfd042RWR3NW8zZmlLeWxNcHZiNnV1clJZN0o2X3pMdzlsOS1Eam5oTWZ0ZW5jUzVwLW5mQlUxRXNSVXV1azdueVh3OFBFRUEw0gGcBEFVX3lxTFBEbDk1SjFKclNmeEtVRy1mUWRWbXJvX1h2QWh0c2FvQjVVc1NpYlRRQ3dKZmFiS21vNGhrU25fV3diZlF4UlBwa3FsMXZIM0Q5VEpuY1hKUEc1c1VabkdWTDBybnYxOWE2WFlPX1QzU1hsX1pPdC1KaGs0amdJaDhUWXB5X09kWldnLVhuZEZwbXVZMlFfOTdQU05PVlh5U3oxZlJkS0FlYlhTYXd2RGRhYlNLbWZhdl9jdWxQNTFRLXV5ay04X3NydnFkbEk5dkNHdTlQS0ZISW5kS3hEM1JROFhRbDBvYWlKYzhWR05NRk9MTlNBeWhCTDJZaUZxczhaUGlQTjQxT2pyeUlReVZteERtR1Y0Y0QwYTljaFNLNkprRkQ2aUEyZVB6R0kyc09GM0dka3NIOE5ncExuZ19XbDgwUTFZWG96dlZDZWJsSkFYLUNGNmNXY3dSRkpCT1JWN1lfSlBLQ2g4Y1ZZQ0JFRUdaSTlIa042OFBuVHZtN194Q3BYX0ItWk83SnJtSEVfZGtob3dPUFRHckRMNndnVmR2dmIzS1hPb0sxVC1fdWhYTW9VRENmaWhocWhJaGs1cXNjUUU2NnhRTkQwcWkwSkRhQzBmRTY5czhrazVucDBWaExBT2pQUmYwTHhTNm9pbFNUaXVIWXdrT3NnUXI5MDRWblRlOXUyWW9NZm8zcm5kakZVXzE2a2JCTQ?oc=5",
+    "d": "2026-12-21 17:07"
+   },
+   {
+    "t": "الأهلي يحدد 3 شروط للموافقة علي المشاركة في السوبر المصري - Masrawy",
+    "l": "https://news.google.com/rss/articles/CBMi_wNBVV95cUxNY1Nic3NKcC1XN3dBY2ljNGMwdkFMQXFsQjN6MWpXem9jdzUyWXpWck5IRVQ4cXZQRDVSRmZIbUJQN0J4R1NFY2w0QkJETHFFX2hYckVFeW9qalpISkl6MndnNHdPU0NQWGh5VGRfOFNnMk9TMFp2QWxRR3lHc0lLQXoxSGwtMkFTbHJYVTNTVHNzY0dGRjBiZ2tMa3VSRzBhZUk4Y2E0SHVUcDEwTzhaT0NZLW5qb1BuRmdSN2FneFBQWWJLNUZVQkdZWHI4bV9wMU8xM3pXTmE2WUM2YW5qNDRvQ2JuQ1c1VmRza3FwaVB1elZKX2FOd3U0V1owTGI1Tk9scHYzNE53WG5PVzdZUHlzRnA5eFNfbW90WE5vdktOVk5BM2NRWU5SMTV0VElEWThwWHRiaU5NZm52akRMQ2I1ZXpMUnFIMEVxTVlGLVVINmtoX1ZUdWlYSnVlajYxTEdYX19FRXFOeThpN2hTTmwxaGRaQ2UyMXowMjFfajllUkg5ZlZGcGdCSWlZSzZqTHZnY01wZTQ3bFI4QVBHRHZkcTR6Q1cyMm9BaWs1ZUk0NS13VU9LcG5LWlpScThQTFhzODVNTV9udldFQ0xPdU1fYjQ3alZ5RlRTbDJMeldpTmZKN3pjRmxzclczTDFVYnNnMnhRdkg5SmVTT3RZ0gGEBEFVX3lxTE8weUZFWjJSdE9aT3VDZ0tWdHlGX29lNUQ1UFdGNDlUb3d4Zkt1M013U2YzM1dWUG1JOVVYWEJaQmttZGVrRzZTdU0yZjJ5YVZsdkUtUlBlbnlBcE1LcUoxNFNpeER0TlJWZWhRRGN1NkJiVDYxenJOSGhsdkhINVg4dTFOVG9OYlQ4ck1YZTZldWNSZGNId3hPMzktY1M5Q1p1cGtpMFVpbVJZZm1mQ2Z5UFZ0NVRtOVRSblVXejd0N3B6NU9TckFNUlpfbWhtUlBfb21JSXlYMVZpOGt4OWZZY1QzdHZDNjVvZVd6cDR0S3ZBbzh6eHdpamVYc1R4WFZScDFoMFEydzNoUF80SkJmSFRYcXlXQS1GdEhQdVdXbGJiTnBDbG9qZU9tUGd6cGp2UVZIQVBiUEpZcEZUaHRQSHV1R2h4aGFYU0JIVURSYjhIWk5paUNmd0o4VUIxNF9SNlNGQXBjTjZRRll2Vm9HYy10V1dINXdVQ2pqc3gxRnFiQk80NHZRTlUwcEliMGRwS1lSR2N6T2VEYzY2RmpwZTdfSC1kMGVJeklodDEzRWdORW4xaFJCUERjZnRLUHpOekVUQkZUZno1TFFRZjdiLTZqTm9Sb2N6NUM1dUk1NzU5VlVNRWRsYkNQS0JXNnRkODRHbkxNYXFuTnZjMDQycEhTUQ?oc=5",
+    "d": "2026-12-21 09:34"
+   },
+   {
+    "t": "اتحاد الكرة يستقر على إقامة مباراتى نصف النهائى للسوبر المصرى يوم 27 يناير فى قطر - اليوم السابع",
+    "l": "https://news.google.com/rss/articles/CBMihwRBVV95cUxNMUtzLTVkRFBqYU9VWWZSUHlmM1J1TVpmYk56U2NVTFdMNzBVZ0t0a09KQ0ZXVWdnMVh6N2VkSFUzc0k1ZV8wNzdjM1pIMGVTYVdoam9xWmxIaDRxRHJrOEtvcHE5ajdsRjFNTW1DQkVQT0E4UTdVa2ozRXBOLUZMQTk2eEQ2YjlkeldjQkNTVEh4enkxM1ltcjhGZGsyTXFYZmFRNzdJLTc3bUxmaXpnZDl3X1o2QlZzMTRrSGNSUEpfVVRYSlhmaDJoQ1o3ajB4aENYS04zOTJmU2hTUks3aUk1Q0pfbkNfYS1WQ3dleXBDajJyNjdWeUVTWTc0aUx4bUhCX0Y3UkJfWFZ5aUNZTTdYb0R5c2ZpV2VkbVBpTk9tLVhxbVptVzJSLVR1QUgzVGx3UldpX19fWHdNWEdsd2tpc2NmRHlXS0xSbF9vWWN1Y2xXOWRnZnoyZFhxZk5yRnJKWFhLR0tYU2ZzT1pjTFlVaVFSQmFWUEtPeGt1QnNjNC1XRFFHSWxhQU1sUlVKVWJBUDVYVGlWSnNzaG1RZGFKWGxmRXl0U3J3STZLOHNyRnhYNWwxMTQxNGd4OC1fR1pKOVpaZUJfamFPdGwtOFh5c3lsNEIwcmMxcGtRaU1IX2pnckZBME53TzF5VEwySE14WUxsaERqdUJYa2k4dnQ0d0tQNjTSAYIEQVVfeXFMTzRIakhhQUNoejBNMDNEUHhTQVFRNjVoMEFZRUE2ckJpT2tFbHFjZnRjWHdzcjFNejBUYXFYaHJ4dkFHdGJtN3RBRlhxRERpZjZiaHRYWnlyeEFuUV9BZ1BXRnBhMU1IblZlOHRfZjhzUmd6TDhCYnRiMTY1SXdKcE5tLWtCdDE5LWYwajkwclBKX1R0RlJCWHRyWUdqNjZiZTJ3MlRyaklhWlQyXzM3WnZSY2pOdVYyUmNTeUI1LWp2Yjh3Vm5nQVBEd0FGc0RRZEROTUVaaW15S0RBQkV5VTdYbUpIRHpObkU0R3JoV1Ixc0c1MWUta1JQd1V0WlE0aWw4dzRFeEFQcUdqbkZZSE1oNUp3TnZ2MXg5d0xQbDNjV1VJU1lWTGkzRTN6NE1lb0hrTWk4RDZyemVDTThGY053N0RwZk45OXltYnR0QmR4aHJHX2ZWbzJXQVUwLXZmTVRBU2pPWUltdUZwS09hT1BUeUVFbnZoZXY2RUpGZWptUkotZEhTMm8xNkw0bnE3RW1lSVhka1d2R3djQWIzRnBCdGl1ZFhwcy1zb21HRnZ0NHNiQ1lDSXluRDVnVjluTlN0S0pmUVgtai1JNGU0RHhsTUV1Z0lmb0wxR01naG1pcWV4MmxTOWZBN21fUDZMaG9KQTNwQ2pYSGpfTDh0cF93dw?oc=5",
+    "d": "2026-12-21 19:00"
+   }
+  ],
+  "136138": [
+   {
+    "t": "حسام حسن لمصراوي: الفيديو المنسوب لي مفبرك.. وأتخذ الإجراءات القانونية ضد مروجيه - Masrawy",
+    "l": "https://news.google.com/rss/articles/CBMimAVBVV95cUxQRVFzRjRtZTZmYUNsc2ZtNk9KSDQ3blNpTi1od1I5eDh1SWh1UFBGUm04TktyTWtaNjdOOHpIbGF5ZU0yU2ZVdmp4UXlpVTBJdXFrQ2ZycWZLOTJlMWZiVnhiSTBmOVBHNC1TWEhPc2xFdXNJSWVvdGstakRSdlVPSEtUZ3A4bUtseEdSX2poX2FHU2h4dXFXWkdBd0o5a01TVGVlYzV5cGVfZ25qVVhzaTJmX1ZYM244NGM2VXAtVkw2TkM0SHAxRHJvRFVkQXJXNmdXNUd3WkVGU2dpTzlwLUxyM3JOS1R3bFJEaFhJaDlUcGkwYTFQNkVLY1FrZWZEWXZmZUhEQkJQMkhfc3Q1RGNlank4TzhEbkw3OTIyd0VfVDZ4ZE8wRmJkNWw5T0k4LXFnX2ExWDNVbDZjZi1WOTJ4RVd1czRQX0JQYUJoMEw0QkJZWjhqRjJNYWRoUU1yMWFhaWVLU0lqdHJqUUJNamNTTkI4MVZvUjRTV2xTN3pkLWY4Y0JHZ2s1Vjd3OEZVcHljb0VoVmFROEstYjZyUEZScXcwYlIxaG85N0swTlZFcGNpSkVMZnhlbm1GZEZ4TGxjMGhwS1dDVk9PdzVTYmdSeFVyeXBLbXdIRWJBUEM5aG9pekNXRnEwRDUwVmRpNW9DcGpMX1hkNk5nUExVOVZJbHZyRHJfUXhwZTNtT1l1ZlRtU1lLdTJPRndBVS01ZXMxNGoyYjJvSlNZbWpxdDFCX0pySFhwSkV0a05wNFpXMzZTc2VfaUg0eFNkMWtibWlqRmNPTzFEeHFVWEs5aEdQR1RVOGdjUHF6SG5xVWhXdEdoa1V3SU9TcGczRUpWV01FV1FMZEtrNEZUQlBpQTdIZFhhVXpT0gGeBUFVX3lxTE11RTdzV3hZTld6VFlab05nMWFXQkcxVlNwU0I5MFM5WFpzYkRvUXhXbEltX1kzUm50Y29FWnlpakpNSW9fMEE5RnlUSHNYcE4tbFNwMDBCaXZSYjdONFR1cW1fbmFKcV90eV9RN2wyWEhPa1MwOWpMVW1Td3h6VTFDdC0zekVlb3dod0IxUVA4eHQ5MlBpUWJ2alZfSk05WExWeTVIc3luOVZLRDE3bEJkZjA5M1Fxd2FDTW1vRnl3VmRUUG1ucWtkdmZLRUdMVXlIcXRNT1VGdWR5MmNlRnJ3Y2w2WWEtbVpMVG94QVh3V1VCNlc4QzIzY0FQSVFtOXVVOUZnOFJ6NVltM2tXTnJtc0VlTUVONEdXVzhlSXh2N0tRZzBKM2VDVjZSZ3AxVXBYekUzR1FBSW5LOER0ZEtLbl9TRFhoOFhKWlBKWFBXZWZySlJBRExkcllmUW1scURldVlKZnA4MXFHUm94SzhMSE1TbEQ2dmRaQjlQRlIyQklDSjJJWEVza3ZlX3QxRXJBWi15LTlrVFFNOThwUnZaUGNsMi1ldWRhQzdUNzBvdnFnZU90bGd3M3FDWW9KcTBiem9kLTkydi1TSzJFc2Zra1RMRUNQZDVHN1lVUDdUU3BkaDNBbW51NFRfOTY0d0gwYjM3QWhYbWI3bVZHWEhCT2xrOXZ6ZDVzYUlXRXpMNG01R0ttcG1wdFgzVjNveXpld3JrS1Jzd0dXZ3h2TmpwNmhLMWoxcVJMMTFOQkVQckZLNmw2YXZ6TkltS3kzMHNxRl9tSzlEMnVHMHdGQVg1MndpYXZlYTdZRmxILW9aSURVNDRXZERfTnc4X1VuYWxLdUVPUXdQbERfMXg3V3U0MzBlZVpnUXNHR2dXaEE?oc=5",
+    "d": "2026-12-21 11:30"
+   },
+   {
+    "t": "محمد عمر: الخطيب أكثر مهارة من ميسي ومارادونا وبيليه مليون مرة - FilGoal",
+    "l": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0xOWkzRUVfamdtV1hVaDFTVU83UExwR2pmQ2Etd0FlTnc0ZXFsb0pTTXJMT002UFVmZkVaTUw4OXlCbHZNTlhZcEI1aWp6Wmhn0gH8A0FVX3lxTE0yUXRrTjNQcTZoblR4MDFqQWQyNlJiVzR6MzhDS3M2Z2g4QkFWWjhXdnByRDl0aXd4LU9YR2ZweDg3Qi1fR2EtaXE4aS1kV2NrZDc5UTdKZGM3S1VlVGp5S3hFSzBZS2NVenhfSU53dzZuc2tYNDNYbS1RcEFVLVNMNVplWjBDZUo3T3FuX3l4eEpxTDdoeW43YXRjY3NLSkxBYi03aTZUTTQ0T2k5enFNZWZRelkwRjQ0WUUzMFFLSUI2RzdhLWp3NlkzTXpmRmVkbm1ETTJaaURQNEtoeE5Qb0ppWUEwRVZjZkhkbHc1M1FnVk5wS0lERDNURktLcF92LUNwYkNhSzZCaU9LWi0yWWJ3ZHVXdzAwSWpSVkxCd0JSZ0FEaG1tN2ZhbmlyYmczUGEyV28tamZIUmNPTDYyMGxXLXlpbFUxV0FqWGR0M19mSkt6b0duXzFLcW0xN0FoSFh0dmpBMlBPT1RoNjBOXzBVOTlBSm9NZE5UTTllWWoyV0ZrWVFwMmtqeWlQNHV1SGJJeUtSZGdqVDlSUHNXalJYSVMwUW1wUGs1dldTVVppcWJMYmRvLWxva3pWOUhaSVljb1lWeHA1bTlwWmtsU2MxZGFWQUtsV2JaSlJGRTB4dVJIMWttR0hyLTFfU1dxa19hLVVGN2E4bHk?oc=5",
+    "d": "2026-12-21 17:52"
+   },
+   {
+    "t": "أحمد سامى يقترب من العودة إلى حسابات منتخب مصر فى معسكر مارس - اليوم السابع",
+    "l": "https://news.google.com/rss/articles/CBMipwNBVV95cUxOcXVPTVdPaVlrQzBHMVk2dllOOUlTMlVyUmh0SjUwbUl6SlNuXy1ZWDZaLVBXbTdrR0kwTlkyLWNRWWtDMkU1cEVMZWhVYmNiYzRlRjVpMHFPYWFkbVhTSUwyTGlJc0RCR2hadTdZb21Jb2loM1NXLVJzRzhhbUhrNkE2THNGNlUzYmdFUVBlMjJxMmFsNXdsWjd4VW5ZOG5zZFBhVXpVZEU0Q211anNLQlFxUF9Wd0laT0pDX0t6WTkzYi11YWxkVHRXb1phd2J5c1VlS1U3V3dzalNoTGpvZjZEZnFYaTF0dnZSNzBDTm9tZ2UwTzN6VWkxbTRrTVlEOTNmcldPSjdnbGgzTEJ0c1JzX0t4VEFMVXdPV3VOemV0b1FyOHJBUm05bFdMR1V6QmJaWW0zNTFJUU4xZnl6cDVXWWNELUE5cTdFMU9GakpKMldQcnEtd083Q0dNT0hfamNEQ3A3QVcwQmFJTHpGc19JMnpXX2ZUaGhic0sxemJ0LUhOT1R3bUM3aUEzc2JMcHRMMjM3T2lnV2dHTTItLWJCbURWeEHSAaIDQVVfeXFMTVVNdDNmLVA0WUpCZldLRmg4TFJfb3NkVTZZMzI5MElGRHR2SFB3YmZudlRGT2NGV0tHWkxWT1NRWkp0RzlMVExjNEE0TzRxOHBEQXgwQWYxTUF1c3hmWVdJTmZDci1yZ29PRkpoR3hYR0tIOGdHckRRS2JYMlI4VTJLTWVwbk5SVENZbmI3cWFPV0EtTkhLVjBkMDZ2ZG0tSTdpczY0Wm1YeUdxWFc3aDlndHFJall3LWdOVkFvQ2NZbHE3RDRUaEhSb2tUWFJkcl9BVzd4WWJNU2w0dmJVVnNodmQ0SHZEeUVMTFdWUTZIaU1rQkxzSEl0MDFSaFZwbXd2dVp1MnI4YVpldXJ5U1dCSmtXakJ6SW9JeXZqWkp1WmlOaEg5ZG5FZjg4S3JfblVjYm9jTWJLYlZEUWF1RXhlRkNwYWphWHNGUm5wZ3R3X050cnl6ajlmZDhxazZraXd3MFZMcVZoRmdYQnJuWjhIWHB3NVNselBWdjNOeEFjX2U5ZzZGZlVkQ1J6NGladFY3SW1Kd0lsWkhsLW5hQWh4dw?oc=5",
+    "d": "2026-12-21 19:00"
+   },
+   {
+    "t": "مدافع بيراميدز ولاعب البنك الأهلي في القائمة المبدئية لمنتخب مصر| تفاصيل - صدى البلد",
+    "l": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9WTzN1b0NVd1pCR2lXQTFKci13cEJtQkQ0UmRmeDNHX05kY3dlLWpCSGQ5czQ5OGlOQ2gzcjVHTkxJZXVLcTFj?oc=5",
+    "d": "2026-12-20 21:09"
+   },
+   {
+    "t": "على ماهر يطلب تقريرًا عن ملعب مباراة أنجولا قبل مواجهة مارس الحاسمة - دوت مصر",
+    "l": "https://news.google.com/rss/articles/CBMixgNBVV95cUxPdzg1MFV4MUU1aE81RF9XbFpnSTJ1OGhDdlllNG5jYU9fNVhsbWhlQnd5MFVMQnN1RFNKdFh2TnMyMEZjTDF1aF9OWGt5QmZxQVd4Rmw2N3BwU21qSXFqejNnbndGRld1dkRUWV85eTFjOUJfamFTSkgwNkMtelZ2MEFoNmdsNGdnV1hKMC1JeGlhY3pPcjBqNnRzZktxaTcxeFlVdGRnNGZYMHVKd3VZU1dRS2U3dEFycmZ6X3dOTUV5UHlQdkdhemR3Z2JtOUlxNkFFVkFqeHV3azNnMU5UcWNhRThEeHpydzN0aGZMZ2FWdk91b0F3Z2Z4UEc4UFlkU05XWU8wMkdLSzR1Qy1vR1Y0VXR0bGxfRW5ISmU2NFFodWVSQmZZS0s2Mk9LQlFFRmZWbFYzbndyazNrZkV3d0ZXc3hNSW54bjdBZExEWlhnNWkzQ3NCdFBCMDhGdDRQU3kzNGdheGk0U2U4NlJLZFRJME5lRUVKalQzWHQ1bEdfZWVQajVPaER3a3hhSTYzUkhjVzZneERGVDNEMXpSRVJHZC1ETktWbkVoNTNtQ2t2eXpLY2FodmFNM0RRSERnZDJqbXNB?oc=5",
+    "d": "2026-12-21 18:30"
+   },
+   {
+    "t": "علاء مبارك يستعيد ذكريات والده مع نجوم منتخب مصر ويدعو للخطيب وطاهر بالشفاء - CNN Arabic",
+    "l": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPcXJtMVpCZW5oWjhOaFJxUXhuTTUyMXh2YVBTdGtwbU9QQUdTX1dDMjNnWnJEYmZQYUFsLUE5dmVZSHoybFRHM2hFdVFwVFhGcDJQRmhPMElBcTdLdEdKTmhfZDEtZDBLN2hyeURsV1hRclkxLTRtUHlQMTdCZ0FnODBiQURvTFNlNW1lSWJHLUJ4bXlGQ2NMSUZKZjNkY2oxVjU3TTRYTncxNlBnWXNXX0poRU84RjdhUHhmMVVjd2IybVlWTUFTcmtR?oc=5",
+    "d": "2026-12-19 08:46"
+   }
+  ]
+ },
+ "arNames": {
+  "Real Madrid": "ريال مدريد",
+  "Manchester United": "مانشستر يونايتد",
+  "Al Ahly": "الأهلي",
+  "Egypt": "مصر",
+  "France": "فرنسا",
+  "Getafe": "خيتافي",
+  "Osasuna": "أوساسونا",
+  "Rayo Vallecano": "رايو فاييكانو",
+  "Atlético Madrid": "أتلتيكو مدريد",
+  "Nottingham Forest": "نوتنغهام فورست",
+  "RB Leipzig": "لايبزيغ",
+  "Raja Casablanca": "الرجاء",
+  "Ceramica Cleopatra": "سيراميكا كليوباترا",
+  "Angola": "أنغولا",
+  "Spain": "إسبانيا",
+  "Barcelona": "برشلونة",
+  "Liverpool": "ليفربول",
+  "Arsenal": "أرسنال",
+  "Chelsea": "تشيلسي",
+  "Manchester City": "مانشستر سيتي",
+  "Bayern Munich": "بايرن ميونخ",
+  "Juventus": "يوفنتوس",
+  "AC Milan": "ميلان",
+  "Inter Milan": "إنتر",
+  "Paris SG": "باريس سان جيرمان",
+  "Zamalek": "الزمالك",
+  "Al Hilal": "الهلال",
+  "Al Nassr": "النصر",
+  "Sevilla": "إشبيلية",
+  "Valencia": "فالنسيا"
+ },
+ "arShort": {
+  "Real Madrid": "ريال",
+  "Manchester United": "مانشستر",
+  "Al Ahly": "الأهلي",
+  "Egypt": "مصر",
+  "France": "فرنسا",
+  "Getafe": "خيتافي",
+  "Osasuna": "أوساسونا",
+  "Rayo Vallecano": "رايو",
+  "Atlético Madrid": "أتلتيكو",
+  "Nottingham Forest": "نوتنغهام",
+  "RB Leipzig": "لايبزيغ",
+  "Raja Casablanca": "الرجاء",
+  "Ceramica Cleopatra": "سيراميكا",
+  "Angola": "أنغولا",
+  "Spain": "إسبانيا"
+ }
+}
