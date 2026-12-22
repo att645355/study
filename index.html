@@ -588,20 +588,22 @@ body.home main{padding-top:0}
 .sky-bg.day .stars{opacity:0}
 .sky-bg .clouds{background:radial-gradient(58% 38% at 18% 26%,rgba(120,140,225,.30),transparent 70%),radial-gradient(52% 34% at 82% 50%,rgba(146,124,224,.22),transparent 72%),radial-gradient(72% 46% at 46% 86%,rgba(84,104,196,.32),transparent 76%);filter:blur(18px);animation:drift 28s ease-in-out infinite alternate}
 .sky-bg.day .clouds{background:radial-gradient(58% 38% at 18% 26%,rgba(255,255,255,.55),transparent 70%),radial-gradient(52% 34% at 82% 50%,rgba(255,255,255,.42),transparent 72%),radial-gradient(72% 46% at 46% 86%,rgba(255,255,255,.5),transparent 76%)}
-.sky-bg .sun{inset:auto;right:-60px;top:40px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#fffbe0 0%,#ffe98a 30%,rgba(255,233,138,.35) 55%,rgba(255,233,138,0) 72%);opacity:0;transition:opacity .9s ease}
+.sky-bg .sun{inset:auto;right:-38px;top:20px;width:206px;height:206px;background:url(images/sun.webp) center/contain no-repeat;opacity:0;transition:opacity .9s ease;filter:drop-shadow(0 0 48px rgba(255,205,110,.75))}
 .sky-bg.day .sun{opacity:.85;animation:sunbreathe 9s ease-in-out infinite}
-.sky-bg .moon{inset:auto;left:32px;top:74px;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 34% 32%,#f6f7ff 0%,#dfe4ff 52%,rgba(223,228,255,0) 74%);opacity:0;filter:blur(.4px);transition:opacity .9s ease}
+.sky-bg .moon{inset:auto;left:26px;top:62px;width:112px;height:112px;background:url(images/moon.webp) center/contain no-repeat;opacity:0;transition:opacity .9s ease;filter:drop-shadow(0 0 18px rgba(196,210,255,.26))}
 .sky-bg.night .moon{opacity:.75;animation:moonbreathe 11s ease-in-out infinite}
-@keyframes sunbreathe{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.06);opacity:.95}}
-@keyframes moonbreathe{0%,100%{opacity:.65}50%{opacity:.85}}
+@keyframes sunbreathe{0%,100%{transform:scale(1);opacity:.86}50%{transform:scale(1.04);opacity:1}}
+@keyframes moonbreathe{0%,100%{opacity:.82}50%{opacity:1}}
 .homewrap{position:relative;z-index:1;padding:0}
 .hero-in{position:relative;z-index:2;min-height:calc(100vh - 100px);min-height:calc(100dvh - 100px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 20px 40px;text-align:center;color:#fff;text-shadow:0 2px 22px rgba(3,6,20,.5)}
-.hero-in .hdate{font-size:14px;opacity:.92;margin-top:14px}
+.hero-in .hclock{font-size:clamp(66px,30vw,148px);line-height:.88;font-weight:100;letter-spacing:-2px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;color:#fff;display:flex;align-items:flex-start;justify-content:center;gap:4px;max-width:100%;text-shadow:0 6px 44px rgba(3,6,20,.42)}
+.hero-in .hclock small{font-size:.22em;font-weight:300;letter-spacing:0;opacity:.62;margin-top:.34em;direction:rtl;unicode-bidi:isolate}
+.hero-in .hdate{font-size:14px;opacity:.92;margin-top:22px}
 .hero-in .hhij{font-size:12px;opacity:.62;margin-top:4px}
-.hero-in .hwx{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
-.hero-in .htemp{font-size:58px;font-weight:200;line-height:1;direction:ltr;unicode-bidi:isolate;color:#fff}
-.hero-in .hcond{font-size:16px;font-weight:500;color:#fff;text-shadow:0 2px 22px rgba(3,6,20,.5)}
-.hero-in .hico svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.hero-in .hwx{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:26px;opacity:.95}
+.hero-in .htemp{font-size:27px;font-weight:300;line-height:1;direction:ltr;unicode-bidi:isolate;color:#fff}
+.hero-in .hcond{font-size:14.5px;font-weight:500;color:#fff;text-shadow:0 2px 22px rgba(3,6,20,.5)}
+.hero-in .hico svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
 .homewrap .sec{color:rgba(255,255,255,.72);text-shadow:0 1px 10px rgba(3,6,20,.4)}
 .homewrap .card,.homewrap .nlist{background:rgba(255,255,255,.94);border-color:rgba(255,255,255,.6);box-shadow:0 10px 26px rgba(4,8,24,.18)}
 .homewrap .nrow{background:rgba(255,255,255,.94);border-color:rgba(255,255,255,.55)}
@@ -1146,7 +1148,8 @@ function wxAr(code){
 function arHour(h){var ap=h<12?'ص':'م';var h12=h%12;if(h12===0)h12=12;return ar(h12)+' '+ap}
 function homeClockHTML(){
   var d=new Date(),hh=d.getHours(),mm=d.getMinutes();
-  return '<div class="hclock" id="hclk">'+ar(hh)+':'+ar(('0'+mm).slice(-2))+'</div>';
+  var p2=('0'+mm).slice(-2);
+  return '<div class="hclock"><span id="hclk">'+hh+':'+p2+'</span><small id="hclkap">'+(hh<12?'ص':'م')+'</small></div>';
 }
 function homeDateHTML(){
   var d=new Date();
@@ -1221,7 +1224,8 @@ function home(){
   window._clk=setInterval(function(){
     var el=document.getElementById('hclk');if(!el){clearInterval(window._clk);window._clk=null;return}
     var d=new Date();
-    el.textContent=ar(d.getHours())+':'+ar(('0'+d.getMinutes()).slice(-2));
+    el.textContent=d.getHours()+':'+('0'+d.getMinutes()).slice(-2);
+    var ap=document.getElementById('hclkap');if(ap)ap.textContent=(d.getHours()<12?'ص':'م');
   },1000);
 }
 function studyHome(){
