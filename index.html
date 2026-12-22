@@ -947,16 +947,20 @@ migrateIntro();
 var EPI=null;
 function epiLoad(){return fetch("episodes.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){EPI=j;return EPI}).catch(function(){EPI=null;return null})}
 function epiDate(e){if(!e.date)return null;var p=String(e.date).split("-");return new Date(+p[0],+p[1]-1,+p[2],0,0,0)}
-function epiAired(e){
+function srList(){if(!EPI)return [];if(EPI.series&&EPI.series.length)return EPI.series;return [EPI]}
+function srOf(id){var L=srList(),o=null;if(!id)return L[0]||null;L.forEach(function(x){if(x.id===id)o=x});return o||L[0]||null}
+function epiAired(e,S){
+  S=S||EPI;
   if(!e.date)return true;
-  var d=epiDate(e),t=(EPI&&EPI.time)?String(EPI.time).split(":"):["23","00"];
+  var d=epiDate(e),t=(S&&S.time)?String(S.time).split(":"):["23","00"];
   d.setHours(+t[0],+t[1],0,0);
   return Date.now()>=d.getTime();
 }
-function epiCount(){var a=0;(EPI&&EPI.episodes||[]).forEach(function(e){if(epiAired(e))a++});return a}
-function epiNext(){
-  var list=(EPI&&EPI.episodes)||[],out=null;
-  list.forEach(function(e){if(!out&&!epiAired(e))out=e});
+function epiCount(S){S=S||EPI;var a=0;((S&&S.episodes)||[]).forEach(function(e){if(epiAired(e,S))a++});return a}
+function epiNext(S){
+  S=S||EPI;
+  var list=(S&&S.episodes)||[],out=null;
+  list.forEach(function(e){if(!out&&!epiAired(e,S))out=e});
   return out;
 }
 function dayName(d){return ["الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"][d.getDay()]}
@@ -968,48 +972,67 @@ function epiWhen(e){
   if(diff===1)return "بكرة";
   return dayName(d)+" "+ar(d.getDate())+" "+["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"][d.getMonth()];
 }
+function srHref(id){return '#/series/'+encodeURIComponent(id||'')}
 function seriesCard(){
-  if(!EPI||!EPI.title)return '<div id="seriescard"></div>';
-  var nx=epiNext(),n=epiCount(),tot=EPI.total||((EPI.episodes||[]).length);
-  var h='<div class="card srcard"><h2>'+IC.play+'المسلسل</h2><div class="srrow">';
-  if(EPI.poster)h+='<div class="srpost"><img src="'+esc(EPI.poster)+'" alt="'+esc(EPI.title)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\'"></div>';
-  h+='<div class="srbody"><b class="srtitle">'+esc(EPI.title)+'</b><small class="srsub">'+esc(EPI.sub||"")+'</small>'
-   +'<div class="srline">نزل <b>'+ar(n)+'</b> من '+ar(tot)+' حلقة</div>';
-  if(nx)h+='<div class="srnext">الحلقة '+ar(nx.n)+' — '+epiWhen(nx)+(EPI.time?' · '+epiTimeText():'')+'</div>';
-  else h+='<div class="srnext done">خلص المسلسل</div>';
-  h+='</div></div>';
-  if(EPI.cadence)h+='<div class="nt" style="margin:10px 0 0;font-size:12px">'+esc(EPI.cadence)+'</div>';
-  h+='<button class="rembtn" onclick="location.hash=\'#/series\'">كل الحلقات والمواعيد</button></div>';
-  return '<div id="seriescard">'+h+'</div>';
+  var L=srList();if(!L.length)return '<div id="seriescard"></div>';
+  var h='<div class="sec">المسلسلات</div><div class="nlist" id="seriescard">';
+  L.forEach(function(S){
+    var n=epiCount(S),tot=S.total||((S.episodes||[]).length),nx=epiNext(S);
+    var small = tot?(n+' من '+ar(tot)+' حلقة'):'مفيش حلقات مضافة';
+    h+='<a class="nrow" href="'+srHref(S.id)+'"><span class="nic">'+IC.play+'</span>'
+     +'<span class="ntx"><b>'+esc(S.title||'')+'</b><small>'+esc(S.sub||small)+'</small></span>'
+     +'<span class="nch'+(nx?' on':'')+'">'+(nx?('الحلقة '+ar(nx.n)):'كل الحلقات')+'</span></a>';
+  });
+  h+='</div>';
+  return h;
 }
-function epiTimeText(){
-  var t=String((EPI&&EPI.time)||"23:00").split(":"),hh=+t[0],mm=+t[1];
+function epiTimeText(S){
+  S=S||EPI;
+  var t=String((S&&S.time)||"23:00").split(":"),hh=+t[0],mm=+t[1];
   var ap=hh<12?"صباحًا":(hh<17?"بعد الضهر":(hh<20?"بالليل":"مساءً"));
   var h12=hh%12;if(h12===0)h12=12;
   return ar(h12)+(mm?":"+ar(("0"+mm).slice(-2)):"")+" "+ap;
 }
-function seriesPage(){
-  setBack("#/");document.title="المسلسل";
-  if(!EPI){app.innerHTML='<h2 class="pt">المسلسل</h2><div class="card"><div class="nt" style="margin:0;font-size:13px">مفيش بيانات للمسلسل.</div></div>';return}
-  var nx=epiNext(),n=epiCount(),tot=EPI.total||((EPI.episodes||[]).length);
-  var h='<h2 class="pt">'+esc(EPI.title)+'</h2>';
+function seriesPage(id){
+  setBack("#/fun");document.title="المسلسل";
+  var S=srOf(id);
+  if(!S){app.innerHTML='<div class="sec" style="margin-top:2px">المسلسل</div><div class="card"><div class="nt" style="margin:0;font-size:13px">مفيش بيانات للمسلسل.</div></div>';return}
+  var nx=epiNext(S),n=epiCount(S),tot=S.total||((S.episodes||[]).length);
+  var h='<div class="sec" style="margin-top:2px">'+esc(S.title||'المسلسل')+'</div>';
   h+='<div class="card"><div class="srrow">';
-  if(EPI.poster)h+='<div class="srpost big"><img src="'+esc(EPI.poster)+'" alt="'+esc(EPI.title)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\'"></div>';
-  h+='<div class="srbody"><b class="srtitle">'+esc(EPI.title)+'</b><small class="srsub">'+esc(EPI.sub||"")+'</small><div class="srline">نزل <b>'+ar(n)+'</b> من '+ar(tot)+' حلقة</div>'
-   +(nx?'<div class="srnext">الجاية: الحلقة '+ar(nx.n)+' — '+epiWhen(nx)+'</div>':'<div class="srnext done">خلص المسلسل</div>')
+  if(S.poster)h+='<div class="srpost big"><img src="'+esc(S.poster)+'" alt="'+esc(S.title)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\'"></div>';
+  h+='<div class="srbody"><b class="srtitle">'+esc(S.title||'')+'</b><small class="srsub">'+esc(S.sub||"")+'</small>'
+   +'<div class="srline">'+(tot?('نزل <b>'+ar(n)+'</b> من '+ar(tot)+' حلقة'):'<b>مفيش حلقات مضافة لسه</b>')+'</div>'
+   +(nx?'<div class="srnext">الجاية: الحلقة '+ar(nx.n)+' — '+epiWhen(nx)+'</div>':(tot?'<div class="srnext done">خلص المسلسل</div>':''))
    +'</div></div>';
-  if(EPI.cadence)h+='<div class="nt" style="margin:10px 0 0;font-size:12px">'+esc(EPI.cadence)+'</div>';
+  if(S.cadence)h+='<div class="nt" style="margin:10px 0 0;font-size:12px">'+esc(S.cadence)+'</div>';
   h+='</div>';
-  h+='<div class="sec">الحلقات</div><div class="prays one">';
-  (EPI.episodes||[]).forEach(function(e){
-    var air=epiAired(e);
-    h+='<div class="pray'+(air?' on':'')+'"><span class="pk">'+IC.check+'</span><span class="ptxt"><b>'+ar(e.n)+'</b> '
-     +(air?(e.date?("نزلت "+epiWhen(e)):"نزلت"):(epiWhen(e)+(EPI.time?" · "+epiTimeText():"")))+'</span></div>';
-  });
-  h+='</div>';
-  if(EPI.note)h+='<div class="nt" style="margin:10px 0 0;font-size:11.5px;color:#8a8a8a">'+esc(EPI.note)+'</div>';
+  var eps=(S.episodes||[]);
+  h+='<div class="sec">الحلقات</div>';
+  if(!eps.length){
+    h+='<div class="card"><div class="nt" style="margin:0;font-size:13px">الحلقات هتظهر هنا أول ما تتضاف.</div></div>';
+  }else{
+    h+='<div class="nlist">';
+    eps.forEach(function(e){
+      var air=epiAired(e,S),url=epiUrl(e);
+      var inner='<span class="nic">'+ar(e.n)+'</span><span class="ntx"><b>الحلقة '+ar(e.n)+'</b><small>'
+        +(air?(e.date?('نزلت '+epiWhen(e)):'نزلت'):(epiWhen(e)+(S.time?' · '+epiTimeText(S):'')))+'</small></span>'
+        +'<span class="nch'+(url?' on':'')+'">'+(url?'اتفرج':(air?'نزلت':'لسه'))+'</span>';
+      h+= url?('<a class="nrow" href="'+esc(url)+'" target="_blank" rel="noopener">'+inner+'</a>')
+             :('<div class="nrow off">'+inner+'</div>');
+    });
+    h+='</div>';
+  }
+  if(S.note)h+='<div class="nt" style="margin:10px 0 0;font-size:11.5px;color:#8a8a8a">'+esc(S.note)+'</div>';
   app.innerHTML=h;
 }
+function epiUrl(e){
+  var v=e&&(e.video||e.url);if(!v)return '';
+  v=String(v);
+  if(/^[A-Za-z0-9_-]{11}$/.test(v))return 'https://youtu.be/'+v;
+  return v;
+}
+
 function home(){
   setBack(null);document.title="دراسة";
   var h=dayCards();
@@ -2194,7 +2217,7 @@ function _route(){
   else if(p[0]==="m0")m0Page(p[1]);
   else if(p[0]==="exam")examPage(p[1]);
   else if(p[0]==="bank"&&typeof bankPage==="function")bankPage();
-  else if(p[0]==="series")seriesPage();
+  else if(p[0]==="series")seriesPage(p[1]);
   else if(p[0]==="fun")funPage();
   else if(p[0]==="notifs")notifsPage();
   else if(p[0]==="deen")deenPage();
@@ -2381,7 +2404,7 @@ window.addEventListener("hashchange",route);route();
 Promise.all([planLoad(),progLoad(),epiLoad()]).then(function(){
   migrateIntro();
   var hs=location.hash||"";
-  if(hs.indexOf("#/series")===0)seriesPage();
+  if(hs.indexOf("#/series")===0)seriesPage((hs.split("/")[2]||""));
   else{
     var _dc=document.getElementById("daycards");if(_dc)_dc.outerHTML=dayCards();
     var _sc=document.getElementById("seriescard");if(_sc)_sc.outerHTML=seriesCard();
