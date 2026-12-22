@@ -20,7 +20,7 @@ var DATA={
           n:0,
           t:"الأساسيات · قبل ما نبدأ",
           d:"الوحدات والرموز والتفاضل — اللي المفروض تعرفه قبل المحاضرات",
-          dur:"21:45",
+          dur:"21:44",
           video:"https://github.com/att645355/study/releases/download/media-v3/assets__semi__l0_basics_1080.mp4",
           poster:"media/semi/l0-poster.jpg",
           ready:false,
