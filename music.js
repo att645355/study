@@ -56,20 +56,22 @@ var DATA={
       name:"ماث 0",
       en:"Mathematics 0",
       tag:"مادة كلية",
-      dir:"assets/lectures/math0",
+      dir:"media/math0",
       logo:"media/math0/logo.webp",
       photo:true,
-      desc:"ماث 0 — محاضرات المعيد بالفيديو، من غير يوتيوب. فيديو كل محاضرة بيتحط في مجلد المادة والمشغل بيشتغل لوحده.",
+      desc:"ماث 0 — شرح م. مصطفى العطار للسكاشن ١–١١، مع ملخص وأهم النقاط واختبار لكل سكشن. الفيديوهات بتتحط في assets/lectures/math0/ والمشغل بيلاقيها لوحده.",
       lectures:[
-        {
-          n:1,
-          t:"المحاضرة 1",
-          d:"فيديو المحاضرة لسه ما اترفعش — مكانه: assets/lectures/math0/l1.mp4",
-          dur:"",
-          pages:0,
-          ready:false,
-          content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]}}
-        }
+        {n:1, t:"السكشن 1: العد والتباديل والتوافيق", d:"شرح م. مصطفى العطار — السكشن 1", dur:"", pages:0, ready:true, yt:"VIfF_Ipgce4", poster:"media/math0/l1.jpg", vtt:"media/math0/l1.vtt", content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]},words:[]}},
+        {n:2, t:"السكشن 2: التباديل والتوافيق (Permutations & Combinations)", d:"شرح م. مصطفى العطار — السكشن 2", dur:"", pages:0, ready:true, yt:"ivHBlBsEHjc", poster:"media/math0/l2.jpg", vtt:"media/math0/l2.vtt", content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]},words:[]}},
+        {n:3, t:"السكشن 3: نظرية ذات الحدين (Binomial Theorem)", d:"شرح م. مصطفى العطار — السكشن 3", dur:"", pages:0, ready:true, yt:"Uo66FYm9OU4", poster:"media/math0/l3.jpg", vtt:"media/math0/l3.vtt", content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]},words:[]}},
+        {n:4, t:"السكشن 4: تمارين Binomial Theorem", d:"شرح م. مصطفى العطار — السكشن 4", dur:"", pages:0, ready:true, yt:"avJ0Ba5sJ4M", poster:"media/math0/l4.jpg", vtt:"media/math0/l4.vtt", content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]},words:[]}},
+        {n:5, t:"السكشن 5: المحددات (Determinants)", d:"شرح م. مصطفى العطار — السكشن 5", dur:"", pages:0, ready:true, yt:"bVjCklEQm4I", poster:"media/math0/l5.jpg", vtt:"media/math0/l5.vtt", content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]},words:[]}},
+        {n:6, t:"السكشن 6: المصفوفات (Matrices) وعملياتها", d:"شرح م. مصطفى العطار — السكشن 6", dur:"", pages:0, ready:true, yt:"MhxLmQ36EZ4", poster:"media/math0/l6.jpg", vtt:"media/math0/l6.vtt", content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]},words:[]}},
+        {n:7, t:"السكشن 7: معكوس المصفوفة (Matrix Inverse)", d:"شرح م. مصطفى العطار — السكشن 7", dur:"", pages:0, ready:true, yt:"9wvWDmBtPVk", poster:"media/math0/l7.jpg", vtt:"media/math0/l7.vtt", content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]},words:[]}},
+        {n:8, t:"السكشن 8: الأعداد المركبة (Complex Numbers)", d:"شرح م. مصطفى العطار — السكشن 8", dur:"", pages:0, ready:true, yt:"tCWJIOvFO3M", poster:"media/math0/l8.jpg", vtt:"media/math0/l8.vtt", content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]},words:[]}},
+        {n:9, t:"السكشن 9: Argand Plane والصيغة القطبية", d:"شرح م. مصطفى العطار — السكشن 9", dur:"", pages:0, ready:true, yt:"WwRoNxtGh5k", poster:"media/math0/l9.jpg", vtt:"media/math0/l9.vtt", content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]},words:[]}},
+        {n:10, t:"السكشن 10: الضرب والقوى والجذور للأعداد المركبة", d:"شرح م. مصطفى العطار — السكشن 10", dur:"", pages:0, ready:true, yt:"t52RUX838Q8", poster:"media/math0/l10.jpg", vtt:"media/math0/l10.vtt", content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]},words:[]}},
+        {n:11, t:"السكشن 11: المتجهات وعملياتها (Vectors and Vector Operations)", d:"شرح م. مصطفى العطار — السكشن 11", dur:"", pages:0, ready:true, yt:"KD2-imfg9Pk", poster:"media/math0/l11.jpg", vtt:"media/math0/l11.vtt", content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]},words:[]}}
       ]
     }
   ]
@@ -221,11 +223,18 @@ function lecturePage(cid,n){
     +'<button class="macircle" onclick="location.hash=\'#/c/'+c.id+'\'">'+I.back+'</button>'
     +'<button class="macircle" data-favlec="'+key(c,l)+'" id="maTopFav" aria-label="مفضلة">'+I.heart+'</button>'
     +'</div><div class="mawrap narrow">'
-    +'<div class="mavideo">';
+    +'<div class="mavideo'+(l.yt&&!l.video?' yt':'')+'">';
   var mdir=c.dir||'media/semi';
   var vurl=l.video||(mdir+'/l'+l.n+'.mp4');
   if(l.video){
-    h+='<video id="maVid" controls playsinline preload="metadata"'+(l.poster?' poster="'+esc(l.poster)+'"':'')+' src="'+esc(l.video)+'"></video>';
+    h+='<video id="maVid" controls playsinline preload="metadata"'+(l.poster?' poster="'+esc(l.poster)+'"':'')+' src="'+esc(l.video)+'">'
+      +(l.vtt?'<track kind="subtitles" src="'+esc(l.vtt)+'" srclang="ar" label="عربي" default>':'')+'</video>';
+  }else if(l.yt){
+    h+='<a class="mavyt" href="https://www.youtube.com/watch?v='+esc(l.yt)+'" target="_blank" rel="noopener">'
+      +'<span class="mavimg"><img src="https://i.ytimg.com/vi/'+esc(l.yt)+'/hqdefault.jpg" alt="" loading="lazy">'
+      +'<span class="mavpl">'+I.play+'</span></span>'
+      +'<span class="mavtx"><span class="mavt"><b>شرح م. مصطفى العطار</b><small>اتفرج على يوتيوب</small></span>'
+      +'<span class="mavar">'+I.next+'</span></span></a>';
   }else{
     h+=' <div class="mvph" id="maVph"><img class="'+(c.photo?'plogo':'')+'" src="'+esc(c.logo)+'" alt=""><div class="mvpp">'+I.play+'</div><span>الفيديو بيتجهز</span></div>';
   }
@@ -247,6 +256,7 @@ function lecturePage(cid,n){
     TAB=i;
     document.querySelectorAll(".matab").forEach(function(b){b.classList.toggle("on",+b.getAttribute("data-tab")===i)});
     pane.innerHTML=paneHTML(c,l,i);
+    renderMath(pane)
     pane.style.animation="none";void pane.offsetWidth;pane.style.animation="";
     wire();
   }
@@ -272,7 +282,7 @@ function lecturePage(cid,n){
     fetch(mdir+'/l'+l.n+'.json',{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
       if(!d)return;
       l.content=d;l.ready=true;
-      var pb=document.getElementById("maPane");if(pb)pb.innerHTML=paneHTML(c,l,TAB);
+      var pb=document.getElementById("maPane");if(pb){pb.innerHTML=paneHTML(c,l,TAB);renderMath(pb)}
       var mm=document.querySelector(".malecmeta");
       if(mm)mm.innerHTML=mm.innerHTML.replace("المحتوى بيتجهز","جاهزة");
       wire();
@@ -280,8 +290,29 @@ function lecturePage(cid,n){
   }
 }
 
-function emptyBlock(c,what){
-  return '<div class="maempty"><img class="'+(c.photo?'plogo':'')+'" src="'+esc(c.logo)+'" alt=""><b>'+esc(what)+' بيتجهز</b><p>هنكتبه من ملف المحاضرة نفسه — أول ما الفيديو والمحتوى يخلصوا هتلاقيه هنا.</p></div>';
+function emptyBlock(c,what,msg){
+  var body=msg||"هنكتبه من ملف المحاضرة نفسه — أول ما الفيديو والمحتوى يخلصوا هتلاقيه هنا.";
+  return '<div class="maempty"><img class="'+(c.photo?'plogo':'')+'" src="'+esc(c.logo)+'" alt=""><b>'+esc(what)+(msg?'':' بيتجهز')+'</b><p>'+esc(body)+'</p></div>';
+}
+
+/* ---------- math rendering (KaTeX, bundled locally) ---------- */
+var KXP=null;
+function renderMath(el){
+  if(!el||!el.textContent||el.textContent.indexOf("$")<0)return;
+  if(!KXP)KXP=new Promise(function(res,rej){
+    if(window.renderMathInElement&&window.katex&&window.katex.render)return res();
+    var c=document.createElement("link");c.rel="stylesheet";c.href="assets/katex/katex.min.css";document.head.appendChild(c);
+    var a=document.createElement("script");a.src="assets/katex/katex.min.js";
+    a.onload=function(){var b=document.createElement("script");b.src="assets/katex/auto-render.min.js";
+      b.onload=res;b.onerror=rej;document.head.appendChild(b)};
+    a.onerror=rej;document.head.appendChild(a);
+  });
+  KXP.then(function(){
+    try{
+      window.renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+      el.querySelectorAll(".katex").forEach(function(k){if(!k.closest(".katex-display")){k.setAttribute("dir","ltr");k.style.unicodeBidi="isolate"}});
+    }catch(e){}
+  }).catch(function(){});
 }
 
 function paneHTML(c,l,i){
@@ -290,6 +321,10 @@ function paneHTML(c,l,i){
     var sh=ct.sharh||[];
     if(!sh.length)return emptyBlock(c,"الشرح");
     return sh.map(function(b){
+      if(b.h)return '<h3 class="mh">'+esc(b.h)+'</h3>';
+      if(b.f)return '<div class="mf">$$'+esc(b.f)+'$$</div>';
+      if(b.note)return '<div class="mnote">'+esc(b.note)+'</div>';
+      if(b.list)return '<ul class="mlist">'+b.list.map(function(it){return '<li>'+esc(it)+'</li>'}).join('')+'</ul>';
       return '<div class="blk">'
         +(b.en?'<div class="men">'+esc(b.en)+'</div>':'')
         +(b.ar?'<div class="mtr">'+esc(b.ar)+'</div>':'')
@@ -299,7 +334,7 @@ function paneHTML(c,l,i){
   }
   if(i===1){
     var w=ct.words||[];
-    if(!w.length)return emptyBlock(c,"أهم الكلمات");
+    if(!w.length)return emptyBlock(c,"أهم الكلمات","السكشن ده مفيهوش كلمات إنجليزي جديدة — المصطلحات اللي محتاجها كلها مشروحة في تبويب الشرح والملخص.");
     return '<div class="mawords">'+w.map(function(x,k){
       return '<div class="maword">'
         +'<div class="mwtop"><button class="mwsay" data-say="'+esc(x.w)+'"'+(x.a?' data-a="'+esc(x.a)+'"':'')+' aria-label="اسمع النطق">'+I.play+'</button>'
