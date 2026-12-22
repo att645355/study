@@ -514,8 +514,8 @@ body.nohead main{padding-top:14px}
 
 /* ===== 2026-12-22: بار تنقل سفلي (دراسة / كورسات / ترفيه / إشعارات) ===== */
 .tabbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;justify-content:center;pointer-events:none}
-.tabbar .tb{pointer-events:auto;display:flex;align-items:center;justify-content:space-around;height:64px;padding:0 6px;background:rgba(30,30,30,.82);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:0;border-radius:999px;box-shadow:0 8px 26px rgba(0,0,0,.26);width:100%;max-width:420px}
-.tb a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:52px;margin:0 2px;border-radius:999px;text-decoration:none;color:#fff;position:relative;min-width:0;-webkit-tap-highlight-color:transparent;transition:background .18s ease}
+.tabbar .tb{pointer-events:auto;position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-around;height:64px;padding:0 6px;background:rgba(30,30,30,.82);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:0;border-radius:999px;box-shadow:0 8px 26px rgba(0,0,0,.26);width:100%;max-width:420px}
+.tb a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:52px;margin:0 2px;border-radius:999px;text-decoration:none;color:#fff;position:relative;z-index:2;min-width:0;-webkit-tap-highlight-color:transparent;transition:background .18s ease}
 .tb a:active{background:rgba(255,255,255,.10)}
 .tb a svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
 .tb a .l{font-size:10.5px;font-weight:600;color:#fff;white-space:nowrap;line-height:1.15}
@@ -526,17 +526,11 @@ body.bare .tabbar{display:none}
 @media(min-width:760px){.tabbar .tb{max-width:520px}}
 @media(prefers-reduced-motion:reduce){.tb a{transition:none}}
 
-.tb a.gdeen .gl{position:absolute;left:50%;top:9px;width:52px;height:52px;margin-left:-26px;border-radius:50%;pointer-events:none;z-index:0;
-  background:radial-gradient(circle at 50% 74%,#eaffc9 0%,#c6ff4a 26%,#a8e63a 48%,rgba(168,230,58,.32) 66%,rgba(168,230,58,0) 80%);
-  filter:blur(9px);opacity:.9;animation:gpulse 3.4s ease-in-out infinite}
-.tb a.gdeen::after{content:'';position:absolute;left:14%;right:14%;bottom:3px;height:16px;border-radius:50%;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse at 50% 100%,#d8ff9a 0%,#c6ff4a 34%,rgba(198,255,74,0) 76%);
-  filter:blur(7px);opacity:.85;animation:gsoftline 3.4s ease-in-out infinite}
-.tb a.gdeen svg,.tb a.gdeen .l{position:relative;z-index:1}
-.tb a.gdeen.on .gl{animation:gtalk .9s ease-in-out infinite}
-.tb a.gdeen.on::after{animation:gsoftline .9s ease-in-out infinite}
-@keyframes gsoftline{0%,100%{opacity:.55;transform:scaleX(.9)}50%{opacity:1;transform:scaleX(1.06)}}
-@media(prefers-reduced-motion:reduce){.tb a.gdeen .gl,.tb a.gdeen::after{animation:none}}
+.tb::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40px;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse 92% 150% at 50% 122%,#f2ffdb 0%,#c6ff4a 20%,rgba(198,255,74,.55) 44%,rgba(198,255,74,.16) 64%,rgba(198,255,74,0) 82%);
+  filter:blur(5px);opacity:.9;animation:barpulse 3.6s ease-in-out infinite}
+@keyframes barpulse{0%,100%{opacity:.62;transform:translateY(2px) scaleX(.985)}50%{opacity:1;transform:translateY(0) scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.tb::after{animation:none}}
 /* ===== 2026-12-22: أبيض وفاضي + قسم الدين ===== */
 body{background:#fff}
 header{background:transparent;border:0;box-shadow:none;padding:6px 12px 0;position:static}
@@ -1034,12 +1028,12 @@ function epiUrl(e){
 }
 
 function home(){
-  setBack(null);document.title="دراسة";
+  setBack("#/");document.title="دراسة";
   var h=dayCards();
   app.innerHTML=h;
 }
 function studyHome(){
-  setBack(null);document.title="الدراسة";
+  setBack("#/");document.title="الدراسة";
   var h='<div class="sec" style="margin-top:2px">المواد</div><div class="nlist">';
   D.subjects.forEach(function(s){
     var n=s.lectures.filter(function(l){return passed(s.id,l.id)}).length;
@@ -2129,7 +2123,7 @@ function tabbarHTML(){
    +'<a href="#/study" data-k="study">'+TBI.study+'<span class="l">دراسة</span><i class="bdg" data-b="study"></i></a>'
    +'<a href="courses/" data-k="site">'+TBI.courses+'<span class="l">كورسات</span><i class="bdg" data-b="site"></i></a>'
    +'<a href="#/courses" data-k="college">'+TBI.college+'<span class="l">الكلية</span><i class="bdg" data-b="college"></i></a>'
-   +'<a href="#/deen" data-k="deen" class="gdeen"><i class="gl"></i>'+TBI.deen+'<span class="l">دين</span><i class="bdg" data-b="deen"></i></a>'
+   +'<a href="#/deen" data-k="deen">'+TBI.deen+'<span class="l">دين</span><i class="bdg" data-b="deen"></i></a>'
    +'<a href="#/fun" data-k="fun">'+TBI.fun+'<span class="l">ترفيه</span><i class="bdg" data-b="fun"></i></a>'
    +'<a href="#/notifs" data-k="notifs">'+TBI.notif+'<span class="l">إشعارات</span><i class="bdg" data-b="notifs"></i></a>'
    +'</div></nav>';
@@ -2173,7 +2167,7 @@ function tabbarSync(){
   setBdg("fun",funCount());setBdg("notifs",notifCount());
 }
 function funPage(){
-  setBack(null);document.title="ترفيه";
+  setBack("#/");document.title="ترفيه";
   var h='<div class="sec" style="margin-top:6px">المباريات</div>'
    +'<div id="matchwrap"><div id="mt"></div></div>'
    +'<div id="mEmpty" style="margin:2px 4px 12px;font-size:13.5px;color:var(--mut)">مفيش مباريات النهارده.</div>';
@@ -2181,7 +2175,7 @@ function funPage(){
   app.innerHTML=h;loadMatches();
 }
 function notifsPage(){
-  setBack(null);document.title="الإشعارات";
+  setBack("#/");document.title="الإشعارات";
   var tsubs=todaySubs(),rows=[];
   D.subjects.forEach(function(s){
     if(!s.active||!s.lectures)return;
@@ -2304,7 +2298,7 @@ function prayerCardHTML(g){
   return h;
 }
 function deenPage(){
-  setBack(null);document.title="مواقيت الصلاة";
+  setBack("#/");document.title="مواقيت الصلاة";
   var g=lsGet('geo',null);
   var h='<div class="sec" style="margin-top:2px">مواقيت الصلاة</div>';
   h+='<div class="card" id="pc">'+(g?prayerCardHTML(g):'<div class="nt" style="margin:0 0 12px">محتاج أعرف موقعك عشان أحسب المواقيت بدقة.</div><button class="btn" id="geo1">فعّل الموقع</button>')+'</div>';
