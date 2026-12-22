@@ -59,7 +59,7 @@ var DATA={
       dir:"media/math0",
       logo:"media/math0/logo.webp",
       photo:true,
-      desc:"ماث 0 — شرح م. مصطفى العطار للسكاشن ١–١١، مع ملخص وأهم النقاط واختبار لكل سكشن. الفيديوهات بتتحط في assets/lectures/math0/ والمشغل بيلاقيها لوحده.",
+      desc:"ماث 0 — شرح م. مصطفى العطار للسكاشن ١–١١، مع ملخص وأهم النقاط واختبار لكل سكشن. كل سكشن فيه فيديو الشرح ومعاه ملخص وأهم النقاط والقوانين واختبار.",
       lectures:[
         {n:1, t:"السكشن 1: العد والتباديل والتوافيق", d:"شرح م. مصطفى العطار — السكشن 1", dur:"", pages:0, ready:true, yt:"VIfF_Ipgce4", poster:"media/math0/l1.jpg", vtt:"media/math0/l1.vtt", content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]},words:[]}},
         {n:2, t:"السكشن 2: التباديل والتوافيق (Permutations & Combinations)", d:"شرح م. مصطفى العطار — السكشن 2", dur:"", pages:0, ready:true, yt:"ivHBlBsEHjc", poster:"media/math0/l2.jpg", vtt:"media/math0/l2.vtt", content:{sharh:[],summary:"",points:[],files:[],exam:{title:"",qs:[]},words:[]}},
@@ -158,7 +158,7 @@ function coursePage(id){
             +'<button class="mabtn ghost'+(isFollow(c)?' on':'')+'" id="maFollow">'+I.heart+'<span>متابع</span></button>'
           +'</div>'
           +'<div class="maprog"><div class="maprogbar"><i style="width:'+pct+'%"></i></div><span>خلصت '+ar(dn)+' من '+ar(n)+'</span></div>'
-          +'<div class="machips">'+["الشرح","أهم الكلمات","ملخص المحاضرة","أهم النقاط","ملفات المحاضرة","الاختبار"].map(function(x){return '<span class="machip">'+x+'</span>'}).join("")+'</div>'
+          +'<div class="machips">'+["الشرح","أهم الكلمات","ملخص المحاضرة","أهم النقاط","القوانين","ملفات المحاضرة","الاختبار"].map(function(x){return '<span class="machip">'+x+'</span>'}).join("")+'</div>'
         +'</div>'
         +'<div class="cover'+(c.photo?' plogo':'')+'"><img src="'+esc(c.logo)+'" alt="'+esc(c.name)+'"></div>'
       +'</div>'
