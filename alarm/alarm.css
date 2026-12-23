@@ -20,7 +20,10 @@ body{background:var(--bg);color:var(--fg);overflow:hidden}
 .bdark .sq{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:13px;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.10)}
 .bdark.off{color:var(--mut)}
 .bdark.off .sq{background:#3a3a3c;box-shadow:none}
-.lnk{margin-top:14px;background:transparent;border:0;color:var(--mut);font-family:inherit;font-size:14px;cursor:pointer;padding:6px}
+.lnks{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.lnk{background:transparent;border:0;color:var(--mut);font-family:inherit;font-size:14px;cursor:pointer;padding:6px}
+.lnk.tst{color:var(--org);font-weight:700}
+.lnk.tst.run{color:#fff;background:rgba(255,159,10,.16);border-radius:999px;padding:6px 12px}
 .lnk b{color:#fff;font-weight:700}
 
 /* شيت */

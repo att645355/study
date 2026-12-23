@@ -98,6 +98,24 @@ $('stopBtn').addEventListener('click',function(){
 });
 /* الشيتات */
 $('allBtn').addEventListener('click',function(){paintList();$('shAll').classList.add('on')});
+/* تجربة سريعة */
+var tstT=null;
+function testRun(sec){
+  sec=window.Alarm.testIn(sec||10);
+  var b=$('testBtn');b.classList.add('run');
+  var end=Date.now()+sec*1000;
+  if(tstT)clearInterval(tstT);
+  tstT=setInterval(function(){
+    var left=Math.max(0,Math.ceil((end-Date.now())/1000));
+    if(left<=0){clearInterval(tstT);tstT=null;b.classList.remove('run');b.textContent='جرّب دلوقتي'}
+    else b.textContent='هيرن بعد '+ar(left)+' ثانية';
+  },250);
+}
+$('testBtn').addEventListener('click',function(){testRun(10)});
+(function(){
+  var q=new URLSearchParams(location.search),n=parseInt(q.get('in')||q.get('inSeconds')||'',10);
+  if(n>0)setTimeout(function(){testRun(n)},300);
+})();
 document.addEventListener('click',function(e){
   var c=e.target.closest('[data-close]');
   if(c){$(c.getAttribute('data-close')).classList.remove('on');return}

@@ -170,6 +170,20 @@ function snooze(){
   cur=null;
 }
 
+/* ---------- تجربة سريعة ---------- */
+var testT=null,testEnd=0;
+function testIn(sec){
+  sec=Math.max(1,Math.min(900,+sec||10));
+  audio();
+  if(testT){clearTimeout(testT);testT=null}
+  var d=new Date(Date.now()+sec*1000);
+  var a={id:'__test',h:d.getHours(),m:d.getMinutes(),label:'تجربة',rep:'once',days:[]};
+  testEnd=Date.now()+sec*1000;
+  testT=setTimeout(function(){testT=null;testEnd=0;fire(a)},sec*1000);
+  return sec;
+}
+function testLeft(){return testT?Math.max(0,Math.ceil((testEnd-Date.now())/1000)):0}
+
 /* ---------- الحلقة ---------- */
 function tick(){
   var now=Date.now(),changed=false;
@@ -222,6 +236,7 @@ window.Alarm={
   nextAt:function(a){return nextAt(a,new Date())},
   nextText:nextText,whenText:whenText,repText:repText,fmt:fmt,DAYS:DAYS,
   ringing:function(){return cur?{id:cur.id,label:cur.label,h:cur.h,m:cur.m}:null},
-  __fire:function(id){var i=idxOf(id);if(i>=0)fire(list[i])}
+  __fire:function(id){var i=idxOf(id);if(i>=0)fire(list[i])},
+  testIn:testIn,testLeft:testLeft
 };
 })();
