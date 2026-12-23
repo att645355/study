@@ -120,9 +120,9 @@ function pull(){
 
 /* ---- واجهة إدخال الكود (بتظهر مرة واحدة على كل جهاز) ---- */
 var bar=null, modal=null;
-function css(){return 'position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:9998;display:flex;align-items:center;gap:10px;'
-  +'background:#141414;border:1px solid #2b2b2b;border-radius:999px;padding:9px 12px 9px 16px;color:#e9e9e9;'
-  +'font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45)'}
+function css(){return 'position:fixed;top:0;left:0;right:0;z-index:9998;display:flex;align-items:center;justify-content:center;gap:10px;'
+  +'background:#131313;border-bottom:1px solid #2b2b2b;padding:9px 12px;color:#e9e9e9;white-space:nowrap;'
+  +'font:600 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.45)'}
 function showBar(){
   if(modal||!document.body)return;
   if(bar){try{bar.firstChild.textContent=(bad?'كود المزامنة مش مقبول':'المزامنة محتاجة الكود')}catch(e){};return}
@@ -130,7 +130,7 @@ function showBar(){
   bar.setAttribute('dir','rtl');
   bar.style.cssText=css();
   bar.innerHTML='<span>'+(bad?'كود المزامنة مش مقبول':'المزامنة محتاجة الكود')+'</span>'
-    +'<button type="button" style="border:0;border-radius:999px;background:#c6ff4a;color:#0b1005;font:800 13px/1 system-ui,sans-serif;padding:9px 14px">دخل الكود</button>';
+    +'<button type="button" style="border:0;border-radius:999px;background:#c6ff4a;color:#0b1005;font:800 12.5px/1 system-ui,sans-serif;padding:8px 12px;white-space:nowrap;flex:0 0 auto">دخل الكود</button>';
   bar.querySelector('button').onclick=openModal;
   document.body.appendChild(bar);
 }
