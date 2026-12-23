@@ -58,7 +58,12 @@ function apply(state){
   Object.keys(state||{}).forEach(function(k){
     if(skip(k))return;
     var r=state[k]; if(!r||typeof r!=='object')return;
-    var t=+r.t||0; if(t<=(meta[k]||0))return;
+    var t=+r.t||0;
+    var local=null; try{local=rawGet.call(localStorage,k)}catch(e){}
+    /* أول مرة الجهاز ده يشوف المفتاح: اللي على الجهاز بيكسب وبيروح للسيرفر
+       (عشان بيانات موجودة قبل المزامنة متتمسحش) */
+    if(meta[k]===undefined&&local!==null){ meta[k]=Date.now(); pending[k]=1; saveMeta(); return; }
+    if(meta[k]!==undefined&&t<=meta[k])return;
     applying=true;
     try{ if(r.v===null)rawRem.call(localStorage,k); else rawSet.call(localStorage,k,String(r.v)) }catch(e){}
     applying=false;
