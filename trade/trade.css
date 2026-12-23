@@ -76,7 +76,7 @@ header.th .dot.off{background:var(--red)}
 .stats b{font-size:11.5px;direction:ltr;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ---------- watchlist ---------- */
-.wl{display:flex;gap:6px;overflow-x:auto;padding:7px 0 0;scrollbar-width:none;flex:none}
+.wl{display:flex;gap:6px;overflow-x:auto;padding:7px 0 0;scrollbar-width:none;flex:none;-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent 100%)}
 .wl::-webkit-scrollbar{display:none}
 .wl .chip{
   flex:none;display:flex;align-items:center;gap:5px;background:var(--card);
