@@ -53,7 +53,7 @@ var DATA={
           t:"Chapter 3 · Methods of Analysis",
           d:"التحليل بالعُقد ومصادر الجهد ودوائر الترانزستور · ملف المحاضرة",
           dur:"67:30",
-          pages:18,
+          pages:33,
           video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_1080.mp4",
           poster:"media/semi/l3-poster.jpg?v=2",
           ready:false,
