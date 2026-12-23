@@ -78,7 +78,7 @@ $('repBtn').addEventListener('click',function(){$('shRep').classList.add('on')})
 $('seg').addEventListener('click',function(e){
   var b=e.target.closest('button[data-rep]');if(!b)return;
   st.rep=b.getAttribute('data-rep');
-  if(st.rep==='days'&&!st.days.length)st.days=[6];
+  if(st.rep==='days'&&!st.days.length)st.days=[new Date().getDay()];
   window.Alarm.unlock();commit();paint();
 });
 $('days').addEventListener('click',function(e){
@@ -86,7 +86,7 @@ $('days').addEventListener('click',function(e){
   var d=+b.getAttribute('data-d'),i=st.days.indexOf(d);
   if(i>=0)st.days.splice(i,1);else st.days.push(d);
   st.days.sort();
-  if(!st.days.length)st.days=[6];
+  if(!st.days.length)st.days=[new Date().getDay()];
   commit();paint();
 });
 /* إيقاف / تشغيل */

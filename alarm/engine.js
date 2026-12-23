@@ -97,6 +97,7 @@ function stopSound(){
 /* ---------- شاشة الرنين ---------- */
 var CSS='#alarmRing{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 26px) 22px calc(env(safe-area-inset-bottom,0px) + 22px);background:#000;color:#fff;font-family:-apple-system,system-ui,"SF Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;text-align:center;direction:rtl}'
  +'#alarmRing.on{display:flex}'
+ +'#alarmRing *{font-family:inherit}'
  +'#alarmRing .atop{display:flex;align-items:center;gap:7px;color:#8e8e93;font-size:14.5px;font-weight:600}'
  +'#alarmRing .atop svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;animation:apulse 1.6s ease-in-out infinite}'
  +'@keyframes apulse{0%,100%{opacity:1}50%{opacity:.35}}'
