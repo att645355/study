@@ -215,26 +215,7 @@ table.terms td.pr{color:var(--mut);font-size:11.5px;direction:ltr;text-align:lef
 .badge-lock{display:flex;gap:10px;align-items:center;background:#fff7ed;border:1px solid #fed7aa;
   color:#9a3412;border-radius:14px;padding:12px 14px;font-size:13px;margin-top:10px}
 
-/* ---------- Spanish course: flat, no shadows, no borders ---------- */
 .src{overflow-wrap:anywhere}
-body.es .card,body.es .rsec{min-width:0}
-body.es .card,body.es .q,body.es .opt,body.es .m0code{box-shadow:none;border:0}
-body.es .card{background:#fff}
-body.es .q{background:#f8faf2}
-body.es .opt{background:#f1f3ea}
-body.es .opt.pick{background:#e9f3d6}
-body.es .opt.right{background:#e9faf0}
-body.es .opt.wrong{background:#fdeeee}
-body.es .tabs{background:#eef0e8}
-body.es .tabs button.on{background:#14170f;color:#b6e23a;box-shadow:none}
-body.es .card.rsec .src{border-top:0;padding-top:0;margin-top:4px}
-body.es .exp{border:0;background:#f7fbee}
-body.es .pcover,body.es .vidbox{box-shadow:none}
-body.es .pcover .cnt{inset-inline-end:auto;inset-inline-start:12px}
-body.es .plist .thumb{background:linear-gradient(135deg,#1d2a0c,#0b0b0b);display:flex;align-items:center;justify-content:center}
-body.es .plist .thumb img{display:none}
-body.es .plist .thumb .idx{position:static;background:transparent;color:#b6e23a;font-size:20px;padding:0}
-body.es .plist .thumb .dur{display:none}
 .exlist{display:flex;flex-direction:column;gap:8px}
 .exrow{display:flex;align-items:center;gap:10px;background:#f7f9f2;border-radius:12px;padding:9px 11px}
 .exrow .extx{flex:1;min-width:0}
@@ -357,7 +338,7 @@ body{padding-bottom:92px}
 
 <script>
 /* نسخة البناء — بتتغير مع كل نشر عشان الكاش */
-var BUILD='20261218E';
+var BUILD='20261223B';
 function asset(x){ if(!x) return ''; return x.indexOf('?')<0 ? x+'?v='+BUILD : x; }
 /* اتجاه النص: أي سطر إنجليزي يتعرض LTR معزول، والعربي يفضل RTL */
 const HAS_AR=/[\u0600-\u06FF]/;
@@ -640,18 +621,12 @@ const COURSES = {
   en: {id:"en", title:"إنجليزي شخصي — المستوى ١", desc:"سلايدات ومحاضرات + كلام يومي: مصطلحات المحاضرات، إنجليزي الرياضة، تعرّف بنفسك، ومحادثات حقيقية. الشرح كله بالمصري.",
        cover:"media/en/cover.jpg", logo:"media/en/logo.png", views:"—",
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
-  es: {id:"es", title:"الإسباني · مستوى ١ (A1)", desc:"من الحروف والنطق لحد محادثة كاملة في مقهى — شرح بالعربي من الصفر، وكل كلمة إسبانية جنبها نطقها بالعربي، وبمصدر مسمّى في كل درس.",
-       cover:"media/es/cover.jpg", logo:"media/es/logo.png", views:"—", speakLang:"es-ES",
-       terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, read:{}, code:{}, ex:{}, ready:false, lessons_count:10},
   dh: {id:"dh", title:"الدومين والاستضافة · من الصفر", desc:"من شراء الدومين لحد HTTPS شغال: امتدادات وأسعار حقيقية، DNS وريكوردات بأمثلة، أنواع الاستضافة، والربط بجيت هاب خطوة بخطوة — وحصة عملي تنفّذها بإيدك.",
        cover:"media/dh/cover.svg", logo:"media/dh/logo.svg", views:"—",
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, read:{}, code:{}, ready:false, lessons_count:15},
   cy: {id:"cy", title:"السايبر سيكيورتي · مستوى ١", desc:"من أول مبدأ في الأمن لحد أول تحليل حقيقي، بأمثلة من مواقع بتستخدمها كل يوم.",
        cover:"media/cy/cover.jpg", logo:"../images/cyber-level1.png", views:"—", done_no_quiz:true,
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
-  cap: {id:"cap", title:"كورس الكابتن", desc:"ستة مستويات: العضلة والطاقة، التغذية، التقنية، البرمجة، تقييم العميل، والمهنية. تعليمي بمراجع — مش شهادة.",
-       cover:"media/cap/cover-wide.webp", logo:"media/cap/logo.svg", views:"—",
-       terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, read:{}, code:{}, ready:false, lessons_count:6},
   cy2: {id:"cy2", title:"السايبر · الشبكات والأنظمة", desc:"مستوى 2 من خطة السايبر.", cover:"media/cy2/cover.jpg",
        logo:"../images/cyber-level2.png", views:"—", terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, read:{}, code:{}, ready:false, lessons_count:9},
   cy3: {id:"cy3", title:"السايبر · أمن الويب والتطبيقات", desc:"مستوى 3 من خطة السايبر.", cover:"media/cy3/cover.jpg",
@@ -713,7 +688,6 @@ function render(){
   const h=location.hash||'#/';
   const m=h.match(/^#\/([a-z0-9_-]+)(?:\/(\d+))?/i);
   document.body.classList.remove('playing');
-  document.body.classList.toggle('es', !!(m && m[1]==='es'));
   document.body.classList.toggle('uni', !!(m && COURSES[m[1]] && COURSES[m[1]].uni));
   if(m && m[1]==='uni') uniHub();
   else if(m && COURSES[m[1]]) course(m[2]?+m[2]:1);
@@ -790,8 +764,8 @@ function applyCourseData(id, j){
   const h=location.hash||'#/';
   if(h.startsWith('#/'+id) || h==='#/' || h==='') render();
 }
-const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',cy3:'cyber3',cy4:'cyber4',cy5:'cyber5',cap:'captain',tr:'tr',trp:'trp',es:'spanish',dh:'domain'};
-['en','cy','cy2','cy3','cy4','cy5','cap','tr','trp','es','dh'].forEach(id=>{
+const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',cy3:'cyber3',cy4:'cyber4',cy5:'cyber5',tr:'tr',trp:'trp',dh:'domain'};
+['en','cy','cy2','cy3','cy4','cy5','tr','trp','dh'].forEach(id=>{
   fetch('content/'+CONTENT_FILE[id]+'-l1.json?v='+BUILD,{cache:'no-store'})
     .then(r=>r.ok?r.json():null).then(j=>{ if(j) applyCourseData(id,j); }).catch(()=>{});
 });
@@ -1122,7 +1096,7 @@ function course(sel){
           <button class="on" data-tab="vid">الشرح</button>
           <button data-tab="sum">الخلاصة</button>
           <button data-tab="quiz">الاختبار</button>
-          ${(CUR.id==="en"||CUR.id==="es"||(CUR.id==="semi"&&wl.length))?`<button data-tab="vocab">${CUR.id==="semi"?"أهم الكلمات":"النطق"}</button>`:''}
+          ${(CUR.id==="en"||(CUR.id==="semi"&&wl.length))?`<button data-tab="vocab">${CUR.id==="semi"?"أهم الكلمات":"النطق"}</button>`:''}
         </div>
         <div class="pane on" id="p-vid">
           <div class="card"><h2><span class="dot"></span>إيه اللي هتفهمه في الدرس ده</h2>
@@ -1145,7 +1119,7 @@ function course(sel){
           <div class="qres"><button class="btn" id="check">صحّح الإجابات</button>
             <button class="btn ghost" id="reset">إعادة</button><div class="score" id="score"></div></div>
           <div id="lockmsg"></div></div></div>
-        ${(CUR.id==="en"||CUR.id==="es")?(()=>{
+        ${CUR.id==="en"?(()=>{
           const V=(((CUR.termsByLesson||{})[L.n])||CUR.terms||[]).filter(t=>t&&t[0]);
           return `<div class="pane" id="p-vocab"><div class="card">
             <h2><span class="dot"></span>كلمات الدرس</h2>
