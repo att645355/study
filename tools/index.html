@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أدوات وقواعد بيانات · دراسة</title>
+<meta name="theme-color" content="#08090d">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<style>
+:root{
+  --bg:#08090d;--bg2:#0d0f16;--card:#11131b;--card2:#151822;
+  --lime:#c6ff4a;--mut:#8b91a3;--tx:#eef0f5;--line:rgba(255,255,255,.07);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);line-height:1.7;padding-top:var(--synch,0px);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  min-height:100dvh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(60% 40% at 15% -5%,rgba(198,255,74,.10),transparent 70%),
+    radial-gradient(50% 40% at 95% 0%,rgba(90,140,255,.10),transparent 70%),
+    linear-gradient(#08090d,#0a0c12 60%,#08090d)}
+a{color:inherit;text-decoration:none}
+
+/* ---------- top ---------- */
+.top{position:sticky;top:var(--synch,0px);z-index:30;display:flex;align-items:center;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;
+  background:rgba(8,9,13,.72);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+.top .bk{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;flex:none}
+.top .bk svg{width:19px;height:19px;fill:none;stroke:#e9ecf4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.2px}
+.top h1 span{display:block;font-size:11.5px;font-weight:600;color:var(--mut);letter-spacing:0}
+
+/* ---------- switch (mobile) ---------- */
+.seg{display:none;gap:6px;margin:4px 14px 12px;padding:5px;background:rgba(255,255,255,.05);border-radius:999px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mut);font:800 13.5px/1 inherit;
+  padding:11px 8px;border-radius:999px;cursor:pointer;transition:.18s}
+.seg button.on{background:var(--lime);color:#0b1005}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:8px 14px calc(34px + env(safe-area-inset-bottom,0px))}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.pane{min-width:0}
+.ph{display:flex;align-items:baseline;gap:9px;margin:10px 2px 14px}
+.ph b{font-size:15.5px;font-weight:800}
+.ph i{font-style:normal;font-size:12px;color:var(--mut);font-weight:600}
+
+/* ---------- tools grid ---------- */
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tool{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:20px 12px 16px;border-radius:20px;background:var(--card);cursor:pointer;
+  border:1px solid var(--line);transition:transform .16s,background .16s;overflow:hidden;text-align:center}
+.tool:active{transform:scale(.975)}
+.tool:hover{background:var(--card2)}
+.tool .ic{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:15px;background:rgba(255,255,255,.05)}
+.tool .ic svg{width:30px;height:30px;display:block}
+.tool .nm{font-size:13.5px;font-weight:800;line-height:1.35}
+.tool .sb{font-size:11px;color:var(--mut);font-weight:600;margin-top:-4px}
+
+/* ---------- note ---------- */
+.note{display:flex;align-items:center;gap:13px;margin-top:12px;padding:14px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(198,255,74,.10),rgba(198,255,74,.03));border:1px solid rgba(198,255,74,.18)}
+.note .ni{width:40px;height:40px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(198,255,74,.14)}
+.note .ni svg{width:21px;height:21px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.note .nt{flex:1;min-width:0}
+.note .nt b{display:block;font-size:13px;font-weight:800;line-height:1.45}
+.note .nt small{display:block;font-size:11.5px;color:var(--mut);font-weight:600;line-height:1.5}
+.note .ar svg{width:16px;height:16px;fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+
+/* ---------- courses ---------- */
+.clist{display:flex;flex-direction:column;gap:10px}
+.crow{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:18px;
+  background:var(--card);border:1px solid var(--line);transition:background .16s,transform .16s}
+.crow:active{transform:scale(.99)}
+.crow:hover{background:var(--card2)}
+.crow .ci{width:44px;height:44px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05)}
+.crow .ci svg{width:22px;height:22px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.crow .ct{flex:1;min-width:0}
+.crow .ct b{display:block;font-size:14px;font-weight:800;line-height:1.4}
+.crow .ct small{display:block;font-size:11.5px;color:var(--mut);font-weight:600;line-height:1.5;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.crow .ar{width:16px;height:16px;flex:none;opacity:.5}
+.crow .ar svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- fullscreen ---------- */
+.fs{position:fixed;inset:0;z-index:80;display:none;background:#06070a;
+  padding:calc(16px + var(--synch,0px) + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px));
+  flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:0}
+.fs.on{display:flex;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.fs .x{position:absolute;top:calc(12px + var(--synch,0px) + env(safe-area-inset-top,0px));inset-inline-start:14px;
+  width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);border:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+.fs .x svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round}
+.fs .big{width:104px;height:104px;border-radius:26px;background:rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.fs .big svg{width:58px;height:58px}
+.fs h2{margin:0 0 4px;font-size:21px;font-weight:800;letter-spacing:-.3px}
+.fs .tag{font-size:12px;color:var(--lime);font-weight:700;margin-bottom:22px}
+.fs .ln{max-width:520px;width:100%;text-align:start;margin:0 0 14px;padding:14px 16px;border-radius:16px;background:var(--card)}
+.fs .ln b{display:block;font-size:11.5px;color:var(--lime);font-weight:800;margin-bottom:5px;letter-spacing:.2px}
+.fs .ln p{margin:0;font-size:14px;line-height:1.75;color:#dfe3ec;font-weight:600}
+
+@media(max-width:820px){
+  .seg{display:flex}
+  .grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .pane{display:none}
+  .pane.on{display:block}
+  .ph{margin-top:2px}
+  .fs .big{width:88px;height:88px}
+  .fs .big svg{width:48px;height:48px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="bk" href="../" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+  <h1>أدوات وقواعد بيانات<span>الأدوات اللي بنشتغل بيها · كورسات الموقع</span></h1>
+</div>
+
+<div class="seg" id="seg">
+  <button type="button" data-p="tools" class="on">الأدوات</button>
+  <button type="button" data-p="courses">الكورسات</button>
+</div>
+
+<div class="wrap">
+  <div class="grid">
+
+    <section class="pane on" id="paneTools">
+      <div class="ph"><b>أدوات قواعد البيانات</b><i>اضغط على الأداة</i></div>
+      <div class="tgrid" id="tgrid"></div>
+      <a class="note" href="../courses/#/db"><span class="ni"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg></span><span class="nt"><b>الأدوات دي بنستخدمها في كورس قواعد البيانات</b><small>من أول جدول لحد قاعدة بيانات كاملة — اضغط تفتح الكورس</small></span><span class="ar"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+    </section>
+
+    <section class="pane" id="paneCourses">
+      <div class="ph"><b>الكورسات</b><i>اضغط على الكورس يفتح</i></div>
+      <div class="clist" id="clist"></div>
+    </section>
+
+  </div>
+</div>
+
+<div class="fs" id="fs">
+  <button class="x" type="button" id="fsX" aria-label="قفل"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="big" id="fsIc"></div>
+  <h2 id="fsNm"></h2>
+  <div class="tag" id="fsTag"></div>
+  <div class="ln"><b>بتعمل إيه</b><p id="fsWhat"></p></div>
+  <div class="ln"><b>امتى تستخدمها</b><p id="fsWhen"></p></div>
+</div>
+
+<script>
+var ICONS={
+  firebase:{c:"#FFCA28",d:"M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z"},
+  supabase:{c:"#3ECF8E",d:"M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"},
+  gas:{c:"#4285F4",d:"M12.363 2.54a3.136 3.136 0 0 0-.376.022 2.864 2.864 0 0 0-1.589.828c-.562.58-.82 1.115-.773 1.943-.01.264.193 1.023.272 1.274 1.115 3.546 2.09 6.75 3.26 10.279.08.246.168.486.267.72.02.047.035.046.048-.004.077-.297.174-.612.29-.945.894-2.576 1.772-5.14 2.633-7.696a.345.345 0 0 0 .004-.217 163.054 163.054 0 0 0-1.49-4.572 2.603 2.603 0 0 0-.704-.933c-.55-.46-1.166-.694-1.842-.7Zm9.078.117a2.734 2.734 0 0 0-2.878 1.828l-4.576 13.289a2.734 2.734 0 0 0 1.695 3.475l.12.04a2.734 2.734 0 0 0 3.475-1.694L23.85 6.307a2.734 2.734 0 0 0-1.695-3.476c-.233-.1-.506-.124-.716-.174ZM12.375 3.96a1.396 1.396 0 1 1 0 2.791 1.395 1.395 0 0 1 0-2.79zm8.809.07a1.402 1.402 0 1 1 0 2.803 1.402 1.402 0 0 1 0-2.803zM5.419 7.605a2.853 2.853 0 0 0-.468.052 2.683 2.683 0 0 0-1.337.627 2.62 2.62 0 0 0-.924 1.833 3.808 3.808 0 0 0 0 .648 2.52 2.52 0 0 0 .673 1.52c.221.238.465.454.732.648 3.043 2.21 6.08 4.43 9.108 6.664a.78.78 0 0 0 .158.089c.03-.043.032-.098.007-.167a17.409 17.409 0 0 0-.317-1.066 532.752 532.752 0 0 1-2.02-6.251 41.91 41.91 0 0 0-.497-1.477c-.967-.849-2.078-1.6-3.023-2.302A3.848 3.848 0 0 0 6.153 7.7a2.388 2.388 0 0 0-.734-.094Zm.02 1.424a1.398 1.398 0 1 1 0 2.796 1.398 1.398 0 0 1 0-2.796zm-2.458 6.792c-.733-.006-1.375.202-1.927.622a2.72 2.72 0 0 0-.95 1.45 2.78 2.78 0 0 0-.09 1.04 2.74 2.74 0 0 0 .695 1.583c.664.578 1.26.85 2 .945 1.42-.005 2.84-.012 4.262-.02h.418c2.277-.003 4.513-.002 6.706.003.148.005.28.003.392-.01.06-.005.091-.031.092-.077a10.656 10.656 0 0 0-.834-.653 488.746 488.746 0 0 1-6.57-4.815.236.236 0 0 0-.14-.047c-1.34-.003-2.691-.01-4.054-.02zm-.19 1.418a1.402 1.402 0 1 1 0 2.803 1.402 1.402 0 0 1 0-2.803zm13.874.002a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"},
+  sqlite:{c:"#7FB8D6",d:"M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289-.143.423-.27.818-.376 1.176.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464-.217.804-.304 1.346-.226 1.478.152.256.296.698.422 1.186.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967.09-2.398.642-5.29 1.661-8.304 1.723-4.55 4.113-8.201 6.3-9.945-1.993 1.8-4.692 7.63-5.5 9.788-.904 2.416-1.545 4.684-1.931 6.857.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057-.116-.197-.098-.31-.097-.432 0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791.066-.069.133-.128.198-.194Z"}
+};
+var TOOLS=[
+  {k:"firebase",nm:"Firebase Console",sb:"Google",tag:"قاعدة بيانات سحابية",
+   what:"قاعدة بيانات ومصادقة واستضافة من جوجل، وإدارتها كلها من المتصفح: المشاريع، البيانات، الصلاحيات، والمستخدمين.",
+   when:"لما تحتاج تخزّن بيانات تطبيق أو تسجّل دخول مستخدمين، أو تتابع مشروع شغال على السحابة وتظبط مين يقدر يقرا ويكتب."},
+  {k:"supabase",nm:"Supabase",sb:"Postgres",tag:"قاعدة بيانات SQL سحابية",
+   what:"قاعدة بيانات Postgres جاهزة على السحابة، ومعاها تخزين ملفات ودخول مستخدمين وواجهة تشوف منها الجداول.",
+   when:"لما تحتاج قاعدة بيانات SQL من غير ما تظبط سيرفر بنفسك، أو بديل مفتوح المصدر لـ Firebase مع استعلامات SQL عادية."},
+  {k:"gas",nm:"Google Apps Script",sb:"سيرفر مجاني",tag:"أتمتة على حسابك",
+   what:"كود جافاسكريبت بيشتغل على سيرفرات جوجل، وبيتعامل مع Sheets وDrive وGmail، وينفع يعمل API بسيط للويب.",
+   when:"لما تعمل أتمتة صغيرة أو خدمة صغيرة لموقعك من غير سيرفر ولا تكلفة، زي مزامنة بيانات أو استقبال نموذج."},
+  {k:"sqlite",nm:"DB Browser for SQLite",sb:"على جهازك",tag:"برنامج سطح مكتب",
+   what:"برنامج مجاني على الكمبيوتر بيفتح ملف قاعدة بيانات SQLite، وتشوف الجداول والبيانات وتكتب استعلامات وتصدّر النتيجة.",
+   when:"لما تشتغل على قاعدة بيانات محلية جوه مشروعك، أو تتعلم SQL وتجرب بنفسك من غير سيرفر ولا حساب."}
+];
+var COURSES=[
+  {id:"db",ic:"db",t:"قواعد البيانات · المستوى الأول",d:"من أول فكرة في قاعدة البيانات لحد أول قاعدة حقيقية: جداول، مفاتيح، علاقات، SQL، وSQLite عملي."},
+  {id:"cy",ic:"shield",t:"السايبر سيكيورتي · المستوى الأول",d:"من أول مبدأ في الأمن لحد أول تحليل حقيقي، بأمثلة من مواقع بتستخدمها كل يوم."},
+  {id:"cy2",ic:"shield",t:"السايبر · الشبكات والأنظمة",d:"المستوى التاني: الشبكات والأنظمة من ناحية الأمان."},
+  {id:"cy3",ic:"shield",t:"السايبر · أمن الويب والتطبيقات",d:"المستوى التالت: أمن الويب والتطبيقات وثغراتها الشائعة."},
+  {id:"cy4",ic:"shield",t:"السايبر · مكافحة الاختراق والدفاع",d:"المستوى الرابع: مكافحة الاختراق والدفاع."},
+  {id:"cy5",ic:"shield",t:"السايبر · البرمجة الأمنية ببايثون",d:"المستوى الخامس: برمجة أدوات أمنية ببايثون."},
+  {id:"tr",ic:"chart",t:"التداول من الصفر · المستوى الأول",d:"من أول فكرة في السوق لحد إدارة المخاطر، بأمثلة من حياتك اليومية. تعليم بس، مفيش نصايح مالية."},
+  {id:"trp",ic:"chart",t:"إزاي بيشتغل تطبيق التداول من جوه",d:"وحدة من كورس التداول: رحلة الأوردر، المنصة بتكسب منين، بروكر حقيقي ولا CFD، ومخاطر ومصايد."},
+  {id:"en",ic:"abc",t:"إنجليزي شخصي · المستوى الأول",d:"مصطلحات المحاضرات، إنجليزي الرياضة، تعرّف بنفسك، ومحادثات حقيقية. الشرح بالمصري."}
+];
+var CI={
+  db:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>',
+  shield:'<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>',
+  chart:'<svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-5 3 3 4-6"/></svg>',
+  abc:'<svg viewBox="0 0 24 24"><path d="M3 17l4-10 4 10"/><path d="M4.4 14h5.2"/><path d="M14 7h3.2a2.4 2.4 0 010 4.8H14z"/><path d="M14 11.8h3.6a2.6 2.6 0 010 5.2H14z"/></svg>'
+};
+function svg(k,sz){var o=ICONS[k];return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="'+o.c+'" d="'+o.d+'"/></svg>'}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* الشبكة */
+document.getElementById('tgrid').innerHTML=TOOLS.map(function(t,i){
+  return '<button type="button" class="tool" data-i="'+i+'"><span class="ic">'+svg(t.k)+'</span>'
+    +'<span class="nm">'+esc(t.nm)+'</span><span class="sb">'+esc(t.sb)+'</span></button>';
+}).join('');
+
+/* الكورسات */
+document.getElementById('clist').innerHTML=COURSES.map(function(c){
+  return '<a class="crow" href="../courses/#/'+c.id+'"><span class="ci">'+(CI[c.ic]||CI.db)+'</span>'
+    +'<span class="ct"><b>'+esc(c.t)+'</b><small>'+esc(c.d)+'</small></span>'
+    +'<span class="ar"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span></a>';
+}).join('');
+
+/* الشاشة الكاملة */
+var fs=document.getElementById('fs');
+function openTool(i){
+  var t=TOOLS[i];if(!t)return;
+  document.getElementById('fsIc').innerHTML=svg(t.k);
+  document.getElementById('fsNm').textContent=t.nm;
+  document.getElementById('fsTag').textContent=t.tag;
+  document.getElementById('fsWhat').textContent=t.what;
+  document.getElementById('fsWhen').textContent=t.when;
+  fs.classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeTool(){fs.classList.remove('on');document.body.style.overflow=''}
+document.getElementById('tgrid').addEventListener('click',function(e){
+  var b=e.target.closest('.tool');if(!b)return;openTool(+b.getAttribute('data-i'));
+});
+document.getElementById('fsX').addEventListener('click',closeTool);
+fs.addEventListener('click',function(e){if(e.target===fs)closeTool()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeTool()});
+
+/* المفتاح على الموبايل */
+var seg=document.getElementById('seg');
+seg.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-p]');if(!b)return;
+  var p=b.getAttribute('data-p');
+  Array.prototype.forEach.call(seg.children,function(x){x.classList.toggle('on',x===b)});
+  document.getElementById('paneTools').classList.toggle('on',p==='tools');
+  document.getElementById('paneCourses').classList.toggle('on',p==='courses');
+  try{localStorage.setItem('tools.pane',p)}catch(err){}
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+try{
+  var sp=localStorage.getItem('tools.pane');
+  if(sp==='courses'){var cb=seg.querySelector('[data-p="courses"]');if(cb)cb.click()}
+}catch(err){}
+</script>
+<script src="../sync.js?v=4"></script>
+</body>
+</html>

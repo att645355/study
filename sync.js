@@ -133,8 +133,9 @@ function showBar(){
     +'<button type="button" style="border:0;border-radius:999px;background:#c6ff4a;color:#0b1005;font:800 12.5px/1 system-ui,sans-serif;padding:8px 12px;white-space:nowrap;flex:0 0 auto">دخل الكود</button>';
   bar.querySelector('button').onclick=openModal;
   document.body.appendChild(bar);
+  try{document.documentElement.style.setProperty('--synch','48px')}catch(e){}
 }
-function hideBar(){if(bar&&bar.parentNode)bar.parentNode.removeChild(bar);bar=null}
+function hideBar(){if(bar&&bar.parentNode)bar.parentNode.removeChild(bar);bar=null;try{document.documentElement.style.removeProperty('--synch')}catch(e){}}
 function openModal(){
   if(modal)return;
   hideBar();
