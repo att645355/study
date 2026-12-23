@@ -6,24 +6,13 @@
 <title>التداول · تدريب بفلوس وهمية</title>
 <meta name="theme-color" content="#0b0d09">
 <link rel="icon" href="../icon.svg">
-<link rel="stylesheet" href="trade.css?v=3">
+<link rel="stylesheet" href="trade.css?v=4">
 </head>
 <body>
-<header class="th">
-  <a class="back" href="../" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
-  <div class="tt"><b>التداول</b><span>أسعار حقيقية · فلوس وهمية</span></div>
-  <span class="dot" id="liveDot" title="حالة الاتصال"></span>
-</header>
-
-<nav class="mtabs" id="mtabs">
-  <button data-view="chart" class="on">الشارت</button>
-  <button data-view="learn">اتعلم</button>
-  <button data-view="gloss">المصطلحات</button>
-</nav>
-
 <main class="app" id="view-chart">
   <section class="maincol">
     <div class="symbar">
+      <a class="fback" href="../" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
       <button class="symbtn" id="symBtn" type="button">
         <b id="symName">بيتكوين</b><span id="symCode">BTCUSDT</span>
       </button>
@@ -105,20 +94,6 @@
   </aside>
 </main>
 
-<main class="app learnapp" id="view-learn" hidden>
-  <div class="learnwrap">
-    <p class="lead">دروس قصيرة تخلّيك فاهم السوق من الأول. كل درس فيه لينك لدرس المستوى الأول المقابل في كورس «التداول من الصفر».</p>
-    <div id="learnList"></div>
-  </div>
-</main>
-
-<main class="app learnapp" id="view-gloss" hidden>
-  <div class="learnwrap">
-    <input id="glossSearch" type="search" placeholder="دوّر على مصطلح… مثال: سبريد" autocomplete="off">
-    <div id="glossList"></div>
-  </div>
-</main>
-
 <div class="sheet" id="sheet" hidden>
   <div class="sheetbox">
     <div class="sheethead"><b>اختار عملة</b><button type="button" id="sheetX" aria-label="قفل">✕</button></div>
@@ -135,6 +110,6 @@
 </div>
 
 <script src="../assets/vendor/lightweight-charts.standalone.production.js"></script>
-<script src="trade.js?v=3"></script>
+<script src="trade.js?v=4"></script>
 </body>
 </html>

@@ -280,7 +280,8 @@ function paintAccount(){
   $("sellBtn").disabled=!ST.pos[sym];
   $("buyBtn").disabled=!(price>0);
 }
-function hint(t){$("hint").textContent=t||""}
+function hint(t){var h=$("hint");if(h)h.textContent=t||""}
+function setDot(c){var d=$("liveDot");if(d)d.className="dot "+c}
 
 /* ---------------- trading ---------------- */
 function amountUSD(){
@@ -322,10 +323,14 @@ function refreshAll(msg){
     return loadTicker();
   }).then(function(){
     paint();paintQuote();paintAccount();
-    $("liveDot").className="dot on";
+    setDot("on");
   }).catch(function(){
-    m.hidden=false;m.textContent="مش قادر أوصل لمصدر الأسعار دلوقتي. جرّب زرار التحديث تحت.";
-    $("liveDot").className="dot off";
+    setDot("off");
+    if(bars.length){m.hidden=true;hint("آخر تحديث للسعر فشل — بحاول تاني لوحده.");return}
+    m.hidden=false;
+    m.innerHTML='<div>مش قادر أوصل لمصدر الأسعار دلوقتي.<br><button class="retry" id="retryBtn" type="button">جرّب تاني</button></div>';
+    var rb=document.getElementById("retryBtn");
+    if(rb)rb.onclick=function(){m.textContent="بيحمّل…";refreshAll()};
   });
 }
 function softUpdate(){
@@ -342,7 +347,7 @@ function softUpdate(){
       var md=maSeriesData();if(md.length)maSeries.update(md[md.length-1]);
       var rd=rsiData(14);if(rd.length){rsiSeries.update(rd[rd.length-1]);$("rsiVal").textContent=rd[rd.length-1].value.toFixed(1)}
       paintQuote();paintAccount();
-      $("liveDot").className="dot on";
+      setDot("on");
     }
   }).catch(function(){$("liveDot").className="dot off"});
 }
@@ -447,80 +452,6 @@ var TERMS={
   volume:{t:"حجم التداول",d:"كمية التداول في شمعة واحدة. بيوريك هل الحركة دي وراها فلوس ولا مجرد تذبذب."}
 };
 
-/* ---------------- دروس اتعلم ---------------- */
-var LEARN=[
-  {t:"إيه السوق؟",course:1,ps:[
-    "السوق مكان بتتقابل فيه أوامر البيع والشراء. مفيش سعر «رسمي» بيحدده حد — السعر هو آخر رقم اتفق عليه بائع ومشتري، وبيتغير كل ثانية حسب مين مستعد يدفع أكتر أو يبيع أرخص.",
-    "القسم ده بيتعامل مع الكريبتو، وسوقه شغال ٢٤ ساعة ٧ أيام في السنة، مفيش إغلاق ولا عطلة. يعني السعر بيتحرك وانت نايم، وده اللي بيخلي إدارة المخاطر أهم من أي مؤشر."
-  ]},
-  {t:"مين بيحرك السعر؟",course:1,ps:[
-    "الحركة بتيجي من عدم التوازن: لو الشراء أكتر من البيع السعر يطلع، ولو البيع أكتر السعر ينزل. الأوامر الكبيرة (مؤسسات، صناديق) بتحرك السعر أكتر من أوامر الأفراد.",
-    "في ناس بتشتغل «صناع سوق» بيوفروا سيولة على الجانبين وياخدوا فرق السبريد. عشان كده الشارت أحيانًا بيتحرك بسرعة وينزل تاني — دي سيولة بتتسحب، مش مؤامرة."
-  ]},
-  {t:"العوامل اللي بتأثر على السعر",course:1,ps:[
-    "أخبار وأحداث: قرارات فايدة، تنظيمات، اختراق منصة، أو تصريح من شركة كبيرة. الأخبار بتضرب السعر في ثواني، ووقتها الشارت بيبقى خطر.",
-    "البيتكوين غالبًا بيقود السوق كله: لو نزل بقوة، أغلب العملات بتنزل معاه. كمان وقت اليوم مهم — السيولة أعلى في توقيت أوروبا وأمريكا، وبتقل جدًا آخر الأسبوع."
-  ]},
-  {t:"إزاي تقرا شمعة",course:2,ps:[
-    "كل شمعة فيها ٤ أرقام: سعر الفتح، أعلى سعر، أدنى سعر، سعر الإغلاق. الجسم بيوضح المسافة بين الفتح والإغلاق، والفتيل بيوضح أعلى وأدنى سعر.",
-    "شمعة خضرا معناها الإغلاق أعلى من الفتح (المشترين كسبوا الجولة)، وحمرا العكس. الفتيل الطويل فوق معناه السعر طلع وارتجع — يعني البيع ظهر عند المستوى ده."
-  ]},
-  {t:"الفريمات: نفس السوق بشكل مختلف",course:2,ps:[
-    "الفريم هو مدة الشمعة. فريم ١د بيوريك حركة الدقايق وبيبقى فيه ضوضاء كتير، وفريم ١ي بيوريك الصورة الكبيرة في سنين.",
-    "القاعدة العملية: شوف الاتجاه على فريم كبير (١س أو ١ي)، وادخل على فريم أصغر للتنفيذ. لو الفريمين متعارضين، الأكبر هو الأقوى."
-  ]},
-  {t:"السبريد والرافعة والهامش",course:3,ps:[
-    "السبريد فرق سعر بين الشراء والبيع، وده تكلفة خفية بتدفعها كل صفقة. كل ما تتداول أكتر كل ما تدفع أكتر.",
-    "الرافعة بتخليك تفتح مركز أكبر من فلوسك. هي مش هدية: نفس المضاعفة بتحصل في الخسارة. في القسم ده بنتدرب من غير رافعة عشان تحس بالحجم الحقيقي للخسارة."
-  ]},
-  {t:"إدارة المخاطر: حدد خسارتك قبل الدخول",course:4,ps:[
-    "قبل أي صفقة اسأل نفسك: لو غلطت، هخسر كام؟ القاعدة الشائعة إنك ما تخاطرش أكتر من ١–٢٪ من رصيدك في صفقة واحدة.",
-    "حجم المركز هو الفرق بين متداول بيعيش ومتداول بيخسر كل حاجة في يوم. سعر إيقاف الخسارة لازم يتحدد قبل الدخول، مش بعد ما السعر يمشي ضدك."
-  ]},
-  {t:"الدعم والمقاومة والاتجاه",course:5,ps:[
-    "الدعم مستوى السعر بيرتد منه لفوق كذا مرة، والمقاومة مستوى بيرتد منه لتحت. لما السعر يخترق مستوى بقوة، المستوى بيلعب دور عكسي في المرة الجاية.",
-    "الاتجاه صاعد لو القمم والقيعان بتعلى، وهابط لو بتنزل. أحسن صفقة بتاخد مع الاتجاه، مش ضده."
-  ]},
-  {t:"المؤشرات: RSI والمتوسط المتحرك",course:5,ps:[
-    "المتوسط المتحرك (الخط الأزرق على الشارت) بيحسب متوسط آخر ٢٠ سعر. لو السعر فوقه الاتجاه غالبًا صاعد، ولو تحته هابط.",
-    "RSI بيقيس قوة آخر ١٤ شمعة من ٠ لـ ١٠٠. فوق ٧٠ متشبع شراء وتحت ٣٠ متشبع بيع — بس المؤشر بيفضل متشبع فترة طويلة في الترند القوي، فمتبنِش قرار لوحده.",
-    "ملاحظة: المؤشرات مش مشروحة بالتفصيل في كورس المستوى الأول — أقرب درس ليهم هو الدعم والمقاومة والاتجاه."
-  ]},
-  {t:"النفسية: الخوف والطمع",course:6,ps:[
-    "أغلب الخسارة مش من التحليل، من النفسية: تدخل بدري عشان خايف يفوتك، أو تسيب الخسارة تكبر عشان «السوق هيرجع».",
-    "الحل مش إنك تبقى بارد — الحل خطة مكتوبة: مبلغ ثابت لكل صفقة، إيقاف خسارة محدد، وسجل تكتب فيه سبب كل صفقة. السجل هو اللي بيوريك أخطاءك الحقيقية."
-  ]},
-  {t:"جرّب من غير فلوس",course:7,ps:[
-    "كل اللي في القسم ده وهمي: رصيد ١٠,٠٠٠ دولار، شراء وبيع، مركز مفتوح، وسجل صفقات. الأسعار حقيقية، الفلوس لأ.",
-    "الهدف إنك تتعود على الحساب والحجم والخسارة من غير ما تخسر جنيه. خلّي عندك قاعدة: مفيش صفقة حقيقية قبل ما تعمل ٢٠ صفقة وهمية وتشوف سجلّك."
-  ]}
-];
-
-function courseLink(n){
-  return '<a class="gotocourse" href="../courses/#/tr/'+n+'">افتح درس المستوى الأول في الكورس<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>';
-}
-function paintLearn(){
-  var h='';
-  LEARN.forEach(function(l,i){
-    h+='<article class="lesson"><h3><span class="n">'+arNum(i+1)+'</span>'+esc(l.t)+'</h3>';
-    l.ps.forEach(function(p){h+='<p>'+esc(p)+'</p>'});
-    h+=courseLink(l.course)+'</article>';
-  });
-  $("learnList").innerHTML=h;
-}
-function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
-function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function paintGloss(q){
-  q=(q||"").trim();
-  var h="",n=0;
-  Object.keys(TERMS).forEach(function(k){
-    var t=TERMS[k];
-    if(q&&(t.t.indexOf(q)<0&&t.d.indexOf(q)<0))return;
-    n++;
-    h+='<div class="grow" data-term="'+k+'"><b>'+esc(t.t)+'</b><span>'+esc(t.d)+'</span></div>';
-  });
-  $("glossList").innerHTML=h||'<div class="empty">مفيش مصطلح بالاسم ده.</div>';
-}
 function openTerm(k){
   var t=TERMS[k];if(!t)return;
   $("termTitle").textContent=t.t;
@@ -528,13 +459,6 @@ function openTerm(k){
   $("termSheet").hidden=false;
 }
 function closeTerm(){$("termSheet").hidden=true}
-
-function showView(v){
-  ["chart","learn","gloss"].forEach(function(k){$("view-"+k).hidden=(k!==v)});
-  Array.prototype.forEach.call($("mtabs").querySelectorAll("button"),function(b){b.classList.toggle("on",b.getAttribute("data-view")===v)});
-  if(v==="chart"){setTimeout(function(){try{chart.timeScale().fitContent();rsiChart.timeScale().fitContent()}catch(e){}},80)}
-  window.scrollTo(0,0);
-}
 
 /* ---------------- boot ---------------- */
 load();
@@ -547,13 +471,7 @@ refreshAll("بيحمّل الأسعار…");
 setInterval(softUpdate,8000);
 setInterval(function(){if(document.visibilityState==="visible")refreshAll()},45000);
 
-/* tabs + terms + learn */
-paintLearn();paintGloss("");
-$("mtabs").addEventListener("click",function(e){
-  var b=e.target.closest("button[data-view]");if(!b)return;
-  showView(b.getAttribute("data-view"));
-});
-$("glossSearch").addEventListener("input",function(){paintGloss(this.value)});
+/* شرح المصطلحات */
 document.addEventListener("click",function(e){
   var el=e.target.closest("[data-term]");
   if(el&&!e.target.closest("#termSheet")){openTerm(el.getAttribute("data-term"))}
