@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>التداول · تدريب بفلوس وهمية</title>
+<meta name="theme-color" content="#0b0d09">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="trade.css?v=3">
+</head>
+<body>
+<header class="th">
+  <a class="back" href="../" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+  <div class="tt"><b>التداول</b><span>أسعار حقيقية · فلوس وهمية</span></div>
+  <span class="dot" id="liveDot" title="حالة الاتصال"></span>
+</header>
+
+<nav class="mtabs" id="mtabs">
+  <button data-view="chart" class="on">الشارت</button>
+  <button data-view="learn">اتعلم</button>
+  <button data-view="gloss">المصطلحات</button>
+</nav>
+
+<main class="app" id="view-chart">
+  <section class="maincol">
+    <div class="symbar">
+      <button class="symbtn" id="symBtn" type="button">
+        <b id="symName">بيتكوين</b><span id="symCode">BTCUSDT</span>
+      </button>
+      <div class="quote"><b id="px">—</b><span id="chg" class="chg">—</span></div>
+      <div class="stats">
+        <div><span class="term" data-term="high24">أعلى ٢٤س</span><b id="stHigh">—</b></div>
+        <div><span class="term" data-term="low24">أدنى ٢٤س</span><b id="stLow">—</b></div>
+        <div><span class="term" data-term="vol24">حجم ٢٤س</span><b id="stVol">—</b></div>
+        <div><span class="term" data-term="range">المدى</span><b id="stRange">—</b></div>
+      </div>
+    </div>
+
+    <div class="wl" id="wl"></div>
+
+    <div class="tfbar">
+      <div class="tfs" id="tfs">
+        <button data-tf="1m">١د</button><button data-tf="5m">٥د</button><button data-tf="15m">١٥د</button><button data-tf="1h" class="on">١س</button><button data-tf="1d">١ي</button>
+      </div>
+      <div class="ctype" id="ctype">
+        <button data-ct="candles" class="on" title="شموع">شموع</button>
+        <button data-ct="line" title="خط">خط</button>
+      </div>
+    </div>
+
+    <div class="chartwrap">
+      <div id="chart"></div>
+      <div class="legend" id="legend"></div>
+      <div class="cmsg" id="cmsg" hidden></div>
+    </div>
+
+    <div class="rsiwrap">
+      <div class="rsihead"><span class="term" data-term="rsi">RSI ١٤</span><b id="rsiVal">—</b><span class="src" id="srcTag">—</span></div>
+      <div id="rsi"></div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card panel">
+      <div class="cashrow"><span class="term" data-term="balance">الرصيد المتاح</span><b id="cash">—</b></div>
+      <div class="moderow">
+        <button type="button" data-mode="usd" class="on">بالمبلغ $</button>
+        <button type="button" data-mode="qty">بالكمية</button>
+      </div>
+      <div class="amtrow">
+        <input id="amt" type="number" inputmode="decimal" min="0" step="any" value="100" aria-label="المبلغ">
+        <span class="unit" id="unit">$</span>
+      </div>
+      <div class="quick" id="quick">
+        <button type="button" data-q="0.25">٢٥٪</button>
+        <button type="button" data-q="0.5">٥٠٪</button>
+        <button type="button" data-q="1">الكل</button>
+      </div>
+      <div class="acts">
+        <button type="button" class="buy" id="buyBtn">شراء</button>
+        <button type="button" class="sell" id="sellBtn">بيع</button>
+      </div>
+      <div class="hint" id="hint"></div>
+    </section>
+
+    <section class="card pos" id="posWrap" hidden>
+      <div class="poshead"><span class="term" data-term="position">المركز المفتوح</span><span class="tag" id="posSide">شراء</span></div>
+      <div class="posgrid">
+        <div><span>الكمية</span><b id="posQty">—</b></div>
+        <div><span class="term" data-term="avg">متوسط الدخول</span><b id="posEntry">—</b></div>
+        <div><span>السعر الحالي</span><b id="posMark">—</b></div>
+        <div><span>قيمة المركز</span><b id="posVal">—</b></div>
+        <div><span class="term" data-term="pnl">الربح / الخسارة</span><b id="posPnl">—</b></div>
+        <div><span>النسبة</span><b id="posPct">—</b></div>
+      </div>
+      <button type="button" class="close" id="closeBtn">إغلاق المركز</button>
+    </section>
+
+    <section class="card hist">
+      <div class="histhead"><span class="term" data-term="history">سجل الصفقات</span><span id="histCount"></span></div>
+      <div id="hist"></div>
+    </section>
+
+    <p class="note">الأسعار من Binance مع بدائل تلقائية (Coinbase · Bitstamp). الشارت بمكتبة lightweight-charts بترخيص Apache 2.0. القسم للتعلم فقط — مفيش فلوس حقيقية ومفيش توصيات.</p>
+  </aside>
+</main>
+
+<main class="app learnapp" id="view-learn" hidden>
+  <div class="learnwrap">
+    <p class="lead">دروس قصيرة تخلّيك فاهم السوق من الأول. كل درس فيه لينك لدرس المستوى الأول المقابل في كورس «التداول من الصفر».</p>
+    <div id="learnList"></div>
+  </div>
+</main>
+
+<main class="app learnapp" id="view-gloss" hidden>
+  <div class="learnwrap">
+    <input id="glossSearch" type="search" placeholder="دوّر على مصطلح… مثال: سبريد" autocomplete="off">
+    <div id="glossList"></div>
+  </div>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheetbox">
+    <div class="sheethead"><b>اختار عملة</b><button type="button" id="sheetX" aria-label="قفل">✕</button></div>
+    <input id="symSearch" type="search" placeholder="دور باسم أو رمز… مثال: SOL أو سولانا" autocomplete="off">
+    <div class="sheetlist" id="symList"></div>
+  </div>
+</div>
+
+<div class="sheet" id="termSheet" hidden>
+  <div class="sheetbox small">
+    <div class="sheethead"><b id="termTitle">مصطلح</b><button type="button" id="termX" aria-label="قفل">✕</button></div>
+    <div class="termbody" id="termBody"></div>
+  </div>
+</div>
+
+<script src="../assets/vendor/lightweight-charts.standalone.production.js"></script>
+<script src="trade.js?v=3"></script>
+</body>
+</html>
