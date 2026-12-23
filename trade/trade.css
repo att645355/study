@@ -200,11 +200,14 @@ header.th .dot.off{background:var(--red)}
   .rsiwrap{height:78px}
   .stats{display:flex;overflow-x:auto;gap:5px;margin-top:6px;scrollbar-width:none}
   .stats::-webkit-scrollbar{display:none}
-  .stats > div{flex:none;min-width:92px}
+  .stats > div{flex:1 1 0;min-width:0;padding:4px 6px}
   .stats span{font-size:9.5px}
-  .stats b{font-size:11px}
+  .stats b{font-size:10.5px}
   .quote b{font-size:19px}
-  .symbtn{padding:5px 10px;min-width:104px}
+  .symbtn{padding:5px 10px;min-width:96px}
+  .acts button{padding:11px}
+  .quick button{padding:5px}
+  .card{padding:10px}
   .wl{padding-top:5px}
   .tfbar{margin:5px 0 5px}
 }

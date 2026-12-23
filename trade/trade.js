@@ -55,6 +55,11 @@ function px(v){
   return v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 }
 function shortPx(v){v=+v;if(!isFinite(v))return "—";if(Math.abs(v)>=1e9)return (v/1e9).toFixed(2)+"B";if(Math.abs(v)>=1e6)return (v/1e6).toFixed(2)+"M";if(Math.abs(v)>=1e3)return (v/1e3).toFixed(1)+"K";return v.toFixed(2)}
+function rangeTxt(lo,hi){
+  if(lo>=1e6&&hi>=1e6)return (lo/1e6).toFixed(2)+"–"+(hi/1e6).toFixed(2)+"M";
+  if(lo>=1000&&hi>=1000)return (lo/1000).toFixed(1)+"–"+(hi/1000).toFixed(1)+"K";
+  return shortPx(lo)+"–"+shortPx(hi);
+}
 function vol(v){v=+v||0;if(v>=1e9)return (v/1e9).toFixed(2)+"B";if(v>=1e6)return (v/1e6).toFixed(2)+"M";if(v>=1e3)return (v/1e3).toFixed(1)+"K";return v.toFixed(0)}
 function money(v){return (v<0?"-":"")+"$"+Math.abs(+v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function coin(s){for(var i=0;i<SYMS.length;i++)if(SYMS[i].s===s)return SYMS[i];return {s:s,ar:s.replace(/USDT$/,""),cb:s.replace(/USDT$/,"-USD"),bs:s.replace(/USDT$/,"usd").toLowerCase()}}
@@ -226,7 +231,7 @@ function paintQuote(){
   if(bars.length){
     var hi=-Infinity,lo=Infinity;
     bars.forEach(function(b){if(b.high>hi)hi=b.high;if(b.low<lo)lo=b.low});
-    $("stRange").textContent=shortPx(lo)+"–"+shortPx(hi);
+    $("stRange").textContent=rangeTxt(lo,hi);
     $("stRange").title=px(lo)+" – "+px(hi);
   }else{$("stRange").textContent="—";$("stRange").title=""}
   $("srcTag").textContent=(srcK||"—")+(srcT&&srcT!==srcK?" · "+srcT:"");
