@@ -338,7 +338,7 @@ body{padding-bottom:92px}
 
 <script>
 /* نسخة البناء — بتتغير مع كل نشر عشان الكاش */
-var BUILD='20261223B';
+var BUILD='20261223C';
 function asset(x){ if(!x) return ''; return x.indexOf('?')<0 ? x+'?v='+BUILD : x; }
 /* اتجاه النص: أي سطر إنجليزي يتعرض LTR معزول، والعربي يفضل RTL */
 const HAS_AR=/[\u0600-\u06FF]/;
@@ -621,9 +621,6 @@ const COURSES = {
   en: {id:"en", title:"إنجليزي شخصي — المستوى ١", desc:"سلايدات ومحاضرات + كلام يومي: مصطلحات المحاضرات، إنجليزي الرياضة، تعرّف بنفسك، ومحادثات حقيقية. الشرح كله بالمصري.",
        cover:"media/en/cover.jpg", logo:"media/en/logo.png", views:"—",
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
-  dh: {id:"dh", title:"الدومين والاستضافة · من الصفر", desc:"من شراء الدومين لحد HTTPS شغال: امتدادات وأسعار حقيقية، DNS وريكوردات بأمثلة، أنواع الاستضافة، والربط بجيت هاب خطوة بخطوة — وحصة عملي تنفّذها بإيدك.",
-       cover:"media/dh/cover.svg", logo:"media/dh/logo.svg", views:"—",
-       terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, read:{}, code:{}, ready:false, lessons_count:15},
   cy: {id:"cy", title:"السايبر سيكيورتي · مستوى ١", desc:"من أول مبدأ في الأمن لحد أول تحليل حقيقي، بأمثلة من مواقع بتستخدمها كل يوم.",
        cover:"media/cy/cover.jpg", logo:"../images/cyber-level1.png", views:"—", done_no_quiz:true,
        terms:[], summary:[], lessons:[], quiz:{}, chapters:{}, text:{}, ready:false},
@@ -764,8 +761,8 @@ function applyCourseData(id, j){
   const h=location.hash||'#/';
   if(h.startsWith('#/'+id) || h==='#/' || h==='') render();
 }
-const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',cy3:'cyber3',cy4:'cyber4',cy5:'cyber5',tr:'tr',trp:'trp',dh:'domain'};
-['en','cy','cy2','cy3','cy4','cy5','tr','trp','dh'].forEach(id=>{
+const CONTENT_FILE={en:'english',cy:'cyber',cy2:'cyber2',cy3:'cyber3',cy4:'cyber4',cy5:'cyber5',tr:'tr',trp:'trp'};
+['en','cy','cy2','cy3','cy4','cy5','tr','trp'].forEach(id=>{
   fetch('content/'+CONTENT_FILE[id]+'-l1.json?v='+BUILD,{cache:'no-store'})
     .then(r=>r.ok?r.json():null).then(j=>{ if(j) applyCourseData(id,j); }).catch(()=>{});
 });
