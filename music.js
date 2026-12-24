@@ -71,7 +71,11 @@ var DATA={
           pages:0,
           poster:"media/semi/l4-poster.jpg",
           parts:[
-            {name:"Part 1", dur:"4:19", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l4_p01.mp4"}
+            {name:"Part 1", dur:"4:19", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l4_p01.mp4"},
+            {name:"Part 2", dur:"12:14", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l4_p02.mp4"},
+            {name:"Part 3", dur:"11:35", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l4_p03.mp4"},
+            {name:"Part 4", dur:"13:07", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l4_p04.mp4"},
+            {name:"Part 5", dur:"11:43", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l4_p05.mp4"}
           ],
           video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l4_p01.mp4",
           ready:true,
