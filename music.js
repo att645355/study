@@ -52,9 +52,12 @@ var DATA={
           n:3,
           t:"Chapter 3 · Methods of Analysis",
           d:"التحليل بالعُقد ومصادر الجهد ودوائر الترانزستور · ملف المحاضرة",
-          dur:"1:52:59",
+          dur:"",
           pages:30,
-          video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_1080_cut.mp4",
+          parts:[
+            {name:"Part 1 · المقدمة", dur:"4:58", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p01.mp4"}
+          ],
+          video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p01.mp4",
           poster:"media/semi/l3-poster.jpg?v=2",
           ready:true,
           content:{"sharh": [{"h": "3.1 تحليل العُقد — Nodal Analysis"}, {"en": "Nodal analysis provides a general procedure for analyzing circuits using node voltages as the circuit variables.", "ar": "تحليل العُقد بيحل الدايرة بجهود العُقد كمتغيرات، وبيعتمد على KCL عند كل عقدة (ما عدا العقدة المرجعية).", "why": "عدد المعادلات = عدد العُقد − 1، والعقدة المرجعية (reference) جهدها صفر."}, {"list": ["اختار عقدة مرجعية (أرضي) = 0 فولت.", "اكتب KCL عند كل عقدة تانية بدلالة جهود العُقد: التيار الخارج = (v_node − v_other)/R.", "حل المعادلات، وبعدها تجيب أي تيار أو قدرة من الجهود."]}, {"h": "3.2 عُقد مع مصدر جهد — Supernode"}, {"note": "لو فيه مصدر جهد بين عقدتين مش العقدة المرجعية، بنعمل «عقدة عظمى» (supernode) بتضم العقدتين، وبنكتب معادلة KCL للعقدة العظمى + معادلة الجهد بين العقدتين. لو المصدر متوصل بالأرضي، جهد العقدة التانية معروف على طول."}, {"h": "3.3 تحليل الشبكة — Mesh Analysis"}, {"en": "Mesh analysis uses mesh currents as the circuit variables and applies KVL around each mesh.", "ar": "تحليل الشبكة بيستخدم تيارات الشبكات (mesh currents) كمتغيرات، وبيطبق KVL حول كل شبكة.", "why": "عدد المعادلات = عدد الشبكات المستقلة، وبنختار اتجاه عقارب الساعة عادة."}, {"h": "3.4 شبكة مع مصدر تيار — Supermesh"}, {"note": "لو فيه مصدر تيار بين شبكتين، بنعمل «شبكة عظمى» (supermesh) حول المصدر، وبنكتب KVL للشبكة العظمى + معادلة المصدر اللي بتربط التيارين."}, {"h": "3.5 تحويل المصادر — Source Transformation"}, {"en": "Source transformation is the process of replacing a voltage source in series with a resistor by a current source in parallel with a resistor, or vice versa.", "ar": "تحويل المصادر: مصدر جهد على توالي مع مقاومة ⇄ مصدر تيار على توازي مع نفس المقاومة.", "why": "<b>V = I R</b> و <b>I = V / R</b>، والقيمة واحدة والاتجاه: التيار بيطلع من الطرف الموجب."}, {"note": "التحويل بيحافظ على العلاقة بين الجهد والتيار عند الطرفين، فالدوايرة اللي برّه مش بتحس بالفرق — وده اللي بيخلينا نستخدمه في تبسيط الدواير قبل ثيفينين ونورتون."}], "words": [{"w": "nodal analysis", "ar": "تحليل العُقد", "pr": "نودال أناليسِس"}, {"w": "mesh analysis", "ar": "تحليل الشبكة", "pr": "ميش أناليسِس"}, {"w": "node voltage", "ar": "جهد العقدة", "pr": "نود فولتيدج"}, {"w": "mesh current", "ar": "تيار الشبكة", "pr": "ميش كيرنت"}, {"w": "reference node", "ar": "العقدة المرجعية", "pr": "ريفَرنس نود"}, {"w": "supernode", "ar": "العقدة العظمى", "pr": "سوبرنود"}, {"w": "supermesh", "ar": "الشبكة العظمى", "pr": "سوبرميش"}, {"w": "source transformation", "ar": "تحويل المصادر", "pr": "سورس ترانسفورميشِن"}, {"w": "simultaneous equations", "ar": "معادلات آنية (متزامنة)", "pr": "سيملتيكنيَس إكويشِنز"}, {"w": "dependent source", "ar": "مصدر تابع", "pr": "ديبندنت سورس"}, {"w": "current source", "ar": "مصدر تيار", "pr": "كيرنت سورس"}, {"w": "voltage source", "ar": "مصدر جهد", "pr": "فولتيدج سورس"}, {"w": "clockwise", "ar": "في اتجاه عقارب الساعة", "pr": "كلاكوَايز"}], "summary": "<p><b>الشابتر ده أدوات حل:</b> تحليل العُقد (Nodal) بيعتمد على KCL وبيستخدم جهود العُقد، وتحليل الشبكة (Mesh) بيعتمد على KVL وبيستخدم تيارات الشبكات.</p><p><b>Nodal:</b> عدد المعادلات = العُقد − 1. كل تيار خارج من عقدة = (جهد العقدة − جهد العقدة التانية) ÷ المقاومة.</p><p><b>Mesh:</b> عدد المعادلات = عدد الشبكات المستقلة، والاتجاه عادة مع عقارب الساعة.</p><p><b>المصادر الخاصة:</b> مصدر جهد بين عقدتين ← عقدة عظمى (supernode). مصدر تيار بين شبكتين ← شبكة عظمى (supermesh).</p><p><b>تحويل المصادر:</b> V = IR، وبتحوّل جهد على توالي لتيار على توازي (والعكس) عشان تبسّط الدايرة.</p>", "points": ["تحليل العُقد (Nodal) مبني على KCL، ومتغيراته جهود العُقد.", "عدد معادلات Nodal = عدد العُقد − 1 (العقدة المرجعية جهدها صفر).", "التيار الخارج من عقدة عبر مقاومة: i = (v_node − v_other)/R.", "مصدر جهد بين عقدتين غير مرجعيتين ← عقدة عظمى (supernode) + معادلة الجهد بينهم.", "مصدر جهد متوصل بالعقدة المرجعية ← جهد العقدة التانية معروف مباشرة.", "تحليل الشبكة (Mesh) مبني على KVL، ومتغيراته تيارات الشبكات.", "عدد معادلات Mesh = عدد الشبكات المستقلة، والاتجاه عادة مع عقارب الساعة.", "مصدر تيار مشترك بين شبكتين ← شبكة عظمى (supermesh) + معادلة المصدر.", "تحويل المصادر: مصدر جهد على توالي مع R ⇄ مصدر تيار على توازي مع نفس R.", "V = I R و I = V / R، والتيار بيطلع من الطرف الموجب للمصدر.", "تحويل المصادر بيحافظ على العلاقة v-i عند الطرفين، فالدوايرة الخارجية مش بتتأثر.", "المصدر التابع بيفضل زي ما هو، وبنضيف معادلة المتغير اللي بيتحكم فيه.", "اختار الطريقة الأسهل: عُقد أقل ← Nodal، شبكات أقل ← Mesh.", "بعد ما تجيب الجهود أو التيارات، أي قدرة بتتحسب من p = i²R أو v²/R."], "laws": [{"n": "Nodal equation", "f": "\\sum \\frac{v_i-v_j}{R_{ij}}=0", "ar": "KCL عند عقدة بدلالة جهود العُقد"}, {"n": "Number of nodal equations", "f": "n-1", "ar": "عدد معادلات العُقد"}, {"n": "Number of mesh equations", "f": "b-n+1", "ar": "عدد الشبكات المستقلة"}, {"n": "Supernode", "f": "v_1-v_2=V_s", "ar": "مصدر جهد بين عقدتين"}, {"n": "Supermesh", "f": "i_1-i_2=I_s", "ar": "مصدر تيار بين شبكتين"}, {"n": "Source transformation", "f": "V=IR \\qquad I=\\frac{V}{R}", "ar": "تحويل المصادر"}, {"n": "Mesh KVL", "f": "\\sum v=0", "ar": "KVL حول كل شبكة"}, {"n": "Ohm in mesh form", "f": "v=R\\,i", "ar": "العلاقة بين جهد المقاومة وتيار الشبكة"}], "exam": {"title": "اختبار Chapter 3 — Methods of Analysis", "qs": [{"q": "Nodal analysis is based on:", "qAr": "تحليل العُقد مبني على إيه؟", "opts": [{"t": "Ohm's law only"}, {"t": "KVL"}, {"t": "KCL"}, {"t": "superposition"}], "a": 2, "why": "Nodal = KCL عند كل عقدة."}, {"q": "Mesh analysis is based on:", "qAr": "تحليل الشبكة مبني على إيه؟", "opts": [{"t": "KCL"}, {"t": "KVL"}, {"t": "power"}, {"t": "source transformation"}], "a": 1, "why": "Mesh = KVL حول كل شبكة."}, {"q": "In a circuit with n nodes, the number of nodal equations is:", "qAr": "لو عندك n عقدة، عدد معادلات العُقد؟", "opts": [{"t": "n"}, {"t": "n − 1"}, {"t": "n + 1"}, {"t": "2n"}], "a": 1, "why": "العقدة المرجعية جهدها صفر، فبتتشال من المعادلات."}, {"q": "The current leaving a node through a resistor is written as:", "qAr": "التيار الخارج من عقدة عبر مقاومة بيتكتب إزاي؟", "opts": [{"t": "(v_node + v_other)/R"}, {"t": "v_node · R"}, {"t": "(v_node − v_other)/R"}, {"t": "R/(v_node − v_other)"}], "a": 2, "why": "فرق الجهد بين العقدتين على المقاومة."}, {"q": "A supernode is used when:", "qAr": "العقدة العظمى بتستخدم إمتى؟", "opts": [{"t": "a voltage source connects two non-reference nodes"}, {"t": "a resistor is between two nodes"}, {"t": "there is no reference node"}, {"t": "a current source is in parallel"}], "a": 0, "why": "مصدر جهد بين عقدتين غير مرجعيتين."}, {"q": "A supermesh is used when:", "qAr": "الشبكة العظمى بتستخدم إمتى؟", "opts": [{"t": "the circuit has no sources"}, {"t": "a voltage source is shared"}, {"t": "there is only one mesh"}, {"t": "a current source is shared by two meshes"}], "a": 3, "why": "مصدر تيار مشترك بين شبكتين."}, {"q": "In mesh analysis the currents are usually taken:", "qAr": "تيارات الشبكات بتتاخد في اتجاه إيه؟", "opts": [{"t": "out of the node"}, {"t": "counterclockwise only"}, {"t": "randomly"}, {"t": "clockwise"}], "a": 3, "why": "الاختيار المتعارف عليه مع عقارب الساعة."}, {"q": "Source transformation converts a voltage source in series with R into:", "qAr": "تحويل المصادر بيحوّل مصدر جهد على توالي مع R لإيه؟", "opts": [{"t": "a current source in parallel with R"}, {"t": "a voltage source in parallel with R"}, {"t": "a resistor only"}, {"t": "an open circuit"}], "a": 0, "why": "I = V/R، والمقاومة بتبقى على التوازي."}, {"q": "In source transformation, the relation is:", "qAr": "العلاقة في تحويل المصادر؟", "opts": [{"t": "V = IR"}, {"t": "V = I/R"}, {"t": "V = I²R"}, {"t": "V = R/I"}], "a": 0, "why": "نفس قانون أوم عند الطرفين."}, {"q": "The reference node in nodal analysis has a voltage of:", "qAr": "جهد العقدة المرجعية؟", "opts": [{"t": "1 V"}, {"t": "0 V"}, {"t": "equal to the source"}, {"t": "infinite"}], "a": 1, "why": "المرجعية = الأرضي = صفر فولت."}, {"q": "With a dependent source in nodal analysis you must:", "qAr": "لو فيه مصدر تابع في Nodal لازم تعمل إيه؟", "opts": [{"t": "replace it with a short"}, {"t": "turn it off"}, {"t": "add an equation for the controlling variable"}, {"t": "ignore it"}], "a": 2, "why": "المصدر التابع بيفضل، وبنضيف معادلة المتغير اللي بيتحكم فيه."}, {"q": "Source transformation keeps unchanged:", "qAr": "تحويل المصادر بيحافظ على إيه؟", "opts": [{"t": "the mesh currents"}, {"t": "the power in the source"}, {"t": "the number of nodes"}, {"t": "the terminal voltage-current relationship"}], "a": 3, "why": "العلاقة v-i عند الطرفين هي هي، فالدوايرة الخارجية مش بتتأثر."}]}}
@@ -282,7 +285,11 @@ function lecturePage(cid,n){
         +'<input class="mvvol" id="mvVol" type="range" min="0" max="100" value="100" step="1" aria-label="مستوى الصوت">'
         +'<button class="mvb" id="mvFs" type="button" aria-label="ملء الشاشة">'+I.fs+'</button>'
       +'</div>'
-      +'<div class="mvspeed" id="mvSpeedMenu" hidden></div>';
+      +'<div class="mvspeed" id="mvSpeedMenu" hidden></div>'
+      +((l.parts&&l.parts.length)?'<div class="maparts">'+l.parts.map(function(pp,i){
+          return '<button type="button" class="mapart'+(i===0?' on':'')+'" onclick="maPart(this,\''+pp.video+'\')">'
+            +'<b>'+esc(pp.name||('Part '+(i+1)))+'</b>'+(pp.dur?'<small>'+esc(pp.dur)+'</small>':'')+'</button>';
+        }).join('')+'</div>':'');
   }else if(l.yt){
     h+='<button class="mavyt" id="maYt" type="button" data-yt="'+esc(l.yt)+'">'
       +'<span class="mavimg"><img src="https://i.ytimg.com/vi/'+esc(l.yt)+'/hqdefault.jpg" alt="" loading="lazy">'
@@ -353,6 +360,14 @@ function lecturePage(cid,n){
 function fmtT(t){t=Math.max(0,Math.floor(t||0));var m=Math.floor(t/60),sec=t%60,hh=Math.floor(m/60);
   if(hh)return hh+':'+('0'+(m%60)).slice(-2)+':'+('0'+sec).slice(-2);
   return m+':'+('0'+sec).slice(-2)}
+function maPart(btn,url){
+  var v=document.getElementById("maVid");if(!v||!url)return;
+  v.src=url;v.load();
+  var c=document.getElementById("mvCur");if(c)c.textContent="0:00";
+  var d=document.getElementById("mvDur");if(d)d.textContent="--:--";
+  document.querySelectorAll(".mapart").forEach(function(b){b.classList.toggle("on",b===btn)});
+  v.play().catch(function(){});
+}
 function wireVideo(){
   var v=document.getElementById("maVid");if(!v)return;
   var pb=document.getElementById("mvPlay"),cur=document.getElementById("mvCur"),dur=document.getElementById("mvDur"),
@@ -385,12 +400,13 @@ function wireVideo(){
 
   /* حفظ مكان الفيديو لكل محاضرة */
   var box=document.querySelector(".mavideo");
-  var pk="ma.pos."+((v.getAttribute("src")||v.currentSrc||"").split("?")[0]);
+  function pkNow(){return "ma.pos."+((v.getAttribute("src")||v.currentSrc||"").split("?")[0]);}
   var lastSave=0;
   function savePos(force){
     try{
       if(!v.duration||!isFinite(v.duration))return;
       var t=v.currentTime;
+      var pk=pkNow();
       if(t<3||t>v.duration-3){localStorage.removeItem(pk);return}
       if(!force&&Date.now()-lastSave<2500)return;
       lastSave=Date.now();
@@ -399,7 +415,7 @@ function wireVideo(){
   }
   function restorePos(){
     try{
-      var s=+localStorage.getItem(pk)||0;
+      var s=+localStorage.getItem(pkNow())||0;
       if(s>5&&(!v.duration||s<v.duration-5)){v.currentTime=s;times()}
     }catch(e){}
   }
@@ -407,7 +423,7 @@ function wireVideo(){
   if(v.readyState>=1)restorePos();
   v.addEventListener("timeupdate",function(){savePos(false)});
   v.addEventListener("pause",function(){savePos(true)});
-  v.addEventListener("ended",function(){try{localStorage.removeItem(pk)}catch(e){}});
+  v.addEventListener("ended",function(){try{localStorage.removeItem(pkNow())}catch(e){}});
   window.addEventListener("pagehide",function(){savePos(true)});
   document.addEventListener("visibilitychange",function(){if(document.hidden)savePos(true)});
 
