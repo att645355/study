@@ -536,6 +536,12 @@ body.bare .tabbar{display:none}
   filter:blur(5px);opacity:.9;animation:barpulse 3.6s ease-in-out infinite}
 @keyframes barpulse{0%,100%{opacity:.62;transform:translateY(2px) scaleX(.985)}50%{opacity:1;transform:translateY(0) scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.tb::after{animation:none}}
+/* ===== 2026-12-24: شاشة المسجات (شات واتساب) جوه المنصة ===== */
+#msgWrap{position:fixed;inset:0;z-index:300;background:#0a0a0a;display:none;flex-direction:column}
+#msgWrap.on{display:flex}
+#msgWrap iframe{flex:1;width:100%;border:0;background:#0a0a0a;display:block}
+#msgX{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:19px;cursor:pointer;backdrop-filter:blur(8px)}
+
 /* ===== 2026-12-22: الرئيسية — هيرو سما + ساعة + طقس ===== */
 .hero{position:relative;margin:-8px -16px 0;border-radius:0 0 30px 30px;overflow:hidden;color:#fff;isolation:isolate;
   background:linear-gradient(180deg,#050818 0%,#0e1738 34%,#192352 64%,#232a5c 100%)}
@@ -2478,6 +2484,7 @@ var TBI={
  college:'<svg viewBox="0 0 24 24"><path d="M2.8 8.6L12 4.4l9.2 4.2L12 12.8z"/><path d="M6.2 10.6v4.6c0 1.7 2.6 3 5.8 3s5.8-1.3 5.8-3v-4.6"/><path d="M21.2 8.6v4.6"/></svg>',
  deen:'<svg viewBox="0 0 24 24"><path d="M12 3c-1.5 1.5-2.5 2.9-2.5 4.2 0 1.3 1.1 2.2 2.5 2.2s2.5-.9 2.5-2.2C14.5 5.9 13.5 4.5 12 3z"/><path d="M4.4 20.6v-6.4c0-1 .8-1.8 1.8-1.8h11.6c1 0 1.8.8 1.8 1.8v6.4"/><path d="M9.2 20.6v-3.4a2.8 2.8 0 015.6 0v3.4"/></svg>',
  fav:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20s-7.2-4.4-7.2-9.2A4.2 4.2 0 0 1 12 8.1a4.2 4.2 0 0 1 7.2 2.7C19.2 15.6 12 20 12 20z"/></svg>',
+ msgs:'<svg viewBox="0 0 24 24"><path d="M12 3.4c5 0 9 3.3 9 7.4S17 18.2 12 18.2c-1 0-2-.1-2.9-.4L5 20l1-3.4C4.1 15.2 3 13 3 10.8 3 6.7 7 3.4 12 3.4z"/></svg>',
  home:'<svg viewBox="0 0 24 24"><path d="M4 10.4L12 4l8 6.4"/><path d="M6.2 9.6V19a1.4 1.4 0 001.4 1.4h8.8A1.4 1.4 0 0017.8 19V9.6"/><path d="M10 20.4v-4.6a2 2 0 014 0v4.6"/></svg>',
 
 };
@@ -2486,6 +2493,7 @@ function tabbarHTML(){
    +'<a href="courses/" data-k="site">'+TBI.courses+'<span class="l">كورسات</span><i class="bdg" data-b="site"></i></a>'
    +'<a href="#/courses" data-k="college">'+TBI.college+'<span class="l">الكلية</span><i class="bdg" data-b="college"></i></a>'
    +'<a href="#/" data-k="home">'+TBI.home+'<span class="l">الرئيسية</span><i class="bdg" data-b="home"></i></a>'
+   +'<a href="#" data-k="msgs" id="tbMsgs">'+TBI.msgs+'<span class="l">المسجات</span><i class="bdg" data-b="msgs"></i></a>'
    +'<a href="trade/hub/" data-k="trade"><svg viewBox="0 0 24 24"><path d="M7 3v3"/><rect x="4.6" y="6" width="4.8" height="7" rx="1"/><path d="M7 13v8"/><path d="M17 3v6"/><rect x="14.6" y="9" width="4.8" height="6" rx="1"/><path d="M17 15v6"/></svg><span class="l">التداول</span><i class="bdg" data-b="trade"></i></a>'
    +'<a href="room/" data-k="room"><svg viewBox="0 0 24 24"><path d="M4 10.4L12 4l8 6.4"/><path d="M6.2 9.6V19a1.4 1.4 0 001.4 1.4h8.8A1.4 1.4 0 0017.8 19V9.6"/><path d="M10 20.4v-4.6a2 2 0 014 0v4.6"/></svg><span class="l">الغرفة</span><i class="bdg" data-b="room"></i></a>'
    +'<a href="tools/" data-k="tools"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.6" rx="7.4" ry="2.9"/><path d="M4.6 5.6v6.2c0 1.6 3.3 2.9 7.4 2.9s7.4-1.3 7.4-2.9V5.6"/><path d="M4.6 11.8V18c0 1.6 3.3 2.9 7.4 2.9s7.4-1.3 7.4-2.9v-6.2"/></svg><span class="l">قواعد</span><i class="bdg" data-b="tools"></i></a>'
@@ -2837,6 +2845,42 @@ Promise.resolve().then(function(){
 }catch(e){}})();
 </script>
 <script>
+
+/* ===== 2026-12-24: المسجات — شات واتساب جوه المنصة + شارة غير المقروء ===== */
+var MSG_SB="https://cepuoxvduosvwlxglszs.supabase.co", MSG_KEY="sb_publishable_bTlwmSEmzZCZ6cQCPV9rUg_L5WmjdX8", MSG_URL="https://att645355.github.io/chat/";
+function msgsOpen(){
+  var w=document.getElementById("msgWrap");
+  if(!w){
+    w=document.createElement("div");w.id="msgWrap";
+    w.innerHTML='<button id="msgX" aria-label="قفل">✕</button><iframe id="msgFrame" allow="microphone; camera; autoplay" src="about:blank"></iframe>';
+    document.body.appendChild(w);
+    document.getElementById("msgX").onclick=msgsClose;
+  }
+  var f=document.getElementById("msgFrame");
+  if(f.getAttribute("src")!=MSG_URL) f.setAttribute("src",MSG_URL);
+  w.classList.add("on");document.body.style.overflow="hidden";
+  setBdg("msgs",0);
+}
+function msgsClose(){
+  var w=document.getElementById("msgWrap");if(!w)return;
+  w.classList.remove("on");
+  var f=document.getElementById("msgFrame");if(f)f.setAttribute("src","about:blank");
+  document.body.style.overflow="";msgsUnread();
+}
+function msgsUnread(){
+  try{
+    fetch(MSG_SB+"/rest/v1/wa_messages?select=id&sender=eq.basma&read_at=is.null",{headers:{apikey:MSG_KEY,Authorization:"Bearer "+MSG_KEY}})
+     .then(function(r){return r.json()})
+     .then(function(a){ if(Array.isArray(a)) setBdg("msgs",a.length); })
+     .catch(function(){});
+  }catch(e){}
+}
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest('a[data-k="msgs"]');
+  if(a){e.preventDefault();msgsOpen();}
+},true);
+msgsUnread();setInterval(msgsUnread,20000);
+
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
 </script>
 <script>

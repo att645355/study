@@ -132,6 +132,15 @@ a{color:inherit;text-decoration:none}
 .fs .go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;border:0;border-radius:999px;
   background:var(--lime);color:#0b1005;font:800 15px/1 inherit;padding:15px 26px;cursor:pointer;text-decoration:none}
 @media(min-width:821px){.desk{min-height:420px;padding:26px 22px}.dgrid{gap:30px 10px}}
+
+.sites{display:grid;grid-template-columns:1fr;gap:10px}
+.sitecard{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:#141414;border:1px solid #232323;text-decoration:none;color:#fff}
+.sitecard:active{background:#1b1b1b}
+.sitecard .sic{width:44px;height:44px;border-radius:14px;border:1px solid;display:grid;place-items:center;font-size:21px;flex:none}
+.sitecard .st{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sitecard b{font-size:15.5px;font-weight:600}
+.sitecard i{font-style:normal;font-size:12px;color:#9aa0a6}
+@media(min-width:620px){.sites{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 
@@ -145,6 +154,7 @@ a{color:inherit;text-decoration:none}
 <div class="seg" id="seg">
   <button type="button" data-p="courses" class="on">الكورسات</button>
   <button type="button" data-p="apps">التطبيقات</button>
+  <button type="button" data-p="sites">مواقعنا</button>
 </div>
 
 <div class="wrap">
@@ -160,6 +170,20 @@ a{color:inherit;text-decoration:none}
       <div class="desk"><div class="dgrid" id="dgrid"></div></div>
     </section>
 
+
+    <section class="pane" id="paneSites">
+      <div class="ph"><b>مواقعنا</b><i>كل المواقع اللي عملناها — دوس يفتح</i></div>
+      <div class="sites">
+        <a class="sitecard" href="https://att645355.github.io/chat/" target="_blank" rel="noopener"><span class="sic" style="background:#00a88422;border-color:#00a88455;color:#00a884">💬</span><span class="st"><b>الشات</b><i>واتساب بسمة وأحمد</i></span></a>
+        <a class="sitecard" href="https://att645355.github.io/akla/" target="_blank" rel="noopener"><span class="sic" style="background:#7a8b2a22;border-color:#7a8b2a55;color:#7a8b2a">🛵</span><span class="st"><b>زتونة</b><i>توصيل أكل — الجمالية</i></span></a>
+        <a class="sitecard" href="https://att645355.github.io/arabiya/" target="_blank" rel="noopener"><span class="sic" style="background:#c98b3a22;border-color:#c98b3a55;color:#c98b3a">🚗</span><span class="st"><b>العربية</b><i>حجز عربية شبين الكوم</i></span></a>
+        <a class="sitecard" href="https://popeyegym0.github.io/1/" target="_blank" rel="noopener"><span class="sic" style="background:#d8ad3322;border-color:#d8ad3355;color:#d8ad33">🏋️</span><span class="st"><b>بوباي جيم</b><i>موقع الجيم</i></span></a>
+        <a class="sitecard" href="https://att645355.github.io/yusuf-magdy/" target="_blank" rel="noopener"><span class="sic" style="background:#3ba55d22;border-color:#3ba55d55;color:#3ba55d">🥗</span><span class="st"><b>موقع يوسف</b><i>كوتشينج واشتراكات</i></span></a>
+        <a class="sitecard" href="https://att645355.github.io/may-elaraby/" target="_blank" rel="noopener"><span class="sic" style="background:#8e4a6322;border-color:#8e4a6355;color:#8e4a63">📚</span><span class="st"><b>منصة مي</b><i>كورسات إنجليزي</i></span></a>
+        <a class="sitecard" href="https://att645355.github.io/portfolio/" target="_blank" rel="noopener"><span class="sic" style="background:#4a6fa522;border-color:#4a6fa555;color:#4a6fa5">🧑‍💻</span><span class="st"><b>البورتفوليو</b><i>بروفايلي للشغل</i></span></a>
+        <a class="sitecard" href="https://att645355.github.io/study/" target="_blank" rel="noopener"><span class="sic" style="background:#b6e23a22;border-color:#b6e23a55;color:#b6e23a">🎓</span><span class="st"><b>منصة المذاكرة</b><i>الموقع اللي انت فيه</i></span></a>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -239,10 +263,11 @@ seg.addEventListener('click',function(e){
   Array.prototype.forEach.call(seg.children,function(x){x.classList.toggle('on',x===b)});
   document.getElementById('paneCourses').classList.toggle('on',p==='courses');
   document.getElementById('paneApps').classList.toggle('on',p==='apps');
+  var ps=document.getElementById('paneSites');if(ps)ps.classList.toggle('on',p==='sites');
   try{localStorage.setItem('tools.pane',p)}catch(err){}
   window.scrollTo({top:0,behavior:'smooth'});
 });
-try{var sp=localStorage.getItem('tools.pane');if(sp==='apps'){var ab=seg.querySelector('[data-p="apps"]');if(ab)ab.click()}}catch(err){}
+try{var sp=localStorage.getItem('tools.pane');if(sp&&sp!=='courses'){var ab=seg.querySelector('[data-p="'+sp+'"]');if(ab)ab.click()}}catch(err){}
 </script>
 </body>
 </html>
