@@ -2771,18 +2771,19 @@ function coursePage(id){
 function examsIndexPage(cid){
   var c=courseById(cid); if(!c){location.hash="#/courses";return}
   var E=c.exams||[];
+  var conv=E.filter(function(x){return x.qs&&x.qs.length}).length;
   document.body.classList.add("ma-mode");
   document.title="امتحانات سنين سابقة";
   var h='<div class="ma"><div class="matop">'
     +'<button class="macircle" onclick="location.hash=\'#/c/'+c.id+'\'">'+I.back+'</button>'
     +'</div><div class="mawrap">';
   h+='<div class="maexhead"><h1>امتحانات سنين سابقة</h1><div class="meta">'+esc(c.name)+' · '+ar(E.length)+' امتحان فاينل حقيقي</div></div>';
-  h+='<div class="maexnote">كل امتحان هنا مكتوب سؤال سؤال زي الورقة الأصلية — بتحل جوه الموقع، والاختيار والإجابات الرقمية بيتصححوا لوحدهم، والمقالي بتكتب حلّك فيه وبيتحفظ، وفي الآخر بتطلعلك نتيجتك. الامتحانات من فولدر درايف بتاع الدفعة، والشباتر المكتوبة تحت كل امتحان هي اللي الورقة بتغطيها فعلاً.</div>';
+  h+='<div class="maexnote">الأسئلة مكتوبة على الموقع سؤال سؤال زي الورقة الأصلية — بتحل جوه الصفحة، الإجابات الرقمية والاختيار بيتصححوا لوحدهم، والمقالي بتكتب حلّك فيه وبيتحفظ، وفي الآخر بتطلعلك نتيجتك. مكتوب لحد دلوقتي: '+ar(conv)+' من '+ar(E.length)+' امتحان، والباقي بيتكتب قريب. الامتحانات من فولدر درايف بتاع الدفعة.</div>';
   h+='<div class="maexgrid maexgrid2">';
   E.forEach(function(x){
     var tps=(x.topics||[]).map(function(t){return '<span class="maextopic">'+esc(t)+'</span>'}).join('');
     h+='<div class="maexcard" onclick="location.hash=\'#/c/'+c.id+'/x/'+x.y+'\'">'
-      +'<div class="maexrow"><b>'+esc(x.title)+'</b>'+(x.ans?'<span class="maexbadge">بالإجابة</span>':'')+'</div>'
+      +'<div class="maexrow"><b>'+esc(x.title)+'</b>'+((x.qs&&x.qs.length)?'<span class="maexbadge">الأسئلة جاهزة</span>':(x.ans?'<span class="maexbadge">بالإجابة</span>':''))+'</div>'
       +'<small>'+esc(x.meta||"")+(x.nq?' · '+ar(x.nq)+' أسئلة':'')+'</small>'
       +'<div class="maextopics">'+tps+'</div>'
       +'<span class="maexgo">ادخل الامتحان '+I.play+'</span>'
@@ -2804,7 +2805,8 @@ function examsSection(c){
       +'</div>';
   });
   h+='</div>';
-  h+='<div class="maexnote">امتحانات فاينل حقيقية للفرقة الأولى (أشباه موصلات) من فولدر درايف بتاع الدفعة — الأسئلة مكتوبة على الموقع زي الورقة، بتحلها جوه الصفحة والنتيجة بتطلعلك في الآخر.</div>';
+  var cnv=E.filter(function(x){return x.qs&&x.qs.length}).length;
+  h+='<div class="maexnote">امتحانات فاينل حقيقية للفرقة الأولى (أشباه موصلات) من فولدر درايف بتاع الدفعة — بتحلها جوه الصفحة والنتيجة بتطلعلك في الآخر. مكتوب منها '+ar(cnv)+' من '+ar(E.length)+' لحد دلوقتي.</div>';
   return h;
 }
 function exFmt(sec){
