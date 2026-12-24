@@ -461,3 +461,4 @@ body.ma-mode .mlaw .mlf,.malight .mlaw .mlf{background:#f4f8ea;border-color:#dfe
 .mapart small{font-weight:400;opacity:.65;font-size:11px}
 .mapart.on{background:#b6e23a;color:#16210a;border-color:#b6e23a}
 .mapart.on small{opacity:.75}
+.mapart.ph{opacity:.45;border-style:dashed;cursor:default}

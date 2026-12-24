@@ -58,7 +58,9 @@ var DATA={
             {name:"Part 1 · المقدمة", dur:"4:58", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p01.mp4"},
             {name:"Part 2", dur:"17:45", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p02.mp4"},
             {name:"Part 3", dur:"9:17", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p03.mp4"},
-            {name:"Part 5", dur:"9:53", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p05.mp4"}
+            {name:"Part 4 · لسه ماجاش", dur:"", video:"", ph:true},
+            {name:"Part 5", dur:"9:53", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p05.mp4"},
+            {name:"Part 6", dur:"2:50", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p06.mp4"}
           ],
           video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p01.mp4",
           poster:"media/semi/l3-poster.jpg?v=2",
@@ -299,7 +301,9 @@ function lecturePage(cid,n){
       +'</div>'
       +'<div class="mvspeed" id="mvSpeedMenu" hidden></div>'
       +((l.parts&&l.parts.length)?'<div class="maparts">'+l.parts.map(function(pp,i){
-          return '<button type="button" class="mapart'+(i===0?' on':'')+'" onclick="MA.maPart(this,\''+pp.video+'\')">'
+          return pp.ph
+            ? '<button type="button" class="mapart ph" disabled><b>'+esc(pp.name)+'</b></button>'
+            : '<button type="button" class="mapart'+(i===0?' on':'')+'" onclick="MA.maPart(this,\''+pp.video+'\')">'
             +'<b>'+esc(pp.name||('Part '+(i+1)))+'</b>'+(pp.dur?'<small>'+esc(pp.dur)+'</small>':'')+'</button>';
         }).join('')+'</div>':'');
   }else if(l.yt){
