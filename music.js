@@ -1801,6 +1801,7 @@ content:{"sharh": [{"h": "المحاضرة دي عن إيه"}, {"note": "الم�
         },
         {
           n:6,
+          hidden:1,
           t:"محاضرة ٦ · Capacitors and Inductors",
           d:"المكثفات والملفات: التخزين في المجال الكهربي والمغناطيسي · ملف المحاضرة",
           dur:"",
@@ -2662,7 +2663,8 @@ function key(c,l){return c.id+":"+l.n}
 function isFav(c){return !!FAV[c.id]}
 function isFollow(c){return !!FOL[c.id]}
 function isDone(c,l){return !!DONE[key(c,l)]}
-function doneCount(c){var n=0;c.lectures.forEach(function(l){if(isDone(c,l))n++});return n}
+function visLecs(c){return (c.lectures||[]).filter(function(l){return !l.hidden})}
+function doneCount(c){var n=0;visLecs(c).forEach(function(l){if(isDone(c,l))n++});return n}
 function contentReady(l){return !!(l.content&&((l.content.sharh&&l.content.sharh.length)||l.content.summary||(l.content.points&&l.content.points.length)||(l.content.exam&&l.content.exam.qs&&l.content.exam.qs.length)||(l.content.words&&l.content.words.length)))}
 
 function thumb(c,size){
@@ -2678,7 +2680,7 @@ function coursesPage(){
     +'</div>'
     +'<div class="mawrap"><div class="masec">كورسات الكلية <span>'+ar(DATA.courses.length)+'</span></div><div class="malist">';
   DATA.courses.forEach(function(c){
-    var n=c.lectures.length, dn=doneCount(c);
+    var n=visLecs(c).length, dn=doneCount(c);
     h+='<div class="marow" onclick="location.hash=\'#/c/'+c.id+'\'">'
       +thumb(c)
       +'<div class="marowtxt"><b>'+esc(c.name)+'</b><small>'+esc(c.tag)+' · '+(n?(ar(n)+' محاضرة'+(dn?' · خلصت '+ar(dn):'')):'المحتوى بيتجهز')+'</small></div>'
@@ -2698,9 +2700,9 @@ function coursePage(id){
   if(!c){location.hash="#/courses";return}
   document.body.classList.add("ma-mode");
   document.title=c.name;
-  var n=c.lectures.length, dn=doneCount(c), pct=n?Math.round(dn/n*100):0;
+  var n=visLecs(c).length, dn=doneCount(c), pct=n?Math.round(dn/n*100):0;
   var resume=null;
-  c.lectures.forEach(function(l){if(!resume&&!isDone(c,l))resume=l});
+  visLecs(c).forEach(function(l){if(!resume&&!isDone(c,l))resume=l});
   var h='<div class="ma"><div class="matop">'
     +'<button class="macircle" onclick="location.hash=\'#/courses\'">'+I.back+'</button>'
     +'</div>'
@@ -2724,7 +2726,7 @@ function coursePage(id){
     h+='<div class="maempty"><img class="'+(c.photo?'plogo':'')+'" src="'+esc(c.logo)+'" alt=""><b>المحتوى بيتجهز</b><p>أول ما تخلص المحاضرة الأولى هتلاقيها هنا: الشرح، أهم الكلمات، الملخص، أهم النقاط، ملفات المحاضرة، والاختبار.</p></div>';
   }else{
     h+='<div class="malist">';
-    c.lectures.forEach(function(l){
+    visLecs(c).forEach(function(l){
       h+='<div class="marow'+(isDone(c,l)?' done':'')+'" onclick="location.hash=\'#/c/'+c.id+'/'+l.n+'\'">'
         +thumb(c)
         +'<div class="marowtxt"><b>'+esc(l.t)+'</b><small>'+esc(l.d)+'</small></div>'
@@ -2758,7 +2760,7 @@ function coursePage(id){
   app.innerHTML=h;
 
   var rb=document.getElementById("maResume");
-  if(rb)rb.onclick=function(){ if(resume)location.hash='#/c/'+c.id+'/'+resume.n; else if(n)location.hash='#/c/'+c.id+'/'+c.lectures[0].n; };
+  if(rb)rb.onclick=function(){ if(resume)location.hash='#/c/'+c.id+'/'+resume.n; else if(n)location.hash='#/c/'+c.id+'/'+visLecs(c)[0].n; };
   var fb=document.getElementById("maFollow");
   if(fb)fb.onclick=function(){
     if(FOL[c.id]){delete FOL[c.id];lsSet("ma.follow",FOL);fb.classList.remove("on")}
@@ -3171,7 +3173,8 @@ function lecturePage(cid,n){
   document.body.classList.add("ma-mode");
   document.title=l.t;
   TAB=0;
-  var idx=c.lectures.indexOf(l), next=c.lectures[idx+1];
+  var vis=visLecs(c), idx=vis.indexOf(l), next=vis[idx+1];
+  if(idx<0){idx=c.lectures.indexOf(l);next=c.lectures[idx+1]}
   var meta=[];
   if(l.dur)meta.push(ar(l.dur));
   if(l.pages)meta.push(ar(l.pages)+' صفحة');
