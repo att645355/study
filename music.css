@@ -558,7 +558,7 @@ select.exin{width:66px}
 .ensub{position:relative;font-size:14px;color:#c7d3b6;line-height:1.95;max-width:520px}
 .enstart{position:relative;margin-top:12px;border:0;cursor:pointer;font-family:inherit;font-size:21px;font-weight:900;color:#0d1406;background:linear-gradient(180deg,#d3fa7d,#7fc400);padding:19px 58px;border-radius:999px;animation:enPulse 1.9s ease-out infinite}
 .enstart:active{transform:scale(.97)}
-.enskip{position:absolute;bottom:24px;left:0;right:0;font-size:12px;color:#8fa07c;background:none;border:0;font-family:inherit;text-decoration:underline;cursor:pointer}
+.enskip{position:absolute;bottom:112px;left:0;right:0;font-size:12px;color:#8fa07c;background:none;border:0;font-family:inherit;text-decoration:underline;cursor:pointer}
 .eniover{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#16220b 0%,#05070a 72%);overflow:hidden}
 .eniover.shake{animation:enShake .32s linear}
 .eniring{position:absolute;width:min(78vw,520px);height:min(78vw,520px);border-radius:50%;border:2px solid rgba(127,196,0,.26);box-shadow:inset 0 0 90px rgba(127,196,0,.30),0 0 60px rgba(127,196,0,.22);pointer-events:none}

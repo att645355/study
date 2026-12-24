@@ -21,7 +21,7 @@ var DATA={
         {y:"2022",title:"فاينل ٢٠٢٢",meta:"يناير ٢٠٢٢ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"12H5RdtMrpVcaBGe0esImbsWt9cD6ztUA",topics:["ثيفينين", "أوب أمب", "DAC", "ترانزستور", "SRAM"],nq:4,pages:["media/semi/exams/2022-p1.jpg","media/semi/exams/2022-p2.jpg"]},
         {y:"2021",title:"فاينل ٢٠٢١",meta:"يناير ٢٠٢١ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,full:60,drive:"1JlwZsZW4yVdAIFSMwNMA9wGvop0OHnS-",solve:{lec:8,part:9},topics:["تراكب", "ثيفينين ونورتون", "أوب أمب", "DAC", "CMOS", "ذاكرة"],nq:4,
          qs:[
-          {no:1,marks:15,v:{src:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__x2021_q1.mp4",dur:"2:36"},en:"Compute the power absorbed or supplied by each component of the circuit in Fig.?",ar:"احسب القدرة الممتصة أو المقدَّمة لكل عنصر في الدايرة.",
+          {no:1,marks:15,v:{src:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__x2021_q1.mp4",dur:"٢:٣٦"},en:"Compute the power absorbed or supplied by each component of the circuit in Fig.?",ar:"احسب القدرة الممتصة أو المقدَّمة لكل عنصر في الدايرة.",
            fig:"مصدر تيار 9A في الفرع العلوي وجنبه عنصر P2 وعليه 2V · على الشمال مصدر جهد 5V في التوالي مع P1 · في النص فرع نازل فيه 4A وعنصر P3 ومصدر تابع 0.6I · على اليمين عنصر P4 وعليه 3V (الموجب فوق) ومصدر تيار 5A · والتيار I = 5A.",
            items:[
             {k:"a",type:"num",en:"P1 , P2 , P3 , P4",ar:"القدرة لكل عنصر بالواط وبالإشارة (سالب = العنصر بيقدّم قدرة).",
@@ -36,7 +36,7 @@ var DATA={
              fields:[{l:"RΔ (Ω)",a:120,tol:0.5}],
              model:"بما إن R1 = R2 = R3 = 40 Ω: RΔ = 3Ry = 3 × 40 = <b>120 Ω</b>"}
            ]},
-          {no:2,marks:15,v:{src:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__x2021_q2.mp4",dur:"3:37"},en:"",ar:"",
+          {no:2,marks:15,v:{src:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__x2021_q2.mp4",dur:"٣:٣٧"},en:"",ar:"",
            items:[
             {k:"a",type:"num",en:"Use mesh analysis to calculate the mesh currents i1 and i2 of the circuit of Fig.",ar:"بتحليل الميش احسب تيارات الميش i1 و i2.",
              fig:"مصدر 45V على الشمال · 2Ω فوق شمال · 12Ω فرع رأسي في النص · 9Ω فوق يمين · مصدر 30V على اليمين · 4Ω تحت شمال · 3Ω تحت يمين · i1 في اللوب الشمال و i2 في اللوب اليمين.",
@@ -51,7 +51,7 @@ var DATA={
              fields:[{l:"V (V)",a:10,tol:0.2}],
              model:"مصدر 6V لوحده: I1 = 6/12 = 0.5 A ← V1 = 0.5 × 4 = 2 V<br>مصدر 3A لوحده (مقسم تيار): I2 = 3 × 8/12 = 2 A ← V2 = 2 × 4 = 8 V<br>V = V1 + V2 = 2 + 8 = <b>10 V</b>"}
            ]},
-          {no:3,marks:15,v:{src:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__x2021_q3.mp4",dur:"2:46"},en:"",ar:"",
+          {no:3,marks:15,v:{src:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__x2021_q3.mp4",dur:"٢:٤٦"},en:"",ar:"",
            items:[
             {k:"a",type:"num",en:"Refer to circuit in the following Fig. find: 1. The Thevenin resistance at terminals a and b (RTh) · 2. The Thevenin voltage at terminals a and b (VTh) · 3. The Norton current at terminals a and b (Isc) · 4. Maximum power transfer in the circuit (Pmax)",
              ar:"احسب RTh و VTh وتيار نورتون Isc وأقصى قدرة بتنتقل للحمل.",
@@ -67,7 +67,7 @@ var DATA={
              fields:[{l:"vo (V)",a:-8,tol:0.15},{l:"io (mA)",a:-4.18,tol:0.05}],
              model:"vo = -(Rf/R1)v1 - (Rf/R2)v2 = -(10/5)(2) - (10/2.5)(1) = -4 - 4 = <b>-8 V</b><br>io = vo/2k + vo/10k = -8/2000 - 8/10000 = <b>-4.18 mA</b>"}
            ]},
-          {no:4,marks:15,v:{src:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__x2021_q4.mp4",dur:"2:42"},en:"",ar:"",
+          {no:4,marks:15,v:{src:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__x2021_q4.mp4",dur:"٢:٤٢"},en:"",ar:"",
            items:[
             {k:"a",type:"num",en:"A three-bit DAC is shown in Fig. Find |Vo| if [V1 V2 V3] = [1 1 0], and to get |Vo| = 1.75 V, what should be [V1 V2 V3]?",
              ar:"احسب |Vo| لما البتات [1 1 0]، وكمان عشان |Vo| تبقى 1.75V تبقى البتات كام؟",
