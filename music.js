@@ -67,7 +67,7 @@ var DATA={
           n:4,
           t:"Chapter 4 · Circuit Theorems",
           d:"التراكب وثيفينين ونورتون ونقل أقصى قدرة · ملف المحاضرة",
-          dur:"4:19",
+          dur:"52:58",
           pages:0,
           poster:"media/semi/l4-poster.jpg",
           parts:[
