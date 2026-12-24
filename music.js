@@ -288,7 +288,7 @@ function lecturePage(cid,n){
       +'</div>'
       +'<div class="mvspeed" id="mvSpeedMenu" hidden></div>'
       +((l.parts&&l.parts.length)?'<div class="maparts">'+l.parts.map(function(pp,i){
-          return '<button type="button" class="mapart'+(i===0?' on':'')+'" onclick="maPart(this,\''+pp.video+'\')">'
+          return '<button type="button" class="mapart'+(i===0?' on':'')+'" onclick="MA.maPart(this,\''+pp.video+'\')">'
             +'<b>'+esc(pp.name||('Part '+(i+1)))+'</b>'+(pp.dur?'<small>'+esc(pp.dur)+'</small>':'')+'</button>';
         }).join('')+'</div>':'');
   }else if(l.yt){
@@ -809,5 +809,5 @@ function favPage(){
 }
 
 /* ---------- expose ---------- */
-window.MA={coursesPage:coursesPage,coursePage:coursePage,lecturePage:lecturePage,favPage:favPage};
+window.MA={coursesPage:coursesPage,coursePage:coursePage,lecturePage:lecturePage,favPage:favPage,maPart:maPart};
 })();
