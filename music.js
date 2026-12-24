@@ -57,7 +57,8 @@ var DATA={
           parts:[
             {name:"Part 1 · المقدمة", dur:"4:58", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p01.mp4"},
             {name:"Part 2", dur:"17:45", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p02.mp4"},
-            {name:"Part 3", dur:"9:17", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p03.mp4"}
+            {name:"Part 3", dur:"9:17", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p03.mp4"},
+            {name:"Part 5", dur:"9:53", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p05.mp4"}
           ],
           video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l3_p01.mp4",
           poster:"media/semi/l3-poster.jpg?v=2",
