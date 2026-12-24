@@ -2850,6 +2850,19 @@ Promise.resolve().then(function(){
 
 /* ===== 2026-12-24: المسجات — شات واتساب جوه المنصة + شارة غير المقروء ===== */
 var MSG_SB="https://cepuoxvduosvwlxglszs.supabase.co", MSG_KEY="sb_publishable_bTlwmSEmzZCZ6cQCPV9rUg_L5WmjdX8", MSG_URL="https://att645355.github.io/chat/";
+var MSG_N=0;
+function msgBdgPaint(){
+  var els=document.querySelectorAll('.bdg[data-b="msgs"]');
+  for(var i=0;i<els.length;i++){
+    var b=els[i];
+    if(MSG_N>0){b.textContent=MSG_N>99?"99+":String(MSG_N);b.style.display="flex";b.style.visibility="visible";b.style.opacity="1"}
+    else{b.textContent="";b.style.display="none"}
+  }
+}
+try{
+  var _mo=new MutationObserver(function(){msgBdgPaint()});
+  _mo.observe(document.documentElement,{childList:true,subtree:true});
+}catch(e){}
 function msgsOpen(){
   var w=document.getElementById("msgWrap");
   if(!w){
@@ -2861,7 +2874,7 @@ function msgsOpen(){
   var f=document.getElementById("msgFrame");
   if(f.getAttribute("src")!=MSG_URL) f.setAttribute("src",MSG_URL);
   w.classList.add("on");document.body.style.overflow="hidden";
-  setBdg("msgs",0);
+  MSG_N=0;msgBdgPaint();
 }
 function msgsClose(){
   var w=document.getElementById("msgWrap");if(!w)return;
@@ -2873,7 +2886,7 @@ function msgsUnread(){
   try{
     fetch(MSG_SB+"/rest/v1/wa_messages?select=id&sender=eq.basma&read_at=is.null",{headers:{apikey:MSG_KEY,Authorization:"Bearer "+MSG_KEY}})
      .then(function(r){return r.json()})
-     .then(function(a){ if(Array.isArray(a)) setBdg("msgs",a.length); })
+     .then(function(a){ if(Array.isArray(a)){MSG_N=a.length;msgBdgPaint();} })
      .catch(function(){});
   }catch(e){}
 }
@@ -2881,7 +2894,7 @@ document.addEventListener("click",function(e){
   var a=e.target.closest&&e.target.closest('a[data-k="msgs"]');
   if(a){e.preventDefault();msgsOpen();}
 },true);
-msgsUnread();setInterval(msgsUnread,20000);
+msgsUnread();setInterval(msgsUnread,15000);
 
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
 </script>
