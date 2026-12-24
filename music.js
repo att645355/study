@@ -15,6 +15,15 @@ var DATA={
       dir:"media/semi",
       logo:"media/semi/logo.png",
       desc:"مادة أشباه الموصلات — الشرح من ملف المحاضرة نفسه: بنمشي على كل جزء، نقراه ونترجمه ونشرحه، وفي الآخر ملخص وأهم نقاط واختبار على شكل الامتحان.",
+      exams:[
+        {y:"2025",title:"فاينل ٢٠٢٥",meta:"يناير ٢٠٢٥ · الفصل الأول · الزمن ساعتين · الدرجة ٦٠",mins:120,drive:"1-eajntkmJifZhgnBfO3axliBV2sVbEqf",pages:["media/semi/exams/2025-p1.jpg","media/semi/exams/2025-p2.jpg"]},
+        {y:"2022",title:"فاينل ٢٠٢٢",meta:"يناير ٢٠٢٢ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"12H5RdtMrpVcaBGe0esImbsWt9cD6ztUA",pages:["media/semi/exams/2022-p1.jpg","media/semi/exams/2022-p2.jpg"]},
+        {y:"2021",title:"فاينل ٢٠٢١",meta:"يناير ٢٠٢١ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"1JlwZsZW4yVdAIFSMwNMA9wGvop0OHnS-",pages:["media/semi/exams/2021-p1.jpg","media/semi/exams/2021-p2.jpg"],ans:["media/semi/exams/2021-ans1.jpg","media/semi/exams/2021-ans2.jpg","media/semi/exams/2021-ans3.jpg","media/semi/exams/2021-ans4.jpg","media/semi/exams/2021-ans5.jpg","media/semi/exams/2021-ans6.jpg","media/semi/exams/2021-ans7.jpg","media/semi/exams/2021-ans8.jpg"],ansNote:"الإجابة دي من ملف «Final answer 2021» اللي في فولدر الدرايف."},
+        {y:"2019",title:"فاينل ٢٠١٩",meta:"١/١/٢٠١٩ · الزمن ٣ ساعات",mins:180,drive:"1jmjNz4PkZ_L6bjYEuoKbPo4KGMQTrXo4",pages:["media/semi/exams/2019-p1.jpg","media/semi/exams/2019-p2.jpg"]},
+        {y:"m2019",title:"تخلفات ٢٠١٩",meta:"٢٥/١٢/٢٠١٩ · الزمن ٣ ساعات · الدرجة ٨٠",mins:180,drive:"1TUht5_Pp5N44IAwIYyF5HE6zoTPt91yC",pages:["media/semi/exams/m2019-p1.jpg","media/semi/exams/m2019-p2.jpg"]},
+        {y:"2018",title:"فاينل ٢٠١٨",meta:"الفصل الأول ٢٠١٧/٢٠١٨ · الزمن ٣ ساعات",mins:180,drive:"1KvdQ9heOk4fW_IXqmeEQ8hSJVCScb_T3",pages:["media/semi/exams/2018-p1.jpg","media/semi/exams/2018-p2.jpg","media/semi/exams/2018-p3.jpg","media/semi/exams/2018-p4.jpg","media/semi/exams/2018-p5.jpg","media/semi/exams/2018-p6.jpg"],ans:["media/semi/exams/2018-ans1.jpg","media/semi/exams/2018-ans2.jpg","media/semi/exams/2018-ans3.jpg","media/semi/exams/2018-ans4.jpg","media/semi/exams/2018-ans5.jpg","media/semi/exams/2018-ans6.jpg","media/semi/exams/2018-ans7.jpg","media/semi/exams/2018-ans8.jpg"],ansNote:"الإجابات دي من فولدر «Final 2018 Ans» اللي في درايف."},
+        {y:"2017",title:"فاينل ٢٠١٧",meta:"٩/١/٢٠١٧ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"1dLP87aA_ZgizWek4buAkG5VWskxfq4cN",pages:["media/semi/exams/2017-p1.jpg","media/semi/exams/2017-p2.jpg"]}
+      ],
       lectures:[
         {
           n:0,
@@ -238,6 +247,7 @@ function coursePage(id){
     });
     h+='</div>';
   }
+  if(c.exams&&c.exams.length)h+=examsSection(c);
   h+='<div class="mahow">'
     +'<div><b>١ · نقرا</b><span>بنمشي على ملف المحاضرة جزء جزء، من أول صفحة لآخرها.</span></div>'
     +'<div><b>٢ · نترجم ونشرح</b><span>كل جملة إنجليزي جنبها ترجمتها، وبعدها الشرح بالمصري.</span></div>'
@@ -255,6 +265,104 @@ function coursePage(id){
   };
   wire();
   renderPlayer(c,null);
+}
+
+/* ---------- past exams ---------- */
+function examsSection(c){
+  var E=c.exams||[];
+  var h='<div class="masec">امتحانات سابقة <span>'+ar(E.length)+'</span></div>';
+  h+='<div class="maexgrid">';
+  E.forEach(function(x){
+    h+='<div class="maexcard" onclick="location.hash=\'#/c/'+c.id+'/x/'+x.y+'\'">'
+      +'<b>'+esc(x.title)+'</b>'
+      +'<small>'+esc(x.meta||"")+'</small>'
+      +'<span class="maexgo">افتح وحل '+I.play+'</span>'
+      +'</div>';
+  });
+  h+='</div>';
+  h+='<div class="maexnote">امتحانات فاينل حقيقية للفرقة الأولى (أشباه موصلات) من فولدر درايف بتاع الدفعة — بتفتح على الموقع بنفس ورقة الامتحان، ومعاك وقت زي الامتحان وورقة حل بتتحفظ.</div>';
+  return h;
+}
+function exFmt(sec){
+  sec=Math.max(0,Math.floor(sec));
+  var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),ss=sec%60;
+  function two(n){return (n<10?'0':'')+n}
+  return h+':'+two(m)+':'+two(ss);
+}
+function examPage(cid,year){
+  var c=courseById(cid); if(!c){location.hash="#/courses";return}
+  var ex=null;(c.exams||[]).forEach(function(x){if(String(x.y)===String(year))ex=x});
+  if(!ex){location.hash='#/c/'+c.id;return}
+  document.body.classList.add("ma-mode");
+  document.title=ex.title;
+  var mins=ex.mins||180, padKey="ma.exampad."+c.id+"."+ex.y, tKey="ma.examtime."+c.id+"."+ex.y;
+  var h='<div class="ma"><div class="matop">'
+    +'<button class="macircle" onclick="location.hash=\'#/c/'+c.id+'\'">'+I.back+'</button>'
+    +'</div><div class="mawrap">';
+  h+='<div class="maexhead"><h1>'+esc(ex.title)+'</h1><div class="meta">'+esc(ex.meta||"")+'</div></div>';
+  h+='<div class="maextimer"><div class="exclock" id="exClock">'+exFmt(mins*60)+'</div>'
+    +'<button class="mabtn primary" id="exStart">ابدأ الامتحان</button>'
+    +'<button class="mabtn ghost" id="exReset">تصفير الوقت</button>'
+    +'<div class="exhint">الوقت زي ورقة الامتحان ('+ar(Math.round(mins/60))+' ساعة) — بيقف لما تقف إنت.</div></div>';
+  h+='<div class="masec">ورقة الامتحان <span>'+ar(ex.pages.length)+' صفحة</span></div>';
+  h+='<div class="maexpages">';
+  ex.pages.forEach(function(u,i){
+    h+='<a class="maexpage" href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" alt="صفحة '+(i+1)+'" loading="lazy"><span>صفحة '+ar(i+1)+' — دوس تكبّرها</span></a>';
+  });
+  h+='</div>';
+  h+='<div class="masec">ورقة الحل <span>بتتحفظ لوحدها</span></div>';
+  h+='<div class="maexpad"><textarea id="exPad" placeholder="اكتب حلّك هنا — بيتحفظ على الجهاز ده تلقائي."></textarea><div class="expadnote">الحل بيتحفظ على المتصفح ده بس. لو حلّيت على ورق، سيب الخانة دي فاضية واستخدم المؤقت.</div></div>';
+  if(ex.ans&&ex.ans.length){
+    h+='<div class="masec">الإجابة النموذجية <span>'+ar(ex.ans.length)+' صفحة</span></div>';
+    h+='<div class="maexansbox"><button class="mabtn ghost" id="exAns">اعرض الإجابة</button>'
+      +(ex.ansNote?'<div class="exhint">'+esc(ex.ansNote)+'</div>':'')
+      +'<div class="maexpages" id="exAnsWrap" hidden>';
+    ex.ans.forEach(function(u,i){
+      h+='<a class="maexpage" href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" alt="إجابة '+(i+1)+'" loading="lazy"><span>صفحة '+ar(i+1)+'</span></a>';
+    });
+    h+='</div></div>';
+  }else{
+    h+='<div class="maexnote">مفيش إجابة نموذجية للسنة دي في فولدر الدرايف — فيه ورقة الامتحان بس.</div>';
+  }
+  h+='<div class="maexdrive"><a class="mabtn ghost" href="https://drive.google.com/drive/folders/'+esc(ex.drive||"")+'" target="_blank" rel="noopener">الملف الأصلي في درايف</a></div>';
+  h+='</div></div>';
+  app.innerHTML=h;
+
+  // answer pad
+  var pad=document.getElementById("exPad");
+  try{pad.value=localStorage.getItem(padKey)||""}catch(e){}
+  pad.addEventListener("input",function(){try{localStorage.setItem(padKey,pad.value)}catch(e){}});
+
+  // answers toggle
+  var ab=document.getElementById("exAns"),aw=document.getElementById("exAnsWrap");
+  if(ab)ab.onclick=function(){var hid=aw.hasAttribute("hidden");if(hid)aw.removeAttribute("hidden");else aw.setAttribute("hidden","");ab.textContent=hid?"اخفي الإجابة":"اعرض الإجابة"};
+
+  // timer
+  var clk=document.getElementById("exClock"),sb=document.getElementById("exStart"),rb=document.getElementById("exReset");
+  var left=mins*60, endAt=0, tick=null;
+  function paint(){clk.textContent=exFmt(left);clk.classList.toggle("warn",left<=300)}
+  try{
+    var st=JSON.parse(localStorage.getItem(tKey)||"null");
+    if(st&&st.endAt){endAt=st.endAt;left=Math.max(0,Math.round((endAt-Date.now())/1000))}
+  }catch(e){}
+  paint();
+  function save(){try{localStorage.setItem(tKey,JSON.stringify({endAt:endAt}))}catch(e){}}
+  function start(){
+    if(tick)return;
+    if(!endAt)endAt=Date.now()+left*1000;
+    save();
+    sb.textContent="وقف";
+    tick=setInterval(function(){
+      left=Math.max(0,Math.round((endAt-Date.now())/1000));
+      paint();
+      if(left<=0){clearInterval(tick);tick=null;sb.textContent="خلص الوقت";endAt=0;save()}
+    },1000);
+  }
+  function stop(){if(tick){clearInterval(tick);tick=null}sb.textContent="كمّل";}
+  sb.onclick=function(){ if(tick)stop(); else start(); };
+  rb.onclick=function(){ stop(); left=mins*60; endAt=0; save(); paint(); sb.textContent="ابدأ الامتحان"; };
+  if(endAt&&left>0)start();
+  wire();
 }
 
 /* ---------- lecture page ---------- */
@@ -824,5 +932,5 @@ function favPage(){
 }
 
 /* ---------- expose ---------- */
-window.MA={coursesPage:coursesPage,coursePage:coursePage,lecturePage:lecturePage,favPage:favPage,maPart:maPart};
+window.MA={coursesPage:coursesPage,coursePage:coursePage,lecturePage:lecturePage,favPage:favPage,maPart:maPart,examPage:examPage};
 })();
