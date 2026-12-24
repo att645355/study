@@ -511,3 +511,41 @@ body.ma-mode .mlaw .mlf,.malight .mlaw .mlf{background:#f4f8ea;border-color:#dfe
 .maslotcta:hover{background:rgba(71,116,0,.13)}
 .maslotcta:active{transform:scale(.97)}
 .maslotcta svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+
+/* ---------- exam questions (text + auto grading) ---------- */
+.exq{background:#fff;border:1px solid #e6e9e0;border-radius:18px;padding:16px 18px;margin:14px 4px 0}
+.exqhead{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #eef1e8;padding-bottom:10px;margin-bottom:12px}
+.exqno{font-size:15px;font-weight:900;color:#16210a}
+.exqmarks{font-size:11.5px;font-weight:800;color:#477400;background:rgba(71,116,0,.10);border:1px solid rgba(71,116,0,.22);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.exqen{font-size:13.5px;font-weight:800;color:#16210a;line-height:1.8;direction:ltr;text-align:left}
+.exqar{font-size:12.5px;color:#5f6659;line-height:1.9;margin-top:4px}
+.exfig{font-size:12.5px;color:#3c4432;line-height:1.95;background:#f6f8f1;border:1px dashed #d9dfcd;border-radius:12px;padding:10px 12px;margin-top:10px}
+.exitem{display:flex;gap:8px;padding:12px 0;border-top:1px solid #f2f4ec}
+.exitem.okq{background:rgba(46,125,50,.05);border-radius:12px;padding-right:8px;padding-left:8px}
+.exitem.badq{background:rgba(192,57,43,.045);border-radius:12px;padding-right:8px;padding-left:8px}
+.exk{font-size:13px;font-weight:900;color:#477400;min-width:22px}
+.exibody{flex:1;min-width:0}
+.exien{font-size:12.5px;font-weight:700;color:#16210a;line-height:1.8;direction:ltr;text-align:left}
+.exiar{font-size:12px;color:#5f6659;line-height:1.85;margin-top:3px}
+.exfields{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.exf{display:flex;align-items:center;gap:6px;background:#f8faf4;border:1px solid #e4e8dc;border-radius:12px;padding:6px 10px}
+.exf span{font-size:11.5px;font-weight:800;color:#3c4432;white-space:nowrap}
+.exin{width:86px;border:1px solid #dfe4d5;border-radius:9px;padding:6px 8px;font-family:inherit;font-size:13px;background:#fff;color:#14170f;text-align:center}
+select.exin{width:66px}
+.exin:focus{outline:none;border-color:#8db546}
+.exmark{font-style:normal;font-size:13px;font-weight:900;min-width:14px}
+.exmark.ok{color:#2e7d32}
+.exmark.bad{color:#c0392b}
+.exessay{margin-top:10px}
+.exarea{width:100%;min-height:130px;border:1px solid #e6e9e0;border-radius:14px;padding:12px;font-family:inherit;font-size:13.5px;line-height:1.9;resize:vertical;background:#fff;color:#14170f}
+.exarea:focus{outline:none;border-color:#8db546}
+.exmodel{font-size:12.5px;line-height:2;color:#2b3320;background:#f2f7e8;border:1px solid #dce8c6;border-radius:12px;padding:12px 14px;margin-top:10px}
+.exqacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.exgradebar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 4px 0}
+.exres{margin:16px 4px 0;background:#fff;border:1px solid #e6e9e0;border-radius:18px;padding:16px 18px}
+.exreshead{font-size:16px;font-weight:900;color:#16210a}
+.exreshead b{color:#477400;font-size:19px}
+.exresdeg{font-size:13px;font-weight:800;color:#16210a;margin-top:10px}
+.exresdeg span{display:block;font-size:11px;font-weight:600;color:#5f6659;margin-top:5px;line-height:1.75}
+.exreslist{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.exresrow{font-size:12.5px;color:#3c4432;display:flex;justify-content:space-between;gap:10px;border-top:1px solid #f2f4ec;padding-top:6px}

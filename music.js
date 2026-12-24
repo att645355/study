@@ -19,7 +19,69 @@ var DATA={
       exams:[
         {y:"2025",title:"فاينل ٢٠٢٥",meta:"يناير ٢٠٢٥ · الفصل الأول · الزمن ساعتين · الدرجة ٦٠",mins:120,drive:"1-eajntkmJifZhgnBfO3axliBV2sVbEqf",topics:["مكافئ المقاومات", "قدرة", "نجمة-دلتا", "عُقد", "ميش", "ثيفينين", "ملفات ومكثفات", "أوب أمب", "DAC", "ذاكرة"],nq:4,pages:["media/semi/exams/2025-p1.jpg","media/semi/exams/2025-p2.jpg"]},
         {y:"2022",title:"فاينل ٢٠٢٢",meta:"يناير ٢٠٢٢ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"12H5RdtMrpVcaBGe0esImbsWt9cD6ztUA",topics:["ثيفينين", "أوب أمب", "DAC", "ترانزستور", "SRAM"],nq:4,pages:["media/semi/exams/2022-p1.jpg","media/semi/exams/2022-p2.jpg"]},
-        {y:"2021",title:"فاينل ٢٠٢١",meta:"يناير ٢٠٢١ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"1JlwZsZW4yVdAIFSMwNMA9wGvop0OHnS-",solve:{lec:8,part:9},topics:["تراكب", "ثيفينين ونورتون", "أوب أمب", "DAC", "CMOS", "ذاكرة"],nq:4,pages:["media/semi/exams/2021-p1.jpg","media/semi/exams/2021-p2.jpg"],ans:["media/semi/exams/2021-ans1.jpg","media/semi/exams/2021-ans2.jpg","media/semi/exams/2021-ans3.jpg","media/semi/exams/2021-ans4.jpg","media/semi/exams/2021-ans5.jpg","media/semi/exams/2021-ans6.jpg","media/semi/exams/2021-ans7.jpg","media/semi/exams/2021-ans8.jpg"],ansNote:"الإجابة دي من ملف «Final answer 2021» اللي في فولدر الدرايف."},
+        {y:"2021",title:"فاينل ٢٠٢١",meta:"يناير ٢٠٢١ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,full:60,drive:"1JlwZsZW4yVdAIFSMwNMA9wGvop0OHnS-",solve:{lec:8,part:9},topics:["تراكب", "ثيفينين ونورتون", "أوب أمب", "DAC", "CMOS", "ذاكرة"],nq:4,
+         qs:[
+          {no:1,marks:15,en:"Compute the power absorbed or supplied by each component of the circuit in Fig.?",ar:"احسب القدرة الممتصة أو المقدَّمة لكل عنصر في الدايرة.",
+           fig:"مصدر تيار 9A في الفرع العلوي وجنبه عنصر P2 وعليه 2V · على الشمال مصدر جهد 5V في التوالي مع P1 · في النص فرع نازل فيه 4A وعنصر P3 ومصدر تابع 0.6I · على اليمين عنصر P4 وعليه 3V (الموجب فوق) ومصدر تيار 5A · والتيار I = 5A.",
+           items:[
+            {k:"a",type:"num",en:"P1 , P2 , P3 , P4",ar:"القدرة لكل عنصر بالواط وبالإشارة (سالب = العنصر بيقدّم قدرة).",
+             fields:[{l:"P1 (W)",a:-45,tol:0.6},{l:"P2 (W)",a:18,tol:0.6},{l:"P3 (W)",a:12,tol:0.6},{l:"P4 (W)",a:15,tol:0.6}],
+             model:"P1 = -V·I = -5 × 9 = <b>-45 W</b> (بيقدّم) · P2 = 2 × 9 = <b>18 W</b> · P3 = 4 × (0.6I) = 4 × (0.6 × 5) = 4 × 3 = <b>12 W</b> · P4 = 5 × 3 = <b>15 W</b>"},
+            {k:"b",type:"num",en:"By combining the resistors in Fig, find Req",ar:"بتبسيط المقاومات (توالي/توازي) احسب المقاومة المكافئة Req.",
+             fig:"Req على الطرفين الشمال · فوق: 4Ω ثم 3Ω ثم 4Ω · وعلى اليمين 5Ω · وفي النص أفرع رأسية 6Ω و 4Ω و 12Ω · وتحت 3Ω و 3Ω.",
+             fields:[{l:"Req (Ω)",a:10,tol:0.2}],
+             model:"4 + 5 + 3 = 12 Ω (توالي) ← 12 ∥ 4 = 3 Ω ← 3 + 3 = 6 Ω (توالي) ← 6 ∥ 6 = 3 Ω ← Req = 4 + 3 + 3 = <b>10 Ω</b>"},
+            {k:"c",type:"num",en:"Transform the wye network in Fig. to a delta network.",ar:"حوّل شبكة النجمة (Y) لشبكة دلتا (Δ).",
+             fig:"نجمة: R1 = 40Ω بين a والعقدة الوسطى · R2 = 40Ω بين العقدة الوسطى و b · R3 = 40Ω بين العقدة الوسطى و c.",
+             fields:[{l:"RΔ (Ω)",a:120,tol:0.5}],
+             model:"بما إن R1 = R2 = R3 = 40 Ω: RΔ = 3Ry = 3 × 40 = <b>120 Ω</b>"}
+           ]},
+          {no:2,marks:15,en:"",ar:"",
+           items:[
+            {k:"a",type:"num",en:"Use mesh analysis to calculate the mesh currents i1 and i2 of the circuit of Fig.",ar:"بتحليل الميش احسب تيارات الميش i1 و i2.",
+             fig:"مصدر 45V على الشمال · 2Ω فوق شمال · 12Ω فرع رأسي في النص · 9Ω فوق يمين · مصدر 30V على اليمين · 4Ω تحت شمال · 3Ω تحت يمين · i1 في اللوب الشمال و i2 في اللوب اليمين.",
+             fields:[{l:"i1 (A)",a:2.5,tol:0.05},{l:"i2 (A)",a:0,tol:0.05}],
+             model:"KVL للوب 1: -45 + 2i1 + 12(i1 - i2) + 4i1 = 0 ← 18i1 - 12i2 = 45<br>KVL للوب 2: 12(i2 - i1) + 9i2 + 30 + 3i2 = 0 ← -12i1 + 24i2 = -30<br>بالحل: i1 = 5/2 = <b>2.5 A</b> و i2 = <b>0 A</b>"},
+            {k:"b",type:"num",en:"Calculate the node voltages in the circuit",ar:"احسب جهود العُقد.",
+             fig:"مصدر تيار 5A فوق · 4Ω أفقي بين العقدة (1) والعقدة (2) · 2Ω فرع رأسي شمال · 6Ω فرع رأسي يمين · مصدر 10A على اليمين · والأرضي تحت · I1 = 5A و I4 = 10A.",
+             fields:[{l:"v1 (V)",a:13.33,tol:0.15},{l:"v2 (V)",a:20,tol:0.15}],
+             model:"من العقدة (1): 3v1 - v2 = 20 · ومن العقدة (2): -3v1 + 5v2 = 60<br>بالحل: v2 = <b>20 V</b> و v1 = 40/3 = <b>13.33 V</b><br>وبكده التيارات: I2 = -1.668 A · I3 = 6.665 A · I5 = 3.33 A"},
+            {k:"c",type:"num",en:"Using superposition, find V in the circuit of Fig.",ar:"بالتراكب (superposition) احسب V.",
+             fig:"مصدر 6V على الشمال · 8Ω فوق · 4Ω فرع رأسي في النص وعليه V (الموجب فوق) · مصدر تيار 3A على اليمين.",
+             fields:[{l:"V (V)",a:10,tol:0.2}],
+             model:"مصدر 6V لوحده: I1 = 6/12 = 0.5 A ← V1 = 0.5 × 4 = 2 V<br>مصدر 3A لوحده (مقسم تيار): I2 = 3 × 8/12 = 2 A ← V2 = 2 × 4 = 8 V<br>V = V1 + V2 = 2 + 8 = <b>10 V</b>"}
+           ]},
+          {no:3,marks:15,en:"",ar:"",
+           items:[
+            {k:"a",type:"num",en:"Refer to circuit in the following Fig. find: 1. The Thevenin resistance at terminals a and b (RTh) · 2. The Thevenin voltage at terminals a and b (VTh) · 3. The Norton current at terminals a and b (Isc) · 4. Maximum power transfer in the circuit (Pmax)",
+             ar:"احسب RTh و VTh وتيار نورتون Isc وأقصى قدرة بتنتقل للحمل.",
+             fig:"10Ω على الشمال · مصدر تيار 4A في النص (لتحت) · 10Ω على اليمين · 10Ω أفقي فوق · والطرفين a و b على اليمين.",
+             fields:[{l:"RTh (Ω)",a:15,tol:0.2},{l:"VTh (V)",a:20,tol:0.2},{l:"Isc (A)",a:1.33,tol:0.05},{l:"Pmax (W)",a:6.66,tol:0.1}],
+             model:"RTh = 10/2 + 10 = 5 + 10 = <b>15 Ω</b><br>VTh = 2 × 10 = <b>20 V</b><br>I = 4 × 10/15 = 2.67 A ← Isc = I/2 = <b>1.33 A</b><br>Pmax = VTh² / (4RL) = 400 / (4 × 15) = <b>6.66 W</b>"},
+            {k:"b",type:"num",en:"Obtain vo of the op amp circuit in Fig.",ar:"احسب vo لدائرة الأوب أمب.",
+             fig:"مكبّر عاكس: مصدر vi على المدخل عبر 10kΩ · مقاومة تغذية راجعة 25kΩ · والمدخل الموجب على الأرضي.",
+             fields:[{l:"vo ÷ vi",a:-2.5,tol:0.02}],
+             model:"دائرة عاكسة: vo = -(Rf/R1)·vi = -(25/10)·vi = <b>-2.5 vi</b>"},
+            {k:"c",type:"num",en:"In the circuit shown in Fig., find vo and io",ar:"احسب vo و io.",
+             fig:"مجمع إشارات: 2V عبر 5kΩ و 1V عبر 2.5kΩ على المدخل العاكس · التغذية الراجعة 10kΩ · وحمل 2kΩ على المخرج · و io التيار الخارج من المكبّر.",
+             fields:[{l:"vo (V)",a:-8,tol:0.15},{l:"io (mA)",a:-4.18,tol:0.05}],
+             model:"vo = -(Rf/R1)v1 - (Rf/R2)v2 = -(10/5)(2) - (10/2.5)(1) = -4 - 4 = <b>-8 V</b><br>io = vo/2k + vo/10k = -8/2000 - 8/10000 = <b>-4.18 mA</b>"}
+           ]},
+          {no:4,marks:15,en:"",ar:"",
+           items:[
+            {k:"a",type:"num",en:"A three-bit DAC is shown in Fig. Find |Vo| if [V1 V2 V3] = [1 1 0], and to get |Vo| = 1.75 V, what should be [V1 V2 V3]?",
+             ar:"احسب |Vo| لما البتات [1 1 0]، وكمان عشان |Vo| تبقى 1.75V تبقى البتات كام؟",
+             fig:"DAC بثلاث بتات: V1 عبر 10kΩ · V2 عبر 20kΩ · V3 عبر 40kΩ · والتغذية الراجعة Rf = 10kΩ.",
+             fields:[{l:"|Vo| عند [1 1 0] (V)",a:1.5,tol:0.05},{l:"V1",opts:["0","1"],a:"1"},{l:"V2",opts:["0","1"],a:"1"},{l:"V3",opts:["0","1"],a:"1"}],
+             model:"-Vo = (Rf/R1)V1 + (Rf/R2)V2 + (Rf/R3)V3 = V1 + ½V2 + ¼V3<br>[1 1 0]: Vo = -(1 + 0.5) = -1.5 V ← |Vo| = <b>1.5 V</b><br>[1 1 1]: Vo = -(1 + 0.5 + 0.25) = -1.75 V ← |Vo| = 1.75 V، يعني [V1 V2 V3] = <b>[1 1 1]</b>"},
+            {k:"b",type:"num",en:"For the circuit in the following Fig., what is V'o when Vin = 5 V?",ar:"كام V'o لما Vin = 5V؟",
+             fig:"عاكس CMOS: ترانزستور pMOS فوق ومصدره على Vcc = 5V · nMOS تحت ومصدره على الأرضي · Vin على الجيت المشترك · V'o من الدريل.",
+             fields:[{l:"V'o (V)",a:0,tol:0.1}],
+             model:"لما Vin = Vcc = 5 V: الـ nMOS بيشتغل والـ pMOS بيقفل، فالمخرج بيتوصل بالأرضي ← V'o = <b>0 V</b>"},
+            {k:"c",type:"essay",en:"Draw simple one dynamic RAM cell and list characteristics of it.",ar:"ارسم خلية ذاكرة ديناميكية بسيطة واذكر خصائصها.",
+             model:"<b>الرسم:</b> ترانزستور واحد (nMOS) + مكثف تخزين. Address line على جيت الترانزستور، Bit line على الدريل، والمكثف بين السورس والأرضي.<br><b>الخصائص:</b> بناء أبسط · حجم أصغر لكل بت · أرخص · محتاجة دايرة تحديث (refresh circuits)."}
+           ]}
+         ]},
         {y:"2019",title:"فاينل ٢٠١٩",meta:"١/١/٢٠١٩ · الزمن ٣ ساعات",mins:180,drive:"1jmjNz4PkZ_L6bjYEuoKbPo4KGMQTrXo4",topics:["قدرة وأساسيات", "عُقد", "أوب أمب", "دايود وزينر", "ترانزستور", "JFET", "ذاكرة"],nq:5,pages:["media/semi/exams/2019-p1.jpg","media/semi/exams/2019-p2.jpg"]},
         {y:"m2019",title:"تخلفات ٢٠١٩",meta:"٢٥/١٢/٢٠١٩ · الزمن ٣ ساعات · الدرجة ٨٠",mins:180,drive:"1TUht5_Pp5N44IAwIYyF5HE6zoTPt91yC",topics:["قدرة", "عُقد", "مكافئ", "ميش", "أقصى قدرة", "أوب أمب", "ذاكرة", "JFET"],nq:6,pages:["media/semi/exams/m2019-p1.jpg","media/semi/exams/m2019-p2.jpg"]},
         {y:"2018",title:"فاينل ٢٠١٨",meta:"الفصل الأول ٢٠١٧/٢٠١٨ · الزمن ٣ ساعات",mins:180,drive:"1KvdQ9heOk4fW_IXqmeEQ8hSJVCScb_T3",solve:{lec:8,part:10},topics:["أساسيات أشباه", "MOSFET", "BJT", "دايود ومقوّم", "أوب أمب", "ثيفينين ونورتون وتراكب"],nq:6,pages:["media/semi/exams/2018-p1.jpg","media/semi/exams/2018-p2.jpg","media/semi/exams/2018-p3.jpg","media/semi/exams/2018-p4.jpg","media/semi/exams/2018-p5.jpg","media/semi/exams/2018-p6.jpg"],ans:["media/semi/exams/2018-ans1.jpg","media/semi/exams/2018-ans2.jpg","media/semi/exams/2018-ans3.jpg","media/semi/exams/2018-ans4.jpg","media/semi/exams/2018-ans5.jpg","media/semi/exams/2018-ans6.jpg","media/semi/exams/2018-ans7.jpg","media/semi/exams/2018-ans8.jpg"],ansNote:"الإجابات دي من فولدر «Final 2018 Ans» اللي في درايف."},
@@ -2715,7 +2777,7 @@ function examsIndexPage(cid){
     +'<button class="macircle" onclick="location.hash=\'#/c/'+c.id+'\'">'+I.back+'</button>'
     +'</div><div class="mawrap">';
   h+='<div class="maexhead"><h1>امتحانات سنين سابقة</h1><div class="meta">'+esc(c.name)+' · '+ar(E.length)+' امتحان فاينل حقيقي</div></div>';
-  h+='<div class="maexnote">كل امتحان هنا ورقة الامتحان الأصلية زي ما هي — تفتحها، تشغّل وقت زي الامتحان، وتحل في ورقة الحل اللي بتتحفظ لوحدها. الامتحانات من فولدر درايف بتاع الدفعة، والشباتر المكتوبة تحت كل امتحان هي اللي الورقة بتغطيها فعلاً.</div>';
+  h+='<div class="maexnote">كل امتحان هنا مكتوب سؤال سؤال زي الورقة الأصلية — بتحل جوه الموقع، والاختيار والإجابات الرقمية بيتصححوا لوحدهم، والمقالي بتكتب حلّك فيه وبيتحفظ، وفي الآخر بتطلعلك نتيجتك. الامتحانات من فولدر درايف بتاع الدفعة، والشباتر المكتوبة تحت كل امتحان هي اللي الورقة بتغطيها فعلاً.</div>';
   h+='<div class="maexgrid maexgrid2">';
   E.forEach(function(x){
     var tps=(x.topics||[]).map(function(t){return '<span class="maextopic">'+esc(t)+'</span>'}).join('');
@@ -2723,7 +2785,7 @@ function examsIndexPage(cid){
       +'<div class="maexrow"><b>'+esc(x.title)+'</b>'+(x.ans?'<span class="maexbadge">بالإجابة</span>':'')+'</div>'
       +'<small>'+esc(x.meta||"")+(x.nq?' · '+ar(x.nq)+' أسئلة':'')+'</small>'
       +'<div class="maextopics">'+tps+'</div>'
-      +'<span class="maexgo">افتح وحل '+I.play+'</span>'
+      +'<span class="maexgo">ادخل الامتحان '+I.play+'</span>'
       +'</div>';
   });
   h+='</div></div></div>';
@@ -2738,11 +2800,11 @@ function examsSection(c){
     h+='<div class="maexcard" onclick="location.hash=\'#/c/'+c.id+'/x/'+x.y+'\'">'
       +'<b>'+esc(x.title)+'</b>'
       +'<small>'+esc(x.meta||"")+'</small>'
-      +'<span class="maexgo">افتح وحل '+I.play+'</span>'
+      +'<span class="maexgo">ادخل الامتحان '+I.play+'</span>'
       +'</div>';
   });
   h+='</div>';
-  h+='<div class="maexnote">امتحانات فاينل حقيقية للفرقة الأولى (أشباه موصلات) من فولدر درايف بتاع الدفعة — بتفتح على الموقع بنفس ورقة الامتحان، ومعاك وقت زي الامتحان وورقة حل بتتحفظ.</div>';
+  h+='<div class="maexnote">امتحانات فاينل حقيقية للفرقة الأولى (أشباه موصلات) من فولدر درايف بتاع الدفعة — الأسئلة مكتوبة على الموقع زي الورقة، بتحلها جوه الصفحة والنتيجة بتطلعلك في الآخر.</div>';
   return h;
 }
 function exFmt(sec){
@@ -2757,74 +2819,159 @@ function examPage(cid,year){
   if(!ex){location.hash='#/c/'+c.id;return}
   document.body.classList.add("ma-mode");
   document.title=ex.title;
-  var mins=ex.mins||180, padKey="ma.exampad."+c.id+"."+ex.y, tKey="ma.examtime."+c.id+"."+ex.y;
+  var mins=ex.mins||180, aKey="ma.examans."+c.id+"."+ex.y, tKey="ma.examtime."+c.id+"."+ex.y;
+  var Q=ex.qs||[], full=ex.full||60;
   var h='<div class="ma"><div class="matop">'
     +'<button class="macircle" onclick="location.hash=\'#/c/'+c.id+'\'">'+I.back+'</button>'
     +'</div><div class="mawrap">';
   h+='<div class="maexhead"><h1>'+esc(ex.title)+'</h1><div class="meta">'+esc(ex.meta||"")+'</div></div>';
   h+='<div class="maextimer"><div class="exclock" id="exClock">'+exFmt(mins*60)+'</div>'
-    +'<button class="mabtn primary" id="exStart">ابدأ الامتحان</button>'
+    +'<button class="mabtn primary" id="exStart">ابدأ وقت الامتحان</button>'
     +'<button class="mabtn ghost" id="exReset">تصفير الوقت</button>'
-    +'<div class="exhint">الوقت زي ورقة الامتحان ('+ar(Math.round(mins/60))+' ساعة) — بيقف لما تقف إنت.</div></div>';
-  h+='<div class="masec">ورقة الامتحان <span>'+ar(ex.pages.length)+' صفحة</span></div>';
-  h+='<div class="maexpages">';
-  ex.pages.forEach(function(u,i){
-    h+='<a class="maexpage" href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" alt="صفحة '+(i+1)+'" loading="lazy"><span>صفحة '+ar(i+1)+' — دوس تكبّرها</span></a>';
-  });
-  h+='</div>';
-  h+='<div class="masec">ورقة الحل <span>بتتحفظ لوحدها</span></div>';
-  h+='<div class="maexpad"><textarea id="exPad" placeholder="اكتب حلّك هنا — بيتحفظ على الجهاز ده تلقائي."></textarea><div class="expadnote">الحل بيتحفظ على المتصفح ده بس. لو حلّيت على ورق، سيب الخانة دي فاضية واستخدم المؤقت.</div></div>';
-  if(ex.ans&&ex.ans.length){
-    h+='<div class="masec">الإجابة النموذجية <span>'+ar(ex.ans.length)+' صفحة</span></div>';
-    h+='<div class="maexansbox"><button class="mabtn ghost" id="exAns">اعرض الإجابة</button>'
-      +(ex.ansNote?'<div class="exhint">'+esc(ex.ansNote)+'</div>':'')
-      +'<div class="maexpages" id="exAnsWrap" hidden>';
-    ex.ans.forEach(function(u,i){
-      h+='<a class="maexpage" href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" alt="إجابة '+(i+1)+'" loading="lazy"><span>صفحة '+ar(i+1)+'</span></a>';
-    });
-    h+='</div></div>';
+    +'<div class="exhint">وقت الورقة '+ar(Math.round(mins/60))+' ساعة. الوقت بيشتغل وبيقف بإيدك.</div></div>';
+  if(!Q.length){
+    h+='<div class="maexnote">أسئلة السنة دي لسه بتتكتب على الموقع — قريب إن شاء الله. لحد ساعتها تقدر تشوف ورقة الامتحان من فولدر درايف تحت.</div>';
   }else{
-    h+='<div class="maexnote">مفيش إجابة نموذجية للسنة دي في فولدر الدرايف — فيه ورقة الامتحان بس.</div>';
+    h+='<div class="maexnote">الأسئلة مكتوبة هنا زي الورقة الأصلية بالترتيب والترقيم. حلّ جوه الموقع: الإجابات الرقمية والاختيار بيتصححوا لوحدهم، والمقالي بتكتب حلّك فيه وبيتحفظ، وفي الآخر دوس «صحّح» وهتطلعلك النتيجة.</div>';
+    Q.forEach(function(q){
+      h+='<div class="exq" id="exq'+q.no+'">'
+        +'<div class="exqhead"><span class="exqno">سؤال '+ar(q.no)+'</span><span class="exqmarks">'+ar(q.marks)+' درجة</span></div>';
+      if(q.en)h+='<div class="exqen">'+esc(q.en)+'</div>';
+      if(q.ar)h+='<div class="exqar">'+esc(q.ar)+'</div>';
+      if(q.fig)h+='<div class="exfig"><b>الشكل:</b> '+esc(q.fig)+'</div>';
+      q.items.forEach(function(it){
+        var key=q.no+it.k;
+        h+='<div class="exitem" id="exi'+key+'"><div class="exk">'+esc(it.k)+')</div><div class="exibody">';
+        if(it.en)h+='<div class="exien">'+esc(it.en)+'</div>';
+        if(it.ar)h+='<div class="exiar">'+esc(it.ar)+'</div>';
+        if(it.type==="essay"){
+          h+='<div class="exessay"><textarea class="exarea" data-f="'+key+'" placeholder="اكتب حلك هنا — بيتحفظ على الجهاز ده تلقائي."></textarea></div>';
+        }else{
+          h+='<div class="exfields">';
+          it.fields.forEach(function(f,i){
+            var id=key+"_"+i;
+            h+='<label class="exf"><span>'+esc(f.l)+'</span>';
+            if(f.opts){
+              h+='<select class="exin" data-f="'+id+'"><option value="">—</option>';
+              f.opts.forEach(function(o){h+='<option value="'+esc(o)+'">'+esc(o)+'</option>'});
+              h+='</select>';
+            }else{
+              h+='<input class="exin" data-f="'+id+'" type="text" inputmode="decimal" autocomplete="off" placeholder="؟">';
+            }
+            h+='<i class="exmark" id="exm'+id+'"></i></label>';
+          });
+          h+='</div>';
+        }
+        if(it.model)h+='<div class="exmodel" id="exmod'+key+'" hidden>'+it.model+'</div>';
+        h+='</div></div>';
+      });
+      h+='<div class="exqacts"><button class="mabtn ghost exshow" data-q="'+q.no+'">الإجابة النموذجية للسؤال</button></div>';
+      h+='</div>';
+    });
+    h+='<div class="exgradebar"><button class="mabtn primary" id="exGrade">صحّح الامتحان وطلّع النتيجة</button>'
+      +'<button class="mabtn ghost" id="exClear">امسح إجاباتي</button></div>';
+    h+='<div class="exres" id="exRes" hidden></div>';
   }
   if(ex.solve)h+='<div class="maexdrive"><button class="mabtn primary" onclick="location.hash=\'#/c/'+c.id+'/'+ex.solve.lec+'?part='+ex.solve.part+'\'">شوف حل الورقة دي على ليلة الامتحان</button></div>';
-  h+='<div class="maexdrive"><a class="mabtn ghost" href="https://drive.google.com/drive/folders/'+esc(ex.drive||"")+'" target="_blank" rel="noopener">الملف الأصلي في درايف</a></div>';
+  h+='<div class="maexdrive"><a class="mabtn ghost" href="https://drive.google.com/drive/folders/'+esc(ex.drive||"")+'" target="_blank" rel="noopener">الورقة الأصلية في درايف</a></div>';
   h+='</div></div>';
   app.innerHTML=h;
 
-  // answer pad
-  var pad=document.getElementById("exPad");
-  try{pad.value=localStorage.getItem(padKey)||""}catch(e){}
-  pad.addEventListener("input",function(){try{localStorage.setItem(padKey,pad.value)}catch(e){}});
-
-  // answers toggle
-  var ab=document.getElementById("exAns"),aw=document.getElementById("exAnsWrap");
-  if(ab)ab.onclick=function(){var hid=aw.hasAttribute("hidden");if(hid)aw.removeAttribute("hidden");else aw.setAttribute("hidden","");ab.textContent=hid?"اخفي الإجابة":"اعرض الإجابة"};
-
-  // timer
+  // ---------- timer ----------
   var clk=document.getElementById("exClock"),sb=document.getElementById("exStart"),rb=document.getElementById("exReset");
   var left=mins*60, endAt=0, tick=null;
   function paint(){clk.textContent=exFmt(left);clk.classList.toggle("warn",left<=300)}
-  try{
-    var st=JSON.parse(localStorage.getItem(tKey)||"null");
-    if(st&&st.endAt){endAt=st.endAt;left=Math.max(0,Math.round((endAt-Date.now())/1000))}
-  }catch(e){}
+  try{var st=JSON.parse(localStorage.getItem(tKey)||"null");if(st&&st.endAt){endAt=st.endAt;left=Math.max(0,Math.round((endAt-Date.now())/1000))}}catch(e){}
   paint();
-  function save(){try{localStorage.setItem(tKey,JSON.stringify({endAt:endAt}))}catch(e){}}
+  function saveT(){try{localStorage.setItem(tKey,JSON.stringify({endAt:endAt}))}catch(e){}}
   function start(){
     if(tick)return;
     if(!endAt)endAt=Date.now()+left*1000;
-    save();
-    sb.textContent="وقف";
+    saveT(); sb.textContent="وقف";
     tick=setInterval(function(){
       left=Math.max(0,Math.round((endAt-Date.now())/1000));
       paint();
-      if(left<=0){clearInterval(tick);tick=null;sb.textContent="خلص الوقت";endAt=0;save()}
+      if(left<=0){clearInterval(tick);tick=null;sb.textContent="خلص الوقت";endAt=0;saveT()}
     },1000);
   }
   function stop(){if(tick){clearInterval(tick);tick=null}sb.textContent="كمّل";}
-  sb.onclick=function(){ if(tick)stop(); else start(); };
-  rb.onclick=function(){ stop(); left=mins*60; endAt=0; save(); paint(); sb.textContent="ابدأ الامتحان"; };
+  sb.onclick=function(){if(tick)stop();else start()};
+  rb.onclick=function(){stop();left=mins*60;endAt=0;saveT();paint();sb.textContent="ابدأ وقت الامتحان"};
   if(endAt&&left>0)start();
+
+  // ---------- answers ----------
+  var store={};
+  try{store=JSON.parse(localStorage.getItem(aKey)||"{}")||{}}catch(e){store={}}
+  function persist(){try{localStorage.setItem(aKey,JSON.stringify(store))}catch(e){}}
+  function toNum(v){
+    if(v===undefined||v===null)return NaN;
+    v=String(v).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[^\d.\-+eE]/g,"");
+    if(!v)return NaN;
+    var x=parseFloat(v);
+    return isFinite(x)?x:NaN;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-f]"),function(el){
+    var k=el.getAttribute("data-f");
+    if(store[k]!==undefined)el.value=store[k];
+    el.addEventListener("input",function(){store[k]=el.value;persist()});
+    el.addEventListener("change",function(){store[k]=el.value;persist()});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".exshow"),function(b){
+    b.onclick=function(){
+      var qn=b.getAttribute("data-q"),box=document.getElementById("exq"+qn);
+      var m=box.querySelectorAll(".exmodel"),any=false;
+      Array.prototype.forEach.call(m,function(x){if(x.hasAttribute("hidden")){x.removeAttribute("hidden");any=true}else x.setAttribute("hidden","")});
+      b.textContent=any?"اخفي الإجابة النموذجية":"الإجابة النموذجية للسؤال";
+    };
+  });
+  var clr=document.getElementById("exClear");
+  if(clr)clr.onclick=function(){
+    if(!confirm("تمسح كل إجاباتك في الامتحان ده؟"))return;
+    store={};persist();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-f]"),function(el){el.value=""});
+    Array.prototype.forEach.call(document.querySelectorAll(".exmark"),function(el){el.textContent="";el.className="exmark"});
+    Array.prototype.forEach.call(document.querySelectorAll(".exitem"),function(el){el.classList.remove("okq","badq")});
+    var r=document.getElementById("exRes");if(r){r.hidden=true;r.innerHTML=""}
+  };
+  var gb=document.getElementById("exGrade");
+  if(gb)gb.onclick=function(){
+    var totF=0,okF=0,rows="",deg=0;
+    Q.forEach(function(q){
+      var qf=0,qo=0,essay=0,essayDone=0;
+      q.items.forEach(function(it){
+        var key=q.no+it.k;
+        if(it.type==="essay"){
+          essay++;
+          if(String(store[key]||"").trim().length>3)essayDone++;
+          return;
+        }
+        var all=true;
+        it.fields.forEach(function(f,i){
+          var id=key+"_"+i, v=store[id], ok, mk=document.getElementById("exm"+id);
+          if(f.opts)ok=String(v||"")===String(f.a);
+          else{var x=toNum(v);ok=isFinite(x)&&Math.abs(x-f.a)<=(f.tol||0.01)}
+          qf++;totF++;
+          if(ok){qo++;okF++}
+          else all=false;
+          if(mk){mk.textContent=ok?"✓":"✗";mk.className="exmark "+(ok?"ok":"bad")}
+        });
+        var itEl=document.getElementById("exi"+key);
+        if(itEl){itEl.classList.toggle("okq",all);itEl.classList.toggle("badq",!all)}
+      });
+      var qdeg=qf?q.marks*qo/qf:0;
+      deg+=qdeg;
+      rows+='<div class="exresrow"><span>سؤال '+ar(q.no)+(essay?' · مقالي '+ar(essayDone)+' من '+ar(essay)+' مكتوب':'')+'</span>'
+        +'<span>'+ar(qo)+' من '+ar(qf)+' صح · '+ar(Math.round(qdeg*10)/10)+' من '+ar(q.marks)+'</span></div>';
+    });
+    var pct=totF?Math.round(okF/totF*100):0;
+    var r=document.getElementById("exRes");
+    r.innerHTML='<div class="exreshead">نتيجتك: <b>'+ar(okF)+'</b> من <b>'+ar(totF)+'</b> إجابة صح · '+ar(pct)+'%</div>'
+      +'<div class="exresdeg">الدرجة التقديرية: '+ar(Math.round(deg*10)/10)+' من '+ar(full)
+      +'<span>الدرجة دي تقديرية لأن ورقة الامتحان مش كاتب فيها درجات كل جزء، فالتوزيع هنا بالتساوي على أجزاء كل سؤال. الأسئلة المقالية مش بتتصحح لوحدها — بتتحسب مكتوبة بس.</span></div>'
+      +'<div class="exreslist">'+rows+'</div>';
+    r.hidden=false;
+    r.scrollIntoView({behavior:"smooth",block:"start"});
+  };
   wire();
 }
 
