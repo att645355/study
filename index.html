@@ -2850,17 +2850,23 @@ Promise.resolve().then(function(){
 
 /* ===== 2026-12-24: المسجات — شات واتساب جوه المنصة + شارة غير المقروء ===== */
 var MSG_SB="https://cepuoxvduosvwlxglszs.supabase.co", MSG_KEY="sb_publishable_bTlwmSEmzZCZ6cQCPV9rUg_L5WmjdX8", MSG_URL="https://att645355.github.io/chat/";
-var MSG_N=0;
+var MSG_N=0,_msgPaintQ=false;
 function msgBdgPaint(){
   var els=document.querySelectorAll('.bdg[data-b="msgs"]');
+  var want=MSG_N>0?(MSG_N>99?"99+":String(MSG_N)):"";
+  var disp=MSG_N>0?"flex":"none";
   for(var i=0;i<els.length;i++){
     var b=els[i];
-    if(MSG_N>0){b.textContent=MSG_N>99?"99+":String(MSG_N);b.style.display="flex";b.style.visibility="visible";b.style.opacity="1"}
-    else{b.textContent="";b.style.display="none"}
+    if(b.textContent!==want)b.textContent=want;
+    if(b.style.display!==disp)b.style.display=disp;
   }
 }
+function msgBdgSchedule(){
+  if(_msgPaintQ)return;_msgPaintQ=true;
+  requestAnimationFrame(function(){_msgPaintQ=false;msgBdgPaint()});
+}
 try{
-  var _mo=new MutationObserver(function(){msgBdgPaint()});
+  var _mo=new MutationObserver(function(){msgBdgSchedule()});
   _mo.observe(document.documentElement,{childList:true,subtree:true});
 }catch(e){}
 function msgsOpen(){
