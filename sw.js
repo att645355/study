@@ -1,4 +1,4 @@
-var V='v386';
+var V='v387';
 self.addEventListener('notificationclick',function(e){
   e.notification.close();
   var u=(e.notification.data&&e.notification.data.url)||'./';
@@ -20,6 +20,12 @@ self.addEventListener('fetch',function(e){
   var isCore=/\/(data\.js|index\.html|ver\.txt|plan\.json|astro\.js)$/.test(url.pathname);
   if(!isDoc&&!isCore)return;
   e.respondWith((async function(){
+    var c0=await caches.open(V);
+    var cached=await c0.match(req);
+    if(isDoc&&cached){
+      fetch(req,{cache:'no-store'}).then(function(f){c0.put(req,f.clone())}).catch(function(){});
+      return cached;
+    }
     try{
       var fresh=await fetch(req,{cache:'no-store'});
       var c=await caches.open(V);
