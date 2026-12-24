@@ -1813,61 +1813,11 @@ content:{"sharh": [{"h": "المحاضرة دي عن إيه"}, {"note": "الم�
         {
           "n": 8,
           "t": "ليلة الامتحان · مراجعة المنهج كله",
+          "groups": [{"t": "المراجعة", "at": 0}, {"t": "حل الأوراق", "at": 8}],
           "d": "١٠ أجزاء: من الأساسيات لشابتر شابتر، وآخر جزءين حل ورقة ٢٠٢١ وورقة ٢٠١٨",
           "dur": "97:27",
           "pages": 0,
-          "parts": [
-            {
-              "name": "الجزء ١ · الأساسيات من الصفر",
-              "dur": "15:32",
-              "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p01.mp4"
-            },
-            {
-              "name": "الجزء ٢ · شابتر ١ Basic Concepts",
-              "dur": "10:15",
-              "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p02.mp4"
-            },
-            {
-              "name": "الجزء ٣ · شابتر ٢ Basic Laws",
-              "dur": "9:41",
-              "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p03.mp4"
-            },
-            {
-              "name": "الجزء ٤ · شابتر ٣ Methods of Analysis",
-              "dur": "6:17",
-              "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p04.mp4"
-            },
-            {
-              "name": "الجزء ٥ · شابتر ٤ المكثف والملف",
-              "dur": "6:36",
-              "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p05.mp4"
-            },
-            {
-              "name": "الجزء ٦ · شابتر ٦ Circuit Theorems",
-              "dur": "7:13",
-              "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p06.mp4"
-            },
-            {
-              "name": "الجزء ٧ · شابتر ٧ المكبر العملي",
-              "dur": "6:55",
-              "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p07.mp4"
-            },
-            {
-              "name": "الجزء ٨ · شابتر ٨ + ٩ + الدايود",
-              "dur": "7:40",
-              "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p08.mp4"
-            },
-            {
-              "name": "الجزء ٩ · ورقة ٢٠٢١ محلولة",
-              "dur": "11:36",
-              "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p09.mp4"
-            },
-            {
-              "name": "الجزء ١٠ · ورقة ٢٠١٨ محلولة",
-              "dur": "15:42",
-              "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p10.mp4"
-            }
-          ],
+          "parts": [{"name": "الجزء ١ · الأساسيات من الصفر", "dur": "15:32", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p01.mp4"}, {"name": "الجزء ٢ · شابتر ١ Basic Concepts", "dur": "10:15", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p02.mp4"}, {"name": "الجزء ٣ · شابتر ٢ Basic Laws", "dur": "9:41", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p03.mp4"}, {"name": "الجزء ٤ · شابتر ٣ Methods of Analysis", "dur": "6:17", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p04.mp4"}, {"name": "الجزء ٥ · شابتر ٤ المكثف والملف", "dur": "6:36", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p05.mp4"}, {"name": "الجزء ٦ · شابتر ٦ Circuit Theorems", "dur": "7:13", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p06.mp4"}, {"name": "الجزء ٧ · شابتر ٧ المكبر العملي", "dur": "6:55", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p07.mp4"}, {"name": "الجزء ٨ · شابتر ٨ + ٩ + الدايود", "dur": "7:40", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p08.mp4"}, {"name": "ورقة ٢٠٢١ · س١", "dur": "2:36", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__x2021_q1.mp4"}, {"name": "ورقة ٢٠٢١ · س٢", "dur": "3:37", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__x2021_q2.mp4"}, {"name": "ورقة ٢٠٢١ · س٣", "dur": "2:46", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__x2021_q3.mp4"}, {"name": "ورقة ٢٠٢١ · س٤", "dur": "2:42", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__x2021_q4.mp4"}, {"name": "ورقة ٢٠٢١ محلولة (كاملة)", "dur": "11:36", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p09.mp4"}, {"name": "ورقة ٢٠١٨ محلولة (كاملة)", "dur": "15:42", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p10.mp4"}, {"name": "ورقة ٢٠١٨ · س١", "ph": 1}, {"name": "ورقة ٢٠١٨ · س٢", "ph": 1}, {"name": "ورقة ٢٠١٨ · س٣", "ph": 1}, {"name": "ورقة ٢٠١٨ · س٤", "ph": 1}, {"name": "ورقة ٢٠١٨ · س٥", "ph": 1}, {"name": "ورقة ٢٠١٨ · س٦", "ph": 1}, {"name": "ورقة ٢٠١٨ · س٧", "ph": 1}, {"name": "ورقة ٢٠١٨ · س٨", "ph": 1}],
           "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p01.mp4",
           "poster": "media/semi/l3-poster.jpg",
           "ready": true,
@@ -3048,7 +2998,7 @@ function lecturePage(cid,n){
   var mdir=c.dir||'media/semi';
   var vurl=l.video||(mdir+'/l'+l.n+'.mp4');
   if(l.video){
-    h+='<video id="maVid" playsinline preload="metadata"'+(l.poster?' poster="'+esc(l.poster)+'"':'')+' src="'+esc(l.video)+'">'
+    h+='<video id="maVid" playsinline preload="metadata" data-cid="'+esc(c.id)+'" data-ln="'+esc(l.n)+'"'+(l.poster?' poster="'+esc(l.poster)+'"':'')+' src="'+esc(l.video)+'">'
       +(l.vtt?'<track kind="subtitles" src="'+esc(l.vtt)+'" srclang="ar" label="عربي" default>':'')+'</video>'
       +'<div class="mvbar">'
         +'<button class="mvb" id="mvPlay" type="button" aria-label="تشغيل">'+I.play+'</button>'
@@ -3061,12 +3011,7 @@ function lecturePage(cid,n){
         +'<button class="mvb" id="mvFs" type="button" aria-label="ملء الشاشة">'+I.fs+'</button>'
       +'</div>'
       +'<div class="mvspeed" id="mvSpeedMenu" hidden></div>'
-      +((l.parts&&l.parts.length)?'<div class="maparts">'+l.parts.map(function(pp,i){
-          return pp.ph
-            ? '<button type="button" class="mapart ph" disabled><b>'+esc(pp.name)+'</b></button>'
-            : '<button type="button" class="mapart'+(i===0?' on':'')+'" onclick="MA.maPart(this,\''+pp.video+'\')">'
-            +'<b>'+esc(pp.name||('Part '+(i+1)))+'</b>'+(pp.dur?'<small>'+esc(pp.dur)+'</small>':'')+'</button>';
-        }).join('')+'</div>':'');
+      +((l.parts&&l.parts.length)?'<div class="maparts">'+partsRow(l)+'</div>':'');
   }else if(l.yt){
     h+='<button class="mavyt" id="maYt" type="button" data-yt="'+esc(l.yt)+'">'
       +'<span class="mavimg"><img src="https://i.ytimg.com/vi/'+esc(l.yt)+'/hqdefault.jpg" alt="" loading="lazy">'
@@ -3083,6 +3028,7 @@ function lecturePage(cid,n){
     +'<div class="malecacts">'
       +((l.examLinks&&l.examLinks.length)?l.examLinks.map(function(x){return '<button class="mabtn ghost" onclick="location.hash=\'#/c/'+c.id+'/x/'+x.y+'\'">'+esc(x.t)+'</button>'}).join(''):'')
       +(next?'<button class="mabtn ghost" onclick="location.hash=\'#/c/'+c.id+'/'+next.n+'\'">المحاضرة اللي بعدها</button>':'')
+      +(l.parts&&l.parts.length?'<button class="mabtn ghost" id="maFromStart" type="button">من الأول</button>':'')
       +'<button class="mabtn ghost'+(isFav({id:key(c,l)})?' on':'')+'" data-favlec="'+key(c,l)+'" id="maFavBtn">'+I.heart+'<span>مفضلة</span></button>'
     +'</div>'
     +'<div class="matabs" id="maTabs">'+TABS.map(function(t,i){return '<button class="matab'+(i===startTab?' on':'')+'" data-tab="'+i+'">'+t+'</button>'}).join('')+'</div>'
@@ -3104,7 +3050,16 @@ function lecturePage(cid,n){
   showTab(startTab);
   wire();
   wireVideo();
-  if(startPart>0){var pbs=document.querySelectorAll(".maparts .mapart:not(.ph)");if(pbs[startPart-1])pbs[startPart-1].click()}
+  var fsb=document.getElementById("maFromStart");
+  if(fsb)fsb.onclick=function(){
+    var v=document.getElementById("maVid");if(!v)return;
+    try{localStorage.removeItem("ma.pos."+((v.getAttribute("src")||"").split("?")[0]))}catch(e){}
+    try{v.currentTime=0}catch(e){}
+    v.play().catch(function(){});
+  };
+  var wantPart=startPart;
+  if(!wantPart){try{wantPart=+localStorage.getItem("ma.last.part."+c.id+"."+l.n)||0}catch(e){}}
+  if(wantPart>0){var pbs=document.querySelectorAll(".maparts .mapart:not(.ph)");if(pbs[wantPart-1])pbs[wantPart-1].click()}
 
   /* يوتيوب: بيشتغل جوه الصفحة بنفس المشغل */
   var ytBtn=document.getElementById("maYt");
@@ -3139,9 +3094,25 @@ function lecturePage(cid,n){
 function fmtT(t){t=Math.max(0,Math.floor(t||0));var m=Math.floor(t/60),sec=t%60,hh=Math.floor(m/60);
   if(hh)return hh+':'+('0'+(m%60)).slice(-2)+':'+('0'+sec).slice(-2);
   return m+':'+('0'+sec).slice(-2)}
-function maPart(btn,url){
+
+function partsRow(l){
+  var out='', g=l.groups||[];
+  l.parts.forEach(function(pp,i){
+    for(var k=0;k<g.length;k++){if(g[k].at===i)out+='<div class="mapartgrp">'+esc(g[k].t)+'</div>'}
+    if(pp.ph){out+='<button type="button" class="mapart ph" disabled><b>'+esc(pp.name)+'</b><small>لسه</small></button>';return}
+    out+='<button type="button" class="mapart'+(i===0?' on':'')+'" data-part="'+(i+1)+'" onclick="MA.maPart(this,\''+pp.video+'\','+(i+1)+')">'
+      +'<b>'+esc(pp.name||('Part '+(i+1)))+'</b>'+(pp.dur?'<small>'+esc(pp.dur)+'</small>':'')+'</button>';
+  });
+  return out;
+}
+function maPart(btn,url,idx){
   var v=document.getElementById("maVid");if(!v||!url)return;
   v.src=url;v.load();
+  try{
+    var cid=v.getAttribute("data-cid")||"",ln=v.getAttribute("data-ln")||"";
+    if(cid&&ln)localStorage.setItem("ma.last.part."+cid+"."+ln,String(idx||1));
+    localStorage.setItem("ma.last",JSON.stringify({cid:cid,ln:ln,part:idx||1,at:Date.now()}));
+  }catch(e){}
   var c=document.getElementById("mvCur");if(c)c.textContent="0:00";
   var d=document.getElementById("mvDur");if(d)d.textContent="--:--";
   document.querySelectorAll(".mapart").forEach(function(b){b.classList.toggle("on",b===btn)});
