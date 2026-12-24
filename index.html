@@ -2888,9 +2888,14 @@ function msgsClose(){
   var f=document.getElementById("msgFrame");if(f)f.setAttribute("src","about:blank");
   document.body.style.overflow="";msgsUnread();
 }
+function msgsWho(){
+  try{var w=localStorage.getItem("wa_who_v1");if(w==="basma"||w==="ahmed")return w}catch(e){}
+  return "ahmed";
+}
 function msgsUnread(){
   try{
-    fetch(MSG_SB+"/rest/v1/wa_messages?select=id&sender=eq.basma&read_at=is.null",{headers:{apikey:MSG_KEY,Authorization:"Bearer "+MSG_KEY}})
+    var other=msgsWho()==="basma"?"ahmed":"basma";
+    fetch(MSG_SB+"/rest/v1/wa_messages?select=id&sender=eq."+other+"&read_at=is.null",{headers:{apikey:MSG_KEY,Authorization:"Bearer "+MSG_KEY}})
      .then(function(r){return r.json()})
      .then(function(a){ if(Array.isArray(a)){MSG_N=a.length;msgBdgPaint();} })
      .catch(function(){});
