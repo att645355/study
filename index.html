@@ -540,7 +540,9 @@ body.bare .tabbar{display:none}
 #msgWrap{position:fixed;inset:0;z-index:300;background:#0a0a0a;display:none;flex-direction:column}
 #msgWrap.on{display:flex}
 #msgWrap iframe{flex:1;width:100%;border:0;background:#0a0a0a;display:block}
-#msgX{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:19px;cursor:pointer;backdrop-filter:blur(8px)}
+#msgBar{flex:none;display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;background:#101010;border-bottom:1px solid #000}
+#msgBar b{font-size:14.5px;font-weight:600;color:#fff}
+#msgX{border:0;background:#1f1f1f;color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer}
 
 /* ===== 2026-12-22: الرئيسية — هيرو سما + ساعة + طقس ===== */
 .hero{position:relative;margin:-8px -16px 0;border-radius:0 0 30px 30px;overflow:hidden;color:#fff;isolation:isolate;
@@ -2852,7 +2854,7 @@ function msgsOpen(){
   var w=document.getElementById("msgWrap");
   if(!w){
     w=document.createElement("div");w.id="msgWrap";
-    w.innerHTML='<button id="msgX" aria-label="قفل">✕</button><iframe id="msgFrame" allow="microphone; camera; autoplay" src="about:blank"></iframe>';
+    w.innerHTML='<div id="msgBar"><button id="msgX" aria-label="رجوع">← رجوع</button><b>المسجات</b><span style="flex:1"></span></div><iframe id="msgFrame" allow="microphone; camera; autoplay" src="about:blank"></iframe>';
     document.body.appendChild(w);
     document.getElementById("msgX").onclick=msgsClose;
   }
