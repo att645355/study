@@ -16,16 +16,15 @@ var DATA={
       logo:"media/semi/logo.png",
       desc:"مادة أشباه الموصلات — الشرح من ملف المحاضرة نفسه: بنمشي على كل جزء، نقراه ونترجمه ونشرحه، وفي الآخر ملخص وأهم نقاط واختبار على شكل الامتحان.",
       slots:[
-        {t:"محاضرة جديدة · لسه",d:"مكان محجوز لأي محاضرة جديدة تنزل — هيتملا بنفس شكل باقي المحاضرات",ic:"clock"},
-        {t:"ليلة الامتحان · مراجعة",d:"مراجعة ليلة الامتحان على المنهج كله — المكان محجوز لسه",ic:"moon",cta:{t:"امتحانات سنين سابقة",hash:"#/c/semi/x"}}
+        {t:"محاضرة جديدة · لسه",d:"مكان محجوز لأي محاضرة جديدة تنزل — هيتملا بنفس شكل باقي المحاضرات",ic:"clock"}
       ],
       exams:[
         {y:"2025",title:"فاينل ٢٠٢٥",meta:"يناير ٢٠٢٥ · الفصل الأول · الزمن ساعتين · الدرجة ٦٠",mins:120,drive:"1-eajntkmJifZhgnBfO3axliBV2sVbEqf",topics:["مكافئ المقاومات", "قدرة", "نجمة-دلتا", "عُقد", "ميش", "ثيفينين", "ملفات ومكثفات", "أوب أمب", "DAC", "ذاكرة"],nq:4,pages:["media/semi/exams/2025-p1.jpg","media/semi/exams/2025-p2.jpg"]},
         {y:"2022",title:"فاينل ٢٠٢٢",meta:"يناير ٢٠٢٢ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"12H5RdtMrpVcaBGe0esImbsWt9cD6ztUA",topics:["ثيفينين", "أوب أمب", "DAC", "ترانزستور", "SRAM"],nq:4,pages:["media/semi/exams/2022-p1.jpg","media/semi/exams/2022-p2.jpg"]},
-        {y:"2021",title:"فاينل ٢٠٢١",meta:"يناير ٢٠٢١ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"1JlwZsZW4yVdAIFSMwNMA9wGvop0OHnS-",topics:["تراكب", "ثيفينين ونورتون", "أوب أمب", "DAC", "CMOS", "ذاكرة"],nq:4,pages:["media/semi/exams/2021-p1.jpg","media/semi/exams/2021-p2.jpg"],ans:["media/semi/exams/2021-ans1.jpg","media/semi/exams/2021-ans2.jpg","media/semi/exams/2021-ans3.jpg","media/semi/exams/2021-ans4.jpg","media/semi/exams/2021-ans5.jpg","media/semi/exams/2021-ans6.jpg","media/semi/exams/2021-ans7.jpg","media/semi/exams/2021-ans8.jpg"],ansNote:"الإجابة دي من ملف «Final answer 2021» اللي في فولدر الدرايف."},
+        {y:"2021",title:"فاينل ٢٠٢١",meta:"يناير ٢٠٢١ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"1JlwZsZW4yVdAIFSMwNMA9wGvop0OHnS-",solve:{lec:8,part:9},topics:["تراكب", "ثيفينين ونورتون", "أوب أمب", "DAC", "CMOS", "ذاكرة"],nq:4,pages:["media/semi/exams/2021-p1.jpg","media/semi/exams/2021-p2.jpg"],ans:["media/semi/exams/2021-ans1.jpg","media/semi/exams/2021-ans2.jpg","media/semi/exams/2021-ans3.jpg","media/semi/exams/2021-ans4.jpg","media/semi/exams/2021-ans5.jpg","media/semi/exams/2021-ans6.jpg","media/semi/exams/2021-ans7.jpg","media/semi/exams/2021-ans8.jpg"],ansNote:"الإجابة دي من ملف «Final answer 2021» اللي في فولدر الدرايف."},
         {y:"2019",title:"فاينل ٢٠١٩",meta:"١/١/٢٠١٩ · الزمن ٣ ساعات",mins:180,drive:"1jmjNz4PkZ_L6bjYEuoKbPo4KGMQTrXo4",topics:["قدرة وأساسيات", "عُقد", "أوب أمب", "دايود وزينر", "ترانزستور", "JFET", "ذاكرة"],nq:5,pages:["media/semi/exams/2019-p1.jpg","media/semi/exams/2019-p2.jpg"]},
         {y:"m2019",title:"تخلفات ٢٠١٩",meta:"٢٥/١٢/٢٠١٩ · الزمن ٣ ساعات · الدرجة ٨٠",mins:180,drive:"1TUht5_Pp5N44IAwIYyF5HE6zoTPt91yC",topics:["قدرة", "عُقد", "مكافئ", "ميش", "أقصى قدرة", "أوب أمب", "ذاكرة", "JFET"],nq:6,pages:["media/semi/exams/m2019-p1.jpg","media/semi/exams/m2019-p2.jpg"]},
-        {y:"2018",title:"فاينل ٢٠١٨",meta:"الفصل الأول ٢٠١٧/٢٠١٨ · الزمن ٣ ساعات",mins:180,drive:"1KvdQ9heOk4fW_IXqmeEQ8hSJVCScb_T3",topics:["أساسيات أشباه", "MOSFET", "BJT", "دايود ومقوّم", "أوب أمب", "ثيفينين ونورتون وتراكب"],nq:6,pages:["media/semi/exams/2018-p1.jpg","media/semi/exams/2018-p2.jpg","media/semi/exams/2018-p3.jpg","media/semi/exams/2018-p4.jpg","media/semi/exams/2018-p5.jpg","media/semi/exams/2018-p6.jpg"],ans:["media/semi/exams/2018-ans1.jpg","media/semi/exams/2018-ans2.jpg","media/semi/exams/2018-ans3.jpg","media/semi/exams/2018-ans4.jpg","media/semi/exams/2018-ans5.jpg","media/semi/exams/2018-ans6.jpg","media/semi/exams/2018-ans7.jpg","media/semi/exams/2018-ans8.jpg"],ansNote:"الإجابات دي من فولدر «Final 2018 Ans» اللي في درايف."},
+        {y:"2018",title:"فاينل ٢٠١٨",meta:"الفصل الأول ٢٠١٧/٢٠١٨ · الزمن ٣ ساعات",mins:180,drive:"1KvdQ9heOk4fW_IXqmeEQ8hSJVCScb_T3",solve:{lec:8,part:10},topics:["أساسيات أشباه", "MOSFET", "BJT", "دايود ومقوّم", "أوب أمب", "ثيفينين ونورتون وتراكب"],nq:6,pages:["media/semi/exams/2018-p1.jpg","media/semi/exams/2018-p2.jpg","media/semi/exams/2018-p3.jpg","media/semi/exams/2018-p4.jpg","media/semi/exams/2018-p5.jpg","media/semi/exams/2018-p6.jpg"],ans:["media/semi/exams/2018-ans1.jpg","media/semi/exams/2018-ans2.jpg","media/semi/exams/2018-ans3.jpg","media/semi/exams/2018-ans4.jpg","media/semi/exams/2018-ans5.jpg","media/semi/exams/2018-ans6.jpg","media/semi/exams/2018-ans7.jpg","media/semi/exams/2018-ans8.jpg"],ansNote:"الإجابات دي من فولدر «Final 2018 Ans» اللي في درايف."},
         {y:"2017",title:"فاينل ٢٠١٧",meta:"٩/١/٢٠١٧ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"1dLP87aA_ZgizWek4buAkG5VWskxfq4cN",topics:["أساسيات", "دايود وزينر", "ترانزستور وMOSFET", "أوب أمب", "ذاكرة"],nq:4,pages:["media/semi/exams/2017-p1.jpg","media/semi/exams/2017-p2.jpg"]}
       ],
       lectures:[
@@ -102,21 +101,1643 @@ content:{"sharh": [{"h": "المحاضرة دي عن إيه"}, {"note": "الم�
         },
 
         {
-          n:7,
-          t:"محاضرة ٥ · Diodes (الدايود)",
-          d:"الدايود: صمام اتجاه واحد للتيار · كتاب شابتر ١٦",
-          dur:"18:57",
-          pages:0,
-          parts:[
-            {name:"Part 1 · المقدمة", dur:"7:07", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l5_p01.mp4"},
-            {name:"Part 2 · أشباه الموصلات", dur:"11:50", video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l5_p02.mp4"},
-            {name:"Part 3 · لسه ماجاش", dur:"", video:"", ph:true},
-            {name:"Part 4 · لسه ماجاش", dur:"", video:"", ph:true}
+          "n": 7,
+          "t": "محاضرة ٥ · Diodes (الدايود)",
+          "d": "الدايود: صمام اتجاه واحد للتيار · كتاب شابتر ١٦",
+          "dur": "70:22",
+          "pages": 0,
+          "parts": [
+            {
+              "name": "Part 1 · المقدمة",
+              "dur": "7:07",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__l5_p01.mp4"
+            },
+            {
+              "name": "Part 2 · أشباه الموصلات",
+              "dur": "11:50",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__l5_p02.mp4"
+            },
+            {
+              "name": "Part 3 · ١٦.٢ الوصلة pn",
+              "dur": "12:15",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__l5_p03.mp4"
+            },
+            {
+              "name": "Part 4 · ١٦.٣ خصائص الدايود",
+              "dur": "10:00",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__l5_p04.mp4"
+            },
+            {
+              "name": "Part 5 · ١٦.٤ المقومات",
+              "dur": "16:43",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__l5_p05.mp4"
+            },
+            {
+              "name": "Part 6 · ١٦.٥ مصادر التغذية",
+              "dur": "12:27",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__l5_p06.mp4"
+            }
           ],
-          video:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__l5_p01.mp4",
-          poster:"media/semi/l5-poster.jpg",
-          ready:true,
-          content:{"sharh": [{"h": "المحاضرة دي عن إيه"}, {"note": "محاضرة جديدة خالص: الدايود. الجزء الأول ده مقدمة وتمهيد — فكرة واحدة بس، لكن شابتر الدايود كله مبني عليها."}, {"h": "١. الدايود = صمام اتجاه واحد"}, {"en": "A diode is a one-way valve for current.", "ar": "الدايود صمام بيسمح للتيار يمشي في اتجاه واحد بس، وبيمنعه في الاتجاه التاني.", "why": "الشابتر كله مبني على الفكرة دي: اتجاه واحد للتيار. أي حاجة هتقابلنا بعدين — منحنى الدايود، والتشغيل، والتطبيقات — كلها تفريعات على القيد البسيط ده."}, {"h": "٢. أربع كلمات لازم تكون واضحة قبل ما نبدأ"}, {"list": ["charge (شحنة) — كمية الكهرباء المتراكمة.", "current (تيار) = flow of charge — معدل مرور الشحنة.", "voltage (جهد) = push that moves charge — القوة اللي بتدفع الشحنة.", "resistance (مقاومة) = opposition to that flow — اللي بيعاند مرور الشحنة."]}, {"note": "الأربعة دول هما لغة الشابتر: في أي مسألة دايود بتسأل مين بيدفع (جهد)، ومين بيعارض (مقاومة)، والشحنة بتتحرك بأي معدل (تيار) — وبعد كده الدايود بيسمح ولا يمنع."}, {"h": "٣. اللي جاي"}, {"note": "الجزء اللي بعده: 16.1 Introduction to Semiconductors — من الذرة للسليكون المشوب، وبعدها ندخل في الدايود نفسه كعنصر بمنحنى وخصائص."}, {"h": "٤. نصيحة مذاكرة"}, {"list": ["احفظ الأربع كلمات بالإنجليزي — الكتاب والأسئلة بيكتبوها كده.", "قبل أي جزء جديد، اسأل نفسك سؤال واحد: الدايود بيسمح للتيار يمشي في أنهي اتجاه؟"]}, {"h": "٥. الجزء التاني: من الذرة للسليكون (16.1)"}, {"note": "الجزء ده هو القسم 16.1 من الكتاب (صفحات ٧٠٤–٧٠٩): بنبدأ من الذرة، وليه السليكون بالذات، وإزاي الذرات بتمسك في بعض، وإزاي التيار يمشي في شبه الموصل — لحد ما نبقى جاهزين للدايود."}, {"h": "٦. ذرة السليكون والجرمانيوم"}, {"list": ["silicon: ١٤ بروتون و١٤ إلكترون، منهم ٤ إلكترونات تكافؤ في القشرة الأخيرة.", "germanium: ٣٢ بروتون و٣٢ إلكترون، وبرضه ٤ إلكترونات تكافؤ.", "valence shell = القشرة الأخيرة، وهي اللي بتحدد الكيمياء والسلوك الكهربي للذرة."]}, {"note": "الاتنين ٤ تكافؤ، لكن إلكترونات الجرمانيوم في القشرة الرابعة (أبعد عن النواة) فطاقتها أعلى وبتتحرر بطاقة أقل — عشان كده السليكون أثبت عند الحرارة العالية، وهو المادة المستخدمة فعليًا في الدوائر."}, {"h": "٧. الرابطة التساهمية والبلورة"}, {"note": "كل ذرة سليكون بتشارك الأربع إلكترونات بتاعتها مع أربع ذرات جيران: كل ذرة بيبقى حواليها ٨ إلكترونات (٤ + ٤) = قشرة كاملة = استقرار. الشبكة المنتظمة اللي بتتكوّن دي هي البلورة (crystal)، والسليكون النقي من غير شوائب اسمه intrinsic."}, {"h": "٨. نطاقات الطاقة — valence band · energy gap · conduction band"}, {"list": ["valence band: الإلكترونات المتمسكة بالذرات.", "conduction band: الإلكترونات الحرة اللي تقدر تمشي في البلورة.", "energy gap: المسافة (فرق الطاقة) بين النطاقين."]}, {"note": "الحرارة = مصعد بيطّلع الإلكترون فوق الفجوة. عشان كده السليكون عند الصفر المطلق عازل تمامًا، وفي حرارة الغرفة بتبقى فيه إلكترونات حرة قليلة."}, {"h": "٩. الفتحة (hole) — مكان فاضي، مش جسيم"}, {"note": "لما إلكترون يطلع من الرابطة بيسيب مكان فاضي اسمه hole. إلكترون من رابطة جنبه بينزل يملاه، فالفتحة كأنها انتقلت للمكان التاني — يعني الفتحة بتتحرك في عكس اتجاه حركة الإلكترون."}, {"h": "١٠. نوعين تيار في شبه الموصل"}, {"list": ["تيار الإلكترونات الحرة في نطاق التوصيل (electron current).", "تيار الفتحات في نطاق التكافؤ (hole current)."]}, {"note": "الاتنين بيمشوا أول ما تحط جهد على السليكون، وكل واحد ليه اتجاه."}, {"h": "١١. عازل ولا موصل ولا شبه موصل؟"}, {"list": ["العازل: فجوته واسعة جدًا، فمفيش إلكترونات تقدر تعديها.", "الموصل: نطاقاته بتتقاطع (overlap)، فدايمًا فيه إلكترونات حرة من غير أي مصدر خارجي.", "شبه الموصل: فجوته ضيقة (أضيق بكتير من العازل)، فشوية حرارة تكفي."]}, {"note": "وعشان كده السليكون النقي لا موصل كويس ولا عازل كويس — لازم نزوّد حاملات الشحنة."}, {"h": "١٢. التشويب (doping)"}, {"note": "بنضيف شوائب (impurities) بنسبة صغيرة جدًا للسليكون النقي عشان نزوّد عدد حاملات الشحنة ونتحكم في التوصيل. نوعين: n و p، ودول حجر الأساس لكل أجهزة الإلكترونيات."}, {"h": "١٣. النوع n — الحامل الأغلب إلكترونات"}, {"list": ["بنضيف ذرات خماسية التكافؤ (pentavalent): زرنيخ As، فسفور P، أنتيمون Sb.", "اسمها donor لأنها بتدي إلكترون زيادة.", "الإلكترون الزيادة بيبقى حر (إلكترون توصيل) لأنه مش داخل في أي رابطة.", "الحاملات الأغلب (majority) إلكترونات، والفتحات قليلة (minority)."]}, {"note": "حرف n من negative: الإلكترون السالب هو الحامل الأغلب."}, {"h": "١٤. النوع p — الحامل الأغلب فتحات"}, {"list": ["بنضيف ذرات ثلاثية التكافؤ (trivalent): ألومنيوم Al، بورون B، جاليوم Ga.", "اسمها acceptor لأنها بتسيب فتحة في البلورة.", "الحاملات الأغلب فتحات، والإلكترونات قليلة (minority)."]}, {"note": "حرف p من positive: الفتحة الموجبة هي الحامل الأغلب."}, {"h": "١٥. ليه ده كله؟"}, {"note": "الدايود نفسه = وصلة بين نوع n ونوع p. من غير ما تفهم n و p كويس مش هتفهم الدايود. الفيديو الجاي: 16.2 The Diode."}], "words": [{"w": "diode", "ar": "الدايود", "pr": "دايود"}, {"w": "one-way valve", "ar": "صمام اتجاه واحد", "pr": "وَن واي ڤالڤ"}, {"w": "current", "ar": "تيار", "pr": "كيرنت"}, {"w": "voltage", "ar": "جهد", "pr": "فولتيدج"}, {"w": "resistance", "ar": "مقاومة", "pr": "ريزيستنس"}, {"w": "charge", "ar": "شحنة", "pr": "تشارج"}, {"w": "flow of charge", "ar": "مرور الشحنة", "pr": "فلو أوف تشارج"}, {"w": "semiconductor", "ar": "شبه موصل", "pr": "سيميكندَكتَر"}, {"w": "semiconductor", "ar": "شبه موصل", "pr": "سيميكندَكتَر"}, {"w": "intrinsic", "ar": "نقي (من غير شوائب)", "pr": "إنترينزِك"}, {"w": "extrinsic", "ar": "مشوب (مضاف له شوائب)", "pr": "إكسترينزِك"}, {"w": "covalent bond", "ar": "رابطة تساهمية", "pr": "كوڤالِنت بوند"}, {"w": "crystal", "ar": "بلورة", "pr": "كريستَل"}, {"w": "valence electron", "ar": "إلكترون تكافؤ", "pr": "ڤيلِنس إلكترون"}, {"w": "valence band", "ar": "نطاق التكافؤ", "pr": "ڤيلِنس باند"}, {"w": "conduction band", "ar": "نطاق التوصيل", "pr": "كنداكشِن باند"}, {"w": "energy gap", "ar": "فجوة الطاقة", "pr": "إنيرجي جاب"}, {"w": "hole", "ar": "فتحة", "pr": "هول"}, {"w": "electron current", "ar": "تيار الإلكترونات", "pr": "إلكترون كيرنت"}, {"w": "hole current", "ar": "تيار الفتحات", "pr": "هول كيرنت"}, {"w": "doping", "ar": "تشويب", "pr": "دوپينج"}, {"w": "impurity", "ar": "شائبة", "pr": "إمپيورِتي"}, {"w": "pentavalent", "ar": "خماسي التكافؤ", "pr": "پنتاڤيلِنت"}, {"w": "trivalent", "ar": "ثلاثي التكافؤ", "pr": "ترايفيلِنت"}, {"w": "donor", "ar": "مانح (بيدي إلكترون)", "pr": "دونَر"}, {"w": "acceptor", "ar": "مستقبل (بيسيب فتحة)", "pr": "أكسپتَر"}, {"w": "majority carrier", "ar": "الحامل الأغلب", "pr": "ماجورِتي كاريَر"}, {"w": "minority carrier", "ar": "الحامل الأقل", "pr": "ماينورِتي كاريَر"}, {"w": "n-type", "ar": "نوع n", "pr": "إن تايب"}, {"w": "p-type", "ar": "نوع p", "pr": "بي تايب"}, {"w": "germanium", "ar": "جرمانيوم", "pr": "جرمانيوم"}, {"w": "insulator", "ar": "عازل", "pr": "إنسوليتَر"}, {"w": "conductor", "ar": "موصل", "pr": "كنداكتَر"}, {"w": "thermal generation", "ar": "التوليد الحراري (بالحرارة)", "pr": "ثيرمَل جينَرَيشِن"}], "summary": "<p><b>محاضرة ٥ عن الدايود</b> — والدايود صمام اتجاه واحد للتيار: بيمشي في اتجاه، وبيمنع التاني.</p><p><b>شابتر الدايود كله</b> مبني على الفكرة دي، وكل التفاصيل الجاية (المنحنى، والتشغيل، والتطبيقات) تفريعات عليها.</p><p><b>أربع كلمات أساس:</b> الشحنة، والتيار = مرور الشحنة، والجهد = اللي بيدفع الشحنة، والمقاومة = اللي بتعاند المرور.</p><p><b>الجزء الجاي:</b> 16.1 مقدمة أشباه الموصلات — من الذرة للسليكون المشوب.</p><p><b>16.1 أشباه الموصلات:</b> السليكون ١٤ إلكترون (٤ تكافؤ) والجرمانيوم ٣٢ (٤ تكافؤ)، والقشرة الأخيرة هي اللي بتحدد السلوك.</p><p><b>الرابطة التساهمية:</b> كل ذرة بتشارك ٤ إلكترونات مع ٤ جيران ← ٨ إلكترونات وقشرة كاملة، والشبكة دي هي البلورة.</p><p><b>نطاقات الطاقة:</b> valence band و conduction band وبينهم energy gap، والحرارة هي المصعد اللي بيطلّع الإلكترون فوق الفجوة. الفتحة (hole) مكان فاضي بيتحرك عكس الإلكترون، وفيه تيار إلكترونات وتيار فتحات.</p><p><b>المقارنة:</b> العازل فجوته واسعة، الموصل نطاقاته متقاطعة، شبه الموصل فجوته ضيقة.</p><p><b>التشويب:</b> النوع n بشوائب خماسية (donor) والحامل الأغلب إلكترونات، والنوع p بشوائب ثلاثية (acceptor) والحامل الأغلب فتحات.</p><p><b>الدايود</b> = وصلة n-p، والفيديو الجاي 16.2 The Diode.</p>", "points": ["الدايود = صمام اتجاه واحد للتيار: بيسمح في اتجاه، وبيمنع في العكس.", "شابتر الدايود كله مبني على فكرة اتجاه واحد دي.", "التيار = مرور الشحنة (flow of charge).", "الجهد = اللي بيدفع الشحنة (push that moves charge).", "المقاومة = معاندة مرور الشحنة (opposition to that flow).", "الشحنة هي الكمية اللي بتتحرك في السلك، والتيار هو معدل حركتها.", "الدايود في الكتاب في شابتر ١٦.", "الجزء الجاي: 16.1 مقدمة أشباه الموصلات — الذرة والسليكون المشوب.", "السليكون: ١٤ بروتون و١٤ إلكترون، و٤ إلكترونات تكافؤ في القشرة الأخيرة.", "الجرمانيوم: ٣٢ بروتون و٣٢ إلكترون، وبرضه ٤ إلكترونات تكافؤ.", "القشرة الأخيرة (valence shell) هي اللي بتحدد سلوك الذرة الكهربي.", "الجرمانيوم إلكتروناته أبعد عن النواة، فبيتحرر بطاقة أقل — عشان كده السليكون أفضل عند الحرارة العالية.", "في البلورة كل ذرة بتشارك ٤ إلكترونات مع ٤ جيران ← ٨ إلكترونات = قشرة كاملة = استقرار (رابطة تساهمية).", "السليكون النقي من غير شوائب اسمه intrinsic.", "valence band = إلكترونات متمسكة، conduction band = إلكترونات حرة، energy gap = المسافة بينهم.", "الحرارة هي اللي بتطّلع الإلكترون من نطاق التكافؤ لنطاق التوصيل.", "الفتحة (hole) مكان فاضي مش جسيم، وبتتحرك عكس اتجاه الإلكترون.", "في شبه الموصل نوعين تيار: تيار إلكترونات وتيار فتحات.", "العازل فجوته واسعة، الموصل نطاقاته بتتقاطع، شبه الموصل فجوته ضيقة.", "شبه الموصل النقي مش موصل كويس ولا عازل كويس — عشان كده بنشوبه.", "التشويب (doping) = إضافة شوائب بنسبة صغيرة لزيادة حاملات الشحنة والتحكم في التوصيل.", "النوع n: شوائب خماسية التكافؤ (As، P، Sb) اسمها donor، والحامل الأغلب إلكترونات.", "النوع p: شوائب ثلاثية التكافؤ (Al، B، Ga) اسمها acceptor، والحامل الأغلب فتحات.", "في النوع n الفتحات حامل أقل (minority)، وفي النوع p الإلكترونات حامل أقل.", "الدايود = وصلة بين نوع n ونوع p، والفيديو الجاي 16.2 The Diode."], "laws": [], "files": [], "exam": {"title": "اختبار محاضرة ٥ — Diodes (أشباه الموصلات)", "qs": [{"q": "A diode behaves like:", "qAr": "الدايود بيعمل زي إيه؟", "opts": [{"t": "a one-way valve for current"}, {"t": "a resistor"}, {"t": "a capacitor"}, {"t": "a voltage source"}], "a": 0, "why": "الدايود بيمرر التيار في اتجاه واحد بس."}, {"q": "The diode chapter is built on which idea?", "qAr": "شابتر الدايود مبني على أنهي فكرة؟", "opts": [{"t": "storing energy in a field"}, {"t": "current flowing in one direction only"}, {"t": "amplifying the voltage"}, {"t": "splitting the current"}], "a": 1, "why": "الفكرة الأساسية: اتجاه واحد للتيار."}, {"q": "Electric current is:", "qAr": "التيار الكهربي إيه؟", "opts": [{"t": "the flow of charge"}, {"t": "the push that moves charge"}, {"t": "the opposition to charge flow"}, {"t": "the stored energy"}], "a": 0, "why": "التيار = مرور الشحنة."}, {"q": "Voltage is best described as:", "qAr": "الجهد بيوصف إزاي؟", "opts": [{"t": "the flow of charge"}, {"t": "the opposition to the flow"}, {"t": "the push that moves charge"}, {"t": "the charge itself"}], "a": 2, "why": "الجهد هو اللي بيدفع الشحنة."}, {"q": "Resistance is:", "qAr": "المقاومة إيه؟", "opts": [{"t": "the flow of charge"}, {"t": "the push that moves charge"}, {"t": "the charge stored in the wire"}, {"t": "the opposition to the flow of charge"}], "a": 3, "why": "المقاومة بتعاند مرور الشحنة."}, {"q": "The quantity that actually moves through the wire is:", "qAr": "اللي بيتحرك فعلاً في السلك هو إيه؟", "opts": [{"t": "voltage"}, {"t": "charge"}, {"t": "resistance"}, {"t": "power"}], "a": 1, "why": "اللي بيتحرك هو الشحنة، والتيار هو معدل حركتها."}, {"q": "A silicon atom has:", "qAr": "ذرة السليكون عندها إيه؟", "opts": [{"t": "14 protons and 4 valence electrons"}, {"t": "32 protons and 4 valence electrons"}, {"t": "14 protons and 8 valence electrons"}, {"t": "4 protons and 14 valence electrons"}], "a": 0, "why": "١٤ بروتون و١٤ إلكترون، منهم ٤ في القشرة الأخيرة."}, {"q": "Germanium has:", "qAr": "الجرمانيوم عنده كام؟", "opts": [{"t": "14 protons"}, {"t": "32 protons"}, {"t": "4 protons"}, {"t": "8 protons"}], "a": 1, "why": "٣٢ بروتون و٣٢ إلكترون، و٤ إلكترونات تكافؤ."}, {"q": "The valence shell is:", "qAr": "قشرة التكافؤ هي إيه؟", "opts": [{"t": "the innermost shell"}, {"t": "the nucleus"}, {"t": "the outermost shell, which determines the chemical behavior"}, {"t": "the conduction band"}], "a": 2, "why": "القشرة الأخيرة هي اللي بتحدد الكيمياء والسلوك الكهربي."}, {"q": "In a silicon crystal each atom shares its four valence electrons with:", "qAr": "كل ذرة سليكون بتشارك الأربع إلكترونات مع كام جار؟", "opts": [{"t": "two neighbors"}, {"t": "four neighbors"}, {"t": "eight neighbors"}, {"t": "no neighbors"}], "a": 1, "why": "أربع ذرات جيران ← ٨ إلكترونات في القشرة = استقرار."}, {"q": "The energy gap is:", "qAr": "فجوة الطاقة هي إيه؟", "opts": [{"t": "the distance between the valence band and the conduction band"}, {"t": "the width of the crystal"}, {"t": "the number of free electrons"}, {"t": "the voltage across the diode"}], "a": 0, "why": "energy gap = المسافة بين نطاق التكافؤ ونطاق التوصيل."}, {"q": "A hole is:", "qAr": "الفتحة (hole) إيه؟", "opts": [{"t": "a free electron"}, {"t": "a positively charged particle from the nucleus"}, {"t": "a vacancy in the valence band, not a particle"}, {"t": "an impurity atom"}], "a": 2, "why": "الفتحة مكان فاضي في نطاق التكافؤ، مش جسيم."}, {"q": "A hole moves:", "qAr": "الفتحة بتتحرك في أنهي اتجاه؟", "opts": [{"t": "in the same direction as the electron"}, {"t": "opposite to the electron's motion"}, {"t": "it does not move"}, {"t": "only at absolute zero"}], "a": 1, "why": "إلكترون من جار بيملاها، فكأنها انتقلت في العكس."}, {"q": "An insulator differs from a semiconductor because its energy gap is:", "qAr": "العازل بيختلف عن شبه الموصل لأن فجوته؟", "opts": [{"t": "much narrower"}, {"t": "much wider"}, {"t": "overlapping with the conduction band"}, {"t": "zero"}], "a": 1, "why": "فجوة العازل واسعة جدًا؛ والموصل نطاقاته بتتقاطع."}, {"q": "In an n-type semiconductor the majority carriers are:", "qAr": "في النوع n الحامل الأغلب إيه؟", "opts": [{"t": "electrons"}, {"t": "holes"}, {"t": "protons"}, {"t": "photons"}], "a": 0, "why": "شوائب خماسية (donor) بتدي إلكترون حر زيادة."}, {"q": "In a p-type semiconductor the majority carriers are:", "qAr": "في النوع p الحامل الأغلب إيه؟", "opts": [{"t": "electrons"}, {"t": "holes"}, {"t": "positive ions"}, {"t": "neutrons"}], "a": 1, "why": "شوائب ثلاثية (acceptor) بتسيب فتحات."}, {"q": "Pentavalent impurity atoms are called:", "qAr": "الذرات الخماسية التكافؤ اسمها إيه؟", "opts": [{"t": "acceptors"}, {"t": "donors"}, {"t": "intrinsic atoms"}, {"t": "minority carriers"}], "a": 1, "why": "بيدّوا إلكترون زيادة ← donor (زي As و P و Sb)."}, {"q": "Trivalent impurity atoms such as boron are called:", "qAr": "الذرات الثلاثية زي البورون اسمها إيه؟", "opts": [{"t": "donors"}, {"t": "acceptors"}, {"t": "majority carriers"}, {"t": "conductors"}], "a": 1, "why": "بتسيب فتحة ← acceptor (زي Al و B و Ga)."}, {"q": "Doping is:", "qAr": "التشويب (doping) إيه؟", "opts": [{"t": "adding impurities to increase carriers and control conductivity"}, {"t": "removing all free electrons"}, {"t": "heating the crystal to melt it"}, {"t": "making the crystal intrinsic"}], "a": 0, "why": "إضافة شوائب بنسبة صغيرة لزيادة حاملات الشحنة والتحكم في التوصيل."}, {"q": "In a p-type material the electrons are:", "qAr": "في النوع p الإلكترونات بتعتبر إيه؟", "opts": [{"t": "majority carriers"}, {"t": "minority carriers"}, {"t": "donors"}, {"t": "acceptors"}], "a": 1, "why": "الفتحات أغلبية والإلكترونات أقلية."}, {"q": "A diode is basically:", "qAr": "الدايود أساسًا إيه؟", "opts": [{"t": "a resistor"}, {"t": "a junction of n-type and p-type material"}, {"t": "an insulator"}, {"t": "a capacitor"}], "a": 1, "why": "وصلة بين نوع n ونوع p — وده موضوع الفيديو الجاي 16.2."}]}}
+          "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__l5_p01.mp4",
+          "poster": "media/semi/l5-poster.jpg",
+          "ready": true,
+          "content": {
+            "sharh": [
+              {
+                "h": "المحاضرة دي عن إيه"
+              },
+              {
+                "note": "محاضرة جديدة خالص: الدايود. الجزء الأول ده مقدمة وتمهيد — فكرة واحدة بس، لكن شابتر الدايود كله مبني عليها."
+              },
+              {
+                "h": "١. الدايود = صمام اتجاه واحد"
+              },
+              {
+                "en": "A diode is a one-way valve for current.",
+                "ar": "الدايود صمام بيسمح للتيار يمشي في اتجاه واحد بس، وبيمنعه في الاتجاه التاني.",
+                "why": "الشابتر كله مبني على الفكرة دي: اتجاه واحد للتيار. أي حاجة هتقابلنا بعدين — منحنى الدايود، والتشغيل، والتطبيقات — كلها تفريعات على القيد البسيط ده."
+              },
+              {
+                "h": "٢. أربع كلمات لازم تكون واضحة قبل ما نبدأ"
+              },
+              {
+                "list": [
+                  "charge (شحنة) — كمية الكهرباء المتراكمة.",
+                  "current (تيار) = flow of charge — معدل مرور الشحنة.",
+                  "voltage (جهد) = push that moves charge — القوة اللي بتدفع الشحنة.",
+                  "resistance (مقاومة) = opposition to that flow — اللي بيعاند مرور الشحنة."
+                ]
+              },
+              {
+                "note": "الأربعة دول هما لغة الشابتر: في أي مسألة دايود بتسأل مين بيدفع (جهد)، ومين بيعارض (مقاومة)، والشحنة بتتحرك بأي معدل (تيار) — وبعد كده الدايود بيسمح ولا يمنع."
+              },
+              {
+                "h": "٣. اللي جاي"
+              },
+              {
+                "note": "الجزء اللي بعده: 16.1 Introduction to Semiconductors — من الذرة للسليكون المشوب، وبعدها ندخل في الدايود نفسه كعنصر بمنحنى وخصائص."
+              },
+              {
+                "h": "٤. نصيحة مذاكرة"
+              },
+              {
+                "list": [
+                  "احفظ الأربع كلمات بالإنجليزي — الكتاب والأسئلة بيكتبوها كده.",
+                  "قبل أي جزء جديد، اسأل نفسك سؤال واحد: الدايود بيسمح للتيار يمشي في أنهي اتجاه؟"
+                ]
+              },
+              {
+                "h": "٥. الجزء التاني: من الذرة للسليكون (16.1)"
+              },
+              {
+                "note": "الجزء ده هو القسم 16.1 من الكتاب (صفحات ٧٠٤–٧٠٩): بنبدأ من الذرة، وليه السليكون بالذات، وإزاي الذرات بتمسك في بعض، وإزاي التيار يمشي في شبه الموصل — لحد ما نبقى جاهزين للدايود."
+              },
+              {
+                "h": "٦. ذرة السليكون والجرمانيوم"
+              },
+              {
+                "list": [
+                  "silicon: ١٤ بروتون و١٤ إلكترون، منهم ٤ إلكترونات تكافؤ في القشرة الأخيرة.",
+                  "germanium: ٣٢ بروتون و٣٢ إلكترون، وبرضه ٤ إلكترونات تكافؤ.",
+                  "valence shell = القشرة الأخيرة، وهي اللي بتحدد الكيمياء والسلوك الكهربي للذرة."
+                ]
+              },
+              {
+                "note": "الاتنين ٤ تكافؤ، لكن إلكترونات الجرمانيوم في القشرة الرابعة (أبعد عن النواة) فطاقتها أعلى وبتتحرر بطاقة أقل — عشان كده السليكون أثبت عند الحرارة العالية، وهو المادة المستخدمة فعليًا في الدوائر."
+              },
+              {
+                "h": "٧. الرابطة التساهمية والبلورة"
+              },
+              {
+                "note": "كل ذرة سليكون بتشارك الأربع إلكترونات بتاعتها مع أربع ذرات جيران: كل ذرة بيبقى حواليها ٨ إلكترونات (٤ + ٤) = قشرة كاملة = استقرار. الشبكة المنتظمة اللي بتتكوّن دي هي البلورة (crystal)، والسليكون النقي من غير شوائب اسمه intrinsic."
+              },
+              {
+                "h": "٨. نطاقات الطاقة — valence band · energy gap · conduction band"
+              },
+              {
+                "list": [
+                  "valence band: الإلكترونات المتمسكة بالذرات.",
+                  "conduction band: الإلكترونات الحرة اللي تقدر تمشي في البلورة.",
+                  "energy gap: المسافة (فرق الطاقة) بين النطاقين."
+                ]
+              },
+              {
+                "note": "الحرارة = مصعد بيطّلع الإلكترون فوق الفجوة. عشان كده السليكون عند الصفر المطلق عازل تمامًا، وفي حرارة الغرفة بتبقى فيه إلكترونات حرة قليلة."
+              },
+              {
+                "h": "٩. الفتحة (hole) — مكان فاضي، مش جسيم"
+              },
+              {
+                "note": "لما إلكترون يطلع من الرابطة بيسيب مكان فاضي اسمه hole. إلكترون من رابطة جنبه بينزل يملاه، فالفتحة كأنها انتقلت للمكان التاني — يعني الفتحة بتتحرك في عكس اتجاه حركة الإلكترون."
+              },
+              {
+                "h": "١٠. نوعين تيار في شبه الموصل"
+              },
+              {
+                "list": [
+                  "تيار الإلكترونات الحرة في نطاق التوصيل (electron current).",
+                  "تيار الفتحات في نطاق التكافؤ (hole current)."
+                ]
+              },
+              {
+                "note": "الاتنين بيمشوا أول ما تحط جهد على السليكون، وكل واحد ليه اتجاه."
+              },
+              {
+                "h": "١١. عازل ولا موصل ولا شبه موصل؟"
+              },
+              {
+                "list": [
+                  "العازل: فجوته واسعة جدًا، فمفيش إلكترونات تقدر تعديها.",
+                  "الموصل: نطاقاته بتتقاطع (overlap)، فدايمًا فيه إلكترونات حرة من غير أي مصدر خارجي.",
+                  "شبه الموصل: فجوته ضيقة (أضيق بكتير من العازل)، فشوية حرارة تكفي."
+                ]
+              },
+              {
+                "note": "وعشان كده السليكون النقي لا موصل كويس ولا عازل كويس — لازم نزوّد حاملات الشحنة."
+              },
+              {
+                "h": "١٢. التشويب (doping)"
+              },
+              {
+                "note": "بنضيف شوائب (impurities) بنسبة صغيرة جدًا للسليكون النقي عشان نزوّد عدد حاملات الشحنة ونتحكم في التوصيل. نوعين: n و p، ودول حجر الأساس لكل أجهزة الإلكترونيات."
+              },
+              {
+                "h": "١٣. النوع n — الحامل الأغلب إلكترونات"
+              },
+              {
+                "list": [
+                  "بنضيف ذرات خماسية التكافؤ (pentavalent): زرنيخ As، فسفور P، أنتيمون Sb.",
+                  "اسمها donor لأنها بتدي إلكترون زيادة.",
+                  "الإلكترون الزيادة بيبقى حر (إلكترون توصيل) لأنه مش داخل في أي رابطة.",
+                  "الحاملات الأغلب (majority) إلكترونات، والفتحات قليلة (minority)."
+                ]
+              },
+              {
+                "note": "حرف n من negative: الإلكترون السالب هو الحامل الأغلب."
+              },
+              {
+                "h": "١٤. النوع p — الحامل الأغلب فتحات"
+              },
+              {
+                "list": [
+                  "بنضيف ذرات ثلاثية التكافؤ (trivalent): ألومنيوم Al، بورون B، جاليوم Ga.",
+                  "اسمها acceptor لأنها بتسيب فتحة في البلورة.",
+                  "الحاملات الأغلب فتحات، والإلكترونات قليلة (minority)."
+                ]
+              },
+              {
+                "note": "حرف p من positive: الفتحة الموجبة هي الحامل الأغلب."
+              },
+              {
+                "h": "١٥. ليه ده كله؟"
+              },
+              {
+                "note": "الدايود نفسه = وصلة بين نوع n ونوع p. من غير ما تفهم n و p كويس مش هتفهم الدايود. الفيديو الجاي: 16.2 The Diode."
+              },
+              {
+                "h": "١٦. الوصلة pn — The pn Junction"
+              },
+              {
+                "en": "When p-type and n-type materials are joined, the electrons near the junction cross into the p region and the holes cross into the n region.",
+                "ar": "لما نحط نوع p جنب نوع n، الإلكترونات اللي عند الوصلة بتعدي ناحية p، والفتحات بتعدي ناحية n.",
+                "why": "كل واحد بيروح ناحية اللي بيستقبله: الإلكترون بيلاقي فتحة فيدخل فيها."
+              },
+              {
+                "en": "This leaves fixed positive ions on the n side and fixed negative ions on the p side, and these ions set up a barrier that stops any more movement.",
+                "ar": "اللي بيفضل ورا كل واحد أيونات ثابتة: موجبة ناحية n وسالبة ناحية p، والأيونات دي بتعمل جهد حاجز بيقفل الحركة.",
+                "why": "الوصلة بتقفل نفسها بنفسها — وده اللي بيخلي الدايود اتجاه واحد."
+              },
+              {
+                "note": "من هنا يطلع رقم ٠.٧ ڤولت اللي الشابتر كله بيلف حوله: ده الجهد الحاجز للسليكون."
+              },
+              {
+                "h": "١٧. الحيّز الممنوع والجهد الحاجز — Depletion Region & Barrier Potential"
+              },
+              {
+                "en": "The depletion region is the narrow zone at the junction that has no free carriers, only the fixed ions.",
+                "ar": "الحيّز الممنوع شريحة رفيعة عند الوصلة مفيهاش حاملات حرة — أيونات ثابتة بس."
+              },
+              {
+                "en": "The barrier potential for silicon is approximately 0.7 V, and for germanium about 0.3 V.",
+                "ar": "الجهد الحاجز للسليكون ≈ ٠.٧ ڤولت، وللجرمانيوم ≈ ٠.٣ ڤولت.",
+                "why": "عشان كده دايود السليكون مش بيوصّل غير بعد ما الجهد يعدي ٠.٧ ڤولت."
+              },
+              {
+                "en": "The depletion region acts like a capacitor: changing the reverse voltage changes its width, so its capacitance changes.",
+                "ar": "الحيّز الممنوع بيتصرف زي مكثف: كل ما الجهد العكسي يزيد عرضه يزيد، وسعته تتغير.",
+                "why": "ودي فكرة سعة الحيّز الممنوع (depletion capacitance)."
+              },
+              {
+                "h": "١٨. الانحياز الأمامي — Forward Bias"
+              },
+              {
+                "en": "Forward bias: the positive terminal of the source goes to the p side and the negative to the n side.",
+                "ar": "الانحياز الأمامي: الموجب على p والسالب على n."
+              },
+              {
+                "en": "The depletion region narrows, the barrier is overcome, and current flows freely once the applied voltage passes the barrier potential.",
+                "ar": "الحيّز الممنوع بيضيق، والحاجز بيتكسر، والتيار يمشي بحرية بعد ما الجهد يعدي الجهد الحاجز."
+              },
+              {
+                "list": [
+                  "قبل ٠.٧ ڤولت: الدايود شبه مقفول، تيار ضئيل جدًا.",
+                  "بعد ٠.٧ ڤولت: التيار يزيد بسرعة كبيرة مع أي زيادة صغيرة في الجهد.",
+                  "الجهد على الدايود نفسه بيفضل حوالي ٠.٧ ڤولت — هو اللي بياخد الفرق."
+                ]
+              },
+              {
+                "h": "١٩. الانحياز العكسي — Reverse Bias"
+              },
+              {
+                "en": "Reverse bias: the positive terminal is on the n side and the negative on the p side.",
+                "ar": "الانحياز العكسي: الموجب على n والسالب على p."
+              },
+              {
+                "en": "The depletion region widens and the barrier increases, so only a very small leakage current (µA or nA) flows.",
+                "ar": "الحيّز الممنوع بيوسع والحاجز يزيد، فمش بيمشي غير تيار تسريب صغير جدًا (ميكرو أو نانو أمبير).",
+                "why": "التيار الصغير ده جاي من الحاملات الأقلية اللي بتولّدها الحرارة، وعشان كده بيكبر مع سخونة الدايود."
+              },
+              {
+                "en": "If the reverse voltage exceeds the breakdown voltage, the diode conducts heavily in reverse and may be destroyed.",
+                "ar": "لو الجهد العكسي عدى جهد الانهيار، الدايود بيوصّل بقوة في العكس وممكن يتحرق."
+              },
+              {
+                "h": "٢٠. ١٦.٣ خصائص الدايود — V-I Characteristic"
+              },
+              {
+                "en": "The V-I characteristic curve plots the current through the diode against the voltage across it.",
+                "ar": "منحنى الجهد-تيار بيرسم التيار اللي بيعدي في الدايود مقابل الجهد اللي عليه."
+              },
+              {
+                "list": [
+                  "الفرع الأمامي: تيار ضئيل جدًا لحد ما الجهد يقرب من ٠.٧، وبعدها صعود حاد.",
+                  "الفرع العكسي: تيار تسريب صغير جدًا، شبه خط أفقي.",
+                  "عند جهد الانهيار: التيار العكسي يتزايد بسرعة والدايود ممكن يتحرق."
+                ]
+              },
+              {
+                "en": "The arrow on the diode symbol points from the anode (p) to the cathode (n), which is the direction of conventional current.",
+                "ar": "السهم في رمز الدايود من الأنود (p) للكاثود (n) — وده اتجاه التيار الاصطلاحي."
+              },
+              {
+                "h": "٢١. الموديلات التلاتة — Ideal, Practical, Complete"
+              },
+              {
+                "list": [
+                  "الدايود المثالي (ideal): مفتاح — مقفول في الأمامي بجهد صفر، ومفتوح في العكسي.",
+                  "الدايود العملي (practical): مفتاح + بطارية ٠.٧ ڤولت في السلسلة.",
+                  "الدايود الكامل (complete): جهد الحاجز + مقاومة ديناميكية صغيرة في الأمامي + مقاومة عكسية كبيرة جدًا."
+                ]
+              },
+              {
+                "note": "في المسائل بنستعمل العملي: ٠.٧ ڤولت في الأمامي، ومفتوح في العكسي. الموديل الكامل لما المسألة تديك مقاومة ديناميكية أو تيار عكسي."
+              },
+              {
+                "en": "I = Is (e^(V/nVT) - 1) is the Shockley equation that describes the diode current.",
+                "ar": "معادلة شوكلي بتربط تيار الدايود بالجهد عليه: I = Is (e^(V/nVT) − 1).",
+                "why": "الأس هو اللي بيعمل الصعود الحاد بعد ٠.٧: زيادة صغيرة في V بتعمل زيادة كبيرة في I."
+              },
+              {
+                "h": "٢٢. ١٦.٤ المقومات — Rectifiers"
+              },
+              {
+                "en": "A rectifier is a circuit that converts ac to dc using one or more diodes.",
+                "ar": "المقوّم دايرة بتحوّل التيار المتردد (ac) لتيار مستمر (dc) باستخدام دايود أو أكثر."
+              },
+              {
+                "note": "تلات أنواع في الشابتر: نصف الموجة، والموجة الكاملة بمحوّل نقطة وسطى، والقنطرة. وأهم رقمين في كل نوع: Vave و PIV."
+              },
+              {
+                "h": "٢٣. مقوّم نصف الموجة — Half-Wave"
+              },
+              {
+                "en": "The half-wave rectifier passes one half-cycle and blocks the other, so the output pulses at the same frequency as the input.",
+                "ar": "مقوّم نصف الموجة بيمرر نصف دورة ويمنع التاني، فالخرج نبضات بنفس تردد الدخل."
+              },
+              {
+                "en": "Vave = Vp/π ≈ 0.318 Vp, and the diode must withstand a peak inverse voltage PIV = Vp.",
+                "ar": "متوسط الجهد Vave = Vp/π ≈ ٠.٣١٨ Vp، والدايود لازم يتحمل PIV = Vp."
+              },
+              {
+                "h": "٢٤. مقوّم الموجة الكاملة — Full-Wave (Center-Tapped)"
+              },
+              {
+                "en": "The center-tapped full-wave rectifier uses a transformer with a grounded center tap and two diodes; each diode conducts on one half-cycle.",
+                "ar": "مقوّم الموجة الكاملة بمحوّل نقطة وسطى بيستخدم محوّل بنقطة وسطى مؤرضة ودايودين، كل واحد بيوصّل في نصف دورة."
+              },
+              {
+                "en": "The output frequency is twice the input frequency, and Vave = 2Vp/π ≈ 0.637 Vp.",
+                "ar": "تردد الخرج ضعف تردد الدخل، و Vave = 2Vp/π ≈ ٠.٦٣٧ Vp."
+              },
+              {
+                "en": "For the center-tapped rectifier Vp(out) = n Vp(in)/2, and each diode sees PIV = 2Vp(out).",
+                "ar": "في المحوّل ذي النقطة الوسطى: Vp(out) = n·Vp(in)/2، وكل دايود بيشوف PIV = 2Vp(out).",
+                "why": "لو n = 2 يبقى الخرج = الدخل — أشهر حالة في المسائل."
+              },
+              {
+                "h": "٢٥. مقوّم القنطرة — Bridge Rectifier"
+              },
+              {
+                "en": "The bridge rectifier uses four diodes and needs no center tap; two diodes conduct on each half-cycle.",
+                "ar": "قنطرة التوحيد بأربع دايودات ومن غير نقطة وسطى: دايودين بيوصّلوا في كل نصف دورة."
+              },
+              {
+                "en": "Its PIV is only Vp(out), about half of the center-tapped circuit, so cheaper diodes can be used.",
+                "ar": "الـ PIV بتاعها Vp(out) بس — نص بتاع النقطة الوسطى — عشان كده القنطرة أرخص في الدايودات."
+              },
+              {
+                "h": "٢٦. مثال محلول: متوسط جهد موجة كاملة"
+              },
+              {
+                "f": "V_{AVE}=\\frac{2V_{p(out)}}{\\pi}=\\frac{2(15)}{\\pi}=9.55\\text{ V}"
+              },
+              {
+                "note": "ذروة ١٥ ڤولت ← متوسط ٩.٥٥ ڤولت. نفس القانون لو الذروة ١٥٥ ڤولت يطلع المتوسط ٩٨.٧ ڤولت."
+              },
+              {
+                "h": "٢٧. ١٦.٥ مصادر التغذية — DC Power Supply"
+              },
+              {
+                "en": "A dc power supply converts the ac at the wall outlet into a steady dc voltage.",
+                "ar": "مصدر التغذية بيحوّل الـ ac اللي في الحيط لڤولت dc ثابت."
+              },
+              {
+                "list": [
+                  "المحوّل (transformer): بيقلل جهد الـ ac.",
+                  "المقوّم (rectifier): بيحوّله لتيار نابض في اتجاه واحد.",
+                  "الفلتر (filter): بيمسح التموّج ويقرب الشكل لخط مستقيم.",
+                  "المنظّم (regulator): بيثبّت الجهد مهما الحمل أو الدخل اتغير."
+                ]
+              },
+              {
+                "h": "٢٨. الفلتر السعوي — Capacitor-Input Filter"
+              },
+              {
+                "en": "The filter capacitor charges to the peak value while the diode conducts, and discharges slowly through the load while the diode is off.",
+                "ar": "مكثف الفلتر بيشحن للذروة والدايود موصّل، ويفرغ ببطء في الحمل والدايود مقفول.",
+                "why": "الشحن سريع (الدايود موصّل) والتفريغ بطيء (عبر RL) — عشان كده الجهد بيفضل عالي بين النبضات."
+              },
+              {
+                "en": "The ripple voltage is the small variation left on the output; the smaller the ripple, the better the filter.",
+                "ar": "جهد التموّج (ripple) هو الفرق الصغير اللي بيفضل في الخرج — كل ما يقل، الفلترة تبقى أحسن."
+              },
+              {
+                "en": "A good design rule is RL C ≥ 10T, where T is the period of the rectified waveform.",
+                "ar": "قاعدة تصميم: RL·C ≥ 10T حيث T زمن دورة الموجة بعد التوحيد.",
+                "why": "ثابت الزمن الكبير يعني تفريغ بطيء وتموّج صغير."
+              },
+              {
+                "en": "For a filtered rectifier the diode must withstand PIV = 2Vp(out).",
+                "ar": "في المقوّم المفلتر الدايود لازم يتحمل PIV = 2Vp(out)."
+              },
+              {
+                "en": "The ripple factor r = (Vr / Vdc) × 100% measures how good the filter is.",
+                "ar": "معامل التموّج r = (Vr ÷ Vdc) × ١٠٠٪ — بيقيس كفاءة الفلتر."
+              },
+              {
+                "en": "A full-wave rectifier is easier to filter because its ripple is at twice the input frequency, so the capacitor discharges for a shorter time.",
+                "ar": "الموجة الكاملة أسهل في الفلترة لأن تموّجها بضعف التردد، فالمكثف بيفرغ لمدة أقصر."
+              },
+              {
+                "h": "٢٩. المنظّم — Regulator"
+              },
+              {
+                "en": "A voltage regulator holds the output constant when the input voltage or the load current changes.",
+                "ar": "المنظّم بيثبّت الخرج مهما تغيّر جهد الدخل أو تيار الحمل."
+              },
+              {
+                "list": [
+                  "سلسلة 78XX للجهد الموجب: 7805 = ٥ ڤولت، 7812 = ١٢ ڤولت.",
+                  "سلسلة 79XX للجهد السالب.",
+                  "LM317 منظّم قابل للضبط: Vout = 1.25(1 + R2/R1)."
+                ]
+              },
+              {
+                "en": "Line regulation = (ΔVOUT/ΔVIN) × 100% and load regulation = ((VNL - VFL)/VFL) × 100%.",
+                "ar": "تنظيم الخط = تغيّر الخرج على تغيّر الدخل، وتنظيم الحمل = (جهد اللاحمل − جهد الحمل الكامل) ÷ جهد الحمل الكامل × ١٠٠٪."
+              },
+              {
+                "h": "٣٠. الزينر — Zener Diode"
+              },
+              {
+                "en": "The zener diode is designed to work in reverse breakdown, where the voltage stays almost constant while the current changes.",
+                "ar": "الدايود الزينر مصمم يشتغل في الانهيار العكسي: الجهد يفضل شبه ثابت والتيار يتغير.",
+                "why": "عشان كده بيتحط بالعكس كمنظّم جهد بسيط: يثبّت الجهد على قيمته."
+              },
+              {
+                "note": "الزينر تفاصيله في 16.6 Special-Purpose Diodes — الفيديو اللي بعد كده."
+              },
+              {
+                "h": "٣١. خلاصة المحاضرة"
+              },
+              {
+                "list": [
+                  "الوصلة pn بتقفل نفسها بجهد حاجز ٠.٧ (سليكون) أو ٠.٣ (جرمانيوم).",
+                  "الانحياز الأمامي بيضيّق الحيّز الممنوع، والعكسي بيوسّعه.",
+                  "المقوّم بيحوّل ac لـ dc: نصف موجة ٠.٣١٨ Vp، موجة كاملة ٠.٦٣٧ Vp.",
+                  "الفلتر السعوي بيقلل التموّج، والمنظّم بيثبّت الجهد."
+                ]
+              }
+            ],
+            "summary": "<p><b>محاضرة ٥ عن الدايود</b> — والدايود صمام اتجاه واحد للتيار: بيمشي في اتجاه، وبيمنع التاني.</p><p><b>شابتر الدايود كله</b> مبني على الفكرة دي، وكل التفاصيل الجاية (المنحنى، والتشغيل، والتطبيقات) تفريعات عليها.</p><p><b>أربع كلمات أساس:</b> الشحنة، والتيار = مرور الشحنة، والجهد = اللي بيدفع الشحنة، والمقاومة = اللي بتعاند المرور.</p><p><b>الجزء الجاي:</b> 16.1 مقدمة أشباه الموصلات — من الذرة للسليكون المشوب.</p><p><b>16.1 أشباه الموصلات:</b> السليكون ١٤ إلكترون (٤ تكافؤ) والجرمانيوم ٣٢ (٤ تكافؤ)، والقشرة الأخيرة هي اللي بتحدد السلوك.</p><p><b>الرابطة التساهمية:</b> كل ذرة بتشارك ٤ إلكترونات مع ٤ جيران ← ٨ إلكترونات وقشرة كاملة، والشبكة دي هي البلورة.</p><p><b>نطاقات الطاقة:</b> valence band و conduction band وبينهم energy gap، والحرارة هي المصعد اللي بيطلّع الإلكترون فوق الفجوة. الفتحة (hole) مكان فاضي بيتحرك عكس الإلكترون، وفيه تيار إلكترونات وتيار فتحات.</p><p><b>المقارنة:</b> العازل فجوته واسعة، الموصل نطاقاته متقاطعة، شبه الموصل فجوته ضيقة.</p><p><b>التشويب:</b> النوع n بشوائب خماسية (donor) والحامل الأغلب إلكترونات، والنوع p بشوائب ثلاثية (acceptor) والحامل الأغلب فتحات.</p><p><b>الدايود</b> = وصلة n-p، والفيديو الجاي 16.2 The Diode.</p><p><b>16.2 الوصلة pn:</b> نحط p جنب n ← الإلكترونات تعدي لـ p والفتحات لـ n، وتفضل أيونات ثابتة تعمل حاجز. الدايود بيقفل نفسه بنفسه، والحاجز ≈ ٠.٧ ڤولت سليكون و٠.٣ جرمانيوم، والحيّز الممنوع هو المفتاح.</p><p><b>الانحياز:</b> أمامي (موجب على p) ← الحيّز يضيق والتيار يمشي بعد ٠.٧. عكسي (موجب على n) ← الحيّز يوسع، تسريب ميكرو/نانو أمبير بس، ولو عدى جهد الانهيار يتحرق.</p><p><b>16.3 خصائص الدايود:</b> منحنى V-I: فرع أمامي حاد بعد ٠.٧، فرع عكسي شبه أفقي، وانهيار في الآخر. الأنود p والكاثود n. تلات موديلات: مثالي (مفتاح)، عملي (مفتاح + ٠.٧)، كامل (٠.٧ + مقاومة ديناميكية + مقاومة عكسية كبيرة).</p><p><b>16.4 المقومات:</b> نصف موجة Vave = Vp/π = ٠.٣١٨Vp و PIV = Vp. موجة كاملة نقطة وسطى Vave = 2Vp/π = ٠.٦٣٧Vp و PIV = 2Vp(out) و Vp(out) = n Vp(in)/2. القنطرة: أربع دايودات، PIV = Vp(out) بس — أرخص في الدايودات.</p><p><b>16.5 مصادر التغذية:</b> محوّل ← مقوّم ← فلتر ← منظّم. المكثف يشحن للذروة ويفرغ عبر الحمل، والتموّج هو الفرق الباقي، و RL·C ≥ 10T. r = Vr/Vdc × ١٠٠٪. المنظّم 78XX/79XX و LM317 بيثبّت الجهد.</p><p><b>والزينر</b> شغال في الانهيار العكسي عشان يثبّت الجهد — وتفاصيله في 16.6.</p>",
+            "points": [
+              "الدايود = صمام اتجاه واحد للتيار: بيسمح في اتجاه، وبيمنع في العكس.",
+              "شابتر الدايود كله مبني على فكرة اتجاه واحد دي.",
+              "التيار = مرور الشحنة (flow of charge).",
+              "الجهد = اللي بيدفع الشحنة (push that moves charge).",
+              "المقاومة = معاندة مرور الشحنة (opposition to that flow).",
+              "الشحنة هي الكمية اللي بتتحرك في السلك، والتيار هو معدل حركتها.",
+              "الدايود في الكتاب في شابتر ١٦.",
+              "الجزء الجاي: 16.1 مقدمة أشباه الموصلات — الذرة والسليكون المشوب.",
+              "السليكون: ١٤ بروتون و١٤ إلكترون، و٤ إلكترونات تكافؤ في القشرة الأخيرة.",
+              "الجرمانيوم: ٣٢ بروتون و٣٢ إلكترون، وبرضه ٤ إلكترونات تكافؤ.",
+              "القشرة الأخيرة (valence shell) هي اللي بتحدد سلوك الذرة الكهربي.",
+              "الجرمانيوم إلكتروناته أبعد عن النواة، فبيتحرر بطاقة أقل — عشان كده السليكون أفضل عند الحرارة العالية.",
+              "في البلورة كل ذرة بتشارك ٤ إلكترونات مع ٤ جيران ← ٨ إلكترونات = قشرة كاملة = استقرار (رابطة تساهمية).",
+              "السليكون النقي من غير شوائب اسمه intrinsic.",
+              "valence band = إلكترونات متمسكة، conduction band = إلكترونات حرة، energy gap = المسافة بينهم.",
+              "الحرارة هي اللي بتطّلع الإلكترون من نطاق التكافؤ لنطاق التوصيل.",
+              "الفتحة (hole) مكان فاضي مش جسيم، وبتتحرك عكس اتجاه الإلكترون.",
+              "في شبه الموصل نوعين تيار: تيار إلكترونات وتيار فتحات.",
+              "العازل فجوته واسعة، الموصل نطاقاته بتتقاطع، شبه الموصل فجوته ضيقة.",
+              "شبه الموصل النقي مش موصل كويس ولا عازل كويس — عشان كده بنشوبه.",
+              "التشويب (doping) = إضافة شوائب بنسبة صغيرة لزيادة حاملات الشحنة والتحكم في التوصيل.",
+              "النوع n: شوائب خماسية التكافؤ (As، P، Sb) اسمها donor، والحامل الأغلب إلكترونات.",
+              "النوع p: شوائب ثلاثية التكافؤ (Al، B، Ga) اسمها acceptor، والحامل الأغلب فتحات.",
+              "في النوع n الفتحات حامل أقل (minority)، وفي النوع p الإلكترونات حامل أقل.",
+              "الدايود = وصلة بين نوع n ونوع p، والفيديو الجاي 16.2 The Diode.",
+              "الوصلة pn = دايود: الإلكترونات والفتحات بتعدي للجهة التانية وتفضل أيونات ثابتة.",
+              "الأيونات الثابتة بتعمل جهد حاجز بيقفل الحركة = الحيّز الممنوع.",
+              "الجهد الحاجز: سليكون ≈ ٠.٧ ڤولت، جرمانيوم ≈ ٠.٣ ڤولت.",
+              "الحيّز الممنوع بيتصرف زي مكثف: عرضه بيتغير مع الجهد العكسي.",
+              "الانحياز الأمامي: موجب على p ← الحيّز يضيق ← تيار بعد ٠.٧ ڤولت.",
+              "الانحياز العكسي: موجب على n ← الحيّز يوسع ← تسريب ميكرو/نانو أمبير بس.",
+              "تيار التسريب العكسي بيكبر مع الحرارة لأنه من الحاملات الأقلية.",
+              "لو الجهد العكسي عدى جهد الانهيار الدايود بيوصّل بقوة وممكن يتحرق.",
+              "منحنى V-I: صعود حاد بعد ٠.٧ في الأمامي، شبه أفقي في العكسي.",
+              "رمز الدايود: السهم من الأنود p للكاثود n = اتجاه التيار الاصطلاحي.",
+              "الموديل المثالي مفتاح، والعملي مفتاح + ٠.٧، والكامل يزود مقاومة ديناميكية ومقاومة عكسية كبيرة.",
+              "المقوّم بيحوّل ac لـ dc: نصف موجة أو موجة كاملة (نقطة وسطى أو قنطرة).",
+              "نصف موجة: Vave = ٠.٣١٨ Vp، و PIV = Vp، وتردد الخرج = تردد الدخل.",
+              "موجة كاملة: Vave = ٠.٦٣٧ Vp، وتردد الخرج ضعف الدخل، و PIV = 2Vp(out) للنقطة الوسطى.",
+              "القنطرة: أربع دايودات، PIV = Vp(out) بس، عشان كده أرخص في الدايودات.",
+              "مصدر التغذية: محوّل ← مقوّم ← فلتر ← منظّم ← الحمل.",
+              "الفلتر السعوي: يشحن للذروة بسرعة ويفرغ عبر الحمل ببطء ← تموّج صغير.",
+              "قاعدة التصميم RL·C ≥ 10T عشان التموّج يبقى صغير.",
+              "المقوّم المفلتر: الدايود لازم يتحمل PIV = 2Vp(out).",
+              "معامل التموّج r = (Vr/Vdc) × ١٠٠٪ — كل ما يقل الفلترة تبقى أحسن.",
+              "الموجة الكاملة أسهل في الفلترة لأن تموّجها بضعف التردد.",
+              "المنظّم بيثبّت الجهد: 7805 = ٥ ڤولت، 7812 = ١٢ ڤولت، و LM317 قابل للضبط.",
+              "الزينر شغال في الانهيار العكسي عشان يثبّت الجهد."
+            ],
+            "laws": [
+              {
+                "n": "متوسط جهد مقوّم نصف الموجة",
+                "f": "V_{AVE}=\\frac{V_p}{\\pi}=0.318\\,V_p",
+                "ar": "الذروة على باي — يعني ٣١.٨٪ من الذروة بس."
+              },
+              {
+                "n": "متوسط جهد مقوّم الموجة الكاملة",
+                "f": "V_{AVE}=\\frac{2V_p}{\\pi}=0.637\\,V_p",
+                "ar": "ضعف النصف موجة: ٦٣.٧٪ من الذروة."
+              },
+              {
+                "n": "PIV للمقوّمات",
+                "f": "\\text{half-wave: }PIV=V_p\\quad\\text{bridge: }PIV=V_{p(out)}\\quad\\text{CT: }PIV=2V_{p(out)}",
+                "ar": "القنطرة أرخص لأن كل دايود بيشوف نص الجهد."
+              },
+              {
+                "n": "خرج المحوّل ذي النقطة الوسطى",
+                "f": "V_{p(out)}=\\frac{n\\,V_{p(in)}}{2}",
+                "ar": "لو n = 2 يبقى الخرج = الدخل."
+              },
+              {
+                "n": "PIV للمقوّم المفلتر",
+                "f": "PIV=2V_{p(out)}",
+                "ar": "المكثف بيشحن للذروة فالجهد العكسي على الدايود بيبقى الضعف."
+              },
+              {
+                "n": "معامل التموّج",
+                "f": "r=\\frac{V_r}{V_{DC}}\\times100\\%",
+                "ar": "كل ما يقل، الفلترة تبقى أحسن."
+              },
+              {
+                "n": "قاعدة تصميم الفلتر",
+                "f": "R_L C\\ge 10T",
+                "ar": "ثابت زمن كبير ← تفريغ بطيء ← تموّج صغير."
+              },
+              {
+                "n": "جهد التموّج التقريبي",
+                "f": "V_r\\approx\\frac{V_p}{2f R_L C}",
+                "ar": "تقريب شائع: التموّج بيتناسب عكسيًا مع f و R_L و C."
+              },
+              {
+                "n": "معادلة شوكلي للدايود",
+                "f": "I=I_s\\left(e^{V/nV_T}-1\\right)",
+                "ar": "الأس هو سبب الصعود الحاد بعد ٠.٧ ڤولت."
+              },
+              {
+                "n": "المنظّم LM317",
+                "f": "V_{OUT}=1.25\\left(1+\\frac{R_2}{R_1}\\right)",
+                "ar": "منظّم قابل للضبط من ١.٢٥ لحد ٣٧ ڤولت."
+              },
+              {
+                "n": "تنظيم الحمل",
+                "f": "\\text{Load reg}=\\frac{V_{NL}-V_{FL}}{V_{FL}}\\times100\\%",
+                "ar": "الفرق بين جهد اللاحمل وجهد الحمل الكامل."
+              },
+              {
+                "n": "تنظيم الخط",
+                "f": "\\text{Line reg}=\\frac{\\Delta V_{OUT}}{\\Delta V_{IN}}\\times100\\%",
+                "ar": "تغير الخرج مقابل تغير الدخل."
+              }
+            ],
+            "words": [
+              {
+                "w": "diode",
+                "ar": "الدايود",
+                "pr": "دايود"
+              },
+              {
+                "w": "one-way valve",
+                "ar": "صمام اتجاه واحد",
+                "pr": "وَن واي ڤالڤ"
+              },
+              {
+                "w": "current",
+                "ar": "تيار",
+                "pr": "كيرنت"
+              },
+              {
+                "w": "voltage",
+                "ar": "جهد",
+                "pr": "فولتيدج"
+              },
+              {
+                "w": "resistance",
+                "ar": "مقاومة",
+                "pr": "ريزيستنس"
+              },
+              {
+                "w": "charge",
+                "ar": "شحنة",
+                "pr": "تشارج"
+              },
+              {
+                "w": "flow of charge",
+                "ar": "مرور الشحنة",
+                "pr": "فلو أوف تشارج"
+              },
+              {
+                "w": "semiconductor",
+                "ar": "شبه موصل",
+                "pr": "سيميكندَكتَر"
+              },
+              {
+                "w": "semiconductor",
+                "ar": "شبه موصل",
+                "pr": "سيميكندَكتَر"
+              },
+              {
+                "w": "intrinsic",
+                "ar": "نقي (من غير شوائب)",
+                "pr": "إنترينزِك"
+              },
+              {
+                "w": "extrinsic",
+                "ar": "مشوب (مضاف له شوائب)",
+                "pr": "إكسترينزِك"
+              },
+              {
+                "w": "covalent bond",
+                "ar": "رابطة تساهمية",
+                "pr": "كوڤالِنت بوند"
+              },
+              {
+                "w": "crystal",
+                "ar": "بلورة",
+                "pr": "كريستَل"
+              },
+              {
+                "w": "valence electron",
+                "ar": "إلكترون تكافؤ",
+                "pr": "ڤيلِنس إلكترون"
+              },
+              {
+                "w": "valence band",
+                "ar": "نطاق التكافؤ",
+                "pr": "ڤيلِنس باند"
+              },
+              {
+                "w": "conduction band",
+                "ar": "نطاق التوصيل",
+                "pr": "كنداكشِن باند"
+              },
+              {
+                "w": "energy gap",
+                "ar": "فجوة الطاقة",
+                "pr": "إنيرجي جاب"
+              },
+              {
+                "w": "hole",
+                "ar": "فتحة",
+                "pr": "هول"
+              },
+              {
+                "w": "electron current",
+                "ar": "تيار الإلكترونات",
+                "pr": "إلكترون كيرنت"
+              },
+              {
+                "w": "hole current",
+                "ar": "تيار الفتحات",
+                "pr": "هول كيرنت"
+              },
+              {
+                "w": "doping",
+                "ar": "تشويب",
+                "pr": "دوپينج"
+              },
+              {
+                "w": "impurity",
+                "ar": "شائبة",
+                "pr": "إمپيورِتي"
+              },
+              {
+                "w": "pentavalent",
+                "ar": "خماسي التكافؤ",
+                "pr": "پنتاڤيلِنت"
+              },
+              {
+                "w": "trivalent",
+                "ar": "ثلاثي التكافؤ",
+                "pr": "ترايفيلِنت"
+              },
+              {
+                "w": "donor",
+                "ar": "مانح (بيدي إلكترون)",
+                "pr": "دونَر"
+              },
+              {
+                "w": "acceptor",
+                "ar": "مستقبل (بيسيب فتحة)",
+                "pr": "أكسپتَر"
+              },
+              {
+                "w": "majority carrier",
+                "ar": "الحامل الأغلب",
+                "pr": "ماجورِتي كاريَر"
+              },
+              {
+                "w": "minority carrier",
+                "ar": "الحامل الأقل",
+                "pr": "ماينورِتي كاريَر"
+              },
+              {
+                "w": "n-type",
+                "ar": "نوع n",
+                "pr": "إن تايب"
+              },
+              {
+                "w": "p-type",
+                "ar": "نوع p",
+                "pr": "بي تايب"
+              },
+              {
+                "w": "germanium",
+                "ar": "جرمانيوم",
+                "pr": "جرمانيوم"
+              },
+              {
+                "w": "insulator",
+                "ar": "عازل",
+                "pr": "إنسوليتَر"
+              },
+              {
+                "w": "conductor",
+                "ar": "موصل",
+                "pr": "كنداكتَر"
+              },
+              {
+                "w": "thermal generation",
+                "ar": "التوليد الحراري (بالحرارة)",
+                "pr": "ثيرمَل جينَرَيشِن"
+              },
+              {
+                "w": "pn junction",
+                "ar": "الوصلة pn (تلاقي النوعين)",
+                "pr": "پي إن جَنكشِن"
+              },
+              {
+                "w": "depletion region",
+                "ar": "الحيّز الممنوع",
+                "pr": "دِپليشِن ريجِن"
+              },
+              {
+                "w": "barrier potential",
+                "ar": "الجهد الحاجز",
+                "pr": "باريَر پوتِنشَل"
+              },
+              {
+                "w": "forward bias",
+                "ar": "الانحياز الأمامي",
+                "pr": "فوروَرِد بايَس"
+              },
+              {
+                "w": "reverse bias",
+                "ar": "الانحياز العكسي",
+                "pr": "ريڤيرس بايَس"
+              },
+              {
+                "w": "leakage current",
+                "ar": "تيار التسريب",
+                "pr": "ليكِج كارِنت"
+              },
+              {
+                "w": "breakdown voltage",
+                "ar": "جهد الانهيار",
+                "pr": "بريك داون ڤولتيج"
+              },
+              {
+                "w": "anode",
+                "ar": "الأنود (طرف p)",
+                "pr": "أنود"
+              },
+              {
+                "w": "cathode",
+                "ar": "الكاثود (طرف n)",
+                "pr": "كاثود"
+              },
+              {
+                "w": "characteristic curve",
+                "ar": "منحنى الخصائص",
+                "pr": "كارِكتَرِستِك كِيرڤ"
+              },
+              {
+                "w": "dynamic resistance",
+                "ar": "المقاومة الديناميكية",
+                "pr": "داينامِك رِزيستَنس"
+              },
+              {
+                "w": "Shockley equation",
+                "ar": "معادلة شوكلي",
+                "pr": "شوكلي إيكويشِن"
+              },
+              {
+                "w": "rectifier",
+                "ar": "المقوّم",
+                "pr": "ريكتِفايَر"
+              },
+              {
+                "w": "half-wave rectifier",
+                "ar": "مقوّم نصف الموجة",
+                "pr": "هاف ڤيڤ ريكتِفايَر"
+              },
+              {
+                "w": "full-wave rectifier",
+                "ar": "مقوّم الموجة الكاملة",
+                "pr": "فُل ڤيڤ ريكتِفايَر"
+              },
+              {
+                "w": "center tap",
+                "ar": "النقطة الوسطى في المحوّل",
+                "pr": "سِنتر تاب"
+              },
+              {
+                "w": "bridge rectifier",
+                "ar": "قنطرة التوحيد",
+                "pr": "بريدج ريكتِفايَر"
+              },
+              {
+                "w": "peak inverse voltage",
+                "ar": "أقصى جهد عكسي (PIV)",
+                "pr": "پيك إنڤيرس ڤولتيج"
+              },
+              {
+                "w": "ripple",
+                "ar": "التموّج",
+                "pr": "رِپِل"
+              },
+              {
+                "w": "ripple factor",
+                "ar": "معامل التموّج",
+                "pr": "رِپِل فاكتَر"
+              },
+              {
+                "w": "filter",
+                "ar": "الفلتر",
+                "pr": "فيلتَر"
+              },
+              {
+                "w": "regulator",
+                "ar": "المنظّم",
+                "pr": "ريجيوليتَر"
+              },
+              {
+                "w": "line regulation",
+                "ar": "تنظيم الخط",
+                "pr": "لاين ريجيوليشن"
+              },
+              {
+                "w": "load regulation",
+                "ar": "تنظيم الحمل",
+                "pr": "لود ريجيوليشن"
+              },
+              {
+                "w": "power supply",
+                "ar": "مصدر التغذية",
+                "pr": "باوَر سَبلاي"
+              },
+              {
+                "w": "zener diode",
+                "ar": "الدايود الزينر",
+                "pr": "زينَر دايود"
+              },
+              {
+                "w": "surge current",
+                "ar": "تيار الاندفاع (لحظة التشغيل)",
+                "pr": "سيرج كارِنت"
+              }
+            ],
+            "files": [],
+            "exam": {
+              "title": "اختبار محاضرة ٥ — الدايود (16.1–16.5)",
+              "qs": [
+                {
+                  "q": "A diode behaves like:",
+                  "qAr": "الدايود بيعمل زي إيه؟",
+                  "opts": [
+                    {
+                      "t": "a one-way valve for current"
+                    },
+                    {
+                      "t": "a resistor"
+                    },
+                    {
+                      "t": "a capacitor"
+                    },
+                    {
+                      "t": "a voltage source"
+                    }
+                  ],
+                  "a": 0,
+                  "why": "الدايود بيمرر التيار في اتجاه واحد بس."
+                },
+                {
+                  "q": "The diode chapter is built on which idea?",
+                  "qAr": "شابتر الدايود مبني على أنهي فكرة؟",
+                  "opts": [
+                    {
+                      "t": "storing energy in a field"
+                    },
+                    {
+                      "t": "current flowing in one direction only"
+                    },
+                    {
+                      "t": "amplifying the voltage"
+                    },
+                    {
+                      "t": "splitting the current"
+                    }
+                  ],
+                  "a": 1,
+                  "why": "الفكرة الأساسية: اتجاه واحد للتيار."
+                },
+                {
+                  "q": "Electric current is:",
+                  "qAr": "التيار الكهربي إيه؟",
+                  "opts": [
+                    {
+                      "t": "the flow of charge"
+                    },
+                    {
+                      "t": "the push that moves charge"
+                    },
+                    {
+                      "t": "the opposition to charge flow"
+                    },
+                    {
+                      "t": "the stored energy"
+                    }
+                  ],
+                  "a": 0,
+                  "why": "التيار = مرور الشحنة."
+                },
+                {
+                  "q": "Voltage is best described as:",
+                  "qAr": "الجهد بيوصف إزاي؟",
+                  "opts": [
+                    {
+                      "t": "the flow of charge"
+                    },
+                    {
+                      "t": "the opposition to the flow"
+                    },
+                    {
+                      "t": "the push that moves charge"
+                    },
+                    {
+                      "t": "the charge itself"
+                    }
+                  ],
+                  "a": 2,
+                  "why": "الجهد هو اللي بيدفع الشحنة."
+                },
+                {
+                  "q": "Resistance is:",
+                  "qAr": "المقاومة إيه؟",
+                  "opts": [
+                    {
+                      "t": "the flow of charge"
+                    },
+                    {
+                      "t": "the push that moves charge"
+                    },
+                    {
+                      "t": "the charge stored in the wire"
+                    },
+                    {
+                      "t": "the opposition to the flow of charge"
+                    }
+                  ],
+                  "a": 3,
+                  "why": "المقاومة بتعاند مرور الشحنة."
+                },
+                {
+                  "q": "The quantity that actually moves through the wire is:",
+                  "qAr": "اللي بيتحرك فعلاً في السلك هو إيه؟",
+                  "opts": [
+                    {
+                      "t": "voltage"
+                    },
+                    {
+                      "t": "charge"
+                    },
+                    {
+                      "t": "resistance"
+                    },
+                    {
+                      "t": "power"
+                    }
+                  ],
+                  "a": 1,
+                  "why": "اللي بيتحرك هو الشحنة، والتيار هو معدل حركتها."
+                },
+                {
+                  "q": "A silicon atom has:",
+                  "qAr": "ذرة السليكون عندها إيه؟",
+                  "opts": [
+                    {
+                      "t": "14 protons and 4 valence electrons"
+                    },
+                    {
+                      "t": "32 protons and 4 valence electrons"
+                    },
+                    {
+                      "t": "14 protons and 8 valence electrons"
+                    },
+                    {
+                      "t": "4 protons and 14 valence electrons"
+                    }
+                  ],
+                  "a": 0,
+                  "why": "١٤ بروتون و١٤ إلكترون، منهم ٤ في القشرة الأخيرة."
+                },
+                {
+                  "q": "Germanium has:",
+                  "qAr": "الجرمانيوم عنده كام؟",
+                  "opts": [
+                    {
+                      "t": "14 protons"
+                    },
+                    {
+                      "t": "32 protons"
+                    },
+                    {
+                      "t": "4 protons"
+                    },
+                    {
+                      "t": "8 protons"
+                    }
+                  ],
+                  "a": 1,
+                  "why": "٣٢ بروتون و٣٢ إلكترون، و٤ إلكترونات تكافؤ."
+                },
+                {
+                  "q": "The valence shell is:",
+                  "qAr": "قشرة التكافؤ هي إيه؟",
+                  "opts": [
+                    {
+                      "t": "the innermost shell"
+                    },
+                    {
+                      "t": "the nucleus"
+                    },
+                    {
+                      "t": "the outermost shell, which determines the chemical behavior"
+                    },
+                    {
+                      "t": "the conduction band"
+                    }
+                  ],
+                  "a": 2,
+                  "why": "القشرة الأخيرة هي اللي بتحدد الكيمياء والسلوك الكهربي."
+                },
+                {
+                  "q": "In a silicon crystal each atom shares its four valence electrons with:",
+                  "qAr": "كل ذرة سليكون بتشارك الأربع إلكترونات مع كام جار؟",
+                  "opts": [
+                    {
+                      "t": "two neighbors"
+                    },
+                    {
+                      "t": "four neighbors"
+                    },
+                    {
+                      "t": "eight neighbors"
+                    },
+                    {
+                      "t": "no neighbors"
+                    }
+                  ],
+                  "a": 1,
+                  "why": "أربع ذرات جيران ← ٨ إلكترونات في القشرة = استقرار."
+                },
+                {
+                  "q": "The energy gap is:",
+                  "qAr": "فجوة الطاقة هي إيه؟",
+                  "opts": [
+                    {
+                      "t": "the distance between the valence band and the conduction band"
+                    },
+                    {
+                      "t": "the width of the crystal"
+                    },
+                    {
+                      "t": "the number of free electrons"
+                    },
+                    {
+                      "t": "the voltage across the diode"
+                    }
+                  ],
+                  "a": 0,
+                  "why": "energy gap = المسافة بين نطاق التكافؤ ونطاق التوصيل."
+                },
+                {
+                  "q": "A hole is:",
+                  "qAr": "الفتحة (hole) إيه؟",
+                  "opts": [
+                    {
+                      "t": "a free electron"
+                    },
+                    {
+                      "t": "a positively charged particle from the nucleus"
+                    },
+                    {
+                      "t": "a vacancy in the valence band, not a particle"
+                    },
+                    {
+                      "t": "an impurity atom"
+                    }
+                  ],
+                  "a": 2,
+                  "why": "الفتحة مكان فاضي في نطاق التكافؤ، مش جسيم."
+                },
+                {
+                  "q": "A hole moves:",
+                  "qAr": "الفتحة بتتحرك في أنهي اتجاه؟",
+                  "opts": [
+                    {
+                      "t": "in the same direction as the electron"
+                    },
+                    {
+                      "t": "opposite to the electron's motion"
+                    },
+                    {
+                      "t": "it does not move"
+                    },
+                    {
+                      "t": "only at absolute zero"
+                    }
+                  ],
+                  "a": 1,
+                  "why": "إلكترون من جار بيملاها، فكأنها انتقلت في العكس."
+                },
+                {
+                  "q": "An insulator differs from a semiconductor because its energy gap is:",
+                  "qAr": "العازل بيختلف عن شبه الموصل لأن فجوته؟",
+                  "opts": [
+                    {
+                      "t": "much narrower"
+                    },
+                    {
+                      "t": "much wider"
+                    },
+                    {
+                      "t": "overlapping with the conduction band"
+                    },
+                    {
+                      "t": "zero"
+                    }
+                  ],
+                  "a": 1,
+                  "why": "فجوة العازل واسعة جدًا؛ والموصل نطاقاته بتتقاطع."
+                },
+                {
+                  "q": "In an n-type semiconductor the majority carriers are:",
+                  "qAr": "في النوع n الحامل الأغلب إيه؟",
+                  "opts": [
+                    {
+                      "t": "electrons"
+                    },
+                    {
+                      "t": "holes"
+                    },
+                    {
+                      "t": "protons"
+                    },
+                    {
+                      "t": "photons"
+                    }
+                  ],
+                  "a": 0,
+                  "why": "شوائب خماسية (donor) بتدي إلكترون حر زيادة."
+                },
+                {
+                  "q": "In a p-type semiconductor the majority carriers are:",
+                  "qAr": "في النوع p الحامل الأغلب إيه؟",
+                  "opts": [
+                    {
+                      "t": "electrons"
+                    },
+                    {
+                      "t": "holes"
+                    },
+                    {
+                      "t": "positive ions"
+                    },
+                    {
+                      "t": "neutrons"
+                    }
+                  ],
+                  "a": 1,
+                  "why": "شوائب ثلاثية (acceptor) بتسيب فتحات."
+                },
+                {
+                  "q": "Pentavalent impurity atoms are called:",
+                  "qAr": "الذرات الخماسية التكافؤ اسمها إيه؟",
+                  "opts": [
+                    {
+                      "t": "acceptors"
+                    },
+                    {
+                      "t": "donors"
+                    },
+                    {
+                      "t": "intrinsic atoms"
+                    },
+                    {
+                      "t": "minority carriers"
+                    }
+                  ],
+                  "a": 1,
+                  "why": "بيدّوا إلكترون زيادة ← donor (زي As و P و Sb)."
+                },
+                {
+                  "q": "Trivalent impurity atoms such as boron are called:",
+                  "qAr": "الذرات الثلاثية زي البورون اسمها إيه؟",
+                  "opts": [
+                    {
+                      "t": "donors"
+                    },
+                    {
+                      "t": "acceptors"
+                    },
+                    {
+                      "t": "majority carriers"
+                    },
+                    {
+                      "t": "conductors"
+                    }
+                  ],
+                  "a": 1,
+                  "why": "بتسيب فتحة ← acceptor (زي Al و B و Ga)."
+                },
+                {
+                  "q": "Doping is:",
+                  "qAr": "التشويب (doping) إيه؟",
+                  "opts": [
+                    {
+                      "t": "adding impurities to increase carriers and control conductivity"
+                    },
+                    {
+                      "t": "removing all free electrons"
+                    },
+                    {
+                      "t": "heating the crystal to melt it"
+                    },
+                    {
+                      "t": "making the crystal intrinsic"
+                    }
+                  ],
+                  "a": 0,
+                  "why": "إضافة شوائب بنسبة صغيرة لزيادة حاملات الشحنة والتحكم في التوصيل."
+                },
+                {
+                  "q": "In a p-type material the electrons are:",
+                  "qAr": "في النوع p الإلكترونات بتعتبر إيه؟",
+                  "opts": [
+                    {
+                      "t": "majority carriers"
+                    },
+                    {
+                      "t": "minority carriers"
+                    },
+                    {
+                      "t": "donors"
+                    },
+                    {
+                      "t": "acceptors"
+                    }
+                  ],
+                  "a": 1,
+                  "why": "الفتحات أغلبية والإلكترونات أقلية."
+                },
+                {
+                  "q": "A diode is basically:",
+                  "qAr": "الدايود أساسًا إيه؟",
+                  "opts": [
+                    {
+                      "t": "a resistor"
+                    },
+                    {
+                      "t": "a junction of n-type and p-type material"
+                    },
+                    {
+                      "t": "an insulator"
+                    },
+                    {
+                      "t": "a capacitor"
+                    }
+                  ],
+                  "a": 1,
+                  "why": "وصلة بين نوع n ونوع p — وده موضوع الفيديو الجاي 16.2."
+                },
+                {
+                  "q": {
+                    "q": "The barrier potential of a silicon diode is about:",
+                    "qAr": "الجهد الحاجز لدايود السليكون تقريبًا كام؟",
+                    "why": "سليكون ٠.٧ ڤولت وجرمانيوم ٠.٣ ڤولت."
+                  },
+                  "opts": [
+                    {
+                      "t": "0.7 V"
+                    },
+                    {
+                      "t": "0.3 V"
+                    },
+                    {
+                      "t": "1.4 V"
+                    },
+                    {
+                      "t": "0 V"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "In the depletion region of a pn junction there are:",
+                    "qAr": "في الحيّز الممنوع عند الوصلة فيه إيه؟",
+                    "why": "الحاملات الحرة بتسيب مكانها، فبيفضل أيونات ثابتة بس."
+                  },
+                  "opts": [
+                    {
+                      "t": "only fixed ions"
+                    },
+                    {
+                      "t": "free electrons only"
+                    },
+                    {
+                      "t": "free holes only"
+                    },
+                    {
+                      "t": "equal free electrons and holes"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "Forward bias means the positive terminal is connected to:",
+                    "qAr": "الانحياز الأمامي يعني الموجب على إيه؟",
+                    "why": "الموجب على p والسالب على n — الحيّز يضيق والتيار يمشي."
+                  },
+                  "opts": [
+                    {
+                      "t": "the p side"
+                    },
+                    {
+                      "t": "the n side"
+                    },
+                    {
+                      "t": "the cathode"
+                    },
+                    {
+                      "t": "the gate"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "In reverse bias the diode current is:",
+                    "qAr": "في الانحياز العكسي التيار بيبقى كام؟",
+                    "why": "تيار تسريب صغير جدًا من الحاملات الأقلية."
+                  },
+                  "opts": [
+                    {
+                      "t": "a very small leakage current"
+                    },
+                    {
+                      "t": "very large"
+                    },
+                    {
+                      "t": "zero always"
+                    },
+                    {
+                      "t": "equal to the forward current"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "If the reverse voltage exceeds the breakdown voltage, the diode:",
+                    "qAr": "لو الجهد العكسي عدى جهد الانهيار بيحصل إيه؟",
+                    "why": "بينهار ويوصّل بقوة في العكس وممكن يتحرق."
+                  },
+                  "opts": [
+                    {
+                      "t": "conducts heavily in reverse"
+                    },
+                    {
+                      "t": "stops conducting"
+                    },
+                    {
+                      "t": "turns into a resistor of 1 ohm"
+                    },
+                    {
+                      "t": "acts as a capacitor"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "The arrow of the diode symbol points from:",
+                    "qAr": "سهم رمز الدايود بيشاور من فين لفين؟",
+                    "why": "من الأنود p للكاثود n — اتجاه التيار الاصطلاحي."
+                  },
+                  "opts": [
+                    {
+                      "t": "anode to cathode"
+                    },
+                    {
+                      "t": "cathode to anode"
+                    },
+                    {
+                      "t": "gate to source"
+                    },
+                    {
+                      "t": "base to emitter"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "In the ideal diode model, the diode in forward bias is:",
+                    "qAr": "في الموديل المثالي الدايود في الأمامي بيبقى إيه؟",
+                    "why": "المثالي مفتاح مقفول بجهد صفر."
+                  },
+                  "opts": [
+                    {
+                      "t": "a closed switch"
+                    },
+                    {
+                      "t": "a 0.7 V battery"
+                    },
+                    {
+                      "t": "an open switch"
+                    },
+                    {
+                      "t": "a resistor"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "The practical diode model is:",
+                    "qAr": "موديل الدايود العملي بيتكون من إيه؟",
+                    "why": "مفتاح + بطارية ٠.٧ ڤولت في السلسلة."
+                  },
+                  "opts": [
+                    {
+                      "t": "a switch in series with a 0.7 V battery"
+                    },
+                    {
+                      "t": "a switch only"
+                    },
+                    {
+                      "t": "a capacitor"
+                    },
+                    {
+                      "t": "two diodes back to back"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "The average value of a half-wave rectified voltage with peak 20 V is about:",
+                    "qAr": "متوسط جهد نصف موجة ذروتها ٢٠ ڤولت؟",
+                    "why": "Vave = ٠.٣١٨ × ٢٠ = ٦.٣٦ ڤولت."
+                  },
+                  "opts": [
+                    {
+                      "t": "6.36 V"
+                    },
+                    {
+                      "t": "12.7 V"
+                    },
+                    {
+                      "t": "20 V"
+                    },
+                    {
+                      "t": "10 V"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "The average value of a full-wave rectified voltage with peak 20 V is about:",
+                    "qAr": "متوسط جهد موجة كاملة ذروتها ٢٠ ڤولت؟",
+                    "why": "Vave = ٠.٦٣٧ × ٢٠ = ١٢.٧ ڤولت."
+                  },
+                  "opts": [
+                    {
+                      "t": "12.7 V"
+                    },
+                    {
+                      "t": "6.36 V"
+                    },
+                    {
+                      "t": "20 V"
+                    },
+                    {
+                      "t": "14.1 V"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "The PIV of a bridge rectifier equals:",
+                    "qAr": "الـ PIV بتاع القنطرة بيساوي إيه؟",
+                    "why": "Vp(out) بس — نص بتاع النقطة الوسطى، عشان كده أرخص."
+                  },
+                  "opts": [
+                    {
+                      "t": "Vp(out)"
+                    },
+                    {
+                      "t": "2Vp(out)"
+                    },
+                    {
+                      "t": "Vp(out)/2"
+                    },
+                    {
+                      "t": "0"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "The output frequency of a full-wave rectifier compared with the input is:",
+                    "qAr": "تردد خرج موجة كاملة بالنسبة للدخل؟",
+                    "why": "نصفين في كل دورة ← ضعف التردد."
+                  },
+                  "opts": [
+                    {
+                      "t": "twice the input frequency"
+                    },
+                    {
+                      "t": "the same"
+                    },
+                    {
+                      "t": "half"
+                    },
+                    {
+                      "t": "four times"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "A larger filter capacitor produces:",
+                    "qAr": "مكثف فلتر أكبر بيعمل إيه؟",
+                    "why": "ثابت زمن أكبر ← تفريغ أبطأ ← تموّج أقل."
+                  },
+                  "opts": [
+                    {
+                      "t": "smaller ripple"
+                    },
+                    {
+                      "t": "larger ripple"
+                    },
+                    {
+                      "t": "no change"
+                    },
+                    {
+                      "t": "a higher breakdown voltage"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "The ripple factor is the ratio of:",
+                    "qAr": "معامل التموّج بيساوي نسبة إيه لإيه؟",
+                    "why": "r = Vr/Vdc × ١٠٠٪."
+                  },
+                  "opts": [
+                    {
+                      "t": "ripple voltage to the dc voltage"
+                    },
+                    {
+                      "t": "dc voltage to the ripple voltage"
+                    },
+                    {
+                      "t": "peak to average"
+                    },
+                    {
+                      "t": "PIV to peak"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "In a basic dc power supply the order of blocks is:",
+                    "qAr": "ترتيب بلوكات مصدر التغذية؟",
+                    "why": "محوّل ← مقوّم ← فلتر ← منظّم ← حمل."
+                  },
+                  "opts": [
+                    {
+                      "t": "rectifier, filter, regulator"
+                    },
+                    {
+                      "t": "filter, rectifier, regulator"
+                    },
+                    {
+                      "t": "regulator, rectifier, filter"
+                    },
+                    {
+                      "t": "rectifier, regulator, filter"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "The zener diode is normally operated in:",
+                    "qAr": "الزينر بيشتغل عادةً في إيه؟",
+                    "why": "في الانهيار العكسي عشان يثبّت الجهد."
+                  },
+                  "opts": [
+                    {
+                      "t": "reverse breakdown"
+                    },
+                    {
+                      "t": "forward bias only"
+                    },
+                    {
+                      "t": "cutoff"
+                    },
+                    {
+                      "t": "saturation"
+                    }
+                  ],
+                  "a": 0
+                }
+              ]
+            }
+          }
         },
         {
           n:6,
@@ -137,8 +1758,798 @@ content:{"sharh": [{"h": "المحاضرة دي عن إيه"}, {"note": "الم�
           poster:"media/semi/l3-poster.jpg",
           ready:true,
 content:{"sharh": [{"h": "4.1 الخطية — Linearity"}, {"note": "الدايرة الخطية: الخرج بيتناسب طرديًا مع الدخل، ومبدأ الجمع (additivity) شغال. يعني لو دخلين، الخرج = مجموع خرج كل واحد لوحده. القاعدة دي أساس كل نظريات الشابتر."}, {"h": "4.2 التراكب — Superposition"}, {"en": "Superposition states that the voltage across (or current through) an element in a linear circuit is the algebraic sum of the voltages (or currents) due to each independent source acting alone.", "ar": "التراكب: الجهد أو التيار في أي عنصر في دايرة خطية = المجموع الجبري لمساهمات كل مصدر مستقل لوحده.", "why": "مصدر واحد شغال والباقي مقفول، ونجمع في الآخر بالإشارات."}, {"list": ["اقفل كل المصادر المستقلة ما عدا واحد: مصدر الجهد ← قصر (0 V)، مصدر التيار ← مفتوح (0 A).", "احسب المساهمة بـ nodal أو mesh.", "كرر لكل مصدر مستقل.", "اجمع المساهمات جبريًا (بالإشارات)."]}, {"note": "المصادر التابعة متتقفلش — بتفضل شغالة في كل خطوة. والتراكب مينفعش للقدرة (P = i²R مش خطية)."}, {"h": "4.3 نظرية ثيفينين — Thevenin's Theorem"}, {"en": "Thevenin's theorem states that a linear two-terminal circuit can be replaced by an equivalent circuit consisting of a voltage source VTH in series with a resistor RTH.", "ar": "أي دايرة خطية بطرفين ممكن تتستبدل بمصدر جهد VTH على التوالي مع مقاومة RTH.", "why": "VTH = جهد الدايرة المفتوحة عند الطرفين، وRTH = المقاومة عند الطرفين والمصادر المستقلة مقفولة."}, {"note": "لو فيه مصادر تابعة: بتفضل شغالة، وبنحط مصدر اختبار v0 عند الطرفين ونقيس i0، فتبقى RTH = v0/i0."}, {"h": "4.4 نظرية نورتون — Norton's Theorem"}, {"en": "Norton's theorem states that a linear two-terminal circuit can be replaced by a current source IN in parallel with a resistor RN.", "ar": "أي دايرة خطية بطرفين ممكن تتستبدل بمصدر تيار IN على التوازي مع مقاومة RN.", "why": "IN = تيار القصر بين الطرفين، وRN = RTH، والعلاقة <b>VTH = IN × RN</b>."}, {"h": "4.5 نقل أقصى قدرة — Maximum Power Transfer"}, {"f": "P=\\left(\\frac{V_{TH}}{R_{TH}+R_L}\\right)^{2}R_L \\qquad R_L=R_{TH} \\qquad P_{max}=\\frac{V_{TH}^{2}}{4R_{TH}}"}, {"note": "أقصى قدرة بتنتقل للحمل لما مقاومة الحمل تساوي مقاومة ثيفينين — لا أكبر ولا أصغر، تساوي."}], "words": [{"w": "linearity", "ar": "الخطية", "pr": "لينياريتي"}, {"w": "superposition", "ar": "التراكب", "pr": "سوبربوزيشِن"}, {"w": "Thevenin's theorem", "ar": "نظرية ثيفينين", "pr": "ثيفِنِنز ثيورِم"}, {"w": "Norton's theorem", "ar": "نظرية نورتون", "pr": "نورتِنز ثيورِم"}, {"w": "open-circuit voltage", "ar": "جهد الدايرة المفتوحة", "pr": "أوبِن سيركِت فولتيدج"}, {"w": "short-circuit current", "ar": "تيار القصر", "pr": "شورت سيركِت كيرنت"}, {"w": "equivalent circuit", "ar": "الدايرة المكافئة", "pr": "إكويڤالِنت سيركِت"}, {"w": "two-terminal circuit", "ar": "دايرة بطرفين", "pr": "تو تِرمِنَل سيركِت"}, {"w": "maximum power transfer", "ar": "نقل أقصى قدرة", "pr": "ماكسيمَم باوَر ترانسفَر"}, {"w": "test source", "ar": "مصدر اختبار", "pr": "تيست سورس"}, {"w": "load", "ar": "الحمل", "pr": "لوود"}, {"w": "turn off a source", "ar": "تقفل مصدر", "pr": "تِرن أوف"}], "summary": "<p><b>الشابتر ده بيختصر الدواير:</b> بدل ما تحل دايرة كبيرة كل مرة، تحوّلها لمكافئ صغير من مصدر ومقاومة.</p><p><b>التراكب:</b> مصدر واحد شغال والباقي مقفول، اجمع بالإشارات. للجهد والتيار بس، مش للقدرة.</p><p><b>ثيفينين:</b> VTH (جهد الدايرة المفتوحة) على توالي مع RTH (المقاومة والمصادر مقفولة).</p><p><b>نورتون:</b> IN (تيار القصر) على توازي مع RN = RTH، وVTH = IN·RN.</p><p><b>أقصى قدرة:</b> لما RL = RTH، وPmax = VTH²/4RTH.</p>", "points": ["التراكب: مصدر واحد شغال، والباقي مقفول، ونجمع المساهمات جبريًا.", "قفل مصدر الجهد = قصر (0 V)، وقفل مصدر التيار = مفتوح (0 A).", "المصدر التابع مبيتقفلش في التراكب ولا في ثيفينين.", "التراكب للجهد والتيار فقط — القدرة لأ (P = i²R مش خطية).", "ثيفينين: مصدر جهد VTH على توالي مع RTH.", "VTH = جهد الدايرة المفتوحة عند الطرفين.", "RTH = المقاومة عند الطرفين والمصادر المستقلة مقفولة.", "لو فيه مصادر تابعة: RTH = v0/i0 بمصدر اختبار.", "نورتون: مصدر تيار IN على توازي مع RN.", "IN = تيار القصر بين الطرفين، وRN = RTH.", "VTH = IN × RN، فتقدر تحوّل بين المكافئين.", "تيار الحمل: IL = VTH/(RTH + RL).", "أقصى قدرة بتنتقل لما RL = RTH.", "Pmax = VTH²/(4RTH)."], "laws": [{"n": "Superposition", "f": "v=\\sum v_k \\quad i=\\sum i_k", "ar": "مجموع مساهمات المصادر"}, {"n": "Thevenin equivalent", "f": "V_{TH}+R_{TH}", "ar": "مصدر جهد على توالي مع مقاومة"}, {"n": "RTH with dependent sources", "f": "R_{TH}=\\frac{v_0}{i_0}", "ar": "بمصدر اختبار"}, {"n": "Norton equivalent", "f": "I_N \\parallel R_N", "ar": "مصدر تيار على توازي مع مقاومة"}, {"n": "Relation", "f": "V_{TH}=I_N R_N", "ar": "العلاقة بين المكافئين"}, {"n": "Load current", "f": "I_L=\\frac{V_{TH}}{R_{TH}+R_L}", "ar": "تيار الحمل"}, {"n": "Max power condition", "f": "R_L=R_{TH}", "ar": "شرط أقصى قدرة"}, {"n": "Max power", "f": "P_{max}=\\frac{V_{TH}^{2}}{4R_{TH}}", "ar": "أقصى قدرة"}], "exam": {"title": "اختبار Chapter 4 — Circuit Theorems", "qs": [{"q": "Superposition applies to:", "qAr": "التراكب بيتطبق على إيه؟", "opts": [{"t": "nonlinear circuits"}, {"t": "power only"}, {"t": "voltage and current in linear circuits"}, {"t": "resistance only"}], "a": 2, "why": "التراكب للجهد والتيار في الدواير الخطية، مش للقدرة."}, {"q": "An independent voltage source is turned off by:", "qAr": "مصدر الجهد بيتقفل بإيه؟", "opts": [{"t": "doubling it"}, {"t": "replacing it with an open circuit"}, {"t": "replacing it with a short circuit"}, {"t": "removing the resistor"}], "a": 2, "why": "0 V = قصر."}, {"q": "An independent current source is turned off by:", "qAr": "مصدر التيار بيتقفل بإيه؟", "opts": [{"t": "keeping it on"}, {"t": "replacing it with a short circuit"}, {"t": "replacing it with an open circuit"}, {"t": "replacing it with a resistor"}], "a": 2, "why": "0 A = دايرة مفتوحة."}, {"q": "Dependent sources in superposition are:", "qAr": "المصادر التابعة في التراكب؟", "opts": [{"t": "left intact"}, {"t": "turned off"}, {"t": "short-circuited"}, {"t": "removed"}], "a": 0, "why": "متحكم فيها بمتغيرات الدايرة فبتفضل شغالة."}, {"q": "The Thevenin equivalent is:", "qAr": "مكافئ ثيفينين عبارة عن إيه؟", "opts": [{"t": "IN in parallel with RN"}, {"t": "VTH in series with RTH"}, {"t": "a resistor only"}, {"t": "a current source in series"}], "a": 1, "why": "مصدر جهد على توالي مع مقاومة."}, {"q": "VTH is:", "qAr": "VTH هي إيه؟", "opts": [{"t": "the open-circuit voltage at the terminals"}, {"t": "the short-circuit current"}, {"t": "the resistance with sources off"}, {"t": "the load voltage"}], "a": 0, "why": "بتتقاس والطرفين مفتوحين."}, {"q": "RTH is found by:", "qAr": "RTH بتتجاب إزاي؟", "opts": [{"t": "adding all the sources"}, {"t": "shorting the load"}, {"t": "measuring the open-circuit voltage"}, {"t": "turning off the independent sources and looking into the terminals"}], "a": 3, "why": "المصادر المستقلة بتتقفل، والمقاومة بتتقاس من الطرفين."}, {"q": "With dependent sources, RTH equals:", "qAr": "لو فيه مصادر تابعة، RTH بتساوي؟", "opts": [{"t": "zero"}, {"t": "the sum of all resistors"}, {"t": "VTH/IN always wrong"}, {"t": "v₀/i₀ with a test source applied"}], "a": 3, "why": "بنحط مصدر اختبار ونقيس النسبة."}, {"q": "The Norton equivalent is:", "qAr": "مكافئ نورتون؟", "opts": [{"t": "IN in parallel with RN"}, {"t": "VTH in series with RTH"}, {"t": "a voltage source in parallel"}, {"t": "a resistor only"}], "a": 0, "why": "مصدر تيار على توازي مع مقاومة."}, {"q": "IN is:", "qAr": "IN هي إيه؟", "opts": [{"t": "the open-circuit voltage"}, {"t": "the short-circuit current through the terminals"}, {"t": "equal to RTH"}, {"t": "the load current"}], "a": 1, "why": "تيار القصر بين الطرفين."}, {"q": "The relation between the two equivalents is:", "qAr": "العلاقة بين المكافئين؟", "opts": [{"t": "RN = 2RTH"}, {"t": "VTH = IN / RN"}, {"t": "IN = VTH × RN"}, {"t": "VTH = IN × RN"}], "a": 3, "why": "وRN = RTH."}, {"q": "Maximum power is transferred when:", "qAr": "أقصى قدرة بتنتقل إمتى؟", "opts": [{"t": "RL = 2RTH"}, {"t": "RL = RTH"}, {"t": "RL = 0"}, {"t": "RL >> RTH"}], "a": 1, "why": "وساعتها Pmax = VTH²/4RTH."}]}}
+        },
+        {
+          "n": 8,
+          "t": "ليلة الامتحان · مراجعة المنهج كله",
+          "d": "١٠ أجزاء: من الأساسيات لشابتر شابتر، وآخر جزءين حل ورقة ٢٠٢١ وورقة ٢٠١٨",
+          "dur": "97:27",
+          "pages": 0,
+          "parts": [
+            {
+              "name": "الجزء ١ · الأساسيات من الصفر",
+              "dur": "15:32",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__e1_p01.mp4"
+            },
+            {
+              "name": "الجزء ٢ · شابتر ١ Basic Concepts",
+              "dur": "10:15",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__e1_p02.mp4"
+            },
+            {
+              "name": "الجزء ٣ · شابتر ٢ Basic Laws",
+              "dur": "9:41",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__e1_p03.mp4"
+            },
+            {
+              "name": "الجزء ٤ · شابتر ٣ Methods of Analysis",
+              "dur": "6:17",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__e1_p04.mp4"
+            },
+            {
+              "name": "الجزء ٥ · شابتر ٤ المكثف والملف",
+              "dur": "6:36",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__e1_p05.mp4"
+            },
+            {
+              "name": "الجزء ٦ · شابتر ٦ Circuit Theorems",
+              "dur": "7:13",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__e1_p06.mp4"
+            },
+            {
+              "name": "الجزء ٧ · شابتر ٧ المكبر العملي",
+              "dur": "6:55",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__e1_p07.mp4"
+            },
+            {
+              "name": "الجزء ٨ · شابتر ٨ + ٩ + الدايود",
+              "dur": "7:40",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__e1_p08.mp4"
+            },
+            {
+              "name": "الجزء ٩ · ورقة ٢٠٢١ محلولة",
+              "dur": "11:36",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__e1_p09.mp4"
+            },
+            {
+              "name": "الجزء ١٠ · ورقة ٢٠١٨ محلولة",
+              "dur": "15:42",
+              "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__e1_p10.mp4"
+            }
+          ],
+          "video": "https://github.com/att645355/study/releases/download/media-v4/assets__semi__e1_p01.mp4",
+          "poster": "media/semi/l3-poster.jpg",
+          "ready": true,
+          "examLinks": [
+            {
+              "y": "2021",
+              "t": "حل ورقة ٢٠٢١ على الموقع"
+            },
+            {
+              "y": "2018",
+              "t": "حل ورقة ٢٠١٨ على الموقع"
+            }
+          ],
+          "content": {
+            "sharh": [
+              {
+                "h": "المحاضرة دي عن إيه"
+              },
+              {
+                "note": "دي مش محاضرة جديدة — دي مراجعة ليلة الامتحان على المنهج كله، مقسومة ١٠ أجزاء: من الأساسيات، لشابتر شابتر، لآخر جزئين حل ورقة ٢٠٢١ وورقة ٢٠١٨ سؤال سؤال."
+              },
+              {
+                "list": [
+                  "الأجزاء ١–٣: الأساسيات وشابتر ١ وشابتر ٢.",
+                  "الأجزاء ٤–٨: شابتر ٣، والمكثف والملف، وشابتر ٦، والمكبر العملي، وشابتر ٨ و٩ والدايود.",
+                  "الأجزاء ٩–١٠: حل ورقتي ٢٠٢١ و٢٠١٨ — ودي أهم حاجة قبل الامتحان."
+                ]
+              },
+              {
+                "h": "الجزء ١ · الأساسيات من الصفر"
+              },
+              {
+                "en": "Voltage is the energy absorbed or expended as a unit charge moves through an element: v = dw/dq.",
+                "ar": "الجهد = الطاقة لكل وحدة شحنة: v = dw/dq. وحدته الڤولت."
+              },
+              {
+                "en": "Current is the rate of charge flow: i = dq/dt.",
+                "ar": "التيار = معدل مرور الشحنة: i = dq/dt. وحدته الأمبير."
+              },
+              {
+                "en": "Power is the rate of energy transfer: p = vi, and it is absorbed or supplied depending on the current direction.",
+                "ar": "القدرة = حاصل ضرب الجهد في التيار: p = vi. لو التيار داخل من طرف الموجب يبقى العنصر بياخد قدرة (absorbed)، ولو خارج يبقى بيغذّي (supplied)."
+              },
+              {
+                "note": "مثال في الفيديو: q = 5t sin(4πt) مللي كولوم ← i = dq/dt = 5 sin(4πt) + 20πt cos(4πt) مللي أمبير، وعند t = 0.5 ثانية يطلع i = 10π = 31.4 مللي أمبير."
+              },
+              {
+                "en": "A dependent source has a value that depends on a voltage or current elsewhere in the circuit: VCVS, CCVS, VCCS, CCCS.",
+                "ar": "المصدر التابع قيمته بتعتمد على جهد أو تيار في مكان تاني في الدايرة: VCVS و CCVS و VCCS و CCCS. المستقل قيمته ثابتة."
+              },
+              {
+                "note": "سؤال امتحان في الفيديو: احسب القدرة لكل عنصر وحدد absorbed ولا supplied — الحل -45 واط و18 واط و12 واط و15 واط. ابدأ دايمًا بتحديد اتجاه التيار والجهد."
+              },
+              {
+                "h": "الجزء ٢ · شابتر ١ Basic Concepts"
+              },
+              {
+                "list": [
+                  "الشحنة والتيار والجهد والقدرة والطاقة — وكل واحدة بوحدتها وتحويلاتها (ميكرو، مللي، كيلو).",
+                  "العنصر السلبي والعنصر الفعّال، وإشارة القدرة: موجب = بياخد، سالب = بيغذّي.",
+                  "المصادر المستقلة والتابعة، واتجاه مرجعي للتيار وآخر للجهد.",
+                  "الطاقة = تكامل القدرة على الزمن: w = ∫p dt."
+                ]
+              },
+              {
+                "note": "أي سؤال «احسب القدرة» بيبدأ بسؤالين: اتجاه التيار إيه؟ والجهد بين طرفين إيه؟ بعدهم الإشارة تبقى واضحة."
+              },
+              {
+                "h": "الجزء ٣ · شابتر ٢ Basic Laws"
+              },
+              {
+                "en": "Elements in series carry the same current, and their equivalent resistance is the sum: Req = R1 + R2 + ... + RN.",
+                "ar": "عناصر على التوالي بيمر فيها نفس التيار، ومكافئها مجموع المقاومات."
+              },
+              {
+                "en": "The voltage divider gives vn = Rn/(R1+...+RN) × v.",
+                "ar": "قانون مقسّم الجهد: الجهد على أي مقاومة = نسبتها من المجموع × الجهد الكلي."
+              },
+              {
+                "en": "Elements in parallel have the same voltage, and 1/Req = 1/R1 + 1/R2 + ...",
+                "ar": "التوازي: نفس الجهد، ومقلوب المكافئ = مجموع المقلوبات."
+              },
+              {
+                "en": "KCL: the sum of currents entering a node is zero. KVL: the sum of voltages around a loop is zero.",
+                "ar": "كيرشوف للتيار: مجموع التيارات الداخلة لعقدة = صفر. وكيرشوف للجهد: مجموع الجهود حول أي مسار مقفول = صفر."
+              },
+              {
+                "note": "مقسّم التيار: التيار في فرع = تيار الدخل × (مقاومة الفرع التاني ÷ مجموع المقاومتين). وتحويل نجمة-دلتا لما الدايرة تبقى مش توالي ولا توازي."
+              },
+              {
+                "h": "الجزء ٤ · شابتر ٣ Methods of Analysis"
+              },
+              {
+                "en": "Nodal analysis writes KCL at every non-reference node and solves for the node voltages.",
+                "ar": "تحليل العُقد: بنكتب كيرشوف للتيار عند كل عقدة (ما عدا المرجع) والمجهول جهود العُقد."
+              },
+              {
+                "en": "Mesh analysis writes KVL for every mesh and solves for the mesh currents.",
+                "ar": "تحليل الميش: بنكتب كيرشوف للجهد لكل مسار مقفول والمجهول تيارات الميش."
+              },
+              {
+                "note": "مثال محلول في الفيديو (نفس مسألة nodal): عقدة ١: v1/5 + (v1-v2)/2 = 2، وعقدة ٢: (v2-v1)/2 + v2/3 = 0 ← 7v1 - 5v2 = 20 و -3v1 + 5v2 = 0 ← v1 = 5 ڤولت و v2 = 3 ڤولت."
+              },
+              {
+                "list": [
+                  "لو فيه مصدر جهد بين عقدتين: supernode.",
+                  "لو فيه مصدر تيار مشترك بين ميشين: supermesh.",
+                  "اختار اللي معادلاته أقل: عُقد أقل من ميشات ← nodal، والعكس."
+                ]
+              },
+              {
+                "h": "الجزء ٥ · شابتر ٤ المكثف والملف"
+              },
+              {
+                "en": "For a capacitor i = C dv/dt: current flows only while the voltage is changing.",
+                "ar": "المكثف: i = C dv/dt — التيار بيمشي بس لما الجهد يتغير."
+              },
+              {
+                "en": "In dc steady state the voltage is constant, so dv/dt = 0 and the capacitor acts as an open circuit.",
+                "ar": "في التيار المستمر الجهد ثابت ← dv/dt = صفر ← المكثف مفتوح."
+              },
+              {
+                "en": "For an inductor v = L di/dt, and in dc steady state the inductor acts as a short circuit.",
+                "ar": "الملف: v = L di/dt، وفي التيار المستمر بيبقى قفلة (short)."
+              },
+              {
+                "list": [
+                  "الطاقة في المكثف = ½ C v²، وفي الملف = ½ L i².",
+                  "التوالي والتوازي للمكثفات بالعكس: 1/Ceq = 1/C1 + 1/C2 للتوالي.",
+                  "الملفات زي المقاومات: L_eq = L1 + L2 للتوالي."
+                ]
+              },
+              {
+                "h": "الجزء ٦ · شابتر ٦ Circuit Theorems"
+              },
+              {
+                "en": "Superposition: in a linear circuit, the response to several sources is the sum of the responses to each source alone.",
+                "ar": "التراكب: الخرج = مجموع خرج كل مصدر لوحده — بنقفل مصادر الجهد (short) ونفتح مصادر التيار (open)."
+              },
+              {
+                "en": "Thevenin: any linear two-terminal circuit can be replaced by Vth in series with Rth.",
+                "ar": "ثيفينين: أي دايرة خطية بين طرفين تتحول لمصدر جهد Vth في سلسلة مع Rth."
+              },
+              {
+                "en": "Norton: the same circuit as a current source IN in parallel with RN, where RN = Rth and IN = Vth/Rth.",
+                "ar": "نورتون: مصدر تيار IN على التوازي مع RN، و RN = Rth و IN = Vth/Rth."
+              },
+              {
+                "en": "Maximum power transfer occurs when RL = Rth, and then Pmax = Vth²/(4Rth).",
+                "ar": "أقصى نقل قدرة لما الحمل يساوي مقاومة ثيفينين، والقدرة = Vth² ÷ (4Rth)."
+              },
+              {
+                "note": "مثال التراكب في الفيديو: مصدر ١٠ ڤولت لوحده يدّي 6 ڤولت، ومصدر ٢ أمبير لوحده يدّي 4.8 ڤولت ← المجموع 10.8 ڤولت."
+              },
+              {
+                "h": "الجزء ٧ · شابتر ٧ المكبر العملي"
+              },
+              {
+                "en": "The ideal op amp has infinite gain and infinite input resistance, so v+ = v- and no current enters the inputs.",
+                "ar": "المكبر المثالي: تكبير لا نهائي ومقاومة دخل لا نهائية ← v+ = v- والتيار الداخل للطرفين = صفر."
+              },
+              {
+                "en": "Inverting amplifier: vo = -(Rf/R1) vi.",
+                "ar": "المكبر العاكس: الخرج = سالب نسبة مقاومة التغذية على مقاومة الدخل × الدخل."
+              },
+              {
+                "en": "Non-inverting amplifier: vo = (1 + Rf/R1) vi.",
+                "ar": "غير العاكس: الخرج = (١ + Rf/R1) × الدخل."
+              },
+              {
+                "list": [
+                  "المكبر العاكس: الإشارة والدخل على نفس الطرف (السالبة) ← إشارة الخرج مقلوبة.",
+                  "الوحدة (buffer): الخرج = الدخل، بيستخدم عشان يعزل الحمل.",
+                  "الجامع (summing): مجموع الدخلات كل واحد بمقاومته.",
+                  "السؤال الشائع: احسب الكسب، وبعدها تيار الخرج والخسارة في المقاومات."
+                ]
+              },
+              {
+                "h": "الجزء ٨ · شابتر ٨ + ٩ + الدايود"
+              },
+              {
+                "en": "For a transistor dc bias: IB = (VBB - VBE)/(RB + (β+1)RE), then IC = β IB and VCE = VCC - IC RC - IE RE.",
+                "ar": "انحياز الترانزستور: من الدخل نحسب IB، وبعدها IC = β·IB، وبعدها VCE من معادلة مسار الخرج."
+              },
+              {
+                "note": "مثال الفيديو: 2N3904 و β = 200 و VCC = 30 ڤولت و R1 = 22k و R2 = 10k و RC = 1k و RE = 1k — المطلوب VB و VE و VC و VCE و IB و IE و IC."
+              },
+              {
+                "en": "MOSFET regions: cutoff when VGS < VT, ohmic/triode when VDS < VGS - VT, saturation when VDS >= VGS - VT.",
+                "ar": "مناطق الـ MOSFET: قطع لو VGS < VT، ومقاومة متغيرة (ohmic) لو VDS أصغر من VGS - VT، وتشبع لو أكبر."
+              },
+              {
+                "en": "A diode conducts when forward biased with about 0.7 V across it (silicon), and blocks in reverse.",
+                "ar": "الدايود بيوصّل في الأمامي بجهد ٠.٧ ڤولت عليه (سليكون)، وبيمنع في العكسي."
+              },
+              {
+                "note": "شابتر ٩ في الكتاب هو الذاكرة (SRAM و DRAM) — الفيديو بيعدي عليه مع الدايود في نفس الجزء."
+              },
+              {
+                "h": "الجزء ٩ · ورقة ٢٠٢١ محلولة"
+              },
+              {
+                "list": [
+                  "سؤال ٢-أ: ميش بمعادلتين ← -45 + 18I1 - 12I2 = 0 و 24I2 - 12I1 = -30 ← I1 = 2.5 أمبير و I2 = 0 (الفرع التاني مش شايل تيار).",
+                  "سؤال ٤-ج: خلية DRAM = ترانزستور + مكثف تخزين، والـ address line على البوابة والـ bit line على المصرف، وأرخص وأبسط بت لكل بت، ومحتاجة refresh لأن المكثف بيفرغ.",
+                  "باقي الورقة: تراكب، وثيفينين ونورتون، وأوب أمب، وDAC، وCMOS — كلها محلولة في نفس الجزء."
+                ]
+              },
+              {
+                "note": "الورقة نفسها على الموقع في فهرس الامتحانات (فاينل ٢٠٢١) مع الإجابة النموذجية — حل الفيديو ده يتبص جنبها."
+              },
+              {
+                "h": "الجزء ١٠ · ورقة ٢٠١٨ محلولة"
+              },
+              {
+                "list": [
+                  "سؤال ٢ ب-٣: VGS = 3 ڤولت أكبر من VT، و VGS - VT = 2 ڤولت، و VDS = 1.5 ڤولت أصغر من 2 ← الترانزستور في منطقة ohmic/triode، و ID = (10 - 1.5)/630 = 13.5 مللي أمبير.",
+                  "سؤال ٩: تراكب بنودال — مصدر الجهد لوحده يدّي V1 = 1.38 ڤولت، ومصدر التيار لوحده يدّي V2 = 4.6 ڤولت ← V = 5.98 ڤولت.",
+                  "باقي الورقة: أساسيات أشباه الموصلات، وBJT، ودايود ومقوّم، وأوب أمب، وثيفينين ونورتون."
+                ]
+              },
+              {
+                "note": "ورقة ٢٠١٨ على الموقع في فهرس الامتحانات، ومعاها الإجابة النموذجية من فولدر الدرايف."
+              },
+              {
+                "h": "إزاي تستعمل المراجعة دي"
+              },
+              {
+                "list": [
+                  "لو الوقت ضيق: الجزء ١ (الأساسيات) + الجزء ٧ (المكبر) + الجزء ٨ (الترانزستور والدايود) + الجزئين ٩ و١٠ (الورق).",
+                  "لو معاك يوم: امشي بالترتيب ١ لحد ١٠ وخد كل جزء مع تبويب الشرح بتاع محاضرته.",
+                  "بعد كل جزء: افتح الاختبار هنا، وحل الورقة الحقيقية في فهرس الامتحانات بالوقت."
+                ]
+              }
+            ],
+            "summary": "<p><b>ليلة الامتحان</b> — مراجعة المنهج كله في ١٠ أجزاء، آخر جزئين حل ورقتي ٢٠٢١ و٢٠١٨.</p><p><b>الأساسيات (جزء ١):</b> v = dw/dq و i = dq/dt و p = vi، والعنصر بياخد قدرة لو التيار داخل من الموجب، والمصادر التابعة أربع أنواع VCVS و CCVS و VCCS و CCCS.</p><p><b>شابتر ١ و٢:</b> الشحنة والتيار والجهد والقدرة، والعنصر المستقل والتابع؛ وبعدها أوم والتوالي والتوازي ومقسّم الجهد ومقسّم التيار وكيرشوف ونجمة-دلتا.</p><p><b>شابتر ٣:</b> العُقد والميش والـ supernode والـ supermesh — والمثال المحلول: v1 = 5 و v2 = 3 ڤولت.</p><p><b>المكثف والملف:</b> i = C dv/dt و v = L di/dt، وفي الـ dc المكثف مفتوح والملف قفلة، والطاقة ½Cv² و ½Li².</p><p><b>شابتر ٦:</b> التراكب وثيفينين ونورتون وأقصى قدرة عند RL = Rth.</p><p><b>المكبر العملي:</b> v+ = v- والتيار صفر، والعاكس -Rf/R1 وغير العاكس 1+Rf/R1.</p><p><b>شابتر ٨ و٩ والدايود:</b> انحياز الترانزستور ومناطق الـ MOSFET والدايود ٠.٧.</p><p><b>الورقتين:</b> ٢٠٢١ (ميش I1 = 2.5 و I2 = 0، وخلية DRAM) و٢٠١٨ (MOSFET في ohmic و ID = 13.5 مللي أمبير، وتراكب V = 5.98 ڤولت).</p>",
+            "points": [
+              "v = dw/dq و i = dq/dt و p = vi — التلاتة دول أساس كل سؤال في الورقة الأولى.",
+              "القدرة موجبة = العنصر بياخد، سالبة = بيغذّي. حدد اتجاه التيار والجهد قبل الإشارة.",
+              "المصدر المستقل قيمته ثابتة، والتابع قيمته بتعتمد على جهد أو تيار في الدايرة (VCVS و CCVS و VCCS و CCCS).",
+              "التوالي: نفس التيار، والمكافئ مجموع. التوازي: نفس الجهد، ومقلوب المكافئ مجموع المقلوبات.",
+              "مقسّم الجهد: vn = Rn/ΣR × v. مقسّم التيار: Ii = I × (R الأخرى ÷ المجموع).",
+              "كيرشوف: مجموع التيارات عند عقدة = صفر، ومجموع الجهود حول مسار مقفول = صفر.",
+              "العُقد أسهل لما العُقد أقل من الميشات، والميش أسهل في العكس.",
+              "المكثف: i = C dv/dt — مفتوح في الـ dc. الملف: v = L di/dt — قفلة في الـ dc.",
+              "طاقة المكثف ½Cv² وطاقة الملف ½Li².",
+              "التراكب: اقفل مصادر الجهد (short) وافتح مصادر التيار (open) وخد كل مصدر لوحده.",
+              "ثيفينين: Vth جهد الطرفين المفتوحين، و Rth المقاومة والف مصادر مقفولة.",
+              "أقصى قدرة لما RL = Rth، والقدرة Vth²/(4Rth).",
+              "المكبر المثالي: v+ = v- والتيار الداخل صفر. العاكس -Rf/R1 وغير العاكس 1+Rf/R1.",
+              "MOSFET: قطع لو VGS < VT، وohmic لو VDS < VGS - VT، وتشبع لو VDS أكبر.",
+              "الترانزستور: IC = β·IB، و VCE = VCC - IC RC - IE RE.",
+              "الدايود: ٠.٧ ڤولت في الأمامي، ومفتوح في العكسي (سليكون).",
+              "ورقة ٢٠٢١: الميش يدّي I1 = 2.5 أمبير و I2 = 0، وخلية DRAM = ترانزستور + مكثف ومحتاجة refresh.",
+              "ورقة ٢٠١٨: MOSFET في ohmic و ID = 13.5 مللي أمبير، والتراكب يدّي 5.98 ڤولت.",
+              "قبل الامتحان: حل الورقتين بالوقت، وابدأ بالسؤال اللي متأكد منه."
+            ],
+            "laws": [
+              {
+                "n": "التيار من الشحنة",
+                "f": "i=\\frac{dq}{dt}",
+                "ar": "معدل مرور الشحنة."
+              },
+              {
+                "n": "الجهد",
+                "f": "v=\\frac{dw}{dq}",
+                "ar": "الطاقة لكل وحدة شحنة."
+              },
+              {
+                "n": "القدرة",
+                "f": "p=vi=\\frac{dw}{dt}",
+                "ar": "موجبة = absorbed، سالبة = supplied."
+              },
+              {
+                "n": "مكافئ التوالي والتوازي",
+                "f": "R_{eq}=R_1+R_2+\\cdots\\quad\\frac{1}{R_{eq}}=\\frac{1}{R_1}+\\frac{1}{R_2}+\\cdots",
+                "ar": "توالي جمع، توازي مقلوبات."
+              },
+              {
+                "n": "مقسّم الجهد",
+                "f": "v_n=\\frac{R_n}{R_1+R_2+\\cdots+R_N}\\,v",
+                "ar": "الجهد على أي مقاومة بنسبتها."
+              },
+              {
+                "n": "كيرشوف",
+                "f": "\\sum i_{node}=0\\qquad\\sum v_{loop}=0",
+                "ar": "للتيار عند العقدة، وللجهد حول المسار."
+              },
+              {
+                "n": "تيار المكثف",
+                "f": "i=C\\frac{dv}{dt}",
+                "ar": "وبالتالي مفتوح في الـ dc."
+              },
+              {
+                "n": "جهد الملف",
+                "f": "v=L\\frac{di}{dt}",
+                "ar": "وبالتالي قفلة في الـ dc."
+              },
+              {
+                "n": "طاقة المكثف والملف",
+                "f": "w_C=\\tfrac{1}{2}Cv^2\\qquad w_L=\\tfrac{1}{2}Li^2",
+                "ar": "الطاقة المخزنة."
+              },
+              {
+                "n": "ثيفينين وأقصى قدرة",
+                "f": "R_L=R_{th}\\Rightarrow P_{max}=\\frac{V_{th}^2}{4R_{th}}",
+                "ar": "أقصى نقل قدرة."
+              },
+              {
+                "n": "كسب المكبر العملي",
+                "f": "\\frac{v_o}{v_i}=-\\frac{R_f}{R_1}\\quad\\text{or}\\quad 1+\\frac{R_f}{R_1}",
+                "ar": "عاكس أو غير عاكس."
+              },
+              {
+                "n": "انحياز الترانزستور",
+                "f": "I_C=\\beta I_B\\qquad V_{CE}=V_{CC}-I_C R_C-I_E R_E",
+                "ar": "من الدخل للخرج."
+              },
+              {
+                "n": "مناطق الـ MOSFET",
+                "f": "V_{DS}<V_{GS}-V_T\\Rightarrow\\text{ohmic}",
+                "ar": "ولو أكبر يبقى تشبع."
+              },
+              {
+                "n": "الدايود في الأمامي",
+                "f": "V_D\\approx0.7\\text{ V (Si)}",
+                "ar": "و٠.٣ للجرمانيوم."
+              }
+            ],
+            "words": [
+              {
+                "w": "charge",
+                "ar": "الشحنة",
+                "pr": "تشارج"
+              },
+              {
+                "w": "voltage",
+                "ar": "الجهد",
+                "pr": "ڤولتيج"
+              },
+              {
+                "w": "current",
+                "ar": "التيار",
+                "pr": "كارِنت"
+              },
+              {
+                "w": "power",
+                "ar": "القدرة",
+                "pr": "باوَر"
+              },
+              {
+                "w": "absorbed",
+                "ar": "بياخد قدرة",
+                "pr": "أبزوربد"
+              },
+              {
+                "w": "supplied",
+                "ar": "بيغذّي قدرة",
+                "pr": "سَپلايد"
+              },
+              {
+                "w": "dependent source",
+                "ar": "مصدر تابع",
+                "pr": "ديپِندِنت سورس"
+              },
+              {
+                "w": "node",
+                "ar": "عقدة",
+                "pr": "نود"
+              },
+              {
+                "w": "mesh",
+                "ar": "مسار مقفول (ميش)",
+                "pr": "ميش"
+              },
+              {
+                "w": "supernode",
+                "ar": "عقدة مركبة",
+                "pr": "سوپَرنود"
+              },
+              {
+                "w": "series",
+                "ar": "توالي",
+                "pr": "سيريز"
+              },
+              {
+                "w": "parallel",
+                "ar": "توازي",
+                "pr": "پارالِل"
+              },
+              {
+                "w": "voltage divider",
+                "ar": "مقسّم الجهد",
+                "pr": "ڤولتيج دِڤايدَر"
+              },
+              {
+                "w": "current divider",
+                "ar": "مقسّم التيار",
+                "pr": "كارِنت دِڤايدَر"
+              },
+              {
+                "w": "superposition",
+                "ar": "التراكب",
+                "pr": "سوپَرپوزيشِن"
+              },
+              {
+                "w": "Thevenin",
+                "ar": "ثيفينين",
+                "pr": "ثيفينين"
+              },
+              {
+                "w": "Norton",
+                "ar": "نورتون",
+                "pr": "نورتون"
+              },
+              {
+                "w": "maximum power transfer",
+                "ar": "أقصى نقل قدرة",
+                "pr": "ماكسيمَم باوَر ترانسفَر"
+              },
+              {
+                "w": "inverting amplifier",
+                "ar": "المكبر العاكس",
+                "pr": "إنڤيرتِنج أمپليفايَر"
+              },
+              {
+                "w": "non-inverting",
+                "ar": "غير العاكس",
+                "pr": "نون إنڤيرتِنج"
+              },
+              {
+                "w": "bias",
+                "ar": "الانحياز",
+                "pr": "بايَس"
+              },
+              {
+                "w": "cutoff",
+                "ar": "القطع",
+                "pr": "كت أوف"
+              },
+              {
+                "w": "saturation",
+                "ar": "التشبع",
+                "pr": "ساتشوريشِن"
+              },
+              {
+                "w": "ohmic region",
+                "ar": "المنطقة الأومية",
+                "pr": "أومِك ريجِن"
+              },
+              {
+                "w": "refresh",
+                "ar": "إعادة الشحن",
+                "pr": "ريفريش"
+              },
+              {
+                "w": "DRAM cell",
+                "ar": "خلية الذاكرة الديناميكية",
+                "pr": "دي رام سِل"
+              }
+            ],
+            "files": [],
+            "exam": {
+              "title": "اختبار ليلة الامتحان — مراجعة شاملة",
+              "qs": [
+                {
+                  "q": {
+                    "q": "Voltage is defined as:",
+                    "qAr": "الجهد بيتعرف إزاي؟",
+                    "why": "v = dw/dq — طاقة لكل وحدة شحنة."
+                  },
+                  "opts": [
+                    {
+                      "t": "energy per unit charge"
+                    },
+                    {
+                      "t": "charge per second"
+                    },
+                    {
+                      "t": "power per unit time"
+                    },
+                    {
+                      "t": "resistance times charge"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "A power of -45 W for an element means the element:",
+                    "qAr": "قدرة -٤٥ واط معناها إيه؟",
+                    "why": "الإشارة السالبة = بيغذّي قدرة."
+                  },
+                  "opts": [
+                    {
+                      "t": "supplies 45 W"
+                    },
+                    {
+                      "t": "absorbs 45 W"
+                    },
+                    {
+                      "t": "has 45 ohm"
+                    },
+                    {
+                      "t": "is broken"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "Elements in series always have the same:",
+                    "qAr": "عناصر على التوالي بينها إيه مشترك؟",
+                    "why": "نفس التيار بيمر فيها."
+                  },
+                  "opts": [
+                    {
+                      "t": "current"
+                    },
+                    {
+                      "t": "voltage"
+                    },
+                    {
+                      "t": "power"
+                    },
+                    {
+                      "t": "resistance"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "In dc steady state a capacitor acts as:",
+                    "qAr": "في التيار المستمر المكثف بيتصرف زي إيه؟",
+                    "why": "الجهد ثابت ← dv/dt = 0 ← مفتوح."
+                  },
+                  "opts": [
+                    {
+                      "t": "an open circuit"
+                    },
+                    {
+                      "t": "a short circuit"
+                    },
+                    {
+                      "t": "a battery"
+                    },
+                    {
+                      "t": "a resistor"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "In dc steady state an inductor acts as:",
+                    "qAr": "في التيار المستمر الملف بيتصرف زي إيه؟",
+                    "why": "التيار ثابت ← di/dt = 0 ← قفلة."
+                  },
+                  "opts": [
+                    {
+                      "t": "a short circuit"
+                    },
+                    {
+                      "t": "an open circuit"
+                    },
+                    {
+                      "t": "a capacitor"
+                    },
+                    {
+                      "t": "a voltage source"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "Superposition applies to circuits that are:",
+                    "qAr": "التراكب بيتطبق على دواير إيه؟",
+                    "why": "خطية — والخواص الخطية بس."
+                  },
+                  "opts": [
+                    {
+                      "t": "linear"
+                    },
+                    {
+                      "t": "nonlinear"
+                    },
+                    {
+                      "t": "with one source only"
+                    },
+                    {
+                      "t": "with capacitors only"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "Maximum power is transferred to the load when:",
+                    "qAr": "أقصى قدرة بتتنقل للحمل إمتى؟",
+                    "why": "لما الحمل يساوي مقاومة ثيفينين."
+                  },
+                  "opts": [
+                    {
+                      "t": "RL = Rth"
+                    },
+                    {
+                      "t": "RL = 0"
+                    },
+                    {
+                      "t": "RL = 2Rth"
+                    },
+                    {
+                      "t": "RL = infinity"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "For an ideal op amp, the current into each input is:",
+                    "qAr": "في المكبر المثالي التيار الداخل للطرفين؟",
+                    "why": "مقاومة دخل لا نهائية ← التيار صفر."
+                  },
+                  "opts": [
+                    {
+                      "t": "zero"
+                    },
+                    {
+                      "t": "infinite"
+                    },
+                    {
+                      "t": "equal to the output current"
+                    },
+                    {
+                      "t": "half the input current"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "An inverting amplifier with Rf = 20k and R1 = 2k has a gain of:",
+                    "qAr": "مكبر عاكس بـ Rf=20k و R1=2k كسبه كام؟",
+                    "why": "-Rf/R1 = -10."
+                  },
+                  "opts": [
+                    {
+                      "t": "-10"
+                    },
+                    {
+                      "t": "10"
+                    },
+                    {
+                      "t": "-11"
+                    },
+                    {
+                      "t": "0.1"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "A MOSFET is in the ohmic region when:",
+                    "qAr": "الـ MOSFET في المنطقة الأومية إمتى؟",
+                    "why": "لما VDS أصغر من VGS - VT."
+                  },
+                  "opts": [
+                    {
+                      "t": "VDS < VGS - VT"
+                    },
+                    {
+                      "t": "VDS > VGS - VT"
+                    },
+                    {
+                      "t": "VGS < VT"
+                    },
+                    {
+                      "t": "VDS = 0 always"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "In the 2021 mesh problem the second mesh current I2 came out:",
+                    "qAr": "في مسألة الميش بتاعة ٢٠٢١، I2 طلع كام؟",
+                    "why": "I2 = 0 يعني الفرع التاني مش شايل تيار."
+                  },
+                  "opts": [
+                    {
+                      "t": "0 A"
+                    },
+                    {
+                      "t": "2.5 A"
+                    },
+                    {
+                      "t": "-2.5 A"
+                    },
+                    {
+                      "t": "5 A"
+                    }
+                  ],
+                  "a": 0
+                },
+                {
+                  "q": {
+                    "q": "A DRAM cell stores a bit as:",
+                    "qAr": "خلية الـ DRAM بتخزن البت إزاي؟",
+                    "why": "شحنة على مكثف + ترانزستور، وعشان كده محتاجة refresh."
+                  },
+                  "opts": [
+                    {
+                      "t": "charge on a capacitor"
+                    },
+                    {
+                      "t": "current in an inductor"
+                    },
+                    {
+                      "t": "magnetic field"
+                    },
+                    {
+                      "t": "a fuse state"
+                    }
+                  ],
+                  "a": 0
+                }
+              ]
+            }
+          }
         }
-
       ]
     },
     {
@@ -387,6 +2798,7 @@ function examPage(cid,year){
   }else{
     h+='<div class="maexnote">مفيش إجابة نموذجية للسنة دي في فولدر الدرايف — فيه ورقة الامتحان بس.</div>';
   }
+  if(ex.solve)h+='<div class="maexdrive"><button class="mabtn primary" onclick="location.hash=\'#/c/'+c.id+'/'+ex.solve.lec+'?part='+ex.solve.part+'\'">شوف حل الورقة دي على ليلة الامتحان</button></div>';
   h+='<div class="maexdrive"><a class="mabtn ghost" href="https://drive.google.com/drive/folders/'+esc(ex.drive||"")+'" target="_blank" rel="noopener">الملف الأصلي في درايف</a></div>';
   h+='</div></div>';
   app.innerHTML=h;
@@ -436,7 +2848,8 @@ function lecturePage(cid,n){
   var c=courseById(cid);
   if(!c){location.hash="#/courses";return}
   var q=String(n).split("?")[1]||"", tn=String(n).split("?")[0], startTab=0;
-  q.split("&").forEach(function(kv){var a=kv.split("=");if(a[0]==="tab")startTab=Math.max(0,Math.min(TABS.length-1,+a[1]||0))});
+  var startPart=0;
+  q.split("&").forEach(function(kv){var a=kv.split("=");if(a[0]==="tab")startTab=Math.max(0,Math.min(TABS.length-1,+a[1]||0));if(a[0]==="part")startPart=+a[1]||0});
   n=tn;
   var l=null;
   c.lectures.forEach(function(x){if(String(x.n)===String(n))l=x});
@@ -491,6 +2904,7 @@ function lecturePage(cid,n){
     +'<p class="malecSub">'+esc(l.d)+'</p>'
     +'<div class="malecmeta">'+meta.map(function(m){return '<span>'+esc(m)+'</span>'}).join('<span class="dotsep"></span>')+'</div>'
     +'<div class="malecacts">'
+      +((l.examLinks&&l.examLinks.length)?l.examLinks.map(function(x){return '<button class="mabtn ghost" onclick="location.hash=\'#/c/'+c.id+'/x/'+x.y+'\'">'+esc(x.t)+'</button>'}).join(''):'')
       +(next?'<button class="mabtn ghost" onclick="location.hash=\'#/c/'+c.id+'/'+next.n+'\'">المحاضرة اللي بعدها</button>':'')
       +'<button class="mabtn ghost'+(isFav({id:key(c,l)})?' on':'')+'" data-favlec="'+key(c,l)+'" id="maFavBtn">'+I.heart+'<span>مفضلة</span></button>'
     +'</div>'
@@ -513,6 +2927,7 @@ function lecturePage(cid,n){
   showTab(startTab);
   wire();
   wireVideo();
+  if(startPart>0){var pbs=document.querySelectorAll(".maparts .mapart:not(.ph)");if(pbs[startPart-1])pbs[startPart-1].click()}
 
   /* يوتيوب: بيشتغل جوه الصفحة بنفس المشغل */
   var ytBtn=document.getElementById("maYt");
