@@ -549,3 +549,29 @@ select.exin{width:66px}
 .exresdeg span{display:block;font-size:11px;font-weight:600;color:#5f6659;margin-top:5px;line-height:1.75}
 .exreslist{margin-top:12px;display:flex;flex-direction:column;gap:6px}
 .exresrow{font-size:12.5px;color:#3c4432;display:flex;justify-content:space-between;gap:10px;border-top:1px solid #f2f4ec;padding-top:6px}
+
+/* ---------- ليلة الامتحان: دخول سينمائي ---------- */
+.enintro{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 32%,#1e2c12 0%,#0b1007 58%,#05070a 100%);color:#f4f7ec;text-align:center;padding:44px 22px;overflow:hidden}
+.enintro:before{content:"";position:absolute;inset:-25%;background:radial-gradient(circle at 50% 50%,rgba(127,196,0,.22),transparent 62%);animation:enGlow 4.2s ease-in-out infinite;pointer-events:none}
+.enkicker{position:relative;font-size:12px;letter-spacing:.34em;color:#9fd23a;font-weight:800}
+.entitle{position:relative;font-size:clamp(36px,9.5vw,66px);font-weight:900;line-height:1.15;margin:0;text-shadow:0 0 44px rgba(127,196,0,.55)}
+.ensub{position:relative;font-size:14px;color:#c7d3b6;line-height:1.95;max-width:520px}
+.enstart{position:relative;margin-top:12px;border:0;cursor:pointer;font-family:inherit;font-size:21px;font-weight:900;color:#0d1406;background:linear-gradient(180deg,#d3fa7d,#7fc400);padding:19px 58px;border-radius:999px;animation:enPulse 1.9s ease-out infinite}
+.enstart:active{transform:scale(.97)}
+.enskip{position:absolute;bottom:24px;left:0;right:0;font-size:12px;color:#8fa07c;background:none;border:0;font-family:inherit;text-decoration:underline;cursor:pointer}
+.eniover{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#16220b 0%,#05070a 72%);overflow:hidden}
+.eniover.shake{animation:enShake .32s linear}
+.eniring{position:absolute;width:min(78vw,520px);height:min(78vw,520px);border-radius:50%;border:2px solid rgba(127,196,0,.26);box-shadow:inset 0 0 90px rgba(127,196,0,.30),0 0 60px rgba(127,196,0,.22);pointer-events:none}
+.eniring.b{width:min(96vw,660px);height:min(96vw,660px);border-style:dashed;animation:enSpin 9s linear infinite}
+.enicd{position:relative;font-size:clamp(120px,34vw,300px);font-weight:900;color:#eaffc4;line-height:1;text-shadow:0 0 60px rgba(127,196,0,.85),0 0 140px rgba(127,196,0,.5);animation:enPop .95s cubic-bezier(.2,.9,.2,1)}
+.enihint{position:absolute;bottom:11%;font-size:13px;letter-spacing:.24em;color:#9fb488}
+.ensongbtn{position:fixed;bottom:96px;left:14px;z-index:10001;display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.18);background:rgba(20,25,14,.88);color:#e9f3d9;font-family:inherit;font-size:12px;font-weight:800;padding:9px 14px;border-radius:999px;backdrop-filter:blur(8px);cursor:pointer}
+.encanvas{position:fixed;inset:0;z-index:10000;pointer-events:none}
+@keyframes enPop{0%{transform:scale(2.6);opacity:0;filter:blur(18px)}18%{transform:scale(1);opacity:1;filter:blur(0)}78%{transform:scale(1.05);opacity:1}100%{transform:scale(.88);opacity:.12;filter:blur(7px)}}
+@keyframes enPulse{0%{box-shadow:0 0 0 0 rgba(127,196,0,.62),0 18px 40px rgba(0,0,0,.45)}70%{box-shadow:0 0 0 28px rgba(127,196,0,0),0 18px 40px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 0 rgba(127,196,0,0),0 18px 40px rgba(0,0,0,.45)}}
+@keyframes enGlow{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes enShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-7px,4px)}50%{transform:translate(6px,-5px)}75%{transform:translate(-4px,-2px)}}
+@keyframes enSpin{to{transform:rotate(360deg)}}
+.exsolvebox{margin-top:12px}
+.exvid{border-radius:16px;overflow:hidden}
+.exsolvebox .mvbar{border-radius:0}

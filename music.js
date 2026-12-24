@@ -21,7 +21,7 @@ var DATA={
         {y:"2022",title:"فاينل ٢٠٢٢",meta:"يناير ٢٠٢٢ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"12H5RdtMrpVcaBGe0esImbsWt9cD6ztUA",topics:["ثيفينين", "أوب أمب", "DAC", "ترانزستور", "SRAM"],nq:4,pages:["media/semi/exams/2022-p1.jpg","media/semi/exams/2022-p2.jpg"]},
         {y:"2021",title:"فاينل ٢٠٢١",meta:"يناير ٢٠٢١ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,full:60,drive:"1JlwZsZW4yVdAIFSMwNMA9wGvop0OHnS-",solve:{lec:8,part:9},topics:["تراكب", "ثيفينين ونورتون", "أوب أمب", "DAC", "CMOS", "ذاكرة"],nq:4,
          qs:[
-          {no:1,marks:15,en:"Compute the power absorbed or supplied by each component of the circuit in Fig.?",ar:"احسب القدرة الممتصة أو المقدَّمة لكل عنصر في الدايرة.",
+          {no:1,marks:15,v:{src:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__x2021_q1.mp4",dur:"2:36"},en:"Compute the power absorbed or supplied by each component of the circuit in Fig.?",ar:"احسب القدرة الممتصة أو المقدَّمة لكل عنصر في الدايرة.",
            fig:"مصدر تيار 9A في الفرع العلوي وجنبه عنصر P2 وعليه 2V · على الشمال مصدر جهد 5V في التوالي مع P1 · في النص فرع نازل فيه 4A وعنصر P3 ومصدر تابع 0.6I · على اليمين عنصر P4 وعليه 3V (الموجب فوق) ومصدر تيار 5A · والتيار I = 5A.",
            items:[
             {k:"a",type:"num",en:"P1 , P2 , P3 , P4",ar:"القدرة لكل عنصر بالواط وبالإشارة (سالب = العنصر بيقدّم قدرة).",
@@ -36,7 +36,7 @@ var DATA={
              fields:[{l:"RΔ (Ω)",a:120,tol:0.5}],
              model:"بما إن R1 = R2 = R3 = 40 Ω: RΔ = 3Ry = 3 × 40 = <b>120 Ω</b>"}
            ]},
-          {no:2,marks:15,en:"",ar:"",
+          {no:2,marks:15,v:{src:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__x2021_q2.mp4",dur:"3:37"},en:"",ar:"",
            items:[
             {k:"a",type:"num",en:"Use mesh analysis to calculate the mesh currents i1 and i2 of the circuit of Fig.",ar:"بتحليل الميش احسب تيارات الميش i1 و i2.",
              fig:"مصدر 45V على الشمال · 2Ω فوق شمال · 12Ω فرع رأسي في النص · 9Ω فوق يمين · مصدر 30V على اليمين · 4Ω تحت شمال · 3Ω تحت يمين · i1 في اللوب الشمال و i2 في اللوب اليمين.",
@@ -51,7 +51,7 @@ var DATA={
              fields:[{l:"V (V)",a:10,tol:0.2}],
              model:"مصدر 6V لوحده: I1 = 6/12 = 0.5 A ← V1 = 0.5 × 4 = 2 V<br>مصدر 3A لوحده (مقسم تيار): I2 = 3 × 8/12 = 2 A ← V2 = 2 × 4 = 8 V<br>V = V1 + V2 = 2 + 8 = <b>10 V</b>"}
            ]},
-          {no:3,marks:15,en:"",ar:"",
+          {no:3,marks:15,v:{src:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__x2021_q3.mp4",dur:"2:46"},en:"",ar:"",
            items:[
             {k:"a",type:"num",en:"Refer to circuit in the following Fig. find: 1. The Thevenin resistance at terminals a and b (RTh) · 2. The Thevenin voltage at terminals a and b (VTh) · 3. The Norton current at terminals a and b (Isc) · 4. Maximum power transfer in the circuit (Pmax)",
              ar:"احسب RTh و VTh وتيار نورتون Isc وأقصى قدرة بتنتقل للحمل.",
@@ -67,7 +67,7 @@ var DATA={
              fields:[{l:"vo (V)",a:-8,tol:0.15},{l:"io (mA)",a:-4.18,tol:0.05}],
              model:"vo = -(Rf/R1)v1 - (Rf/R2)v2 = -(10/5)(2) - (10/2.5)(1) = -4 - 4 = <b>-8 V</b><br>io = vo/2k + vo/10k = -8/2000 - 8/10000 = <b>-4.18 mA</b>"}
            ]},
-          {no:4,marks:15,en:"",ar:"",
+          {no:4,marks:15,v:{src:"https://github.com/att645355/study/releases/download/media-v4/assets__semi__x2021_q4.mp4",dur:"2:42"},en:"",ar:"",
            items:[
             {k:"a",type:"num",en:"A three-bit DAC is shown in Fig. Find |Vo| if [V1 V2 V3] = [1 1 0], and to get |Vo| = 1.75 V, what should be [V1 V2 V3]?",
              ar:"احسب |Vo| لما البتات [1 1 0]، وكمان عشان |Vo| تبقى 1.75V تبقى البتات كام؟",
@@ -1811,6 +1811,7 @@ content:{"sharh": [{"h": "المحاضرة دي عن إيه"}, {"note": "الم�
         },
         {
           "n": 8,
+          "intro": {"song": "media/semi/examnight.mp3"},
           "t": "ليلة الامتحان · مراجعة المنهج كله",
           "d": "١٠ أجزاء: من الأساسيات لشابتر شابتر، وآخر جزءين حل ورقة ٢٠٢١ وورقة ٢٠١٨",
           "dur": "97:27",
@@ -2815,6 +2816,30 @@ function exFmt(sec){
   function two(n){return (n<10?'0':'')+n}
   return h+':'+two(m)+':'+two(ss);
 }
+function wireExVid(box){
+  var v=box.querySelector("video");if(!v)return;
+  var pb=box.querySelector('[data-act="play"]'),cur=box.querySelector('[data-t="cur"]'),dur=box.querySelector('[data-t="dur"]'),
+      sk=box.querySelector('input[type=range]'),sp=box.querySelector('[data-act="speed"]'),mu=box.querySelector('[data-act="mute"]'),
+      fsb=box.querySelector('[data-act="fs"]');
+  function paint(){pb.innerHTML=v.paused?I.play:I.pause}
+  function times(){cur.textContent=fmtT(v.currentTime);if(v.duration&&isFinite(v.duration))dur.textContent=fmtT(v.duration);if(!sk.dataset.drag)sk.value=String(Math.round((v.currentTime/(v.duration||1))*1000))}
+  pb.onclick=function(){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}};
+  v.onplay=paint;v.onpause=paint;v.onended=paint;v.onloadedmetadata=times;v.ontimeupdate=times;
+  sk.oninput=function(){sk.dataset.drag="1";cur.textContent=fmtT((sk.value/1000)*(v.duration||0))};
+  sk.onchange=function(){delete sk.dataset.drag;if(v.duration)v.currentTime=(sk.value/1000)*v.duration};
+  var SP=[0.75,1,1.25,1.5,1.75,2];
+  sp.onclick=function(){var i=SP.indexOf(v.playbackRate),x=SP[(i+1)%SP.length];v.playbackRate=x;sp.textContent=(x===1?"1×":x+"×")};
+  mu.onclick=function(){v.muted=!v.muted;mu.innerHTML=v.muted?I.mute:I.vol};
+  if(fsb)fsb.onclick=function(){var bx=box.querySelector(".exvid");if(document.fullscreenElement){document.exitFullscreen()}else if(bx&&bx.requestFullscreen){bx.requestFullscreen()}};
+  var key="ma.pos."+((v.getAttribute("src")||"").split("?")[0]),last=0;
+  function save(f){try{if(!v.duration||!isFinite(v.duration))return;var t=v.currentTime;if(t<3||t>v.duration-3){localStorage.removeItem(key);return}if(!f&&Date.now()-last<2500)return;last=Date.now();localStorage.setItem(key,String(Math.round(t*10)/10))}catch(e){}}
+  function restore(){try{var s=+localStorage.getItem(key)||0;if(s>5&&(!v.duration||s<v.duration-5)){v.currentTime=s;times()}}catch(e){}}
+  v.addEventListener("loadedmetadata",restore);if(v.readyState>=1)restore();
+  v.addEventListener("timeupdate",function(){save(false)});
+  v.addEventListener("pause",function(){save(true)});
+  v.addEventListener("ended",function(){try{localStorage.removeItem(key)}catch(e){}});
+  paint();
+}
 function examPage(cid,year){
   var c=courseById(cid); if(!c){location.hash="#/courses";return}
   var ex=null;(c.exams||[]).forEach(function(x){if(String(x.y)===String(year))ex=x});
@@ -2867,7 +2892,10 @@ function examPage(cid,year){
         if(it.model)h+='<div class="exmodel" id="exmod'+key+'" hidden>'+it.model+'</div>';
         h+='</div></div>';
       });
-      h+='<div class="exqacts"><button class="mabtn ghost exshow" data-q="'+q.no+'">الإجابة النموذجية للسؤال</button></div>';
+      h+='<div class="exqacts">';
+      if(q.v)h+='<button class="mabtn primary exsolve" data-q="'+q.no+'">شوف حل السؤال ده · '+esc(q.v.dur||"")+'</button>';
+      h+='<button class="mabtn ghost exshow" data-q="'+q.no+'">الإجابة النموذجية للسؤال</button></div>';
+      if(q.v)h+='<div class="exsolvebox" id="exv'+q.no+'" hidden><div class="mavideo exvid"><video playsinline preload="metadata" src="'+esc(q.v.src)+'"></video><div class="mvbar"><button class="mvb" type="button" data-act="play" aria-label="تشغيل">'+I.play+'</button><span class="mvt" data-t="cur">0:00</span><div class="mvseekwrap"><input type="range" min="0" max="1000" value="0" step="1" aria-label="التقدم"></div><span class="mvt" data-t="dur">--:--</span><button class="mvb mvtxt" type="button" data-act="speed" aria-label="السرعة">1×</button><button class="mvb" type="button" data-act="mute" aria-label="الصوت">'+I.vol+'</button><button class="mvb" type="button" data-act="fs" aria-label="ملء الشاشة">'+I.fs+'</button></div></div></div>';
       h+='</div>';
     });
     h+='<div class="exgradebar"><button class="mabtn primary" id="exGrade">صحّح الامتحان وطلّع النتيجة</button>'
@@ -2974,6 +3002,16 @@ function examPage(cid,year){
     r.hidden=false;
     r.scrollIntoView({behavior:"smooth",block:"start"});
   };
+  Array.prototype.forEach.call(document.querySelectorAll(".exsolve"),function(b){
+    var lbl=b.textContent;
+    b.onclick=function(){
+      var qn=b.getAttribute("data-q"),box=document.getElementById("exv"+qn);
+      if(!box)return;
+      var hid=box.hasAttribute("hidden"),v=box.querySelector("video");
+      if(hid){box.removeAttribute("hidden");wireExVid(box);if(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}b.textContent="اخفي حل السؤال"}
+      else{box.setAttribute("hidden","");if(v)v.pause();b.textContent=lbl}
+    };
+  });
   wire();
 }
 
@@ -2981,6 +3019,144 @@ function examPage(cid,year){
 var TAB=0;
 var TABS=["الشرح","أهم الكلمات","ملخص المحاضرة","أهم النقاط","القوانين","ملفات المحاضرة","الاختبار"];
 
+/* ---------- ليلة الامتحان: دخول سينمائي ---------- */
+var EN_PASS=0, EN_SONG=null, ENAUD=null;
+function enAudio(){
+  if(!ENAUD){try{ENAUD=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ENAUD=null}}
+  if(ENAUD&&ENAUD.state==="suspended"){try{ENAUD.resume()}catch(e){}}
+  return ENAUD;
+}
+function enTick(i){
+  var ac=enAudio(); if(!ac)return;
+  var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+  o.type=i>7?"triangle":"sine";
+  o.frequency.setValueAtTime(190+i*42,t);
+  o.frequency.exponentialRampToValueAtTime(95+i*34,t+0.16);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.42,t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.3);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+0.34);
+}
+function enBoom(){
+  var ac=enAudio(); if(!ac)return;
+  var t=ac.currentTime;
+  [0,7,12].forEach(function(semi){
+    var o=ac.createOscillator(),g=ac.createGain();
+    o.type="sawtooth";
+    o.frequency.setValueAtTime(110*Math.pow(2,semi/12),t);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.26,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+1.2);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.3);
+  });
+}
+function examNightIntro(c,l){
+  document.body.classList.add("ma-mode");
+  document.title=l.t;
+  var h='<div class="ma"><div class="enintro">'
+    +'<div class="enkicker">آخر ليلة</div>'
+    +'<h1 class="entitle">ليلة الامتحان</h1>'
+    +'<div class="ensub">'+esc(l.t)+'<br>اضغط «ابدأ» وهنعدّ معاك من ١٠ لحد ما نفتح المحاضرة.</div>'
+    +'<button class="enstart" id="enStart" type="button">ابدأ</button>'
+    +'<button class="enskip" id="enSkip" type="button">عدّي المقدمة</button>'
+    +'</div></div>';
+  app.innerHTML=h;
+  document.getElementById("enStart").onclick=function(){enRun(c,l)};
+  document.getElementById("enSkip").onclick=function(){EN_PASS=1;lecturePage(c.id,l.n)};
+}
+function enRun(c,l){
+  var ov=document.createElement("div");
+  ov.className="eniover";ov.id="enOver";
+  ov.innerHTML='<div class="eniring b"></div><div class="eniring"></div>'
+    +'<div class="enicd" id="enCd">١٠</div><div class="enihint">استعد…</div>';
+  document.body.appendChild(ov);
+  try{
+    if(!EN_SONG){EN_SONG=new Audio((l.intro&&l.intro.song)||"media/semi/examnight.mp3");EN_SONG.preload="auto"}
+    EN_SONG.currentTime=0;EN_SONG.volume=1;
+    var p=EN_SONG.play();
+    if(p&&p.catch)p.catch(function(){});
+  }catch(e){}
+  var n=10;
+  function step(){
+    var el=document.getElementById("enCd");
+    if(!el){return}
+    el.textContent=ar(n);
+    el.style.animation="none";void el.offsetWidth;el.style.animation="";
+    ov.classList.remove("shake");void ov.offsetWidth;ov.classList.add("shake");
+    if(n===1){enBoom();setTimeout(finish,950);return}
+    enTick(11-n);
+    n--;setTimeout(step,1000);
+  }
+  step();
+  function finish(){
+    var o=document.getElementById("enOver");if(o)o.remove();
+    EN_PASS=1;
+    lecturePage(c.id,l.n);
+    enConfetti(9000);
+    enSongBtn();
+  }
+}
+function enConfetti(ms){
+  var cv=document.createElement("canvas");
+  cv.className="encanvas";document.body.appendChild(cv);
+  var ctx=cv.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1),W=0,H=0;
+  function size(){
+    W=window.innerWidth;H=window.innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  size();window.addEventListener("resize",size);
+  var COL=["#7fc400","#c6f36a","#ffd54a","#ff7a59","#4ad2ff","#ff5fa2","#ffffff","#9be15d"];
+  var P=[];
+  function burst(x,y,count){
+    for(var i=0;i<count;i++){
+      var a=Math.random()*Math.PI*2,v=4+Math.random()*11;
+      P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-7,g:0.15+Math.random()*0.11,
+        w:5+Math.random()*8,h:7+Math.random()*11,rot:Math.random()*6.28,vr:(Math.random()-.5)*0.4,
+        c:COL[(Math.random()*COL.length)|0]});
+    }
+  }
+  burst(W/2,H*0.45,280);
+  setTimeout(function(){burst(0,H*0.34,190)},240);
+  setTimeout(function(){burst(W,H*0.34,190)},460);
+  setTimeout(function(){burst(W/2,H*0.18,240)},950);
+  setTimeout(function(){burst(W*0.2,H*0.6,160);burst(W*0.8,H*0.6,160)},1600);
+  var t0=Date.now(),last=0;
+  function frame(){
+    var now=Date.now(),dt=Math.min(2,(now-last)/16.67)||1;last=now;
+    ctx.clearRect(0,0,W,H);
+    for(var i=P.length-1;i>=0;i--){
+      var p=P[i];
+      p.vy+=p.g*dt;p.vx*=0.995;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+      if(p.y>H+50){P.splice(i,1);continue}
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+      ctx.fillStyle=p.c;ctx.globalAlpha=.96;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    }
+    if(now-t0<ms||P.length){
+      if(now-t0<ms&&Math.random()<0.05)burst(Math.random()*W,-20,45);
+      requestAnimationFrame(frame);
+    }else{
+      window.removeEventListener("resize",size);
+      if(cv.parentNode)cv.parentNode.removeChild(cv);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+function enSongBtn(){
+  if(!EN_SONG)return;
+  var b=document.getElementById("enSongBtn");
+  if(!b){b=document.createElement("button");b.id="enSongBtn";b.type="button";b.className="ensongbtn";document.body.appendChild(b)}
+  function paint(){b.textContent=EN_SONG.paused?"▶ شغّل الأغنية":"⏸ وقّف الأغنية"}
+  paint();
+  b.onclick=function(){
+    try{ if(EN_SONG.paused){var p=EN_SONG.play();if(p&&p.catch)p.catch(function(){})}else{EN_SONG.pause()} }catch(e){}
+    paint();
+  };
+  EN_SONG.onended=function(){if(b&&b.parentNode)b.parentNode.removeChild(b)};
+  EN_SONG.onplay=paint;EN_SONG.onpause=paint;
+}
 function lecturePage(cid,n){
   var c=courseById(cid);
   if(!c){location.hash="#/courses";return}
@@ -2991,6 +3167,7 @@ function lecturePage(cid,n){
   var l=null;
   c.lectures.forEach(function(x){if(String(x.n)===String(n))l=x});
   if(!l){location.hash='#/c/'+c.id;return}
+  if(l.intro&&!startPart&&!EN_PASS){examNightIntro(c,l);return}
   document.body.classList.add("ma-mode");
   document.title=l.t;
   TAB=0;
