@@ -498,3 +498,16 @@ body.ma-mode .mlaw .mlf,.malight .mlaw .mlf{background:#f4f8ea;border-color:#dfe
 .marow.ph .marowtxt b{color:#5f6659;font-weight:800}
 .marow.ph .marowtxt small{color:#8d9782}
 .masoon{font-size:11px;font-weight:800;color:#7c8a6a;background:#eef2e6;border:1px solid #dfe6d2;border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+/* ---------- فهرس الامتحانات + زر ليلة الامتحان ---------- */
+.maexgrid2{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.maexrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.maexbadge{font-size:10.5px;font-weight:800;color:#477400;background:rgba(71,116,0,.10);border:1px solid rgba(71,116,0,.22);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.maextopics{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 2px}
+.maextopic{font-size:10.5px;font-weight:700;color:#4a5240;background:#f1f4ea;border:1px solid #e4e8dc;border-radius:999px;padding:3px 8px}
+.maslotcta{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:1px solid rgba(71,116,0,.35);
+  background:rgba(71,116,0,.07);color:#3f6b00;border-radius:999px;padding:8px 14px;font-family:inherit;
+  font-size:12.5px;font-weight:800;cursor:pointer;transition:background .15s,transform .12s}
+.maslotcta:hover{background:rgba(71,116,0,.13)}
+.maslotcta:active{transform:scale(.97)}
+.maslotcta svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}

@@ -17,16 +17,16 @@ var DATA={
       desc:"مادة أشباه الموصلات — الشرح من ملف المحاضرة نفسه: بنمشي على كل جزء، نقراه ونترجمه ونشرحه، وفي الآخر ملخص وأهم نقاط واختبار على شكل الامتحان.",
       slots:[
         {t:"محاضرة جديدة · لسه",d:"مكان محجوز لأي محاضرة جديدة تنزل — هيتملا بنفس شكل باقي المحاضرات",ic:"clock"},
-        {t:"ليلة الامتحان · مراجعة",d:"مراجعة ليلة الامتحان على المنهج كله — المكان محجوز لسه",ic:"moon"}
+        {t:"ليلة الامتحان · مراجعة",d:"مراجعة ليلة الامتحان على المنهج كله — المكان محجوز لسه",ic:"moon",cta:{t:"امتحانات سنين سابقة",hash:"#/c/semi/x"}}
       ],
       exams:[
-        {y:"2025",title:"فاينل ٢٠٢٥",meta:"يناير ٢٠٢٥ · الفصل الأول · الزمن ساعتين · الدرجة ٦٠",mins:120,drive:"1-eajntkmJifZhgnBfO3axliBV2sVbEqf",pages:["media/semi/exams/2025-p1.jpg","media/semi/exams/2025-p2.jpg"]},
-        {y:"2022",title:"فاينل ٢٠٢٢",meta:"يناير ٢٠٢٢ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"12H5RdtMrpVcaBGe0esImbsWt9cD6ztUA",pages:["media/semi/exams/2022-p1.jpg","media/semi/exams/2022-p2.jpg"]},
-        {y:"2021",title:"فاينل ٢٠٢١",meta:"يناير ٢٠٢١ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"1JlwZsZW4yVdAIFSMwNMA9wGvop0OHnS-",pages:["media/semi/exams/2021-p1.jpg","media/semi/exams/2021-p2.jpg"],ans:["media/semi/exams/2021-ans1.jpg","media/semi/exams/2021-ans2.jpg","media/semi/exams/2021-ans3.jpg","media/semi/exams/2021-ans4.jpg","media/semi/exams/2021-ans5.jpg","media/semi/exams/2021-ans6.jpg","media/semi/exams/2021-ans7.jpg","media/semi/exams/2021-ans8.jpg"],ansNote:"الإجابة دي من ملف «Final answer 2021» اللي في فولدر الدرايف."},
-        {y:"2019",title:"فاينل ٢٠١٩",meta:"١/١/٢٠١٩ · الزمن ٣ ساعات",mins:180,drive:"1jmjNz4PkZ_L6bjYEuoKbPo4KGMQTrXo4",pages:["media/semi/exams/2019-p1.jpg","media/semi/exams/2019-p2.jpg"]},
-        {y:"m2019",title:"تخلفات ٢٠١٩",meta:"٢٥/١٢/٢٠١٩ · الزمن ٣ ساعات · الدرجة ٨٠",mins:180,drive:"1TUht5_Pp5N44IAwIYyF5HE6zoTPt91yC",pages:["media/semi/exams/m2019-p1.jpg","media/semi/exams/m2019-p2.jpg"]},
-        {y:"2018",title:"فاينل ٢٠١٨",meta:"الفصل الأول ٢٠١٧/٢٠١٨ · الزمن ٣ ساعات",mins:180,drive:"1KvdQ9heOk4fW_IXqmeEQ8hSJVCScb_T3",pages:["media/semi/exams/2018-p1.jpg","media/semi/exams/2018-p2.jpg","media/semi/exams/2018-p3.jpg","media/semi/exams/2018-p4.jpg","media/semi/exams/2018-p5.jpg","media/semi/exams/2018-p6.jpg"],ans:["media/semi/exams/2018-ans1.jpg","media/semi/exams/2018-ans2.jpg","media/semi/exams/2018-ans3.jpg","media/semi/exams/2018-ans4.jpg","media/semi/exams/2018-ans5.jpg","media/semi/exams/2018-ans6.jpg","media/semi/exams/2018-ans7.jpg","media/semi/exams/2018-ans8.jpg"],ansNote:"الإجابات دي من فولدر «Final 2018 Ans» اللي في درايف."},
-        {y:"2017",title:"فاينل ٢٠١٧",meta:"٩/١/٢٠١٧ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"1dLP87aA_ZgizWek4buAkG5VWskxfq4cN",pages:["media/semi/exams/2017-p1.jpg","media/semi/exams/2017-p2.jpg"]}
+        {y:"2025",title:"فاينل ٢٠٢٥",meta:"يناير ٢٠٢٥ · الفصل الأول · الزمن ساعتين · الدرجة ٦٠",mins:120,drive:"1-eajntkmJifZhgnBfO3axliBV2sVbEqf",topics:["مكافئ المقاومات", "قدرة", "نجمة-دلتا", "عُقد", "ميش", "ثيفينين", "ملفات ومكثفات", "أوب أمب", "DAC", "ذاكرة"],nq:4,pages:["media/semi/exams/2025-p1.jpg","media/semi/exams/2025-p2.jpg"]},
+        {y:"2022",title:"فاينل ٢٠٢٢",meta:"يناير ٢٠٢٢ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"12H5RdtMrpVcaBGe0esImbsWt9cD6ztUA",topics:["ثيفينين", "أوب أمب", "DAC", "ترانزستور", "SRAM"],nq:4,pages:["media/semi/exams/2022-p1.jpg","media/semi/exams/2022-p2.jpg"]},
+        {y:"2021",title:"فاينل ٢٠٢١",meta:"يناير ٢٠٢١ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"1JlwZsZW4yVdAIFSMwNMA9wGvop0OHnS-",topics:["تراكب", "ثيفينين ونورتون", "أوب أمب", "DAC", "CMOS", "ذاكرة"],nq:4,pages:["media/semi/exams/2021-p1.jpg","media/semi/exams/2021-p2.jpg"],ans:["media/semi/exams/2021-ans1.jpg","media/semi/exams/2021-ans2.jpg","media/semi/exams/2021-ans3.jpg","media/semi/exams/2021-ans4.jpg","media/semi/exams/2021-ans5.jpg","media/semi/exams/2021-ans6.jpg","media/semi/exams/2021-ans7.jpg","media/semi/exams/2021-ans8.jpg"],ansNote:"الإجابة دي من ملف «Final answer 2021» اللي في فولدر الدرايف."},
+        {y:"2019",title:"فاينل ٢٠١٩",meta:"١/١/٢٠١٩ · الزمن ٣ ساعات",mins:180,drive:"1jmjNz4PkZ_L6bjYEuoKbPo4KGMQTrXo4",topics:["قدرة وأساسيات", "عُقد", "أوب أمب", "دايود وزينر", "ترانزستور", "JFET", "ذاكرة"],nq:5,pages:["media/semi/exams/2019-p1.jpg","media/semi/exams/2019-p2.jpg"]},
+        {y:"m2019",title:"تخلفات ٢٠١٩",meta:"٢٥/١٢/٢٠١٩ · الزمن ٣ ساعات · الدرجة ٨٠",mins:180,drive:"1TUht5_Pp5N44IAwIYyF5HE6zoTPt91yC",topics:["قدرة", "عُقد", "مكافئ", "ميش", "أقصى قدرة", "أوب أمب", "ذاكرة", "JFET"],nq:6,pages:["media/semi/exams/m2019-p1.jpg","media/semi/exams/m2019-p2.jpg"]},
+        {y:"2018",title:"فاينل ٢٠١٨",meta:"الفصل الأول ٢٠١٧/٢٠١٨ · الزمن ٣ ساعات",mins:180,drive:"1KvdQ9heOk4fW_IXqmeEQ8hSJVCScb_T3",topics:["أساسيات أشباه", "MOSFET", "BJT", "دايود ومقوّم", "أوب أمب", "ثيفينين ونورتون وتراكب"],nq:6,pages:["media/semi/exams/2018-p1.jpg","media/semi/exams/2018-p2.jpg","media/semi/exams/2018-p3.jpg","media/semi/exams/2018-p4.jpg","media/semi/exams/2018-p5.jpg","media/semi/exams/2018-p6.jpg"],ans:["media/semi/exams/2018-ans1.jpg","media/semi/exams/2018-ans2.jpg","media/semi/exams/2018-ans3.jpg","media/semi/exams/2018-ans4.jpg","media/semi/exams/2018-ans5.jpg","media/semi/exams/2018-ans6.jpg","media/semi/exams/2018-ans7.jpg","media/semi/exams/2018-ans8.jpg"],ansNote:"الإجابات دي من فولدر «Final 2018 Ans» اللي في درايف."},
+        {y:"2017",title:"فاينل ٢٠١٧",meta:"٩/١/٢٠١٧ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"1dLP87aA_ZgizWek4buAkG5VWskxfq4cN",topics:["أساسيات", "دايود وزينر", "ترانزستور وMOSFET", "أوب أمب", "ذاكرة"],nq:4,pages:["media/semi/exams/2017-p1.jpg","media/semi/exams/2017-p2.jpg"]}
       ],
       lectures:[
         {
@@ -258,7 +258,9 @@ function coursePage(id){
     c.slots.forEach(function(sl){
       h+='<div class="marow ph">'
         +'<div class="mathumb phthumb">'+(I[sl.ic]||I.clock)+'</div>'
-        +'<div class="marowtxt"><b>'+esc(sl.t)+'</b><small>'+esc(sl.d)+'</small></div>'
+        +'<div class="marowtxt"><b>'+esc(sl.t)+'</b><small>'+esc(sl.d)+'</small>'
+        +(sl.cta?'<button class="maslotcta" onclick="event.stopPropagation();location.hash=\''+sl.cta.hash+'\'">'+I.file+esc(sl.cta.t)+'</button>':'')
+        +'</div>'
         +'<div class="marowacts"><span class="masoon">لسه</span></div>'
         +'</div>';
     });
@@ -285,6 +287,30 @@ function coursePage(id){
 }
 
 /* ---------- past exams ---------- */
+function examsIndexPage(cid){
+  var c=courseById(cid); if(!c){location.hash="#/courses";return}
+  var E=c.exams||[];
+  document.body.classList.add("ma-mode");
+  document.title="امتحانات سنين سابقة";
+  var h='<div class="ma"><div class="matop">'
+    +'<button class="macircle" onclick="location.hash=\'#/c/'+c.id+'\'">'+I.back+'</button>'
+    +'</div><div class="mawrap">';
+  h+='<div class="maexhead"><h1>امتحانات سنين سابقة</h1><div class="meta">'+esc(c.name)+' · '+ar(E.length)+' امتحان فاينل حقيقي</div></div>';
+  h+='<div class="maexnote">كل امتحان هنا ورقة الامتحان الأصلية زي ما هي — تفتحها، تشغّل وقت زي الامتحان، وتحل في ورقة الحل اللي بتتحفظ لوحدها. الامتحانات من فولدر درايف بتاع الدفعة، والشباتر المكتوبة تحت كل امتحان هي اللي الورقة بتغطيها فعلاً.</div>';
+  h+='<div class="maexgrid maexgrid2">';
+  E.forEach(function(x){
+    var tps=(x.topics||[]).map(function(t){return '<span class="maextopic">'+esc(t)+'</span>'}).join('');
+    h+='<div class="maexcard" onclick="location.hash=\'#/c/'+c.id+'/x/'+x.y+'\'">'
+      +'<div class="maexrow"><b>'+esc(x.title)+'</b>'+(x.ans?'<span class="maexbadge">بالإجابة</span>':'')+'</div>'
+      +'<small>'+esc(x.meta||"")+(x.nq?' · '+ar(x.nq)+' أسئلة':'')+'</small>'
+      +'<div class="maextopics">'+tps+'</div>'
+      +'<span class="maexgo">افتح وحل '+I.play+'</span>'
+      +'</div>';
+  });
+  h+='</div></div></div>';
+  app.innerHTML=h;
+  wire();
+}
 function examsSection(c){
   var E=c.exams||[];
   var h='<div class="masec">امتحانات سابقة <span>'+ar(E.length)+'</span></div>';
@@ -949,5 +975,5 @@ function favPage(){
 }
 
 /* ---------- expose ---------- */
-window.MA={coursesPage:coursesPage,coursePage:coursePage,lecturePage:lecturePage,favPage:favPage,maPart:maPart,examPage:examPage};
+window.MA={coursesPage:coursesPage,coursePage:coursePage,lecturePage:lecturePage,favPage:favPage,maPart:maPart,examPage:examPage,examsIndexPage:examsIndexPage};
 })();
