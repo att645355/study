@@ -15,6 +15,10 @@ var DATA={
       dir:"media/semi",
       logo:"media/semi/logo.png",
       desc:"مادة أشباه الموصلات — الشرح من ملف المحاضرة نفسه: بنمشي على كل جزء، نقراه ونترجمه ونشرحه، وفي الآخر ملخص وأهم نقاط واختبار على شكل الامتحان.",
+      slots:[
+        {t:"محاضرة جديدة · لسه",d:"مكان محجوز لأي محاضرة جديدة تنزل — هيتملا بنفس شكل باقي المحاضرات",ic:"clock"},
+        {t:"ليلة الامتحان · مراجعة",d:"مراجعة ليلة الامتحان على المنهج كله — المكان محجوز لسه",ic:"moon"}
+      ],
       exams:[
         {y:"2025",title:"فاينل ٢٠٢٥",meta:"يناير ٢٠٢٥ · الفصل الأول · الزمن ساعتين · الدرجة ٦٠",mins:120,drive:"1-eajntkmJifZhgnBfO3axliBV2sVbEqf",pages:["media/semi/exams/2025-p1.jpg","media/semi/exams/2025-p2.jpg"]},
         {y:"2022",title:"فاينل ٢٠٢٢",meta:"يناير ٢٠٢٢ · الزمن ٣ ساعات · الدرجة ٦٠",mins:180,drive:"12H5RdtMrpVcaBGe0esImbsWt9cD6ztUA",pages:["media/semi/exams/2022-p1.jpg","media/semi/exams/2022-p2.jpg"]},
@@ -165,6 +169,8 @@ var I={
   next:'<svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM18 5v14" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
   dots:'<span class="dot"></span>',
   file:'<svg viewBox="0 0 24 24"><path d="M14 3v5h5"/><path d="M19 21H5V3h9l5 5v13z"/></svg>',
+  clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 019.5 4 8.5 8.5 0 1020 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16.5 4.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/></svg>',
   book:'<svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-.5 8 1.5v13c-2-2-5-2.5-8-1.5zM20 5c-3-1-6-.5-8 1.5v13c2-2 5-2.5 8-1.5z"/></svg>',
   check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 };
@@ -244,6 +250,17 @@ function coursePage(id){
           +'<button class="maico fav'+(isFav({id:key(c,l)})?' on':'')+'" data-favlec="'+key(c,l)+'" aria-label="مفضلة">'+I.heart+'</button>'
           +'<button class="maico" data-menulec="'+key(c,l)+'" aria-label="خيارات">'+I.dots+'</button>'
         +'</div></div>';
+    });
+    h+='</div>';
+  }
+  if(c.slots&&c.slots.length){
+    h+='<div class="malist maslots">';
+    c.slots.forEach(function(sl){
+      h+='<div class="marow ph">'
+        +'<div class="mathumb phthumb">'+(I[sl.ic]||I.clock)+'</div>'
+        +'<div class="marowtxt"><b>'+esc(sl.t)+'</b><small>'+esc(sl.d)+'</small></div>'
+        +'<div class="marowacts"><span class="masoon">لسه</span></div>'
+        +'</div>';
     });
     h+='</div>';
   }
