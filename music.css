@@ -454,3 +454,10 @@ body.ma-mode .mlaw .mlf,.malight .mlaw .mlf{background:#f4f8ea;border-color:#dfe
   .tabbar .tb{max-width:680px}
   .mavideo{max-width:900px;margin-inline:auto}
 }
+
+/* أجزاء فيديو المحاضرة (Part 1, Part 2, ...) */
+.maparts{display:flex;gap:8px;padding:10px 12px;background:#0f1113;overflow-x:auto;direction:ltr}
+.mapart{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 14px;border-radius:10px;border:1px solid #2a2f36;background:#171b20;color:#cfd6dd;font:600 13px system-ui;cursor:pointer}
+.mapart small{font-weight:400;opacity:.65;font-size:11px}
+.mapart.on{background:#b6e23a;color:#16210a;border-color:#b6e23a}
+.mapart.on small{opacity:.75}
