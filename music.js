@@ -1812,7 +1812,6 @@ content:{"sharh": [{"h": "المحاضرة دي عن إيه"}, {"note": "الم�
         },
         {
           "n": 8,
-          "intro": {"song": "media/semi/examnight.mp3"},
           "t": "ليلة الامتحان · مراجعة المنهج كله",
           "d": "١٠ أجزاء: من الأساسيات لشابتر شابتر، وآخر جزءين حل ورقة ٢٠٢١ وورقة ٢٠١٨",
           "dur": "97:27",
@@ -3021,144 +3020,6 @@ function examPage(cid,year){
 var TAB=0;
 var TABS=["الشرح","أهم الكلمات","ملخص المحاضرة","أهم النقاط","القوانين","ملفات المحاضرة","الاختبار"];
 
-/* ---------- ليلة الامتحان: دخول سينمائي ---------- */
-var EN_PASS=0, EN_SONG=null, ENAUD=null;
-function enAudio(){
-  if(!ENAUD){try{ENAUD=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ENAUD=null}}
-  if(ENAUD&&ENAUD.state==="suspended"){try{ENAUD.resume()}catch(e){}}
-  return ENAUD;
-}
-function enTick(i){
-  var ac=enAudio(); if(!ac)return;
-  var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
-  o.type=i>7?"triangle":"sine";
-  o.frequency.setValueAtTime(190+i*42,t);
-  o.frequency.exponentialRampToValueAtTime(95+i*34,t+0.16);
-  g.gain.setValueAtTime(0.0001,t);
-  g.gain.exponentialRampToValueAtTime(0.42,t+0.012);
-  g.gain.exponentialRampToValueAtTime(0.0001,t+0.3);
-  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+0.34);
-}
-function enBoom(){
-  var ac=enAudio(); if(!ac)return;
-  var t=ac.currentTime;
-  [0,7,12].forEach(function(semi){
-    var o=ac.createOscillator(),g=ac.createGain();
-    o.type="sawtooth";
-    o.frequency.setValueAtTime(110*Math.pow(2,semi/12),t);
-    g.gain.setValueAtTime(0.0001,t);
-    g.gain.exponentialRampToValueAtTime(0.26,t+0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001,t+1.2);
-    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.3);
-  });
-}
-function examNightIntro(c,l){
-  document.body.classList.add("ma-mode");
-  document.title=l.t;
-  var h='<div class="ma"><div class="enintro">'
-    +'<div class="enkicker">آخر ليلة</div>'
-    +'<h1 class="entitle">ليلة الامتحان</h1>'
-    +'<div class="ensub">'+esc(l.t)+'<br>اضغط «ابدأ» وهنعدّ معاك من ١٠ لحد ما نفتح المحاضرة.</div>'
-    +'<button class="enstart" id="enStart" type="button">ابدأ</button>'
-    +'<button class="enskip" id="enSkip" type="button">عدّي المقدمة</button>'
-    +'</div></div>';
-  app.innerHTML=h;
-  document.getElementById("enStart").onclick=function(){enRun(c,l)};
-  document.getElementById("enSkip").onclick=function(){EN_PASS=1;lecturePage(c.id,l.n)};
-}
-function enRun(c,l){
-  var ov=document.createElement("div");
-  ov.className="eniover";ov.id="enOver";
-  ov.innerHTML='<div class="eniring b"></div><div class="eniring"></div>'
-    +'<div class="enicd" id="enCd">١٠</div><div class="enihint">استعد…</div>';
-  document.body.appendChild(ov);
-  try{
-    if(!EN_SONG){EN_SONG=new Audio((l.intro&&l.intro.song)||"media/semi/examnight.mp3");EN_SONG.preload="auto"}
-    EN_SONG.currentTime=0;EN_SONG.volume=1;
-    var p=EN_SONG.play();
-    if(p&&p.catch)p.catch(function(){});
-  }catch(e){}
-  var n=10;
-  function step(){
-    var el=document.getElementById("enCd");
-    if(!el){return}
-    el.textContent=ar(n);
-    el.style.animation="none";void el.offsetWidth;el.style.animation="";
-    ov.classList.remove("shake");void ov.offsetWidth;ov.classList.add("shake");
-    if(n===1){enBoom();setTimeout(finish,950);return}
-    enTick(11-n);
-    n--;setTimeout(step,1000);
-  }
-  step();
-  function finish(){
-    var o=document.getElementById("enOver");if(o)o.remove();
-    EN_PASS=1;
-    lecturePage(c.id,l.n);
-    enConfetti(9000);
-    enSongBtn();
-  }
-}
-function enConfetti(ms){
-  var cv=document.createElement("canvas");
-  cv.className="encanvas";document.body.appendChild(cv);
-  var ctx=cv.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1),W=0,H=0;
-  function size(){
-    W=window.innerWidth;H=window.innerHeight;
-    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-  }
-  size();window.addEventListener("resize",size);
-  var COL=["#7fc400","#c6f36a","#ffd54a","#ff7a59","#4ad2ff","#ff5fa2","#ffffff","#9be15d"];
-  var P=[];
-  function burst(x,y,count){
-    for(var i=0;i<count;i++){
-      var a=Math.random()*Math.PI*2,v=4+Math.random()*11;
-      P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-7,g:0.15+Math.random()*0.11,
-        w:5+Math.random()*8,h:7+Math.random()*11,rot:Math.random()*6.28,vr:(Math.random()-.5)*0.4,
-        c:COL[(Math.random()*COL.length)|0]});
-    }
-  }
-  burst(W/2,H*0.45,280);
-  setTimeout(function(){burst(0,H*0.34,190)},240);
-  setTimeout(function(){burst(W,H*0.34,190)},460);
-  setTimeout(function(){burst(W/2,H*0.18,240)},950);
-  setTimeout(function(){burst(W*0.2,H*0.6,160);burst(W*0.8,H*0.6,160)},1600);
-  var t0=Date.now(),last=0;
-  function frame(){
-    var now=Date.now(),dt=Math.min(2,(now-last)/16.67)||1;last=now;
-    ctx.clearRect(0,0,W,H);
-    for(var i=P.length-1;i>=0;i--){
-      var p=P[i];
-      p.vy+=p.g*dt;p.vx*=0.995;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
-      if(p.y>H+50){P.splice(i,1);continue}
-      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
-      ctx.fillStyle=p.c;ctx.globalAlpha=.96;
-      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
-      ctx.restore();
-    }
-    if(now-t0<ms||P.length){
-      if(now-t0<ms&&Math.random()<0.05)burst(Math.random()*W,-20,45);
-      requestAnimationFrame(frame);
-    }else{
-      window.removeEventListener("resize",size);
-      if(cv.parentNode)cv.parentNode.removeChild(cv);
-    }
-  }
-  requestAnimationFrame(frame);
-}
-function enSongBtn(){
-  if(!EN_SONG)return;
-  var b=document.getElementById("enSongBtn");
-  if(!b){b=document.createElement("button");b.id="enSongBtn";b.type="button";b.className="ensongbtn";document.body.appendChild(b)}
-  function paint(){b.textContent=EN_SONG.paused?"▶ شغّل الأغنية":"⏸ وقّف الأغنية"}
-  paint();
-  b.onclick=function(){
-    try{ if(EN_SONG.paused){var p=EN_SONG.play();if(p&&p.catch)p.catch(function(){})}else{EN_SONG.pause()} }catch(e){}
-    paint();
-  };
-  EN_SONG.onended=function(){if(b&&b.parentNode)b.parentNode.removeChild(b)};
-  EN_SONG.onplay=paint;EN_SONG.onpause=paint;
-}
 function lecturePage(cid,n){
   var c=courseById(cid);
   if(!c){location.hash="#/courses";return}
@@ -3169,7 +3030,6 @@ function lecturePage(cid,n){
   var l=null;
   c.lectures.forEach(function(x){if(String(x.n)===String(n))l=x});
   if(!l){location.hash='#/c/'+c.id;return}
-  if(l.intro&&!startPart&&!EN_PASS){examNightIntro(c,l);return}
   document.body.classList.add("ma-mode");
   document.title=l.t;
   TAB=0;
