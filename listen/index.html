@@ -431,10 +431,8 @@ function playlistView(id){
   h+='<div class="phero"><div class="cov"><img src="'+pl.cov+'" alt=""></div><div class="inf"><h2>'+esc(pl.name)+'</h2>'
    +'<div class="fol">'+n+' '+unitWord(n,pl.kind==="music"?"music":"quran")+'</div><div class="cnt">'+t+'</div></div></div>';
   h+='<div class="pdesc">'+esc(pl.desc)+'</div>';
-  h+='<div class="pacts"><button class="big" data-act="shuffle" data-id="'+pl.id+'">'+IC.play+' استمع عشوائياً</button>'
-   +'<button class="sub'+(isFav(pl.id)?" on":"")+'" data-act="fav" data-id="'+pl.id+'">'+(isFav(pl.id)?"متابع":"متابعة")+'</button></div>';
-  h+='<div class="dlrow"><div class="di">'+IC.dl+'</div><div class="dt"><b>تحميل القائمة</b><small id="dlsub">'+(isDl(pl.id)?"محفوظة للاستماع بدون نت":"حمّلها للاستماع بدون نت")+'</small></div>'
-   +'<div class="sw'+(isDl(pl.id)?" on":"")+'" id="dlsw" data-act="dl" data-id="'+pl.id+'"></div></div>';
+  h+='<div class="pacts"><button class="big" data-act="shuffle" data-id="'+pl.id+'">'+IC.play+' استمع عشوائياً</button></div>';
+
   var seen={},recs=[];
   pl.tracks.forEach(function(tr){if(tr.r&&!seen[tr.r]){seen[tr.r]=1;recs.push(tr.r)}});
   if(recs.length>1){
