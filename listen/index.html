@@ -365,6 +365,14 @@ function recName(t){return t.a||(REC[t.r]&&REC[t.r].n)||""}
 function fmt(s){s=Math.max(0,Math.round(s||0));var m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x}
 function totalSec(pl){var s=0;for(var i=0;i<pl.tracks.length;i++)s+=pl.tracks[i].d;return s}
 function totalTxt(pl){var s=totalSec(pl),m=Math.round(s/60);return m>=60?(Math.floor(m/60)+" ساعة و "+(m%60)+" دقيقة"):(m+" دقيقة")}
+function unitWord(n,kind){
+  var one=kind==="music"?"مقطوعة":"تلاوة",two=kind==="music"?"مقطوعتين":"تلاوتين",
+      few=kind==="music"?"مقطوعات":"تلاوات";
+  if(n===1)return one;
+  if(n===2)return two;
+  if(n>=3&&n<=10)return few;
+  return one;
+}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 
 /* ---------- icons ---------- */
@@ -385,7 +393,7 @@ var IC={
 function pcard(p){
   return '<div class="pcard" data-act="open" data-id="'+p.id+'">'
    +'<div class="cv"><img src="'+p.cov+'" alt=""><div class="tg">'+IC.note+'</div></div>'
-   +'<b>'+esc(p.name)+'</b><small>'+esc(p.sub)+' · '+p.tracks.length+' تلاوة</small></div>';
+   +'<b>'+esc(p.name)+'</b><small>'+esc(p.sub)+' · '+p.tracks.length+' '+unitWord(p.tracks.length,p.kind==="music"?"music":"quran")+'</small></div>';
 }
 function tcard(pl,i){
   var t=pl.tracks[i];
@@ -421,7 +429,7 @@ function playlistView(id){
   var h='';
   h+='<div class="hdr"><button class="bk" data-act="back">'+IC.bk+'</button><div class="tt"><h1>قوايم التشغيل<small>'+esc(pl.sub)+'</small></h1></div></div>';
   h+='<div class="phero"><div class="cov"><img src="'+pl.cov+'" alt=""></div><div class="inf"><h2>'+esc(pl.name)+'</h2>'
-   +'<div class="fol">'+n+' تلاوة</div><div class="cnt">'+t+'</div></div></div>';
+   +'<div class="fol">'+n+' '+unitWord(n,pl.kind==="music"?"music":"quran")+'</div><div class="cnt">'+t+'</div></div></div>';
   h+='<div class="pdesc">'+esc(pl.desc)+'</div>';
   h+='<div class="pacts"><button class="big" data-act="shuffle" data-id="'+pl.id+'">'+IC.play+' استمع عشوائياً</button>'
    +'<button class="sub'+(isFav(pl.id)?" on":"")+'" data-act="fav" data-id="'+pl.id+'">'+(isFav(pl.id)?"متابع":"متابعة")+'</button></div>';
