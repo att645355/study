@@ -1813,10 +1813,10 @@ content:{"sharh": [{"h": "المحاضرة دي عن إيه"}, {"note": "الم�
         {
           "n": 8,
           "t": "ليلة الامتحان",
-          "d": "٧ فيديوهات: المراجعة وحل الامتحانات",
-          "dur": "131:37",
+          "d": "٨ فيديوهات: المراجعة وحل الامتحانات",
+          "dur": "174:59",
           "pages": 0,
-          "parts": [{"name": "المفاهيم الأساسية", "dur": "10:15", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p02.mp4"}, {"name": "القوانين الأساسية", "dur": "9:41", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p03.mp4"}, {"name": "طرق التحليل", "dur": "6:17", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p04.mp4"}, {"name": "الأوب أمب", "dur": "6:55", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p07.mp4"}, {"name": "الترانزستور والذاكرة والدايود", "dur": "7:40", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p08.mp4"}, {"name": "حل امتحان ٢٠٢٢", "dur": "22:32", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__sol_2022.mp4"}, {"name": "حل امتحان ٢٠٢١", "dur": "34:09", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__sol_2021.mp4"}],
+          "parts": [{"name": "المفاهيم الأساسية", "dur": "10:15", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p02.mp4"}, {"name": "القوانين الأساسية", "dur": "9:41", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p03.mp4"}, {"name": "طرق التحليل", "dur": "6:17", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p04.mp4"}, {"name": "الأوب أمب", "dur": "6:55", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p07.mp4"}, {"name": "الترانزستور والذاكرة والدايود", "dur": "7:40", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p08.mp4"}, {"name": "حل امتحان ٢٠٢٢", "dur": "22:32", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__sol_2022.mp4"}, {"name": "حل امتحان ٢٠٢١", "dur": "34:09", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__sol_2021.mp4"}, {"name": "حل امتحان ٢٠١٨", "dur": "43:22", "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__sol_2018.mp4"}],
           "video": "https://github.com/att645355/study/releases/download/media-v5/assets__semi__e1_p01.mp4",
           "poster": "media/semi/l3-poster.jpg",
           "ready": true,
