@@ -16,6 +16,10 @@ self.addEventListener('fetch',function(e){
   if(req.method!=='GET')return;
   var url=new URL(req.url);
   if(url.origin!==self.location.origin)return;
+  if(/^https:\/\/(cdn\.mp3quran\.net|everyayah\.com)$/.test(url.origin)){
+    e.respondWith(caches.open('mus-audio-v1').then(function(c){return c.match(req).then(function(h){return h||fetch(req)})}).catch(function(){return fetch(req)}));
+    return;
+  }
   var isDoc=req.mode==='navigate';
   var isCore=/\/(data\.js|index\.html|ver\.txt|plan\.json|astro\.js)$/.test(url.pathname);
   if(!isDoc&&!isCore)return;

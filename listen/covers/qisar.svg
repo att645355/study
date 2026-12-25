@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a22"/><stop offset="0.55" stop-color="#0e1117"/><stop offset="1" stop-color="#080a0e"/></linearGradient>
+<radialGradient id="r" cx="50%" cy="-6%" r="75%"><stop offset="0" stop-color="#c6ff4a" stop-opacity="0.30"/><stop offset="0.45" stop-color="#c6ff4a" stop-opacity="0.07"/><stop offset="1" stop-color="#c6ff4a" stop-opacity="0"/></radialGradient>
+<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6ff4a" stop-opacity="0.9"/><stop offset="1" stop-color="#c6ff4a" stop-opacity="0.25"/></linearGradient>
+</defs>
+<rect width="600" height="600" fill="url(#g)"/>
+<rect width="600" height="600" fill="url(#r)"/>
+<g transform="rotate(-8 300 300)" opacity="0.5" fill="none" stroke="url(#t)" stroke-width="1.6">
+<circle cx="300" cy="300" r="238"/><circle cx="300" cy="300" r="196"/><circle cx="300" cy="300" r="154"/>
+</g>
+<g opacity="0.35" fill="none" stroke="#ffffff" stroke-width="1.2">
+<path d="M300 118 C 372 190, 404 236, 404 300 C 404 372, 358 412, 300 412 C 242 412, 196 372, 196 300 C 196 236, 228 190, 300 118 Z" stroke-opacity="0.22"/>
+</g>
+<g font-family="'Segoe UI',Tahoma,Arial,sans-serif" text-anchor="middle">
+<text x="300" y="300" font-size="46" font-weight="800" fill="#ffffff" letter-spacing="-0.5">قصار السور</text>
+<text x="300" y="348" font-size="20" font-weight="600" fill="#c6ff4a" opacity="0.85">للحفظ والمراجعة</text>
+</g>
+<g opacity="0.5"><rect x="252" y="486" width="96" height="3" rx="2" fill="#c6ff4a"/></g>
+</svg>

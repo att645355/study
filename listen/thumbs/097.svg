@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#1a1f28"/><stop offset="1" stop-color="#0a0d12"/></linearGradient>
+<radialGradient id="r" cx="80%" cy="6%" r="72%"><stop offset="0" stop-color="#c6ff4a" stop-opacity="0.26"/><stop offset="0.5" stop-color="#c6ff4a" stop-opacity="0.05"/><stop offset="1" stop-color="#c6ff4a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="300" height="300" fill="url(#b)"/><rect width="300" height="300" fill="url(#r)"/>
+<path d="M-20 250 Q 150 210 320 262" fill="none" stroke="#c6ff4a" stroke-opacity="0.35" stroke-width="2"/>
+<circle cx="150" cy="140" r="72" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1.4"/>
+<text x="150" y="152" text-anchor="middle" font-family="'Segoe UI',Tahoma,Arial,sans-serif" font-size="40" font-weight="800" fill="#ffffff">القدر</text>
+<text x="150" y="205" text-anchor="middle" font-family="'Segoe UI',Tahoma,Arial,sans-serif" font-size="15" font-weight="700" fill="#c6ff4a" opacity="0.85">097</text>
+</svg>
