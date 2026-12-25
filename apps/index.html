@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>التطبيقات · دراسة</title>
+<meta name="theme-color" content="#08090d">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<style>
+:root{--bg:#08090d;--card:#11131b;--card2:#151822;--lime:#c6ff4a;--mut:#8b91a3;--tx:#eef0f5;--line:rgba(255,255,255,.07)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);line-height:1.7;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100dvh;overflow-x:hidden;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(60% 38% at 12% -6%,rgba(198,255,74,.11),transparent 70%),
+  radial-gradient(55% 38% at 96% 0%,rgba(120,170,255,.08),transparent 72%),
+  linear-gradient(#08090d,#0a0c12 62%,#08090d)}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
+  background:rgba(8,9,13,.72);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+.top .bk{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;flex:none}
+.top .bk svg{width:19px;height:19px;fill:none;stroke:#e9ecf4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.3px}
+.top h1 span{display:block;font-size:11.5px;font-weight:600;color:var(--mut)}
+.wrap{max-width:760px;margin:0 auto;padding:6px 16px 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.app{display:flex;flex-direction:column;gap:11px;padding:16px 14px 15px;border-radius:22px;background:var(--card);
+  border:1px solid var(--line);transition:transform .16s,background .16s}
+.app:active{transform:scale(.975)}
+.app:hover{background:var(--card2)}
+.app .ic{width:68px;height:68px;border-radius:19px;overflow:hidden;background:#0e1117;display:flex;align-items:center;justify-content:center}
+.app .ic img{width:100%;height:100%;object-fit:contain;display:block}
+.app b{font-size:14px;font-weight:800;line-height:1.35}
+.app small{font-size:11.5px;color:var(--mut);font-weight:600;line-height:1.45;margin-top:-6px}
+.note{margin-top:16px;font-size:11.5px;color:var(--mut);font-weight:600;text-align:center}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="bk" href="../index.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M14.6 5.4L8 12l6.6 6.6"/></svg></a>
+  <h1>التطبيقات<span>كل تطبيقات المنصة في مكان واحد</span></h1>
+</div>
+<div class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="note">موسيقى والتطبيقات بتفتح من هنا — لينك التطبيق زي ما هو.</div>
+</div>
+<script>
+var APPS=[
+ {nm:"موسيقى",sb:"تلاوات وقوايم تشغيل",ic:"../assets/apps/music.svg",url:"../listen/",local:true},
+ {nm:"انستجرام",sb:"instagram.com",ic:"../assets/apps/instagram.svg",url:"https://www.instagram.com/"},
+ {nm:"تيك توك",sb:"tiktok.com",ic:"../assets/apps/tiktok.svg",url:"https://www.tiktok.com/"},
+ {nm:"واتساب",sb:"web.whatsapp.com",ic:"../assets/apps/whatsapp.svg",url:"https://web.whatsapp.com/"},
+ {nm:"واتساب أعمال",sb:"WhatsApp Business",ic:"../assets/apps/whatsapp-business.svg",url:"https://web.whatsapp.com/"},
+ {nm:"التداول",sb:"Binance · هب التداول",ic:"../assets/logos/binance.svg",url:"../trade/hub/",local:true},
+ {nm:"Firebase Console",sb:"Google",ic:"../assets/logos/firebase.svg",url:"https://console.firebase.google.com/"},
+ {nm:"Supabase",sb:"Postgres",ic:"../assets/logos/supabase.svg",url:"https://supabase.com/dashboard"},
+ {nm:"Apps Script",sb:"أتمتة على حسابك",ic:"../assets/logos/appsscript.png",url:"https://script.google.com/"},
+ {nm:"DB Browser",sb:"SQLite",ic:"../assets/logos/dbbrowser.svg",url:"https://sqlitebrowser.org/"}
+];
+document.getElementById("grid").innerHTML=APPS.map(function(a){
+  var ext=a.local?"":" target=\"_blank\" rel=\"noopener\"";
+  return '<a class="app" href="'+a.url+'"'+ext+'><span class="ic"><img src="'+a.ic+'" alt=""></span><b>'+a.nm+'</b><small>'+a.sb+'</small></a>';
+}).join("");
+</script>
+</body>
+</html>
