@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#1a1f28"/><stop offset="1" stop-color="#090c11"/></linearGradient>
+<radialGradient id="r" cx="2" cy="2" r="70%"><stop offset="0" stop-color="#c6ff4a" stop-opacity="0.28"/><stop offset="0.5" stop-color="#c6ff4a" stop-opacity="0.06"/><stop offset="1" stop-color="#c6ff4a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="600" height="600" fill="url(#b)"/><rect width="600" height="600" fill="url(#r)"/>
+<g fill="none" stroke="#c6ff4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="228" cy="352" r="26" fill="#c6ff4a" fill-opacity="0.12"/><path d="M254 352V196l128-34v156"/>
+<circle cx="330" cy="330" r="26" fill="#c6ff4a" fill-opacity="0.12"/><path d="M356 330V206"/>
+<path d="M254 196l102-27"/>
+</g>
+<text x="300" y="500" text-anchor="middle" font-family="'Segoe UI',Tahoma,Arial,sans-serif" font-size="38" font-weight="800" fill="#ffffff">موسيقى هادية</text>
+<text x="300" y="538" text-anchor="middle" font-family="'Segoe UI',Tahoma,Arial,sans-serif" font-size="18" font-weight="700" fill="#c6ff4a" opacity="0.85">للتركيز والهدوء</text>
+</svg>

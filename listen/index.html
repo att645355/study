@@ -257,6 +257,7 @@ function mp3(r,n){return CDN+REC[r].s+"/r1/"+("00"+n).slice(-3)+".mp3"}
 var AY="https://everyayah.com/data/Nasser_Alqatami_128kbps/";
 function T(name,rec,n,d){return {t:name,r:rec,u:mp3(rec,n),d:d,th:"thumbs/"+("00"+n).slice(-3)+".svg"}}
 function TV(name,rec,u,d,th){return {t:name,r:rec,u:u,d:d,th:th||"thumbs/058.svg"}}
+function TM(name,artist,u,d,th){return {t:name,r:"",a:artist,u:u,d:d,th:th}}
 
 var PL=[
  {id:"qatami",name:"ناصر القطامي",sub:"تلاوات مختارة",cov:"covers/qatami.jpg",
@@ -315,21 +316,52 @@ var PL=[
    T("سورة الفلق","alafasy",113,33.1),
    T("سورة الناس","alafasy",114,50.1)
   ]},
- {id:"maher",name:"ماهر المعيقلي",sub:"مصحف مرتل",cov:"covers/maher.svg",
-  desc:"تلاوات مرتلة بصوت الشيخ ماهر المعيقلي — من الفاتحة ليس والملك.",
-  tags:["مرتل","تلاوات"],
+ {id:"music1",kind:"music",name:"موسيقى شرقية",sub:"عود وإيقاعات",cov:"covers/music1.svg",
+  desc:"مقطوعات شرقية هادية — عود وإيقاعات، من أرشيفات مفتوحة بترخيص Creative Commons.",
+  tags:["موسيقى"],
   tracks:[
-   T("سورة الفاتحة","maher",1,38.1),
-   T("سورة يس","maher",36,697.1),
-   T("سورة الرحمن","maher",55,440.1),
-   T("سورة الملك","maher",67,326.1),
-   T("سورة الإخلاص","maher",112,17.1),
-   T("سورة الفلق","maher",113,25.1),
-   T("سورة الناس","maher",114,30.1)
+   TM("Epic Arabic","BACKIT","https://archive.org/download/jamendo-429146/01-1754034-BACKIT-Epic%20Arabic.mp3",152.7,"covers/music1.svg"),
+   TM("Oriental Britpop","DDmyzik","https://archive.org/download/jamendo-404716/01-1487528-DDmyzik-Oriental%20Britpop.mp3",192.2,"covers/music1.svg"),
+   TM("Arab Sword","Soundrider","https://archive.org/download/jamendo-620750/01-2291962-Soundrider_YSG_-Arab%20Sword.mp3",150.0,"covers/music1.svg"),
+   TM("Ouddles","Grumpynora","https://archive.org/download/jamendo-571096/01-2182620-Grumpynora-Ouddles.mp3",90.0,"covers/music1.svg"),
+   TM("Middle East Ballad","Abydos Music","https://archive.org/download/jamendo-592970/01-2231621-Abydos%20Music-Middle%20East%20Ballad%20-%20Loop%202.mp3",48.0,"covers/music1.svg")
+  ]},
+ {id:"music2",kind:"music",name:"موسيقى هادية",sub:"للتركيز والهدوء",cov:"covers/music2.svg",
+  desc:"موسيقى هادية للمذاكرة والتركيز — بترخيص مفتوح من Creative Commons.",
+  tags:["موسيقى","هدوء"],
+  tracks:[
+   TM("Relaxed Meditation","Alex Saym","https://archive.org/download/jamendo-589417/01-2222339-Alex%20Saym-Relaxed%20Meditation.mp3",264.0,"covers/music2.svg"),
+   TM("Garden of Melodies","Nargo","https://archive.org/download/jamendo-602693/01-2252746-Nargo-Garden%20of%20Melodies%20Loop%201.mp3",42.7,"covers/music2.svg"),
+   TM("Bulan Suci Ramadhan","Sweet Orange Music","https://archive.org/download/jamendo-624703/01-2300130-Sweet%20Orange%20Music-Bulan%20Suci%20Ramadhan.mp3",145.5,"covers/music2.svg")
   ]}
+
 ];
+
+var PEOPLE=[
+ {r:"qatami",name:"ناصر القطامي",cov:"covers/qatami.jpg",sub:"قارئ"},
+ {r:"maher",name:"ماهر المعيقلي",cov:"covers/maher.jpg",sub:"قارئ"},
+ {r:"sudais",name:"عبدالرحمن السديس",cov:"covers/sudais.jpg",sub:"قارئ"},
+ {r:"shuraim",name:"سعود الشريم",cov:"covers/shuraim.jpg",sub:"قارئ"},
+ {r:"minshawi",name:"محمد صديق المنشاوي",cov:"covers/minshawi.jpg",sub:"قارئ"},
+ {r:"husary",name:"محمود خليل الحصري",cov:"covers/husary.jpg",sub:"قارئ"}
+];
+(function(){
+  var base=PL.slice();
+  PEOPLE.forEach(function(p){
+    var own=null;
+    for(var i=0;i<base.length;i++)if(base[i].id===p.r)own=base[i];
+    if(own){own.cov=p.cov;own.sub=p.sub;p.plid=own.id;return}
+    var tr=[],seen={};
+    base.forEach(function(x){x.tracks.forEach(function(t){if(t.r===p.r&&!seen[t.u]){seen[t.u]=1;tr.push(t)}})});
+    if(!tr.length)return;
+    var id=p.r+"-pl";
+    PL.push({id:id,name:p.name,sub:p.sub,cov:p.cov,person:true,
+      desc:"تلاوات "+p.name+" المتاحة في المكتبة.",tags:["تلاوات"],tracks:tr});
+    p.plid=id;
+  });
+})();
 function byId(id){for(var i=0;i<PL.length;i++)if(PL[i].id===id)return PL[i];return null}
-function recName(t){return REC[t.r].n}
+function recName(t){return t.a||(REC[t.r]&&REC[t.r].n)||""}
 function fmt(s){s=Math.max(0,Math.round(s||0));var m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x}
 function totalSec(pl){var s=0;for(var i=0;i<pl.tracks.length;i++)s+=pl.tracks[i].d;return s}
 function totalTxt(pl){var s=totalSec(pl),m=Math.round(s/60);return m>=60?(Math.floor(m/60)+" ساعة و "+(m%60)+" دقيقة"):(m+" دقيقة")}
@@ -362,27 +394,21 @@ function tcard(pl,i){
    +'<b>'+esc(t.t)+'</b><small>'+esc(recName(t))+'</small></div>';
 }
 function homeView(){
-  var q=byId("qatami"), h='';
-  h+='<div class="hdr"><div class="mg">'+IC.note+'</div><div class="tt"><h1>موسيقى<small>تلاوات وقوايم تشغيل</small></h1></div></div>';
-  h+='<div class="banner" data-act="open" data-id="'+q.id+'"><div class="bk2"><b>سورة الفرقان · ناصر القطامي</b>'
-   +'<p>'+esc("تلاوة كاملة 18 دقيقة — من المقطع اللي بعتّه، بصوت الشيخ كامل.")+'</p>'
-   +'<span class="go">'+IC.play+' استمع الآن</span></div></div>';
-  h+='<div class="hrow" style="margin-top:14px">';
-  for(var i=0;i<Math.min(8,q.tracks.length);i++) h+=tcard(q,i);
-  h+='</div>';
-  h+='<section class="sec"><div class="sh"><b>خصصاً لك</b><button class="more" data-act="allpl">المزيد</button></div><div class="hrow">';
-  PL.forEach(function(p){h+=pcard(p)});
-  h+='</div></section>';
-  h+='<div id="allwrap" style="display:none"><div class="allgrid">';
-  PL.forEach(function(p){h+=pcard(p)});
-  h+='</div></div>';
-  var secs=[{t:"تلاوات خاشعة",pl:"khushu",n:7},{t:"قصار السور للحفظ",pl:"qisar",n:8},{t:"القرآن الكريم",pl:"quran",n:8}];
-  secs.forEach(function(s){
-    var p=byId(s.pl);h+='<section class="sec"><div class="sh"><b>'+s.t+'</b><button class="more" data-act="open" data-id="'+p.id+'">القائمة</button></div><div class="hrow">';
-    for(var j=0;j<Math.min(s.n,p.tracks.length);j++)h+=tcard(p,j);
-    h+='</div></section>';
-  });
-  h+='<div style="height:8px"></div>';
+  var h='<div style="height:calc(16px + env(safe-area-inset-top,0px))"></div>';
+  function sec(title,cards){return '<section class="sec"><div class="sh"><b>'+title+'</b></div><div class="hrow">'+cards+'</div></section>'}
+  var people='';
+  PEOPLE.forEach(function(p){var x=byId(p.plid);if(x)people+=pcard(x)});
+  var mus='';
+  PL.forEach(function(x){if(x.kind==="music")mus+=pcard(x)});
+  var qur='';
+  ["quran","qisar"].forEach(function(id){var x=byId(id);if(x)qur+=pcard(x)});
+  var oth='';
+  ["khushu"].forEach(function(id){var x=byId(id);if(x)oth+=pcard(x)});
+  h+=sec("الشيوخ والفنانون",people);
+  h+=sec("موسيقى",mus);
+  h+=sec("القرآن الكريم",qur);
+  h+=sec("أخرى",oth);
+  h+='<div style="height:10px"></div>';
   return h;
 }
 
@@ -401,9 +427,13 @@ function playlistView(id){
    +'<button class="sub'+(isFav(pl.id)?" on":"")+'" data-act="fav" data-id="'+pl.id+'">'+(isFav(pl.id)?"متابع":"متابعة")+'</button></div>';
   h+='<div class="dlrow"><div class="di">'+IC.dl+'</div><div class="dt"><b>تحميل القائمة</b><small id="dlsub">'+(isDl(pl.id)?"محفوظة للاستماع بدون نت":"حمّلها للاستماع بدون نت")+'</small></div>'
    +'<div class="sw'+(isDl(pl.id)?" on":"")+'" id="dlsw" data-act="dl" data-id="'+pl.id+'"></div></div>';
-  h+='<div class="chips"><span class="lb">تصنيف</span><button class="chip on" data-act="flt" data-r="all">الكل</button>';
-  var seen={};pl.tracks.forEach(function(tr){if(!seen[tr.r]){seen[tr.r]=1;h+='<button class="chip" data-act="flt" data-r="'+tr.r+'">'+esc(REC[tr.r].n)+'</button>'}});
-  h+='</div>';
+  var seen={},recs=[];
+  pl.tracks.forEach(function(tr){if(tr.r&&!seen[tr.r]){seen[tr.r]=1;recs.push(tr.r)}});
+  if(recs.length>1){
+    h+='<div class="chips"><span class="lb">تصنيف</span><button class="chip on" data-act="flt" data-r="all">الكل</button>';
+    recs.forEach(function(r){h+='<button class="chip" data-act="flt" data-r="'+r+'">'+esc(REC[r].n)+'</button>'});
+    h+='</div>';
+  }
   h+='<div class="mixbar" data-act="mix" data-id="'+pl.id+'"><div class="mi">'+IC.mix+'</div><div class="mt">قم بدمج هذه القائمة<small>مزيج عشوائي من التلاوات في القائمة</small></div><span class="ar">'+IC.arw+'</span></div>';
   h+='<div class="tlist" id="tlist">'+rows(pl,"all")+'</div><div style="height:10px"></div>';
   return h;
