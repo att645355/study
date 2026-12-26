@@ -988,13 +988,8 @@ function loadMatches(){
     });
   }).catch(function(){});
 }
-var WEEK={
-  0:[{s:"discrete",t:"09:00",k:"محاضرة"},{s:"creative",t:"13:00",k:"محاضرة"}],
-  1:[{s:"discrete",t:"09:00",k:"سكشن"},{s:"discrete",t:"11:00",k:"سكشن"},{s:"discrete",t:"13:00",k:"سكشن"}],
-  2:[{s:"intro",t:"09:00",k:"سكشن"},{s:"math1",t:"11:00",k:"محاضرة"}],
-  3:[{s:"intro",t:"09:00",k:"محاضرة"},{s:"intro",t:"11:00",k:"سكشن"}],
-  4:[],5:[],6:[]
-};
+/* مواعيد المحاضرات اتشالت بطلب أحمد ٢٦ ديسمبر — المنصة مذاكرة وامتحانات بس */
+var WEEK={0:[],1:[],2:[],3:[],4:[],5:[],6:[]};
 var DAYP={};
 function planLoad(){
   return fetch("plan.json?t="+Date.now(),{cache:"no-store"})
@@ -1019,6 +1014,7 @@ function todaySubs(){
   return ids;
 }
 function dayCards(){
+  return '';
   var ids=todaySubs(),h='<div class="sec" style="margin-top:2px">النهارده</div>';
   if(!ids.length)h+='<div class="card"><h2>'+IC.book+'النهارده</h2><div class="nt" style="margin:0;font-size:13px">مفيش محاضرات النهارده في الخطة.</div></div>';
   ids.forEach(function(id){
