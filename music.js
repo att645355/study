@@ -2856,11 +2856,16 @@ function examRestore(){
 function examSubmit(){
   var ctx=exCtx(); if(!ctx)return;
   var c=ctx.c,l=ctx.l,pane=document.getElementById("maPane"); if(!pane)return;
-  var ans=ansGet(c,l),qs=pane.querySelectorAll(".maq"),correct=0,total=qs.length;
+  var ans=ansGet(c,l),qs=pane.querySelectorAll(".maq"),correct=0,total=qs.length,blank=0;
   qs.forEach(function(q){
     var qi=q.getAttribute("data-q"),a=+q.getAttribute("data-a"),pick=ans[qi];
-    if(pick!=null&&+pick===a)correct++;
+    if(pick==null)blank++;
+    else if(+pick===a)correct++;
   });
+  if(blank>0){
+    var msg='فاضل '+ar(blank)+' سؤال مش مجاوب فيهم. لو سلّمت كده هيتحسبوا غلط. تسلّم برضه؟';
+    if(!window.confirm(msg))return;
+  }
   scoreSet(c,l,{s:correct,t:total,at:Date.now()});
   DONE[key(c,l)]=1; lsSet("ma.done",DONE);
   examPaint();
@@ -2876,7 +2881,7 @@ function examAgain(){
   delete EXSHUF[key(c,l)];
   if(DONE[key(c,l)]){delete DONE[key(c,l)];lsSet("ma.done",DONE)}
   var pane=document.getElementById("maPane");
-  if(pane){pane.innerHTML=paneHTML(c,l,6);renderMath(pane);wire();}
+  if(pane){pane.innerHTML=paneHTML(c,l,6);renderMath(pane);wire();examRestore();}
 }
 
 /* ---------- action sheet ---------- */
