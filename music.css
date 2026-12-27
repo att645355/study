@@ -555,3 +555,23 @@ select.exin{width:66px}
 .exvid{border-radius:16px;overflow:hidden}
 .exsolvebox .mvbar{border-radius:0}
 .mapartgrp{display:flex;align-items:center;font-size:11px;font-weight:900;color:#c6f36a;background:rgba(127,196,0,.12);border:1px solid rgba(127,196,0,.28);border-radius:999px;padding:6px 12px;white-space:nowrap;align-self:center}
+
+/* ---------- lecture numbers, scores, exam result ---------- */
+.marowtxt .lecno{display:block;font-size:11.5px;font-weight:800;color:#7f8a70;margin-bottom:2px}
+.mascore{font-size:12px;font-weight:900;color:#3f6b00;background:#eaf3d8;border:1px solid #d5e6b4;border-radius:999px;padding:3px 9px;direction:ltr}
+.madone{width:26px;height:26px;border-radius:50%;background:#eaf3d8;color:#4a7a00;display:flex;align-items:center;justify-content:center;flex:none}
+.madone svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.malecno{font-size:12.5px;font-weight:800;color:#7f8a70;margin:16px 2px 2px}
+.maexbar{margin:0 2px 14px}
+.maexprog{font-size:13px;font-weight:700;color:#5b6455;background:#fff;border:1px solid #e6e9e0;border-radius:14px;padding:10px 14px}
+.maexprog b{color:#2f6b00}
+.maexres{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #e6e9e0;border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px rgba(24,38,12,.06)}
+.maexres.ok{border-color:#c9e49a;background:#f6fbec}
+.maexres.bad{border-color:#f0c9c9;background:#fdf5f5}
+.maexbig{font-size:22px;font-weight:900;color:#2f6b00;direction:ltr}
+.maexres.bad .maexbig{color:#a13b3b}
+.maexpct{font-size:14px;font-weight:800;color:#5b6455;background:#eef3e4;border-radius:999px;padding:4px 10px;direction:ltr}
+.maextag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#4a7a00}
+.maextag svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.maexfoot{display:flex;gap:10px;margin:18px 2px 6px}
+.maexfoot .mabtn{flex:1}
