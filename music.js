@@ -2894,17 +2894,17 @@ DATA.courses.push({
     },
     {
      "name": "Part 2 · من الصفر ٢",
-     "dur": "9:46",
+     "dur": "9:45",
      "video": "https://github.com/att645355/study/releases/download/media-v6/assets__discrete__l1_p2.mp4"
     },
     {
      "name": "Part 3 · الملف سطر بسطر ١",
-     "dur": "9:57",
+     "dur": "9:56",
      "video": "https://github.com/att645355/study/releases/download/media-v6/assets__discrete__l1_p3.mp4"
     },
     {
      "name": "Part 4 · الملف سطر بسطر ٢",
-     "dur": "8:06",
+     "dur": "8:05",
      "video": "https://github.com/att645355/study/releases/download/media-v6/assets__discrete__l1_p4.mp4"
     },
     {
@@ -2914,7 +2914,7 @@ DATA.courses.push({
     },
     {
      "name": "Part 6 · الأسئلة",
-     "dur": "7:23",
+     "dur": "7:22",
      "video": "https://github.com/att645355/study/releases/download/media-v6/assets__discrete__l1_p6.mp4"
     }
    ],
