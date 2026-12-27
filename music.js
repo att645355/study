@@ -2994,15 +2994,7 @@ DATA.courses.push({
           ]
         },
         {
-          "note": "جدول: p · q · p ∧ q · p ∨ q · p ⊕ q"
-        },
-        {
-          "list": [
-            "T · T · T · T · F",
-            "T · F · F · T · T",
-            "F · T · F · T · T",
-            "F · F · F · F · F"
-          ]
+          "why": "<table style=\"border-collapse:collapse;width:100%;font-size:14px;margin:6px 0\"><tr><th style=\"border:1px solid rgba(255,255,255,.25);padding:6px 8px;background:rgba(255,255,255,.06);text-align:center;direction:ltr\">p</th><th style=\"border:1px solid rgba(255,255,255,.25);padding:6px 8px;background:rgba(255,255,255,.06);text-align:center;direction:ltr\">q</th><th style=\"border:1px solid rgba(255,255,255,.25);padding:6px 8px;background:rgba(255,255,255,.06);text-align:center;direction:ltr\">p ∧ q</th><th style=\"border:1px solid rgba(255,255,255,.25);padding:6px 8px;background:rgba(255,255,255,.06);text-align:center;direction:ltr\">p ∨ q</th><th style=\"border:1px solid rgba(255,255,255,.25);padding:6px 8px;background:rgba(255,255,255,.06);text-align:center;direction:ltr\">p ⊕ q</th></tr><tr><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td></tr><tr><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td></tr><tr><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td></tr><tr><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td></tr></table>"
         },
         {
           "note": "∧ يعني \"و\": لازم الاتنين صح. ∨ يعني \"أو\": يكفي واحد صح. ⊕ يعني \"واحد بس\": لو الاتنين صح بتبقى غلط."
@@ -3027,15 +3019,7 @@ DATA.courses.push({
           ]
         },
         {
-          "note": "جدول: p · q · p → q"
-        },
-        {
-          "list": [
-            "T · T · T",
-            "T · F · F",
-            "F · T · T",
-            "F · F · T"
-          ]
+          "why": "<table style=\"border-collapse:collapse;width:100%;font-size:14px;margin:6px 0\"><tr><th style=\"border:1px solid rgba(255,255,255,.25);padding:6px 8px;background:rgba(255,255,255,.06);text-align:center;direction:ltr\">p</th><th style=\"border:1px solid rgba(255,255,255,.25);padding:6px 8px;background:rgba(255,255,255,.06);text-align:center;direction:ltr\">q</th><th style=\"border:1px solid rgba(255,255,255,.25);padding:6px 8px;background:rgba(255,255,255,.06);text-align:center;direction:ltr\">p → q</th></tr><tr><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td></tr><tr><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td></tr><tr><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td></tr><tr><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td></tr></table>"
         },
         {
           "list": [
@@ -3094,15 +3078,7 @@ DATA.courses.push({
           ]
         },
         {
-          "note": "جدول: p · q · ¬p · p ∨ q · ¬p ∨ q · (p ∨ q) ∧ (¬p ∨ q)"
-        },
-        {
-          "list": [
-            "T · T · F · T · T · T",
-            "T · F · F · T · F · F",
-            "F · T · T · T · T · T",
-            "F · F · T · F · T · F"
-          ]
+          "why": "<table style=\"border-collapse:collapse;width:100%;font-size:14px;margin:6px 0\"><tr><th style=\"border:1px solid rgba(255,255,255,.25);padding:6px 8px;background:rgba(255,255,255,.06);text-align:center;direction:ltr\">p</th><th style=\"border:1px solid rgba(255,255,255,.25);padding:6px 8px;background:rgba(255,255,255,.06);text-align:center;direction:ltr\">q</th><th style=\"border:1px solid rgba(255,255,255,.25);padding:6px 8px;background:rgba(255,255,255,.06);text-align:center;direction:ltr\">¬p</th><th style=\"border:1px solid rgba(255,255,255,.25);padding:6px 8px;background:rgba(255,255,255,.06);text-align:center;direction:ltr\">p ∨ q</th><th style=\"border:1px solid rgba(255,255,255,.25);padding:6px 8px;background:rgba(255,255,255,.06);text-align:center;direction:ltr\">¬p ∨ q</th><th style=\"border:1px solid rgba(255,255,255,.25);padding:6px 8px;background:rgba(255,255,255,.06);text-align:center;direction:ltr\">(p ∨ q) ∧ (¬p ∨ q)</th></tr><tr><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td></tr><tr><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td></tr><tr><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td></tr><tr><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">T</td><td style=\"border:1px solid rgba(255,255,255,.18);padding:5px 8px;text-align:center;direction:ltr\">F</td></tr></table>"
         },
         {
           "note": "p ↔ q صح لما الاتنين متفقين (الاتنين T أو الاتنين F)."
@@ -3488,10 +3464,10 @@ DATA.courses.push({
         },
         {
           "list": [
-            "التعريف: p و q متكافئين منطقيا لو p ↔ q عبارة عن tautology (أو لو ليهم نفس جدول الصدق). الرمز p <=> q معناه إن p و q متكافئين.",
+            "التعريف: p و q متكافئين منطقيا لو p ↔ q عبارة عن tautology (أو لو ليهم نفس جدول الصدق). الرمز p ⇔ q معناه إن p و q متكافئين.",
             "قوانين دي مورجان:",
-            "1) ¬(p ∨ q) <=> ¬p ∧ ¬q",
-            "2) ¬(p ∧ q) <=> ¬p ∨ ¬q",
+            "1) ¬(p ∨ q) ⇔ ¬p ∧ ¬q",
+            "2) ¬(p ∧ q) ⇔ ¬p ∨ ¬q",
             "مثال: انفي جملة \"الصيف في المكسيك بارد ومشمس\" بقوانين دي مورجان.",
             "الحل: \"الصيف في المكسيك مش بارد أو مش مشمس.\""
           ]
@@ -3543,7 +3519,7 @@ DATA.courses.push({
           "note": "الإثبات ده مجرد سلسلة تحويلات: كل سطر بنستبدل جزء بقانون مكافئ، لحد ما نوصل لـ T. الخطوة المهمة هي ¬p ∨ p = T، لأن أي حاجة أو نفيها صح دايما."
         },
         {
-          "note": "بديل: تعمل جدول صدق لـ (p ∧ q) → p وتلاقيه T في كل الصفوف الأربعة. الطريقتين صح، بس التحويل بقوانين التكافؤ أسرع لو الجملة كبيرة. السلايد بتثبت كمان (p → q) <=> (¬q → ¬p) بنفس الطريقة: حوّل الاتنين لـ ¬p ∨ q."
+          "note": "بديل: تعمل جدول صدق لـ (p ∧ q) → p وتلاقيه T في كل الصفوف الأربعة. الطريقتين صح، بس التحويل بقوانين التكافؤ أسرع لو الجملة كبيرة. السلايد بتثبت كمان (p → q) ⇔ (¬q → ¬p) بنفس الطريقة: حوّل الاتنين لـ ¬p ∨ q."
         },
         {
           "h": "Glossary (قاموس المصطلحات)"
