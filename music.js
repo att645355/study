@@ -2876,7 +2876,7 @@ DATA.courses.push({
  "en": "Discrete Mathematics",
  "tag": "مادة كلية",
  "dir": "media/discrete",
- "logo": "media/discrete/logo.png",
+ "logo": "media/discrete/logo.png?v=2",
  "desc": "الرياضيات المتقطعة (CS 441) — الشرح من ملف المحاضرة نفسه: من الصفر، الملف سطر بسطر، سبورة، وأسئلة. المحاضرة الواحدة بتتقسم أجزاء على نفس الصفحة.",
  "slots": [],
  "exams": [],
