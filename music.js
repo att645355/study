@@ -4194,6 +4194,313 @@ DATA.courses.push({
     }
   },
   {
+    "n": 4,
+    "t": "الترجمة بالمكممات والمكممات المتداخلة",
+    "d": "ترجمة الجمل بالمكممات، قاعدة all و some، والمكممات المتداخلة · ملف المحاضرة (٦ أجزاء)",
+    "dur": "28:38",
+    "parts": [
+      {
+        "name": "Part 1 · الشرح من الصفر",
+        "dur": "5:57",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l4_p1.mp4"
+      },
+      {
+        "name": "Part 2 · الملف صفحة صفحة (٢٠ شريحة)",
+        "dur": "11:37",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l4_p2.mp4"
+      },
+      {
+        "name": "Part 3 · السبورة",
+        "dur": "2:56",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l4_p3.mp4"
+      },
+      {
+        "name": "Part 4 · القواعد والأمثلة",
+        "dur": "2:02",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l4_p4.mp4"
+      },
+      {
+        "name": "Part 5 · حل المسائل",
+        "dur": "2:25",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l4_p5.mp4"
+      },
+      {
+        "name": "Part 6 · الأسئلة والملخص",
+        "dur": "3:41",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l4_p6.mp4"
+      }
+    ],
+    "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l4_p1.mp4",
+    "poster": "media/discrete/l4-poster.jpg",
+    "ready": true,
+    "content": {
+      "sharh": [
+        {
+          "h": "ترجمة الجمل بالمكممات (Translation with Quantifiers)"
+        },
+        {
+          "list": [
+            "الجملة: كل طلبة جامعة بيت أذكياء.",
+            "لو عالم الخطاب هو طلبة بيت بس ← الترجمة: ∀x Smart(x)",
+            "لو عالم الخطاب كل الطلبة: ∀x at(x,Upitt) → Smart(x)",
+            "لو عالم الخطاب كل الناس: ∀x student(x) ∧ at(x,Upitt) → Smart(x)",
+            "شخص في CMU ذكي. لو عالم الخطاب كل المنتسبين لـ CMU ← ∃x Smart(x)",
+            "∃x at(x,CMU) ∧ Smart(x)"
+          ]
+        },
+        {
+          "note": "الترجمة بتتغير حسب عالم الخطاب. لو عالم الخطاب هو طلبة بيت بس، مش محتاج تحط شرط \"طالب في بيت\" لأن كله كده. لو عالم الخطاب كل الناس، لازم تحط الشرط student(x) ∧ at(x,Upitt) عشان تحدد مين المقصود."
+        },
+        {
+          "note": "لاحظ إن جملة All Upitt students are smart بقت كده: ∀x (student(x) ∧ at(x,Upitt) → Smart(x)). يعني: لكل شخص، لو هو طالب وفي بيت، يبقى ذكي. أما جملة Someone at CMU is smart بقت كده: ∃x (at(x,CMU) ∧ Smart(x)). يعني: يوجد شخص في CMU وهو ذكي. هنا استخدمنا ∧ مش →."
+        },
+        {
+          "h": "قاعدة عامة: all مع → و some مع ∧"
+        },
+        {
+          "list": [
+            "الجمل الشاملة عادة بترتبط بالاستلزام.",
+            "كل S(x) هو P(x) ← ∀x (S(x) → P(x))",
+            "لا يوجد S(x) هو P(x) ← ∀x (S(x) → ¬P(x))",
+            "الجمل الوجودية عادة بترتبط بالعطف.",
+            "بعض S(x) هو P(x) ← ∃x (S(x) ∧ P(x))",
+            "بعض S(x) ليس P(x) ← ∃x (S(x) ∧ ¬P(x))"
+          ]
+        },
+        {
+          "note": "احفظ القاعدة: all ← →، some ← ∧. لو استخدمت ∧ مع all بتطلع جملة معناها إن كل حاجة في الدنيا هي S و P، وده غالبا مش المقصود. لو استخدمت → مع some بتطلع جملة ضعيفة: أي حاجة مش S بتحققها، فمش بتقول إن فيه S فعلا."
+        },
+        {
+          "note": "مثال غلط شائع: ∀x (S(x) ∧ P(x)) معناها \"كل شيء في العالم هو S وهو P\"، أقوى بكتير من \"كل S هو P\". ومثال تاني: ∃x (S(x) → P(x)) بتصح بمجرد وجود شيء مش S، حتى لو مفيش ولا S. عشان كده بنستخدم ∧ مع ∃."
+        },
+        {
+          "h": "المكممات المتداخلة (Nested Quantifiers)"
+        },
+        {
+          "list": [
+            "أحيانا محتاجين أكتر من مكمم عشان نعبر عن معنى جملة في منطق المحمولات.",
+            "كل عدد حقيقي له عدد سالب بيقابله. لو x عدد حقيقي و y سالبه، و P(x,y) معناها \"x + y = 0\"، يبقى نكتب: ∀x ∃y P(x,y)",
+            "يوجد شخص بيحب كل الناس. لو x و y ناس، و L(x,y) معناها \"x بيحب y\"، يبقى: ∃x ∀y L(x,y)"
+          ]
+        },
+        {
+          "note": "∀x ∃y P(x,y) معناها: لكل x، فيه y مناسب ليه. الـ y ممكن يتغير حسب x. ∃x ∀y L(x,y) معناها: فيه شخص واحد ثابت، بيحب أي y في الدنيا."
+        },
+        {
+          "note": "ترتيب المكممات بيفرق. ∀x ∃y P(x,y) مش زي ∃y ∀x P(x,y). الأول بيقول \"لكل واحد فيه واحد يناسبه\"، والتاني بيقول \"فيه واحد واحد يناسب الكل\". لو المكممات من نفس النوع، الترتيب مش بيفرق: ∀x ∀y زي ∀y ∀x."
+        },
+        {
+          "h": "ترتيب المكممات (Order of Quantifiers)"
+        },
+        {
+          "list": [
+            "ترتيب المكممات المتداخلة بيفرق لو المكممات من أنواع مختلفة.",
+            "∀x∃y L(x,y) مش زي ∃y∀x L(x,y).",
+            "∀x∃y L(x,y) بمعنى: كل واحد بيحب واحد (ممكن يكون مختلف لكل واحد).",
+            "∃y∀x L(x,y) بمعنى: فيه واحد الناس كلها بتحبه.",
+            "ترتيب المكممات مش بيفرق لو المكممات من نفس النوع.",
+            "لكل x و y، لو x والد y يبقى y ابن x — ∀x∀y Parent(x,y) → Child(y,x) و ∀y∀x Parent(x,y) → Child(y,x)"
+          ]
+        },
+        {
+          "note": "جملة Everybody loves somebody مش زي جملة There is someone whom everybody loves. الأولى كل واحد عنده حبيبه، والتانية فيه شخص واحد محبوب من الكل. لكن \"لكل x و y\" مش بتفرق لو كتبت x الأول أو y الأول، لأنهم نفس النوع."
+        },
+        {
+          "note": "عشان تفرق بينهم: اسأل \"مين اللي بيختار؟\". في ∀x∃y، كل x بيختار y بتاعه. في ∃y∀x، الـ y واحد ثابت والكل بيتعامل معاه. ده مهم في التعريفات الرياضية: \"لكل epsilon يوجد delta\" مش زي \"يوجد delta لكل epsilon\"."
+        },
+        {
+          "h": "تمرين ترجمة (Translation Exercise)"
+        },
+        {
+          "list": [
+            "نفترض إن x و y ناس، و L(x,y) معناها \"x بيحب y\". ترجم:",
+            "كل الناس بتحب ريموند. ← ∀x L(x,Raymond)",
+            "كل واحد بيحب واحد. ← ∀x∃y L(x,y)",
+            "فيه واحد كل الناس بتحبه. ← ∃y∀x L(x,y)",
+            "فيه واحد ريموند مش بيحبه. ← ∃y ¬L(Raymond,y)",
+            "فيه واحد محدش بيحبه. ← ∃y ∀x ¬L(x,y)"
+          ]
+        },
+        {
+          "note": "الخطوات: حدد المكممات من الكلام (everybody = ∀، somebody = ∃)، وبعدين حدد ترتيبهم، وبعدين حط النفي لو موجود. جملة Everybody loves Raymond بتبقى كده: ∀x L(x,Raymond). ريموند ثابت، وكل x بيحبه."
+        },
+        {
+          "note": "خد بالك من جملة There is somebody whom no one loves: بتبقى ∃y ∀x ¬L(x,y). الـ y بره، والنفي جوه على العلاقة، مش على الوجود. لو كتبت ¬∃y ∀x L(x,y) معناها حاجة تانية: \"مش صحيح إن فيه واحد الكل بيحبه\"."
+        },
+        {
+          "h": "Glossary (قاموس المصطلحات)"
+        }
+      ],
+      "words": [
+        {
+          "w": "Translation",
+          "ar": "الترجمة",
+          "pr": "ترانزليشن"
+        },
+        {
+          "w": "Nested quantifiers",
+          "ar": "المكممات المتداخلة",
+          "pr": "نيستد كوانتيفايرز"
+        },
+        {
+          "w": "Order of quantifiers",
+          "ar": "ترتيب المكممات",
+          "pr": "أوردر أوف كوانتيفايرز"
+        },
+        {
+          "w": "Domain of discourse",
+          "ar": "عالم الخطاب",
+          "pr": "دوماين أوف ديسكورس"
+        },
+        {
+          "w": "Predicate",
+          "ar": "محمول",
+          "pr": "بريديكيت"
+        },
+        {
+          "w": "Universal statement",
+          "ar": "جملة شاملة",
+          "pr": "يونيڤيرسال ستيتمنت"
+        },
+        {
+          "w": "Existential statement",
+          "ar": "جملة وجودية",
+          "pr": "إجزيسْتِنشال ستيتمنت"
+        }
+      ],
+      "points": [
+        "عالم الخطاب بيحدد الترجمة",
+        "all معناها ∀ + →",
+        "some معناها ∃ + ∧",
+        "all: ∀ + →",
+        "some: ∃ + ∧",
+        "no S is P: ∀ + → + ¬P",
+        "∀x ∃y ≠ ∃y ∀x",
+        "∀x ∀y = ∀y ∀x",
+        "y ممكن يعتمد على x أو لأ حسب الترتيب",
+        "∀x∃y: كل واحد له حاجة",
+        "∃y∀x: حاجة واحدة للكل",
+        "نفس النوع: الترتيب مش مهم",
+        "everybody = ∀",
+        "somebody = ∃",
+        "خلي بالك من مكان النفي"
+      ],
+      "exam": {
+        "title": "اختبار المحاضرة ٤ — الترجمة بالمكممات",
+        "qs": [
+          {
+            "q": "How do you write «All students are smart»?",
+            "opts": [
+              {
+                "t": "$\\forall x\\,(S(x)\\rightarrow P(x))$"
+              },
+              {
+                "t": "$\\forall x\\,(S(x)\\wedge P(x))$"
+              },
+              {
+                "t": "$\\exists x\\,(S(x)\\rightarrow P(x))$"
+              },
+              {
+                "t": "$\\exists x\\,(S(x)\\wedge P(x))$"
+              }
+            ],
+            "a": 0,
+            "why": "الجمل الشاملة بتستخدم الاستلزام: لكل x، لو x طالب يبقى x شاطر.",
+            "qAr": "«كل الطلبة شاطرين» بتتكتب إزاي؟"
+          },
+          {
+            "q": "How do you write «Some students are smart»?",
+            "opts": [
+              {
+                "t": "$\\forall x\\,(S(x)\\rightarrow P(x))$"
+              },
+              {
+                "t": "$\\forall x\\,(S(x)\\wedge P(x))$"
+              },
+              {
+                "t": "$\\exists x\\,(S(x)\\wedge P(x))$"
+              },
+              {
+                "t": "$\\exists x\\,(S(x)\\rightarrow P(x))$"
+              }
+            ],
+            "a": 2,
+            "why": "الجمل الوجودية بتستخدم and: فيه x طالب وشاطر في نفس الوقت.",
+            "qAr": "«بعض الطلبة شاطرين» بتتكتب إزاي؟"
+          },
+          {
+            "q": "What does $\\exists y\\,\\forall x\\,L(x,y)$ mean?",
+            "opts": [
+              {
+                "t": "Everyone loves someone",
+                "tAr": "كل واحد بيحب حد"
+              },
+              {
+                "t": "There is someone whom everyone loves",
+                "tAr": "فيه حد كل الناس بتحبه"
+              },
+              {
+                "t": "Nobody loves anyone",
+                "tAr": "محدش بيحب حد"
+              },
+              {
+                "t": "Everyone loves one particular person every day",
+                "tAr": "كل الناس بتحب واحد بعينه كل يوم"
+              }
+            ],
+            "a": 1,
+            "why": "الـ y ثابتة والكل بيعملها L(x,y)، يعني فيه شخص كل الناس بتحبه.",
+            "qAr": "$\\exists y\\,\\forall x\\,L(x,y)$ معناها إيه؟"
+          },
+          {
+            "q": "When does the order of two quantifiers matter?",
+            "opts": [
+              {
+                "t": "Never",
+                "tAr": "عمره ما بيفرق"
+              },
+              {
+                "t": "When they are the same type",
+                "tAr": "لما يكونوا نفس النوع"
+              },
+              {
+                "t": "When they are different types",
+                "tAr": "لما يكونوا أنواع مختلفة"
+              },
+              {
+                "t": "Always",
+                "tAr": "دايمًا بيفرق"
+              }
+            ],
+            "a": 2,
+            "why": "الترتيب بيفرق بس لما المكممين أنواع مختلفة.",
+            "qAr": "إمتى ترتيب المكممين بيفرق؟"
+          },
+          {
+            "q": "How do you write «No S is P»?",
+            "opts": [
+              {
+                "t": "$\\forall x\\,(S(x)\\rightarrow P(x))$"
+              },
+              {
+                "t": "$\\forall x\\,(S(x)\\rightarrow\\neg P(x))$"
+              },
+              {
+                "t": "$\\exists x\\,(S(x)\\wedge\\neg P(x))$"
+              },
+              {
+                "t": "$\\neg\\forall x\\,P(x)$"
+              }
+            ],
+            "a": 1,
+            "why": "«مفيش S هي P» معناها كل S مش P.",
+            "qAr": "«مفيش S هي P» بتتكتب إزاي؟"
+          }
+        ]
+      }
+    }
+  },
+  {
     "n": 6,
     "t": "طرق البرهان",
     "d": "باقي طرق الإثبات (Proof Methods) · ملف المحاضرة (٦ أجزاء)",
