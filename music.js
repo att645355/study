@@ -4197,40 +4197,40 @@ DATA.courses.push({
     "n": 6,
     "t": "طرق البرهان",
     "d": "باقي طرق الإثبات (Proof Methods) · ملف المحاضرة (٦ أجزاء)",
-    "dur": "50:44",
+    "dur": "35:25",
     "parts": [
       {
-        "name": "Part 1 · من الصفر",
-        "dur": "8:27",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l6_p1.mp4"
+        "name": "Part 1 · التأسيس",
+        "dur": "7:18",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l6_p1.mp4"
       },
       {
-        "name": "Part 2 · الملف",
-        "dur": "12:14",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l6_p2.mp4"
+        "name": "Part 2 · الملف صفحة صفحة",
+        "dur": "14:47",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l6_p2.mp4"
       },
       {
         "name": "Part 3 · السبورة",
-        "dur": "8:38",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l6_p3.mp4"
+        "dur": "2:40",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l6_p3.mp4"
       },
       {
         "name": "Part 4 · القواعد",
-        "dur": "6:05",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l6_p4.mp4"
+        "dur": "3:00",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l6_p4.mp4"
       },
       {
         "name": "Part 5 · المسائل",
-        "dur": "8:22",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l6_p5.mp4"
+        "dur": "2:51",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l6_p5.mp4"
       },
       {
-        "name": "Part 6 · الأسئلة",
-        "dur": "6:59",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l6_p6.mp4"
+        "name": "Part 6 · الأسئلة والملخص",
+        "dur": "4:49",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l6_p6.mp4"
       }
     ],
-    "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l6_p1.mp4",
+    "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l6_p1.mp4",
     "poster": "media/discrete/l6-poster.jpg",
     "ready": true,
     "content": {
@@ -4511,40 +4511,40 @@ DATA.courses.push({
     "n": 7,
     "t": "المجموعات",
     "d": "المجموعات (Sets) والعمليات عليها · ملف المحاضرة (٦ أجزاء)",
-    "dur": "39:42",
+    "dur": "36:49",
     "parts": [
       {
-        "name": "Part 1 · من الصفر",
-        "dur": "6:59",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l7_p1.mp4"
+        "name": "Part 1 · التأسيس",
+        "dur": "6:30",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l7_p1.mp4"
       },
       {
-        "name": "Part 2 · الملف",
-        "dur": "9:41",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l7_p2.mp4"
+        "name": "Part 2 · الملف صفحة صفحة",
+        "dur": "17:33",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l7_p2.mp4"
       },
       {
         "name": "Part 3 · السبورة",
-        "dur": "4:46",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l7_p3.mp4"
+        "dur": "3:27",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l7_p3.mp4"
       },
       {
         "name": "Part 4 · القواعد",
-        "dur": "4:41",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l7_p4.mp4"
+        "dur": "2:15",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l7_p4.mp4"
       },
       {
         "name": "Part 5 · المسائل",
-        "dur": "6:14",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l7_p5.mp4"
+        "dur": "2:55",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l7_p5.mp4"
       },
       {
-        "name": "Part 6 · الأسئلة",
-        "dur": "7:22",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l7_p6.mp4"
+        "name": "Part 6 · الأسئلة والملخص",
+        "dur": "4:10",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l7_p6.mp4"
       }
     ],
-    "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l7_p1.mp4",
+    "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l7_p1.mp4",
     "poster": "media/discrete/l7-poster.jpg",
     "ready": true,
     "content": {
@@ -4917,40 +4917,40 @@ DATA.courses.push({
     "n": 8,
     "t": "المجموعات والدوال",
     "d": "متممات المجموعات والدوال (Sets and Functions) · ملف المحاضرة (٦ أجزاء)",
-    "dur": "40:14",
+    "dur": "38:47",
     "parts": [
       {
-        "name": "Part 1 · من الأول",
-        "dur": "4:51",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l8_p1.mp4"
+        "name": "Part 1 · التأسيس",
+        "dur": "6:18",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l8_p1.mp4"
       },
       {
-        "name": "Part 2 · الملف",
-        "dur": "13:50",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l8_p2.mp4"
+        "name": "Part 2 · الملف صفحة صفحة",
+        "dur": "19:31",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l8_p2.mp4"
       },
       {
         "name": "Part 3 · السبورة",
-        "dur": "4:00",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l8_p3.mp4"
+        "dur": "3:27",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l8_p3.mp4"
       },
       {
-        "name": "Part 4 · المتطابقات والبيانات",
-        "dur": "4:35",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l8_p4.mp4"
+        "name": "Part 4 · القواعد",
+        "dur": "2:18",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l8_p4.mp4"
       },
       {
         "name": "Part 5 · المسائل",
-        "dur": "6:05",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l8_p5.mp4"
+        "dur": "3:11",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l8_p5.mp4"
       },
       {
-        "name": "Part 6 · الأسئلة",
-        "dur": "6:53",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l8_p6.mp4"
+        "name": "Part 6 · الأسئلة والملخص",
+        "dur": "4:03",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l8_p6.mp4"
       }
     ],
-    "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l8_p1.mp4",
+    "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l8_p1.mp4",
     "poster": "media/discrete/l8-poster.jpg",
     "ready": true,
     "content": {
@@ -5313,40 +5313,40 @@ DATA.courses.push({
     "n": 9,
     "t": "الدوال",
     "d": "الدوال — التزايد والعكس والتركيب (Functions) · ملف المحاضرة (٦ أجزاء)",
-    "dur": "32:54",
+    "dur": "36:16",
     "parts": [
       {
-        "name": "Part 1 · من الأول",
-        "dur": "5:05",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l9_p1.mp4"
+        "name": "Part 1 · التأسيس",
+        "dur": "5:29",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l9_p1.mp4"
       },
       {
-        "name": "Part 2 · الملف",
-        "dur": "8:57",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l9_p2.mp4"
+        "name": "Part 2 · الملف صفحة صفحة",
+        "dur": "19:25",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l9_p2.mp4"
       },
       {
         "name": "Part 3 · السبورة",
-        "dur": "3:25",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l9_p3.mp4"
+        "dur": "2:57",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l9_p3.mp4"
       },
       {
-        "name": "Part 4 · العمليات والقواعد",
-        "dur": "4:31",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l9_p4.mp4"
+        "name": "Part 4 · القواعد",
+        "dur": "2:07",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l9_p4.mp4"
       },
       {
         "name": "Part 5 · المسائل",
-        "dur": "4:50",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l9_p5.mp4"
+        "dur": "2:40",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l9_p5.mp4"
       },
       {
-        "name": "Part 6 · الأسئلة",
-        "dur": "6:06",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l9_p6.mp4"
+        "name": "Part 6 · الأسئلة والملخص",
+        "dur": "3:38",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l9_p6.mp4"
       }
     ],
-    "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l9_p1.mp4",
+    "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l9_p1.mp4",
     "poster": "media/discrete/l9-poster.jpg",
     "ready": true,
     "content": {
@@ -5652,40 +5652,40 @@ DATA.courses.push({
     "n": 10,
     "t": "المتتابعات والمجاميع",
     "d": "المتتابعات والمجاميع · ملف المحاضرة (٦ أجزاء)",
-    "dur": "26:27",
+    "dur": "31:07",
     "parts": [
       {
-        "name": "Part 1 · من الأول",
-        "dur": "5:07",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l10_p1.mp4"
+        "name": "Part 1 · التأسيس",
+        "dur": "5:56",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l10_p1.mp4"
       },
       {
-        "name": "Part 2 · الملف",
-        "dur": "5:57",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l10_p2.mp4"
+        "name": "Part 2 · الملف صفحة صفحة",
+        "dur": "13:48",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l10_p2.mp4"
       },
       {
         "name": "Part 3 · السبورة",
-        "dur": "2:59",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l10_p3.mp4"
+        "dur": "3:00",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l10_p3.mp4"
       },
       {
-        "name": "Part 4 · القوانين",
-        "dur": "3:27",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l10_p4.mp4"
+        "name": "Part 4 · القواعد",
+        "dur": "2:07",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l10_p4.mp4"
       },
       {
         "name": "Part 5 · المسائل",
-        "dur": "4:07",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l10_p5.mp4"
+        "dur": "2:22",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l10_p5.mp4"
       },
       {
-        "name": "Part 6 · الأسئلة",
-        "dur": "4:49",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l10_p6.mp4"
+        "name": "Part 6 · الأسئلة والملخص",
+        "dur": "3:54",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l10_p6.mp4"
       }
     ],
-    "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l10_p1.mp4",
+    "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l10_p1.mp4",
     "poster": "media/discrete/l10-poster.jpg",
     "ready": true,
     "content": {
@@ -5702,40 +5702,40 @@ DATA.courses.push({
     "n": 11,
     "t": "العد والمصفوفات",
     "d": "العد والمصفوفات · ملف المحاضرة (٦ أجزاء)",
-    "dur": "26:40",
+    "dur": "33:22",
     "parts": [
       {
-        "name": "Part 1 · من الأول",
-        "dur": "5:25",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l11_p1.mp4"
+        "name": "Part 1 · التأسيس",
+        "dur": "5:35",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l11_p1.mp4"
       },
       {
-        "name": "Part 2 · الملف",
-        "dur": "8:19",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l11_p2.mp4"
+        "name": "Part 2 · الملف صفحة صفحة",
+        "dur": "17:16",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l11_p2.mp4"
       },
       {
         "name": "Part 3 · السبورة",
-        "dur": "2:46",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l11_p3.mp4"
+        "dur": "3:12",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l11_p3.mp4"
       },
       {
         "name": "Part 4 · القواعد",
-        "dur": "3:00",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l11_p4.mp4"
+        "dur": "1:47",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l11_p4.mp4"
       },
       {
         "name": "Part 5 · المسائل",
-        "dur": "2:56",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l11_p5.mp4"
+        "dur": "2:22",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l11_p5.mp4"
       },
       {
-        "name": "Part 6 · الأسئلة",
-        "dur": "4:13",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l11_p6.mp4"
+        "name": "Part 6 · الأسئلة والملخص",
+        "dur": "3:10",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l11_p6.mp4"
       }
     ],
-    "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l11_p1.mp4",
+    "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l11_p1.mp4",
     "poster": "media/discrete/l11-poster.jpg",
     "ready": true,
     "content": {
@@ -5752,40 +5752,40 @@ DATA.courses.push({
     "n": 25,
     "t": "الجرافات",
     "d": "الجرافات · ملف المحاضرة (٦ أجزاء)",
-    "dur": "24:31",
+    "dur": "29:17",
     "parts": [
       {
-        "name": "Part 1 · من الأول",
-        "dur": "4:10",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l25_p1.mp4"
+        "name": "Part 1 · التأسيس",
+        "dur": "4:47",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l25_p1.mp4"
       },
       {
-        "name": "Part 2 · الملف",
-        "dur": "8:06",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l25_p2.mp4"
+        "name": "Part 2 · الملف صفحة صفحة",
+        "dur": "15:17",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l25_p2.mp4"
       },
       {
         "name": "Part 3 · السبورة",
-        "dur": "2:31",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l25_p3.mp4"
+        "dur": "2:34",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l25_p3.mp4"
       },
       {
         "name": "Part 4 · القواعد",
-        "dur": "2:53",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l25_p4.mp4"
+        "dur": "1:49",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l25_p4.mp4"
       },
       {
         "name": "Part 5 · المسائل",
-        "dur": "2:30",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l25_p5.mp4"
+        "dur": "1:39",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l25_p5.mp4"
       },
       {
-        "name": "Part 6 · الأسئلة",
-        "dur": "4:21",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l25_p6.mp4"
+        "name": "Part 6 · الأسئلة والملخص",
+        "dur": "3:11",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l25_p6.mp4"
       }
     ],
-    "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l25_p1.mp4",
+    "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l25_p1.mp4",
     "poster": "media/discrete/l25-poster.jpg",
     "ready": true,
     "content": {
@@ -5802,40 +5802,40 @@ DATA.courses.push({
     "n": 26,
     "t": "الجرافات ٢",
     "d": "الجرافات ٢ · ملف المحاضرة (٦ أجزاء)",
-    "dur": "22:04",
+    "dur": "26:10",
     "parts": [
       {
-        "name": "Part 1 · من الأول",
-        "dur": "3:36",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l26_p1.mp4"
+        "name": "Part 1 · التأسيس",
+        "dur": "4:32",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l26_p1.mp4"
       },
       {
-        "name": "Part 2 · الملف",
-        "dur": "6:35",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l26_p2.mp4"
+        "name": "Part 2 · الملف صفحة صفحة",
+        "dur": "12:26",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l26_p2.mp4"
       },
       {
         "name": "Part 3 · السبورة",
-        "dur": "2:11",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l26_p3.mp4"
+        "dur": "2:30",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l26_p3.mp4"
       },
       {
         "name": "Part 4 · القواعد",
-        "dur": "2:43",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l26_p4.mp4"
+        "dur": "1:54",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l26_p4.mp4"
       },
       {
         "name": "Part 5 · المسائل",
-        "dur": "2:46",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l26_p5.mp4"
+        "dur": "2:07",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l26_p5.mp4"
       },
       {
-        "name": "Part 6 · الأسئلة",
-        "dur": "4:12",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l26_p6.mp4"
+        "name": "Part 6 · الأسئلة والملخص",
+        "dur": "2:40",
+        "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l26_p6.mp4"
       }
     ],
-    "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l26_p1.mp4",
+    "video": "https://github.com/att645355/study/releases/download/media-v9/assets__discrete__l26_p1.mp4",
     "poster": "media/discrete/l26-poster.jpg",
     "ready": true,
     "content": {
