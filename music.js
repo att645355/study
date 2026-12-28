@@ -3826,40 +3826,40 @@ DATA.courses.push({
     "n": 3,
     "t": "منطق المحمولات",
     "d": "منطق المحمولات: المحمولات والمكممات والترجمة · ملف المحاضرة (٦ أجزاء)",
-    "dur": "55:38",
+    "dur": "44:54",
     "parts": [
       {
-        "name": "Part 1 · من الصفر",
-        "dur": "9:30",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l3_p1.mp4"
+        "name": "Part 1 · الشرح من الصفر",
+        "dur": "6:28",
+        "video": "https://github.com/att645355/study/releases/download/media-v8/assets__discrete__l3_p1.mp4"
       },
       {
-        "name": "Part 2 · الملف",
-        "dur": "12:26",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l3_p2.mp4"
+        "name": "Part 2 · الملف صفحة صفحة (٣٥ شريحة)",
+        "dur": "23:30",
+        "video": "https://github.com/att645355/study/releases/download/media-v8/assets__discrete__l3_p2.mp4"
       },
       {
         "name": "Part 3 · السبورة",
-        "dur": "8:53",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l3_p3.mp4"
+        "dur": "3:21",
+        "video": "https://github.com/att645355/study/releases/download/media-v8/assets__discrete__l3_p3.mp4"
       },
       {
-        "name": "Part 4 · القواعد",
-        "dur": "7:27",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l3_p4.mp4"
+        "name": "Part 4 · القواعد والأمثلة",
+        "dur": "3:11",
+        "video": "https://github.com/att645355/study/releases/download/media-v8/assets__discrete__l3_p4.mp4"
       },
       {
-        "name": "Part 5 · المسائل",
-        "dur": "8:59",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l3_p5.mp4"
+        "name": "Part 5 · حل المسائل",
+        "dur": "4:50",
+        "video": "https://github.com/att645355/study/releases/download/media-v8/assets__discrete__l3_p5.mp4"
       },
       {
-        "name": "Part 6 · الأسئلة",
-        "dur": "8:22",
-        "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l3_p6.mp4"
+        "name": "Part 6 · الأسئلة + الملخص",
+        "dur": "3:34",
+        "video": "https://github.com/att645355/study/releases/download/media-v8/assets__discrete__l3_p6.mp4"
       }
     ],
-    "video": "https://github.com/att645355/study/releases/download/media-v7/assets__discrete__l3_p1.mp4",
+    "video": "https://github.com/att645355/study/releases/download/media-v8/assets__discrete__l3_p1.mp4",
     "poster": "media/discrete/l3-poster.jpg",
     "ready": true,
     "content": {
