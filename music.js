@@ -1940,7 +1940,7 @@ function scoreGet(c,l){try{var v=JSON.parse(localStorage.getItem('ma.score.'+key
 function scoreSet(c,l,v){try{localStorage.setItem('ma.score.'+key(c,l),JSON.stringify(v))}catch(e){}}
 function ansGet(c,l){try{return JSON.parse(localStorage.getItem('ma.ans.'+key(c,l))||'{}')||{}}catch(e){return {}}}
 function ansSet(c,l,v){try{localStorage.setItem('ma.ans.'+key(c,l),JSON.stringify(v))}catch(e){}}
-function lecNo(l){return 'محاضرة '+ar(l.n)}
+function lecNo(l){return l.tag?esc(l.tag):'محاضرة '+ar(l.n)}
 function visLecs(c){return (c.lectures||[]).filter(function(l){return !l.hidden})}
 function doneCount(c){var n=0;visLecs(c).forEach(function(l){if(isDone(c,l))n++});return n}
 function contentReady(l){return !!(l.content&&((l.content.sharh&&l.content.sharh.length)||l.content.summary||(l.content.points&&l.content.points.length)||(l.content.exam&&l.content.exam.qs&&l.content.exam.qs.length)||(l.content.words&&l.content.words.length)))}
@@ -2006,7 +2006,7 @@ function coursePage(id){
     visLecs(c).forEach(function(l){
       var sc0=scoreGet(c,l);
       h+='<div class="marow'+(isDone(c,l)?' done':'')+'" onclick="location.hash=\'#/c/'+c.id+'/'+l.n+'\'">'
-        +'<div class="mathumb'+(c.photo?' plogo':'')+'"><img loading="lazy" decoding="async" src="'+esc(c.logo)+'" alt=""><span class="num">'+ar(l.n)+'</span></div>'
+        +'<div class="mathumb'+(c.photo?' plogo':'')+'"><img loading="lazy" decoding="async" src="'+esc(c.logo)+'" alt="">'+(l.tag?'':'<span class="num">'+ar(l.n)+'</span>')+'</div>'
         +'<div class="marowtxt"><span class="lecno">'+lecNo(l)+'</span><b>'+esc(l.t)+'</b><small>'+esc(l.d)+'</small></div>'
         +'<div class="marowacts">'
           +(sc0?'<span class="mascore">'+ar(sc0.s)+'/'+ar(sc0.t)+'</span>':(isDone(c,l)?'<span class="madone">'+I.check+'</span>':''))
@@ -6154,7 +6154,75 @@ DATA.courses.push({
         "qs": []
       }
     }
+  },
+{
+  "n": 90,
+  "tag": "ليلة الامتحان",
+  "t": "المنهج كله — مراجعة قبل الامتحان",
+  "d": "فيديو واحد فيه المنهج كله · 1:26:13",
+  "dur": "1:26:13",
+  "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__exam_night.mp4",
+  "ready": true,
+  "content": {
+    "sharh": [],
+    "words": [],
+    "points": [],
+    "exam": {
+      "title": "",
+      "qs": []
+    }
   }
+},
+{
+  "n": 91,
+  "tag": "حل الأسئلة",
+  "t": "حل أسئلة الامتحانات",
+  "d": "٦ فيديوهات حل — كل فيديو باسم المحاضرات اللي بيحلها · 1:13:44",
+  "dur": "1:13:44",
+  "parts": [
+    {
+      "name": "حل أسئلة محاضرة ٢",
+      "dur": "23:36",
+      "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__sol_l2.mp4"
+    },
+    {
+      "name": "حل أسئلة محاضرات ٨ و٩",
+      "dur": "15:05",
+      "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__sol_l89.mp4"
+    },
+    {
+      "name": "حل أسئلة محاضرات ٣ و٤",
+      "dur": "10:14",
+      "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__sol_l34.mp4"
+    },
+    {
+      "name": "حل أسئلة محاضرة ٧",
+      "dur": "7:35",
+      "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__sol_l7.mp4"
+    },
+    {
+      "name": "حل أسئلة محاضرات ١٠ و١١ و٢٥ و٢٦",
+      "dur": "7:36",
+      "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__sol_sgr.mp4"
+    },
+    {
+      "name": "حل أسئلة محاضرات ٦ و١٢",
+      "dur": "9:38",
+      "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__sol_l612.mp4"
+    }
+  ],
+  "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__sol_l2.mp4",
+  "ready": true,
+  "content": {
+    "sharh": [],
+    "words": [],
+    "points": [],
+    "exam": {
+      "title": "",
+      "qs": []
+    }
+  }
+}
  ]
 });
 
