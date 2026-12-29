@@ -6157,11 +6157,11 @@ DATA.courses.push({
   },
 {
   "n": 90,
-  "tag": "ليلة الامتحان",
-  "t": "المنهج كله — مراجعة قبل الامتحان",
-  "d": "فيديو واحد فيه المنهج كله · 1:26:13",
-  "dur": "1:26:13",
-  "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__exam_night.mp4",
+  "tag": "حل الأسئلة",
+  "t": "حل محاضرة ٢ — المنطق",
+  "d": "حل أسئلة الامتحانات · 23:36",
+  "dur": "23:36",
+  "video": "https://github.com/att645355/study/releases/download/media-v11/assets__discrete__sol_l2.mp4",
   "ready": true,
   "content": {
     "sharh": [],
@@ -6176,42 +6176,100 @@ DATA.courses.push({
 {
   "n": 91,
   "tag": "حل الأسئلة",
-  "t": "حل أسئلة الامتحانات",
-  "d": "٦ فيديوهات حل — كل فيديو باسم المحاضرات اللي بيحلها · 1:13:44",
-  "dur": "1:13:44",
-  "parts": [
-    {
-      "name": "حل أسئلة محاضرة ٢",
-      "dur": "23:36",
-      "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__sol_l2.mp4"
-    },
-    {
-      "name": "حل أسئلة محاضرات ٨ و٩",
-      "dur": "15:05",
-      "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__sol_l89.mp4"
-    },
-    {
-      "name": "حل أسئلة محاضرات ٣ و٤",
-      "dur": "10:14",
-      "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__sol_l34.mp4"
-    },
-    {
-      "name": "حل أسئلة محاضرة ٧",
-      "dur": "7:35",
-      "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__sol_l7.mp4"
-    },
-    {
-      "name": "حل أسئلة محاضرات ١٠ و١١ و٢٥ و٢٦",
-      "dur": "7:36",
-      "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__sol_sgr.mp4"
-    },
-    {
-      "name": "حل أسئلة محاضرات ٦ و١٢",
-      "dur": "9:38",
-      "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__sol_l612.mp4"
+  "t": "حل ٨ و٩ — الدوال",
+  "d": "حل أسئلة الامتحانات · 15:05",
+  "dur": "15:05",
+  "video": "https://github.com/att645355/study/releases/download/media-v11/assets__discrete__sol_l89.mp4",
+  "ready": true,
+  "content": {
+    "sharh": [],
+    "words": [],
+    "points": [],
+    "exam": {
+      "title": "",
+      "qs": []
     }
-  ],
-  "video": "https://github.com/att645355/study/releases/download/media-v10/assets__discrete__sol_l2.mp4",
+  }
+},
+{
+  "n": 92,
+  "tag": "حل الأسئلة",
+  "t": "حل ٣ و٤ — المحمولات",
+  "d": "حل أسئلة الامتحانات · 10:14",
+  "dur": "10:14",
+  "video": "https://github.com/att645355/study/releases/download/media-v11/assets__discrete__sol_l34.mp4",
+  "ready": true,
+  "content": {
+    "sharh": [],
+    "words": [],
+    "points": [],
+    "exam": {
+      "title": "",
+      "qs": []
+    }
+  }
+},
+{
+  "n": 93,
+  "tag": "حل الأسئلة",
+  "t": "حل ٧ — المجموعات",
+  "d": "حل أسئلة الامتحانات · 7:35",
+  "dur": "7:35",
+  "video": "https://github.com/att645355/study/releases/download/media-v11/assets__discrete__sol_l7.mp4",
+  "ready": true,
+  "content": {
+    "sharh": [],
+    "words": [],
+    "points": [],
+    "exam": {
+      "title": "",
+      "qs": []
+    }
+  }
+},
+{
+  "n": 94,
+  "tag": "حل الأسئلة",
+  "t": "حل ١٠ و١١ و٢٥ و٢٦",
+  "d": "حل أسئلة الامتحانات · 7:36",
+  "dur": "7:36",
+  "video": "https://github.com/att645355/study/releases/download/media-v11/assets__discrete__sol_sgr.mp4",
+  "ready": true,
+  "content": {
+    "sharh": [],
+    "words": [],
+    "points": [],
+    "exam": {
+      "title": "",
+      "qs": []
+    }
+  }
+},
+{
+  "n": 95,
+  "tag": "حل الأسئلة",
+  "t": "حل ٦ و١٢ — العلاقات وجبر بول",
+  "d": "حل أسئلة الامتحانات · 9:38",
+  "dur": "9:38",
+  "video": "https://github.com/att645355/study/releases/download/media-v11/assets__discrete__sol_l612.mp4",
+  "ready": true,
+  "content": {
+    "sharh": [],
+    "words": [],
+    "points": [],
+    "exam": {
+      "title": "",
+      "qs": []
+    }
+  }
+},
+{
+  "n": 96,
+  "tag": "ليلة الامتحان",
+  "t": "المنهج كله — مراجعة قبل الامتحان",
+  "d": "ليلة الامتحان · 1:26:13",
+  "dur": "1:26:13",
+  "video": "https://github.com/att645355/study/releases/download/media-v11/assets__discrete__exam_night.mp4",
   "ready": true,
   "content": {
     "sharh": [],
