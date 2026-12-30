@@ -1,4 +1,4 @@
-var V='v426';
+var V='v427';
 self.addEventListener('notificationclick',function(e){
   e.notification.close();
   var u=(e.notification.data&&e.notification.data.url)||'./';
