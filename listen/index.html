@@ -610,7 +610,7 @@ function homeView(){
   ["khushu"].forEach(function(id){var x=byId(id);if(x)oth+=pcard(x)});
   h+=sec("الشيوخ والفنانون",people);
   h+=sec("موسيقى",mus);
-  if(window.__CONCERTS_ON){var con="";CONCERTS.forEach(function(c){con+=ccard(c)});h+=sec("حفلات",con)}
+  var con="";CONCERTS.forEach(function(c){con+=ccard(c)});h+=sec("حفلات",con);
   var hz='';["hazeen"].forEach(function(id){var x=byId(id);if(x)hz+=pcard(x)});
   h+=sec("حزين",hz);
   h+=sec("القرآن الكريم",qur);
