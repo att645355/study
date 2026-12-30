@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#1a1f28"/><stop offset="1" stop-color="#090c11"/></linearGradient>
+<radialGradient id="r" cx="72%" cy="8%" r="72%"><stop offset="0" stop-color="#c6ff4a" stop-opacity="0.22"/><stop offset="0.5" stop-color="#c6ff4a" stop-opacity="0.05"/><stop offset="1" stop-color="#c6ff4a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="600" height="600" fill="url(#b)"/><rect width="600" height="600" fill="url(#r)"/>
+<g fill="none" stroke="#c6ff4a" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round">
+<path d="M300 150c-60 0-108 48-108 108 0 60 48 108 108 108s108-48 108-108c0-60-48-108-108-108z" stroke-opacity="0.18"/>
+<path d="M240 250c8 40 32 62 60 62s52-22 60-62"/>
+<path d="M300 200v-28"/>
+</g>
+<text x="300" y="440" text-anchor="middle" font-family="'Segoe UI',Tahoma,Arial,sans-serif" font-size="52" font-weight="800" fill="#ffffff">حزين</text>
+<text x="300" y="482" text-anchor="middle" font-family="'Segoe UI',Tahoma,Arial,sans-serif" font-size="18" font-weight="700" fill="#c6ff4a" opacity="0.85">أغاني حزينة</text>
+</svg>

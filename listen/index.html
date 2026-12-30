@@ -333,7 +333,15 @@ var PL=[
    TM("Relaxed Meditation","Alex Saym","https://archive.org/download/jamendo-589417/01-2222339-Alex%20Saym-Relaxed%20Meditation.mp3",264.0,"covers/music2.svg"),
    TM("Garden of Melodies","Nargo","https://archive.org/download/jamendo-602693/01-2252746-Nargo-Garden%20of%20Melodies%20Loop%201.mp3",42.7,"covers/music2.svg"),
    TM("Bulan Suci Ramadhan","Sweet Orange Music","https://archive.org/download/jamendo-624703/01-2300130-Sweet%20Orange%20Music-Bulan%20Suci%20Ramadhan.mp3",145.5,"covers/music2.svg")
-  ]}
+  ]},
+ {id:"muslim",kind:"music",name:"مسلم",sub:"مطرب",cov:"covers/muslim.jpg",
+  desc:"أغاني المطرب مسلم — أولها «واحشاني».",
+  tags:["موسيقى"],
+  tracks:[TM("واحشاني","مسلم","https://github.com/att645355/study/releases/download/media-v5/assets__music__muslim_wahshani.mp3",266.9,"covers/muslim.jpg")]},
+ {id:"hazeen",kind:"music",name:"حزين",sub:"أغاني حزينة",cov:"covers/hazeen.svg",
+  desc:"قايمة حزين — أغاني هادية وحزينة، أولها «واحشاني» لمسلم.",
+  tags:["حزين"],
+  tracks:[TM("واحشاني","مسلم","https://github.com/att645355/study/releases/download/media-v5/assets__music__muslim_wahshani.mp3",266.9,"covers/muslim.jpg")]}
 
 ];
 
@@ -343,7 +351,8 @@ var PEOPLE=[
  {r:"sudais",name:"عبدالرحمن السديس",cov:"covers/sudais.jpg",sub:"قارئ"},
  {r:"shuraim",name:"سعود الشريم",cov:"covers/shuraim.jpg",sub:"قارئ"},
  {r:"minshawi",name:"محمد صديق المنشاوي",cov:"covers/minshawi.jpg",sub:"قارئ"},
- {r:"husary",name:"محمود خليل الحصري",cov:"covers/husary.jpg",sub:"قارئ"}
+ {r:"husary",name:"محمود خليل الحصري",cov:"covers/husary.jpg",sub:"قارئ"},
+ {r:"muslim",name:"مسلم",cov:"covers/muslim.jpg",sub:"مطرب"}
 ];
 (function(){
   var base=PL.slice();
@@ -414,6 +423,8 @@ function homeView(){
   ["khushu"].forEach(function(id){var x=byId(id);if(x)oth+=pcard(x)});
   h+=sec("الشيوخ والفنانون",people);
   h+=sec("موسيقى",mus);
+  var hz='';["hazeen"].forEach(function(id){var x=byId(id);if(x)hz+=pcard(x)});
+  h+=sec("حزين",hz);
   h+=sec("القرآن الكريم",qur);
   h+=sec("أخرى",oth);
   h+='<div style="height:10px"></div>';
