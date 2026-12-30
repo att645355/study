@@ -140,6 +140,29 @@ img{display:block}
 .trow .mo{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;color:#8f95a6}
 .trow .mo svg{width:16px;height:16px;fill:currentColor;stroke:none}
 
+/* ===== concerts ===== */
+.ccard{flex:none;width:212px;scroll-snap-align:start}
+.ccard .cimg{position:relative;width:212px;height:119px;border-radius:14px;overflow:hidden;background:#12141c;border:1px solid var(--line)}
+.ccard .cimg img{width:100%;height:100%;object-fit:cover;display:block}
+.ccard .cp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ccard .cp i{width:40px;height:40px;border-radius:50%;background:rgba(8,10,14,.6);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.22)}
+.ccard .cp i svg{width:16px;height:16px;fill:#fff;margin-inline-start:2px}
+.ccard .cd{position:absolute;bottom:6px;inset-inline-end:6px;font-size:10.5px;font-weight:800;color:#fff;
+  background:rgba(8,10,14,.72);border-radius:6px;padding:2px 6px;direction:ltr}
+.ccard b{display:block;font-size:12.5px;font-weight:800;margin-top:8px;line-height:1.35;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ccard small{display:block;font-size:11px;color:var(--mut);font-weight:600;margin-top:2px}
+
+#yt{position:fixed;inset:0;z-index:200;background:#07080c;display:none;flex-direction:column}
+#yt.open{display:flex}
+.ytbar{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
+.ytx{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);
+  color:#fff;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;flex:none}
+.ytt{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:#cfd4e0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ytwrap{flex:1;display:flex;align-items:center;justify-content:center;padding:0 0 24px}
+.ytwrap iframe{width:100%;max-width:760px;aspect-ratio:16/9;height:auto;border:0;background:#000;border-radius:12px}
+
 /* ===== floating mini player (glass card) ===== */
 .mini{position:fixed;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:70;
   display:none;max-width:420px;margin:0 auto;padding:14px 14px 8px;border-radius:26px;
@@ -275,6 +298,11 @@ img{display:block}
     </div>
     <button class="mbtn cast" id="mCast" aria-label="بث"><svg viewBox="0 0 24 24"><path d="M3 18.4a2.6 2.6 0 012.6 2.6"/><path d="M3 14.6a6.4 6.4 0 016.4 6.4"/><path d="M3 10.8a10.2 10.2 0 0110.2 10.2"/><rect x="3" y="4" width="18" height="13" rx="2.4"/></svg></button>
   </div>
+</div>
+
+<div id="yt">
+  <div class="ytbar"><button class="ytx" id="ytClose" aria-label="قفل">✕</button><div class="ytt" id="ytt"></div></div>
+  <div class="ytwrap"><iframe id="ytf" src="about:blank" title="حفلة" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen frameborder="0"></iframe></div>
 </div>
 
 <div id="now">
@@ -459,6 +487,24 @@ var PEOPLE=[
  {r:"angham",name:"أنغام",cov:"covers/angham.jpg",sub:"مطربة"},
  {r:"tamer",name:"تامر عاشور",cov:"covers/tamer.jpg",sub:"مطرب"},
  /*@PEOPLE*/];
+var CONCERTS=[
+ {a:"ramy",n:"رامي صبري",v:"aksziBG2rio",t:"ميدلي — حفلة جدة 2023",d:"14:30"},
+ {a:"ramy",n:"رامي صبري",v:"lcMlwA8za3o",t:"ميدلي — حفل الكويت 2026",d:"19:55"},
+ {a:"ramy",n:"رامي صبري",v:"yYkOX5z_duI",t:"ميدلي — Cairo El Arena 2025",d:"10:53"},
+ {a:"ramy",n:"رامي صبري",v:"7dQLemPpU8E",t:"ميدلي — موسم الرياض 2023",d:"12:59"},
+ {a:"amr",n:"عمرو دياب",v:"fHQnszSZoXE",t:"أنا وأنت — حفلة مارينا",d:"3:57"},
+ {a:"amr",n:"عمرو دياب",v:"pI7dEX8z4MA",t:"راجع — حفلة موسي كوست",d:"3:21"},
+ {a:"amr",n:"عمرو دياب",v:"Plw-qq82yC0",t:"علي حبك — حفلة موسي كوست",d:"4:57"},
+ {a:"amr",n:"عمرو دياب",v:"erMKdjANw9s",t:"حفل مارينا 2018 كامل",d:"1:14:43"},
+ {a:"angham",n:"أنغام",v:"hQa-6gVVu1s",t:"حفلة المنارة اكتوبر 2019 كاملة",d:"2:06:29"},
+ {a:"angham",n:"أنغام",v:"mibAQhzbHug",t:"حفل صوت مصر — جدة",d:"3:45:21"},
+ {a:"angham",n:"أنغام",v:"QA-62urpqSE",t:"حفل الماركي نوفمبر 2017 كامل",d:"2:42:47"},
+ {a:"angham",n:"أنغام",v:"FhegmJvQ0u4",t:"أكتبلك تعهد — مهرجان الموسيقى العربية 2016",d:"7:03"},
+ {a:"tamer",n:"تامر عاشور",v:"3bqUQdaV1ZE",t:"حفل ليلة الدموع كامل",d:"1:02:58"},
+ {a:"tamer",n:"تامر عاشور",v:"-G5hjmNT21s",t:"ميدلي لايف",d:"11:55"},
+ {a:"tamer",n:"تامر عاشور",v:"6xoYzAzi4yk",t:"ميدلي صاحبة السعادة",d:"4:07"}
+];
+
 (function(){
   var base=PL.slice();
   PEOPLE.forEach(function(p){
@@ -528,6 +574,7 @@ function homeView(){
   ["khushu"].forEach(function(id){var x=byId(id);if(x)oth+=pcard(x)});
   h+=sec("الشيوخ والفنانون",people);
   h+=sec("موسيقى",mus);
+  if(window.__CONCERTS_ON){var con="";CONCERTS.forEach(function(c){con+=ccard(c)});h+=sec("حفلات",con)}
   var hz='';["hazeen"].forEach(function(id){var x=byId(id);if(x)hz+=pcard(x)});
   h+=sec("حزين",hz);
   h+=sec("القرآن الكريم",qur);
@@ -556,7 +603,6 @@ function playlistView(id){
     recs.forEach(function(r){h+='<button class="chip" data-act="flt" data-r="'+r+'">'+esc(REC[r].n)+'</button>'});
     h+='</div>';
   }
-  h+='<div class="mixbar" data-act="mix" data-id="'+pl.id+'"><div class="mi">'+IC.mix+'</div><div class="mt">قم بدمج هذه القائمة<small>مزيج عشوائي من التلاوات في القائمة</small></div><span class="ar">'+IC.arw+'</span></div>';
   h+='<div class="tlist" id="tlist">'+rows(pl,"all")+'</div><div style="height:10px"></div>';
   return h;
 }
@@ -680,6 +726,7 @@ document.addEventListener("click",function(e){
   if(a==="open"){e.preventDefault();location.hash="#/p/"+el.getAttribute("data-id");return}
   if(a==="back"){location.hash="#/";return}
   if(a==="playt"){e.preventDefault();e.stopPropagation();playPl(el.getAttribute("data-pl"),parseInt(el.getAttribute("data-i"),10)||0);openNow();return}
+  if(a==="yt"){e.preventDefault();openYT(el.getAttribute("data-v"),el.getAttribute("data-t"));return}
   if(a==="shuffle"){playPl(el.getAttribute("data-id"),0,true);toast("تشغيل عشوائي");return}
   if(a==="mix"){playPl(el.getAttribute("data-id"),0,true);toast("مزيج عشوائي من القائمة");return}
   if(a==="fav"){
@@ -828,8 +875,34 @@ document.getElementById("sheetBody").addEventListener("click",function(ev){
 });
 sheet.addEventListener("click",function(ev){if(ev.target===sheet)closeSheet()});
 /* mini player opens the full screen */
-document.querySelector(".mini .mtop").addEventListener("click",openNow);
-document.querySelector(".mini .mcov").addEventListener("click",openNow);
+document.getElementById("mini").addEventListener("click",function(e){
+  if(e.target.closest(".mctl")||e.target.closest("#mBar"))return;
+  openNow();
+});
+
+/* ---------- concerts (YouTube embedded) ---------- */
+function ccard(c){
+  return '<div class="ccard" data-act="yt" data-v="'+c.v+'" data-t="'+esc(c.t)+' · '+esc(c.n)+'">'
+   +'<div class="cimg"><img loading="lazy" src="https://i.ytimg.com/vi/'+c.v+'/hqdefault.jpg" alt="">'
+   +'<div class="cp"><i>'+IC.play+'</i></div><span class="cd">'+c.d+'</span></div>'
+   +'<b>'+esc(c.t)+'</b><small>'+esc(c.n)+'</small></div>';
+}
+function openYT(v,t){
+  try{audio.pause()}catch(e){}
+  var f=document.getElementById("ytf");
+  f.src="https://www.youtube-nocookie.com/embed/"+v+"?autoplay=1&rel=0&playsinline=1&modestbranding=1";
+  document.getElementById("ytt").textContent=t||"";
+  document.getElementById("yt").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function closeYT(){
+  var f=document.getElementById("ytf");
+  document.getElementById("yt").classList.remove("open");
+  document.body.style.overflow="";
+  setTimeout(function(){if(!document.getElementById("yt").classList.contains("open"))f.src="about:blank"},260);
+}
+document.getElementById("ytClose").addEventListener("click",closeYT);
+
 
 /* ---------- route ---------- */
 function route(){
