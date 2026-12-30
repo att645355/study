@@ -196,6 +196,59 @@ img{display:block}
 .allgrid .pcard{width:auto}
 .allgrid .pcard .cv{width:100%;height:auto;aspect-ratio:1/1}
 @media(min-width:760px){.allgrid{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== full-screen player ===== */
+#now{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;
+  background:var(--nowbg,#14161c);color:#fff;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 20px calc(16px + env(safe-area-inset-bottom,0px));
+  transition:background .35s ease}
+#now.open{display:flex}
+#now:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.42));pointer-events:none}
+#now>*{position:relative;z-index:1}
+.nowtop{display:flex;align-items:center;gap:10px;height:46px}
+.nowtop .dn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none;backdrop-filter:blur(10px)}
+.nowtop .dn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nowtop .mix{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;color:#fff;margin-inline-start:auto}
+.nowtop .mix .sw2{width:42px;height:25px;border-radius:999px;background:rgba(255,255,255,.25);position:relative;transition:.2s}
+.nowtop .mix .sw2:after{content:"";position:absolute;top:3px;right:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.2s}
+.nowtop .mix.on .sw2{background:var(--lime)}
+.nowtop .mix.on .sw2:after{right:20px;background:#0b1005}
+.nowcov{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:6px 0}
+.nowcov img{width:100%;max-width:min(78vw,340px);aspect-ratio:1/1;object-fit:cover;border-radius:22px;
+  box-shadow:0 26px 60px -20px rgba(0,0,0,.65)}
+.nowmeta{display:flex;align-items:flex-start;gap:10px;margin-top:6px}
+.nowmeta .t{flex:1;min-width:0}
+.nowmeta .t b{display:block;font-size:20px;font-weight:900;line-height:1.35;letter-spacing:-.3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nowmeta .t small{display:block;font-size:14px;color:rgba(255,255,255,.72);font-weight:700;margin-top:2px}
+.nowmeta .acts{display:flex;align-items:center;gap:6px;flex:none;margin-top:2px}
+.nowmeta .acts button{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.12)}
+.nowmeta .acts svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nowbar{margin-top:16px;height:4px;border-radius:99px;background:rgba(255,255,255,.28);position:relative;overflow:hidden}
+.nowbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff;border-radius:99px}
+.nowtimes{display:flex;justify-content:space-between;margin-top:7px;font-size:11px;font-weight:700;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums;direction:ltr}
+.nowctl{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:0 4px}
+.nowctl button{display:flex;align-items:center;justify-content:center;color:#fff;width:46px;height:46px}
+.nowctl svg{width:26px;height:26px;fill:currentColor;stroke:none}
+.nowctl .heart svg{fill:none;stroke:#fff;stroke-width:1.9}
+.nowctl .heart.on svg{fill:#ff5d73;stroke:#ff5d73}
+.nowctl .play{width:66px;height:66px;border-radius:50%;background:#fff;color:var(--nowbg,#14161c);box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.nowctl .play svg{width:30px;height:30px}
+.nowctl .dl svg{fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:23px;height:23px}
+.nowbot{display:flex;align-items:center;justify-content:space-around;margin-top:18px;padding-top:6px}
+.nowbot button{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:rgba(255,255,255,.92)}
+.nowbot svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:130;background:#12141a;border-radius:22px 22px 0 0;
+  border-top:1px solid rgba(255,255,255,.1);transform:translateY(105%);transition:transform .25s ease;
+  max-height:60vh;display:flex;flex-direction:column;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet.open{transform:translateY(0)}
+.sheet h4{margin:0 0 10px;font-size:14px;font-weight:900}
+.sheet .qlist{overflow:auto;display:flex;flex-direction:column;gap:2px}
+.sheet .q{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:12px;font-size:13px;font-weight:700;color:#e7e9ef}
+.sheet .q.on{background:rgba(198,255,74,.12);color:var(--lime)}
+.sheet .q small{color:var(--mut);font-weight:600;font-size:11px}
+.sheet .vol{display:flex;align-items:center;gap:12px;padding:8px 0 4px}
+.sheet .vol input{flex:1}
 </style>
 </head>
 <body>
@@ -223,6 +276,37 @@ img{display:block}
     <button class="mbtn cast" id="mCast" aria-label="بث"><svg viewBox="0 0 24 24"><path d="M3 18.4a2.6 2.6 0 012.6 2.6"/><path d="M3 14.6a6.4 6.4 0 016.4 6.4"/><path d="M3 10.8a10.2 10.2 0 0110.2 10.2"/><rect x="3" y="4" width="18" height="13" rx="2.4"/></svg></button>
   </div>
 </div>
+
+<div id="now">
+  <div class="nowtop">
+    <button class="dn" id="nowClose" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></button>
+    <button class="mix" id="nowMix"><span class="sw2"></span>ميكس</button>
+  </div>
+  <div class="nowcov"><img id="nowCov" alt=""></div>
+  <div class="nowmeta">
+    <div class="t"><b id="nowName">—</b><small id="nowArt">—</small></div>
+    <div class="acts">
+      <button id="nowShare" aria-label="مشاركة"><svg viewBox="0 0 24 24"><path d="M12 15V4"/><path d="M8.4 7.6L12 4l3.6 3.6"/><path d="M5.4 13v5.6A1.4 1.4 0 006.8 20h10.4a1.4 1.4 0 001.4-1.4V13"/></svg></button>
+      <button id="nowMore" aria-label="المزيد"><svg viewBox="0 0 24 24"><circle cx="5.4" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="18.6" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg></button>
+    </div>
+  </div>
+  <div class="nowbar" id="nowBar"><i id="nowFill"></i></div>
+  <div class="nowtimes"><span id="nowCur">0:00</span><span id="nowRem">-0:00</span></div>
+  <div class="nowctl">
+    <button class="heart" id="nowHeart" aria-label="مفضلة"><svg viewBox="0 0 24 24"><path d="M12 20.4l-7.1-6.9a4.4 4.4 0 016.2-6.2l.9.9.9-.9a4.4 4.4 0 016.2 6.2z"/></svg></button>
+    <button id="nowPrev" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6z"/><path d="M19.4 5.6v12.8L9.6 12z"/></svg></button>
+    <button class="play" id="nowPlay" aria-label="تشغيل"><svg viewBox="0 0 24 24" id="nowPlayIco"><path d="M8 5.2v13.6L19 12z"/></svg></button>
+    <button id="nowNext" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4z"/><path d="M4.6 5.6v12.8L14.4 12z"/></svg></button>
+    <button class="dl" id="nowDl" aria-label="تحميل"><svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8.2 10.4L12 14.2l3.8-3.8"/><path d="M5.4 17.6a2 2 0 002 2h9.2a2 2 0 002-2"/></svg></button>
+  </div>
+  <div class="nowbot">
+    <button id="nowLyrics"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h13"/></svg>الكلمات</button>
+    <button id="nowQueue"><svg viewBox="0 0 24 24"><path d="M4 7h11"/><path d="M4 12h11"/><path d="M4 17h7"/><path d="M17 12.5v5"/><circle cx="19.2" cy="18.2" r="1.6"/><path d="M19.2 18.2V10l2 .6"/></svg>قائمة الاستماع</button>
+    <button id="nowVol"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l4 3.4V6.6L7 10z"/><path d="M15.4 9.2a4 4 0 010 5.6"/><path d="M17.8 6.8a7.6 7.6 0 010 10.4"/></svg>الصوت</button>
+  </div>
+</div>
+<div class="sheet" id="sheet"><h4 id="sheetTitle">قائمة الاستماع</h4><div class="qlist" id="sheetBody"></div></div>
+
 <div class="toast" id="toast"></div>
 
 <nav class="tabbar"><div class="tb" id="tb">
@@ -339,6 +423,14 @@ var PL=[
   desc:"أغاني المطرب مسلم — أولها «واحشاني».",
   tags:["موسيقى"],
   tracks:[TM("واحشاني","مسلم","media/wahshani.mp3",266.9,"covers/muslim.jpg")]},
+ {id:"amr",kind:"music",name:"عمرو دياب",sub:"مطرب",cov:"covers/amr.jpg",
+  desc:"أغاني عمرو دياب الحزينة — «ماليش بديل»، «غيابه فرق»، «اتأخر عتابنا»، «سلام كبير»، «بحاول»، «قفلتي اللعبة».",
+  tags:["موسيقى","حزين"],
+  tracks:[TM("ماليش بديل","عمرو دياب","media/amr-33016.mp3",195.7,"covers/amr.jpg"), TM("غيابه فرق","عمرو دياب","media/amr-53607.mp3",161.8,"covers/amr.jpg"), TM("اتأخر عتابنا","عمرو دياب","media/amr-53612.mp3",224.4,"covers/amr.jpg"), TM("سلام كبير","عمرو دياب","media/amr-53601.mp3",165.4,"covers/amr.jpg"), TM("بحاول","عمرو دياب","media/amr-53602.mp3",170.5,"covers/amr.jpg"), TM("قفلتي اللعبة","عمرو دياب","media/amr-33026.mp3",141.7,"covers/amr.jpg")]},
+ {id:"angham",kind:"music",name:"أنغام",sub:"مطربة",cov:"covers/angham.jpg",
+  desc:"أغاني أنغام الحزينة — «بعدك وجع»، «مسافرة بعيد»، «محاصرني»، «مش قادره»، «سيبتلي قلبي»، «ماكنش وقته».",
+  tags:["موسيقى","حزين"],
+  tracks:[TM("بعدك وجع","أنغام","media/angham-53719.mp3",247.1,"covers/angham.jpg"), TM("مسافرة بعيد","أنغام","media/angham-53718.mp3",187.8,"covers/angham.jpg"), TM("محاصرني","أنغام","media/angham-53717.mp3",225.8,"covers/angham.jpg"), TM("مش قادره","أنغام","media/angham-52102.mp3",199.3,"covers/angham.jpg"), TM("سيبتلي قلبي","أنغام","media/angham-33634.mp3",258.5,"covers/angham.jpg"), TM("ماكنش وقته","أنغام","media/angham-31818.mp3",220.1,"covers/angham.jpg")]},
  {id:"ramy",kind:"music",name:"رامي صبري",sub:"مطرب",cov:"covers/ramy.jpg",
   desc:"أغاني رامي صبري الحزينة — «لو تعرف»، «انا مالي بيك»، «خليكي هنا»، «ايامي»، «مش بنساك»، «فارق معاك».",
   tags:["موسيقى","حزين"],
@@ -346,7 +438,7 @@ var PL=[
  {id:"hazeen",kind:"music",name:"حزين",sub:"أغاني حزينة",cov:"covers/hazeen.svg",
   desc:"قايمة حزين — أغاني هادية وحزينة، أولها «واحشاني» لمسلم.",
   tags:["حزين"],
-  tracks:[TM("واحشاني","مسلم","media/wahshani.mp3",266.9,"covers/muslim.jpg"), TM("لو تعرف","رامي صبري","media/ramy-53291.mp3",204.5,"covers/ramy.jpg"), TM("انا مالي بيك","رامي صبري","media/ramy-53289.mp3",188.6,"covers/ramy.jpg"), TM("خليكي هنا","رامي صبري","media/ramy-53297.mp3",236.2,"covers/ramy.jpg"), TM("ايامي","رامي صبري","media/ramy-53298.mp3",275.4,"covers/ramy.jpg"), TM("مش بنساك","رامي صبري","media/ramy-53293.mp3",236.9,"covers/ramy.jpg"), TM("فارق معاك","رامي صبري","media/ramy-19359.mp3",208.0,"covers/ramy.jpg")]}
+  tracks:[TM("واحشاني","مسلم","media/wahshani.mp3",266.9,"covers/muslim.jpg"), TM("لو تعرف","رامي صبري","media/ramy-53291.mp3",204.5,"covers/ramy.jpg"), TM("انا مالي بيك","رامي صبري","media/ramy-53289.mp3",188.6,"covers/ramy.jpg"), TM("خليكي هنا","رامي صبري","media/ramy-53297.mp3",236.2,"covers/ramy.jpg"), TM("ايامي","رامي صبري","media/ramy-53298.mp3",275.4,"covers/ramy.jpg"), TM("مش بنساك","رامي صبري","media/ramy-53293.mp3",236.9,"covers/ramy.jpg"), TM("فارق معاك","رامي صبري","media/ramy-19359.mp3",208.0,"covers/ramy.jpg"), TM("ماليش بديل","عمرو دياب","media/amr-33016.mp3",195.7,"covers/amr.jpg"), TM("غيابه فرق","عمرو دياب","media/amr-53607.mp3",161.8,"covers/amr.jpg"), TM("اتأخر عتابنا","عمرو دياب","media/amr-53612.mp3",224.4,"covers/amr.jpg"), TM("سلام كبير","عمرو دياب","media/amr-53601.mp3",165.4,"covers/amr.jpg"), TM("بحاول","عمرو دياب","media/amr-53602.mp3",170.5,"covers/amr.jpg"), TM("قفلتي اللعبة","عمرو دياب","media/amr-33026.mp3",141.7,"covers/amr.jpg"), TM("بعدك وجع","أنغام","media/angham-53719.mp3",247.1,"covers/angham.jpg"), TM("مسافرة بعيد","أنغام","media/angham-53718.mp3",187.8,"covers/angham.jpg"), TM("محاصرني","أنغام","media/angham-53717.mp3",225.8,"covers/angham.jpg"), TM("مش قادره","أنغام","media/angham-52102.mp3",199.3,"covers/angham.jpg"), TM("سيبتلي قلبي","أنغام","media/angham-33634.mp3",258.5,"covers/angham.jpg"), TM("ماكنش وقته","أنغام","media/angham-31818.mp3",220.1,"covers/angham.jpg")]}
 
 ];
 
@@ -358,7 +450,9 @@ var PEOPLE=[
  {r:"minshawi",name:"محمد صديق المنشاوي",cov:"covers/minshawi.jpg",sub:"قارئ"},
  {r:"husary",name:"محمود خليل الحصري",cov:"covers/husary.jpg",sub:"قارئ"},
  {r:"muslim",name:"مسلم",cov:"covers/muslim.jpg",sub:"مطرب"},
- {r:"ramy",name:"رامي صبري",cov:"covers/ramy.jpg",sub:"مطرب"}
+ {r:"ramy",name:"رامي صبري",cov:"covers/ramy.jpg",sub:"مطرب"},
+ {r:"amr",name:"عمرو دياب",cov:"covers/amr.jpg",sub:"مطرب"},
+ {r:"angham",name:"أنغام",cov:"covers/angham.jpg",sub:"مطربة"}
 ];
 (function(){
   var base=PL.slice();
@@ -499,6 +593,7 @@ function paint(){
   mCur.textContent=fmt(cur);
   mRem.textContent="-"+fmt(Math.max(0,dur-cur));
   mFill.style.width=(dur?Math.min(100,cur/dur*100):0)+"%";
+  if(NOW){NOW.fill.style.width=(dur?Math.min(100,cur/dur*100):0)+"%";NOW.cur.textContent=fmt(cur);NOW.rem.textContent="-"+fmt(Math.max(0,dur-cur));NOW.play.innerHTML=playing?ICO_PAUSE:ICO_PLAY;}
 }
 function setMedia(t){
   if(!("mediaSession" in navigator))return;
@@ -513,6 +608,11 @@ function load(t,autoplay){
   mini.classList.add("show");
   document.title=t.t+" · موسيقى";
   setMedia(t);
+  if(NOW){
+    NOW.cov.src=(t.th||P.pl.cov);NOW.name.textContent=t.t;NOW.art.textContent=recName(t);
+    NOW.heart.classList.toggle("on",isFavTrack(t));
+    paintColor(t.th||P.pl.cov);
+  }
   if(autoplay!==false){var p=audio.play();if(p&&p.catch)p.catch(function(){})}
   paint();refreshRows();
 }
@@ -574,7 +674,7 @@ document.addEventListener("click",function(e){
   var a=el.getAttribute("data-act");
   if(a==="open"){e.preventDefault();location.hash="#/p/"+el.getAttribute("data-id");return}
   if(a==="back"){location.hash="#/";return}
-  if(a==="playt"){e.preventDefault();e.stopPropagation();playPl(el.getAttribute("data-pl"),parseInt(el.getAttribute("data-i"),10)||0);return}
+  if(a==="playt"){e.preventDefault();e.stopPropagation();playPl(el.getAttribute("data-pl"),parseInt(el.getAttribute("data-i"),10)||0);openNow();return}
   if(a==="shuffle"){playPl(el.getAttribute("data-id"),0,true);toast("تشغيل عشوائي");return}
   if(a==="mix"){playPl(el.getAttribute("data-id"),0,true);toast("مزيج عشوائي من القائمة");return}
   if(a==="fav"){
@@ -625,6 +725,106 @@ if("mediaSession" in navigator){
     navigator.mediaSession.setActionHandler("previoustrack",prev);
   }catch(e){}
 }
+
+
+/* ========== full-screen player ========== */
+var nowEl=document.getElementById("now");
+var NOW={el:nowEl,cov:document.getElementById("nowCov"),name:document.getElementById("nowName"),art:document.getElementById("nowArt"),
+  fill:document.getElementById("nowFill"),cur:document.getElementById("nowCur"),rem:document.getElementById("nowRem"),
+  play:document.getElementById("nowPlayIco"),heart:document.getElementById("nowHeart")};
+function favKey(t){return "mus.trk."+(t.u||t.t)}
+function isFavTrack(t){try{return LS.getItem(favKey(t))==="1"}catch(e){return false}}
+function openNow(){
+  if(!P.list.length)return;
+  nowEl.classList.add("open");
+  document.body.style.overflow="hidden";
+  paint();
+}
+function closeNow(){
+  nowEl.classList.remove("open");
+  document.body.style.overflow="";
+}
+function paintColor(src){
+  try{
+    var img=new Image();img.crossOrigin="anonymous";img.src=src;
+    img.onload=function(){
+      try{
+        var c=document.createElement("canvas");c.width=c.height=24;
+        var x=c.getContext("2d");x.drawImage(img,0,0,24,24);
+        var d=x.getImageData(0,0,24,24).data,r=0,g=0,b=0,n=0;
+        for(var i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++}
+        r=Math.round(r/n*0.62);g=Math.round(g/n*0.62);b=Math.round(b/n*0.62);
+        var col="rgb("+r+","+g+","+b+")";
+        nowEl.style.setProperty("--nowbg",col);
+        nowEl.style.background=col;
+      }catch(e){}
+    };
+  }catch(e){}
+}
+document.getElementById("nowClose").addEventListener("click",closeNow);
+document.getElementById("nowPlay").addEventListener("click",function(){
+  if(audio.paused){audio.play().catch(function(){})}else{audio.pause()}
+});
+document.getElementById("nowPrev").addEventListener("click",prev);
+document.getElementById("nowNext").addEventListener("click",next);
+document.getElementById("nowHeart").addEventListener("click",function(){
+  var t=P.list[P.i];if(!t)return;
+  var on=!isFavTrack(t);
+  try{LS.setItem(favKey(t),on?"1":"0")}catch(e){}
+  NOW.heart.classList.toggle("on",on);
+  toast(on?"اتضافت للمفضلة":"اتشالت من المفضلة");
+});
+document.getElementById("nowDl").addEventListener("click",function(){
+  var t=P.list[P.i];if(!t)return;
+  var a=document.createElement("a");a.href=t.u;a.download=(t.t||"track")+".mp3";document.body.appendChild(a);a.click();a.remove();
+  toast("بيتحمّل");
+});
+document.getElementById("nowShare").addEventListener("click",function(){
+  var t=P.list[P.i];if(!t)return;
+  var url=new URL(t.u,location.href).href;
+  if(navigator.share){navigator.share({title:t.t,text:recName(t),url:url}).catch(function(){})}
+  else{try{navigator.clipboard.writeText(t.t+" — "+recName(t)+"\n"+url)}catch(e){}toast("اتنسخ اللينك")}
+});
+document.getElementById("nowMore").addEventListener("click",function(){
+  var t=P.list[P.i];if(!t)return;
+  try{navigator.clipboard.writeText(t.t+" — "+recName(t)+"\n"+new URL(t.u,location.href).href)}catch(e){}
+  toast("اتنسخ اللينك");
+});
+document.getElementById("nowMix").addEventListener("click",function(){
+  P.shuffle=!P.shuffle;
+  this.classList.toggle("on",P.shuffle);
+  if(P.shuffle&&P.list.length)P.list=shuffleArr(P.list.slice()),P.i=0,load(P.list[0]);
+  toast(P.shuffle?"ميكس عشوائي شغال":"الميكس اتقفل");
+});
+document.getElementById("nowBar").addEventListener("click",function(ev){
+  var r=this.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,d=trackDur();
+  if(d>0){audio.currentTime=Math.max(0,Math.min(d,x*d));paint()}
+});
+document.getElementById("nowLyrics").addEventListener("click",function(){toast("مفيش كلمات متاحة للمقطع ده")});
+var sheet=document.getElementById("sheet");
+function closeSheet(){sheet.classList.remove("open")}
+document.getElementById("nowQueue").addEventListener("click",function(){
+  document.getElementById("sheetTitle").textContent="قائمة الاستماع";
+  var b=document.getElementById("sheetBody"),h="";
+  P.list.forEach(function(t,i){h+='<div class="q'+(i===P.i?" on":"")+'" data-qi="'+i+'"><span>'+(i+1)+'. '+esc(t.t)+'</span><small style="margin-inline-start:auto">'+fmt(t.d)+'</small></div>'});
+  b.innerHTML=h||'<div class="q">مفيش حاجة في القائمة</div>';
+  sheet.classList.add("open");
+});
+document.getElementById("nowVol").addEventListener("click",function(){
+  document.getElementById("sheetTitle").textContent="الصوت";
+  document.getElementById("sheetBody").innerHTML='<div class="vol"><input id="volRange" type="range" min="0" max="100" value="'+Math.round(audio.volume*100)+'"></div>';
+  sheet.classList.add("open");
+  var v=document.getElementById("volRange");
+  if(v)v.addEventListener("input",function(){audio.volume=this.value/100});
+});
+document.getElementById("sheetBody").addEventListener("click",function(ev){
+  var q=ev.target.closest("[data-qi]");if(!q)return;
+  P.i=parseInt(q.getAttribute("data-qi"),10);load(P.list[P.i]);closeSheet();
+});
+sheet.addEventListener("click",function(ev){if(ev.target===sheet)closeSheet()});
+/* mini player opens the full screen */
+document.querySelector(".mini .mtop").addEventListener("click",openNow);
+document.querySelector(".mini .mcov").addEventListener("click",openNow);
 
 /* ---------- route ---------- */
 function route(){
