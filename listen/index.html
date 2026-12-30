@@ -498,13 +498,13 @@ function paint(){
 function setMedia(t){
   if(!("mediaSession" in navigator))return;
   try{
-    navigator.mediaSession.metadata=new MediaMetadata({title:t.t,artist:recName(t),album:"موسيقى · دراسة",artwork:[{src:new URL(P.pl.cov,location.href).href,sizes:"512x512"}]});
+    navigator.mediaSession.metadata=new MediaMetadata({title:t.t,artist:recName(t),album:"موسيقى · دراسة",artwork:[{src:new URL(t.th||P.pl.cov,location.href).href,sizes:"512x512"}]});
   }catch(e){}
 }
 function load(t,autoplay){
   if(!t)return;
   audio.src=t.u;
-  mCov.src=P.pl.cov;mName.textContent=t.t;mArt.textContent=recName(t);
+  mCov.src=(t.th||P.pl.cov);mName.textContent=t.t;mArt.textContent=recName(t);
   mini.classList.add("show");
   document.title=t.t+" · موسيقى";
   setMedia(t);
