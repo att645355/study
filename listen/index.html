@@ -587,13 +587,13 @@ var IC={
 /* ---------- render: home ---------- */
 function pcard(p){
   return '<div class="pcard" data-act="open" data-id="'+p.id+'">'
-   +'<div class="cv"><img src="'+p.cov+'" alt=""><div class="tg">'+IC.note+'</div></div>'
+   +'<div class="cv"><img loading="lazy" decoding="async" src="'+p.cov+'" alt=""><div class="tg">'+IC.note+'</div></div>'
    +'<b>'+esc(p.name)+'</b><small>'+esc(p.sub)+' · '+p.tracks.length+' '+unitWord(p.tracks.length,p.kind==="music"?"music":"quran")+'</small></div>';
 }
 function tcard(pl,i){
   var t=pl.tracks[i];
   return '<div class="tcard" data-act="playt" data-pl="'+pl.id+'" data-i="'+i+'">'
-   +'<div class="cv"><img src="'+t.th+'" alt=""><div class="pl"><i>'+IC.play+'</i></div></div>'
+   +'<div class="cv"><img loading="lazy" decoding="async" src="'+t.th+'" alt=""><div class="pl"><i>'+IC.play+'</i></div></div>'
    +'<b>'+esc(t.t)+'</b><small>'+esc(recName(t))+'</small></div>';
 }
 function homeView(){
@@ -647,7 +647,7 @@ function rows(pl,filt){
     if(filt!=="all"&&tr.r!==filt)return;
     var cur=(P.pl===pl&&P.list[P.i]&&P.list[P.i].u===tr.u&&P.i<999);
     h+='<div class="trow'+(isCur(pl,tr)?" on":"")+'" data-act="playt" data-pl="'+pl.id+'" data-i="'+i+'">'
-     +'<div class="th"><img src="'+tr.th+'" alt=""></div>'
+     +'<div class="th"><img loading="lazy" decoding="async" src="'+tr.th+'" alt=""></div>'
      +'<div class="tx"><b>'+esc(tr.t)+'</b><small>'+esc(recName(tr))+'</small></div>'
      +'<span class="du">'+fmt(tr.d)+'</span>'
      +'<button class="mo" data-act="copyt" data-pl="'+pl.id+'" data-i="'+i+'">'+IC.dots+'</button></div>';
@@ -941,7 +941,7 @@ document.getElementById("ytClose").addEventListener("click",closeYT);
 
 /* ---------- route ---------- */
 function route(){
-  var m=(location.hash||"").match(/^#\/p\/([a-z0-9]+)/);
+  var m=(location.hash||"").match(/^#\/p\/([a-z0-9\-]+)/);
   app.innerHTML=m?playlistView(m[1]):homeView();
   if(m&&byId(m[1]))document.title=byId(m[1]).name+" · موسيقى";
   else document.title="موسيقى · دراسة";
