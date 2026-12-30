@@ -370,8 +370,14 @@ function mp3(r,n){return CDN+REC[r].s+"/r1/"+("00"+n).slice(-3)+".mp3"}
 var AY="https://everyayah.com/data/Nasser_Alqatami_128kbps/";
 function T(name,rec,n,d){return {t:name,r:rec,u:mp3(rec,n),d:d,th:"thumbs/"+("00"+n).slice(-3)+".svg"}}
 function TV(name,rec,u,d,th){return {t:name,r:rec,u:u,d:d,th:th||"thumbs/058.svg"}}
-var AUDIO_BASE="https://att645355.github.io/study-audio/";
-function TM(name,artist,u,d,th){return {t:name,r:"",a:artist,u:(u&&u.indexOf("media/")===0?AUDIO_BASE+u:u),d:d,th:th}}
+var AUDIO_BASES={"":"https://att645355.github.io/study-audio/","a2/":"https://att645355.github.io/study-audio-2/","a3/":"https://att645355.github.io/study-audio-3/"};
+function audioUrl(u){
+  if(!u)return u;
+  for(var k in AUDIO_BASES){if(k&&u.indexOf(k)===0)return AUDIO_BASES[k]+u.slice(k.length)}
+  if(u.indexOf("media/")===0)return AUDIO_BASES[""]+u;
+  return u;
+}
+function TM(name,artist,u,d,th){return {t:name,r:"",a:artist,u:audioUrl(u),d:d,th:th}}
 
 var PL=[
  {id:"qatami",name:"ناصر القطامي",sub:"تلاوات مختارة",cov:"covers/qatami.jpg",
