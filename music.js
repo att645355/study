@@ -1956,7 +1956,13 @@ function coursesPage(){
   var h='<div class="ma malight"><div class="matop">'
     +'<button class="macircle" onclick="location.hash=\'#/\'">'+I.back+'</button>'
     +'</div>'
-    +'<div class="mawrap"><div class="masec">كورسات الكلية <span>'+ar(DATA.courses.length)+'</span></div><div class="malist">';
+    +'<div class="mawrap"><div class="masec">بنك الامتحانات</div><div class="malist">'
+    +'<div class="marow" onclick="location.href=\'exams/\'">'
+      +'<div class="mathumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M14 3.5H7.5A2 2 0 005.5 5.5v13a2 2 0 002 2h9a2 2 0 002-2V8z"/><path d="M14 3.5V8h4.5"/><path d="M9 12.5h6M9 16h4"/></svg></div>'
+      +'<div class="marowtxt"><b>امتحانات فاينل وميدتيرم قديمة</b><small>٦ مواد · من ٢٠١٤ لـ٢٠٢٦</small></div>'
+      +'<div class="marowacts"><span class="masoon">جديد</span></div>'
+    +'</div></div>'
+    +'<div class="masec">كورسات الكلية <span>'+ar(DATA.courses.length)+'</span></div><div class="malist">';
   DATA.courses.forEach(function(c){
     var n=visLecs(c).length, dn=doneCount(c);
     h+='<div class="marow" onclick="location.hash=\'#/c/'+c.id+'\'">'

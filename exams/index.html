@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بنك الامتحانات · دراسة</title>
+<meta name="theme-color" content="#f4f4f7">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<style>
+:root{
+  --ink:#14170f;--bg:#f4f4f7;--card:#fff;--line:#e6e9df;--mut:#7b8172;
+  --lime:#b6e23a;--grn:#5f9f00;--r:18px;
+  --sh:0 1px 3px #0000000f,0 8px 24px #00000008;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);line-height:1.7;
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
+.back{position:fixed;top:12px;inset-inline-start:12px;z-index:20;width:40px;height:40px;border-radius:50%;
+  background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:var(--sh)}
+.back svg{width:20px;height:20px}
+header.top{padding:56px 0 6px}
+header.top h1{margin:0;font-size:26px;letter-spacing:-.2px}
+header.top p{margin:6px 0 0;color:var(--mut);font-size:13.5px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;
+  font:inherit;font-size:13px;font-weight:800;color:#3d4436;cursor:pointer;box-shadow:var(--sh)}
+.chip.on{background:var(--grn);border-color:var(--grn);color:#fff}
+.meta{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:12.5px;padding:6px 2px 10px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:12px;display:flex;gap:12px;cursor:pointer;
+  border:1px solid #00000000;transition:border-color .15s}
+.card:active{border-color:var(--lime)}
+.thumbs{display:flex;gap:4px;flex:none}
+.thumbs img{width:46px;height:62px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#f0f0f0}
+.thumbs .more{width:46px;height:62px;border-radius:8px;border:1px dashed var(--line);display:flex;align-items:center;
+  justify-content:center;font-size:12px;color:var(--mut);font-weight:800}
+.body{min-width:0;flex:1}
+.ttl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ttl b{font-size:16.5px}
+.badge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#eef4e2;color:#4a6b00}
+.badge.mid{background:#eef0ff;color:#3b46b8}
+.badge.resit{background:#fff1e6;color:#a34d00}
+.sub{margin-top:4px;color:var(--mut);font-size:12.5px;display:flex;gap:10px;flex-wrap:wrap}
+.done{margin-inline-start:auto;align-self:flex-start;border:1px solid var(--line);background:#fff;border-radius:10px;
+  font:inherit;font-size:11.5px;font-weight:800;color:var(--mut);padding:5px 9px;cursor:pointer}
+.done.on{background:var(--lime);border-color:var(--lime);color:#25300a}
+.empty{color:var(--mut);font-size:13px;padding:20px 4px}
+/* viewer */
+.viewer{position:fixed;inset:0;background:#0d0f0b;z-index:60;display:none;flex-direction:column}
+.viewer.on{display:flex}
+.vbar{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;color:#fff}
+.vbar .t{font-size:13.5px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar button{border:0;background:#ffffff1f;color:#fff;border-radius:10px;font:inherit;font-size:12px;font-weight:800;
+  padding:7px 11px;cursor:pointer}
+.pages{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.pages{min-height:0}
+.pg{flex:none;width:100%;height:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;background:#0d0f0b}
+.pg img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.pfoot{display:flex;align-items:center;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));color:#fff}
+.pfoot .n{font-size:12.5px;font-weight:800;color:#cfd6c4;min-width:64px;text-align:center}
+.pfoot button{flex:1;border:0;background:#ffffff1a;color:#fff;border-radius:12px;font:inherit;font-size:13px;
+  font-weight:800;padding:11px;cursor:pointer}
+.pfoot button:disabled{opacity:.35}
+.docs{display:flex;gap:8px;padding:0 12px 8px;flex-wrap:wrap}
+.docs a{background:#ffffff14;color:#e8efdc;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800}
+.seg{display:flex;gap:6px;padding:0 12px 8px}
+.seg button{flex:1;border:0;background:#ffffff14;color:#cfd6c4;border-radius:10px;font:inherit;font-size:12px;
+  font-weight:800;padding:8px;cursor:pointer}
+.seg button.on{background:var(--lime);color:#25300a}
+</style>
+</head>
+<body>
+<a class="back" href="../" aria-label="رجوع">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#14170f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+</a>
+<div class="wrap">
+  <header class="top">
+    <h1>بنك الامتحانات</h1>
+    <p>امتحانات فاينل وميدتيرم قديمة — من أولى سنين لحد آخر سنة متاحة.</p>
+  </header>
+  <div class="chips" id="chips"></div>
+  <div class="meta" id="meta"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="viewer" id="viewer">
+  <div class="vbar">
+    <button id="vclose">إغلاق</button>
+    <div class="t" id="vtitle"></div>
+    <button id="vopen">تكبير</button>
+    <button id="vdone">حلّيته</button>
+  </div>
+  <div class="seg" id="vseg" style="display:none">
+    <button data-t="q" class="on">الورقة</button>
+    <button data-t="a">الحل</button>
+  </div>
+  <div class="pages" id="vpages"></div>
+  <div class="docs" id="vdocs"></div>
+  <div class="pfoot">
+    <button id="vprev">السابق</button>
+    <div class="n" id="vnum"></div>
+    <button id="vnext">التالي</button>
+  </div>
+</div>
+
+<script src="data.js?v=1"></script>
+<script>
+var D=window.EXAMS||{courses:[]}, LS='exams.done.v1', F='exams.cur';
+function doneSet(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return {}}}
+function markDone(id,on){var s=doneSet(); if(on)s[id]=1; else delete s[id]; try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}}
+function isDone(id){return !!doneSet()[id]}
+function ar(n){return String(n)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function cur(){try{return localStorage.getItem(F)||D.courses[0].id}catch(e){return D.courses[0].id}}
+function setCur(id){try{localStorage.setItem(F,id)}catch(e){}}
+function course(id){for(var i=0;i<D.courses.length;i++)if(D.courses[i].id===id)return D.courses[i];return D.courses[0]}
+function paperId(c,p,i){return c.id+'-'+i}
+function kindLbl(k){return k==='mid'?'ميدتيرم':(k==='resit'?'تخلفات':'فاينل')}
+function renderChips(){
+  var c=cur();
+  document.getElementById('chips').innerHTML=D.courses.map(function(x){
+    return '<button class="chip'+(x.id===c?' on':'')+'" data-c="'+x.id+'">'+esc(x.n)+'</button>';
+  }).join('');
+}
+function render(){
+  var c=course(cur()); renderChips();
+  var pages=0, ans=0;
+  c.papers.forEach(function(p){pages+=p.pages.length; ans+=p.ans.length});
+  document.getElementById('meta').innerHTML='<span>'+ar(c.papers.length)+' ورقة</span><span>·</span><span>'+ar(pages)+' صفحة</span>'
+    +(ans?'<span>·</span><span>'+ar(ans)+' صفحة حل</span>':'');
+  if(!c.papers.length){document.getElementById('grid').innerHTML='<div class="empty">مفيش امتحانات هنا لسه.</div>';return}
+  document.getElementById('grid').innerHTML=c.papers.map(function(p,i){
+    var th=p.pages.slice(0,3).map(function(x){return '<img loading="lazy" src="'+x[1]+'" alt="">'}).join('');
+    var extra=p.pages.length>3?'<div class="more">+'+ar(p.pages.length-3)+'</div>':'';
+    var id=paperId(c,p,i), dn=isDone(id);
+    var bits=[];
+    if(p.pages.length)bits.push(ar(p.pages.length)+' صفحة');
+    if(p.ans.length)bits.push('حل '+ar(p.ans.length)+' صفحة');
+    if(p.docs.length)bits.push(ar(p.docs.length)+' ملف PDF');
+    return '<div class="card" data-i="'+i+'">'
+      +'<div class="thumbs">'+(th||'<div class="more">PDF</div>')+extra+'</div>'
+      +'<div class="body"><div class="ttl"><b>'+esc(p.t)+'</b><span class="badge '+p.k+'">'+kindLbl(p.k)+'</span></div>'
+      +'<div class="sub">'+bits.join(' · ')+'</div></div>'
+      +'<button class="done'+(dn?' on':'')+'" data-d="'+i+'">'+(dn?'✓ محلولة':'حلّيته')+'</button></div>';
+  }).join('');
+}
+/* viewer */
+var V={pages:[],i:0,c:null,p:null,seg:'q'};
+function openPaper(ci,pi){
+  var c=course(cur()), p=c.papers[pi]; V.c=c; V.p=p; V.i=0; V.seg='q';
+  document.getElementById('vtitle').textContent=p.t+' · '+c.n;
+  document.getElementById('vdone').className='';
+  var dn=isDone(paperId(c,p,pi));
+  document.getElementById('vdone').textContent=dn?'✓ محلولة':'حلّيته';
+  document.getElementById('vdone').style.background=dn?'#b6e23a':'';
+  document.getElementById('vdone').style.color=dn?'#25300a':'';
+  var seg=document.getElementById('vseg');
+  if(p.ans.length){seg.style.display='flex'}else{seg.style.display='none'}
+  seg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')==='q')});
+  var docs=document.getElementById('vdocs');
+  docs.innerHTML=(p.docs||[]).map(function(d){return '<a href="'+d.u+'" target="_blank" rel="noopener">PDF · '+esc(d.n)+'</a>'}).join('');
+  setPages('q');
+  document.getElementById('viewer').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function setPages(seg){
+  V.seg=seg;
+  var list=(seg==='q'?V.p.pages:V.p.ans)||[];
+  V.pages=list.map(function(x){return x[0]}); V.i=0;
+  document.getElementById('vpages').innerHTML=V.pages.map(function(u){
+    return '<div class="pg"><img loading="lazy" src="'+u+'" alt=""></div>'
+  }).join('');
+  document.getElementById('vpages').scrollLeft=0;
+  upd();
+}
+function upd(){
+  var n=V.pages.length;
+  document.getElementById('vnum').textContent=n?(ar(V.i+1)+' / '+ar(n)):'مفيش';
+  document.getElementById('vprev').disabled=V.i<=0;
+  document.getElementById('vnext').disabled=V.i>=n-1;
+}
+function go(d){
+  var n=V.pages.length; if(!n)return;
+  V.i=Math.min(Math.max(V.i+d,0),n-1);
+  var el=document.getElementById('vpages');
+  el.scrollTo({left:(el.scrollWidth/n)*V.i,behavior:'smooth'});
+  upd();
+}
+document.getElementById('chips').addEventListener('click',function(e){
+  var b=e.target.closest('.chip'); if(!b)return; setCur(b.getAttribute('data-c')); render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('grid').addEventListener('click',function(e){
+  var d=e.target.closest('[data-d]');
+  if(d){
+    e.stopPropagation();
+    var i=+d.getAttribute('data-d'), c=course(cur()), id=paperId(c,c.papers[i],i);
+    var on=!isDone(id); markDone(id,on); render(); return;
+  }
+  var card=e.target.closest('.card'); if(!card)return;
+  var ci=+card.getAttribute('data-i'), c2=course(cur()), p2=c2.papers[ci];
+  if(!p2.pages.length&&p2.docs.length){window.open(p2.docs[0].u,'_blank');return}
+  openPaper(0,ci);
+});
+document.getElementById('vclose').onclick=function(){
+  document.getElementById('viewer').classList.remove('on'); document.body.style.overflow='';
+};
+document.getElementById('vopen').onclick=function(){var u=V.pages[V.i];if(u)window.open(u,'_blank')};
+document.getElementById('vprev').onclick=function(){go(-1)};
+document.getElementById('vnext').onclick=function(){go(1)};
+document.getElementById('vdone').onclick=function(){
+  var c=V.c,p=V.p, i=curCourseIndex(p);
+  var id=paperId(c,p,i), on=!isDone(id); markDone(id,on);
+  this.textContent=on?'✓ محلولة':'حلّيته';
+  this.style.background=on?'#b6e23a':''; this.style.color=on?'#25300a':'';
+  render();
+};
+function curCourseIndex(p){var c=course(cur());for(var i=0;i<c.papers.length;i++)if(c.papers[i]===p)return i;return 0}
+document.getElementById('vseg').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b)return;
+  this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on'); setPages(b.getAttribute('data-t'));
+});
+document.getElementById('vpages').addEventListener('scroll',function(){
+  var el=this,n=V.pages.length; if(!n)return;
+  var i=Math.round(el.scrollLeft/(el.scrollWidth/n));
+  if(i!==V.i){V.i=i;upd()}
+});
+document.addEventListener('keydown',function(e){
+  if(!document.getElementById('viewer').classList.contains('on'))return;
+  if(e.key==='ArrowLeft')go(1); if(e.key==='ArrowRight')go(-1);
+  if(e.key==='Escape')document.getElementById('vclose').click();
+});
+render();
+</script>
+</body>
+</html>
