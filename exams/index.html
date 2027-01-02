@@ -103,12 +103,12 @@ header.top p{margin:6px 0 0;color:var(--mut);font-size:13.5px}
   <div class="docs" id="vdocs"></div>
   <div class="pfoot">
     <button id="vprev">السابق</button>
-    <div class="n" id="vnum"></div>
+    <div class="n" id="vnum" dir="ltr"></div>
     <button id="vnext">التالي</button>
   </div>
 </div>
 
-<script src="data.js?v=1"></script>
+<script src="data.js?v=2"></script>
 <script>
 var D=window.EXAMS||{courses:[]}, LS='exams.done.v1', F='exams.cur';
 function doneSet(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return {}}}
@@ -163,7 +163,14 @@ function openPaper(ci,pi){
   if(p.ans.length){seg.style.display='flex'}else{seg.style.display='none'}
   seg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')==='q')});
   var docs=document.getElementById('vdocs');
-  docs.innerHTML=(p.docs||[]).map(function(d){return '<a href="'+d.u+'" target="_blank" rel="noopener">PDF · '+esc(d.n)+'</a>'}).join('');
+  var di=0;
+  docs.innerHTML=(p.docs||[]).map(function(d){
+    var nm=(d.n||'').toLowerCase();
+    var isAns=/حل|answer|ans|solve|solution/.test(nm);
+    di++;
+    var lbl=(isAns?'الحل':'الورقة')+(p.docs.length>1?' '+(isAns?'':'#'+di):'')+' · PDF';
+    return '<a href="'+d.u+'" target="_blank" rel="noopener">'+esc(lbl)+'</a>';
+  }).join('');
   setPages('q');
   document.getElementById('viewer').classList.add('on');
   document.body.style.overflow='hidden';
